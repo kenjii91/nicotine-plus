@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from pynicotine.pluginsystem import BasePlugin
+from pynicotine.slskmessages import TransferRejectReason
 
 
 class Plugin(BasePlugin):
@@ -17,8 +18,10 @@ class Plugin(BasePlugin):
         super().__init__(*args, **kwargs)
 
         self.settings = {
-            "message": "Please consider sharing more files if you would like to download from me again. Thanks :)",
+            "message": ("Please share at least %files% files in %folders% folders if you would like to "
+                        "download from me. Thanks :)"),
             "open_private_chat": True,
+            "deny_leechers": True,
             "num_files": 1,
             "num_folders": 1,
             "detected_leechers": []
@@ -33,6 +36,12 @@ class Plugin(BasePlugin):
             "open_private_chat": {
                 "description": "Open chat tabs when sending private messages to leechers",
                 "group": "Automatic Message",
+                "type": "bool"
+            },
+            "deny_leechers": {
+                "description": ("Deny uploads to leechers instead of only messaging them "
+                                "(buddies are never denied)"),
+                "group": "Limits",
                 "type": "bool"
             },
             "num_files": {
@@ -106,6 +115,11 @@ class Plugin(BasePlugin):
         if user in self.settings["detected_leechers"]:
             # We already messaged the user in a previous session
             self.probed_users[user] = "processed_leecher"
+
+            if self.settings["deny_leechers"]:
+                self.log("Leecher %s still only shares %s files in %s folders. Denying uploads.",
+                         (user, num_files, num_folders))
+                self.deny_uploads(user)
             return
 
         if (num_files <= 0 or num_folders <= 0) and self.probed_users[user] != "requesting_shares":
@@ -115,6 +129,14 @@ class Plugin(BasePlugin):
 
             self.probed_users[user] = "requesting_shares"
             self.core.userbrowse.request_user_shares(user)
+            return
+
+        if self.settings["deny_leechers"]:
+            self.probed_users[user] = "processed_leecher"
+            self.log("Leecher detected, %s is only sharing %s files in %s folders. Denying uploads.",
+                     (user, num_files, num_folders))
+            self.deny_uploads(user)
+            self.message_leecher(user)
             return
 
         if self.settings["message"]:
@@ -127,9 +149,48 @@ class Plugin(BasePlugin):
         self.probed_users[user] = "pending_leecher"
         self.log(log_message, (user, num_files, num_folders))
 
+    def deny_uploads(self, user):
+        """Cancel every upload to the user and tell their client the file is not shared."""
+
+        uploads = self.core.uploads
+        removed_uploads = []
+
+        for user_uploads in (
+            uploads.active_users.get(user, {}),
+            uploads.queued_users.get(user, {}),
+            uploads.failed_users.get(user, {})
+        ):
+            removed_uploads.extend(user_uploads.values())
+
+        if not removed_uploads:
+            return
+
+        uploads.clear_uploads(uploads=removed_uploads, denied_message=TransferRejectReason.FILE_NOT_SHARED)
+
+    def message_leecher(self, user):
+
+        if user not in self.settings["detected_leechers"]:
+            self.settings["detected_leechers"].append(user)
+
+        if not self.settings["message"]:
+            self.log("Leecher %s doesn't share enough files. No message is specified in plugin settings.", user)
+            return
+
+        for line in self.settings["message"].splitlines():
+            for placeholder, option_key in self.PLACEHOLDERS.items():
+                # Replace message placeholders with actual values specified in the plugin settings
+                line = line.replace(placeholder, str(self.settings[option_key]))
+
+            self.send_private(user, line, show_ui=self.settings["open_private_chat"], switch_page=False)
+
+        self.log("Leecher %s doesn't share enough files. Message sent.", user)
+
     def upload_queued_notification(self, user, virtual_path, real_path):
 
         if user in self.probed_users:
+            if self.probed_users[user] == "processed_leecher" and self.settings["deny_leechers"]:
+                # Already known leecher this session, deny new requests right away
+                self.deny_uploads(user)
             return
 
         self.probed_users[user] = "requesting_stats"
@@ -154,19 +215,4 @@ class Plugin(BasePlugin):
             return
 
         self.probed_users[user] = "processed_leecher"
-
-        if not self.settings["message"]:
-            self.log("Leecher %s doesn't share enough files. No message is specified in plugin settings.", user)
-            return
-
-        for line in self.settings["message"].splitlines():
-            for placeholder, option_key in self.PLACEHOLDERS.items():
-                # Replace message placeholders with actual values specified in the plugin settings
-                line = line.replace(placeholder, str(self.settings[option_key]))
-
-            self.send_private(user, line, show_ui=self.settings["open_private_chat"], switch_page=False)
-
-        if user not in self.settings["detected_leechers"]:
-            self.settings["detected_leechers"].append(user)
-
-        self.log("Leecher %s doesn't share enough files. Message sent.", user)
+        self.message_leecher(user)
