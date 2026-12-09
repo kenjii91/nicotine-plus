@@ -267,11 +267,11 @@ class Scanner:
                  "files", "streams", "mtimes", "word_index", "processed_share_names",
                  "processed_share_paths", "current_file_index", "current_folder_count",
                  "lowercase_paths", "share_filters", "file_filter_regex", "folder_filter_regex",
-                 "num_previous_folders")
+                 "num_previous_folders", "path_levels")
 
     def __init__(self, writer, share_groups, share_db_paths: dict[str, str], init: bool = False, rescan: bool = True,
                  rebuild: bool = False, reveal_buddy_shares: bool = False, reveal_trusted_shares: bool = False,
-                 num_previous_folders: int = 0, share_filters=None):
+                 num_previous_folders: int = 0, share_filters=None, path_levels=None):
 
         self.writer = writer
         self.share_groups = share_groups
@@ -284,6 +284,10 @@ class Scanner:
         self.reveal_trusted_shares = reveal_trusted_shares
         self.num_previous_folders = num_previous_folders
         self.share_filters = share_filters
+        self.path_levels = {
+            os.path.normpath(path): level for path, level in (path_levels or {}).items()
+            if level in {PermissionLevel.PUBLIC, PermissionLevel.BUDDY, PermissionLevel.TRUSTED}
+        }
         self.files = {}
         self.streams = {}
         self.mtimes = {}
@@ -545,10 +549,18 @@ class Scanner:
                 # No duplicate folder paths
                 continue
 
-            self.scan_shared_folder(folder_path, old_mtimes, old_files)
+            self.scan_shared_folder(folder_path, old_mtimes, old_files, permission_level, permission_level)
 
             self.processed_share_names.add(virtual_name)
             self.processed_share_paths.add(folder_path)
+
+        # Files and folders locked (or unlocked) to this permission level inside
+        # shared folders that belong to another permission level
+        for start_path, root_path, root_level, recursive in self.get_locked_scan_paths(permission_level):
+            self.scan_shared_folder(
+                start_path, old_mtimes, old_files, permission_level, root_level,
+                root_path=root_path, recursive=recursive
+            )
 
         # Save data to databases
         Shares.close_shares(self.share_dbs)
@@ -568,8 +580,85 @@ class Scanner:
 
         return False
 
-    def scan_shared_folder(self, shared_folder_path: str, old_mtimes, old_files) -> None:
-        """Scan a shared folder for all subfolders, files and their metadata."""
+    def get_root_folders(self):
+        """Yield (folder path, permission level) for every shared root folder."""
+
+        for permission_level, shared_folder_paths in zip(
+            (PermissionLevel.PUBLIC, PermissionLevel.BUDDY, PermissionLevel.TRUSTED), self.share_groups
+        ):
+            for _virtual_name, folder_path, *_unused in shared_folder_paths:
+                yield folder_path, permission_level
+
+    def get_locked_scan_paths(self, permission_level):
+        """Return folders to scan for files locked to a permission level that live
+        inside a shared folder of another permission level."""
+
+        if not self.path_levels:
+            return []
+
+        folder_starts = []
+        file_parent_starts = []
+
+        for path, level in sorted(self.path_levels.items()):
+            if level != permission_level:
+                continue
+
+            for root_path, root_level in self.get_root_folders():
+                normalized_root_path = os.path.normpath(root_path)
+
+                if path == normalized_root_path or not path.startswith(normalized_root_path.rstrip(os.sep) + os.sep):
+                    continue
+
+                if root_level == permission_level:
+                    # Already scanned as part of its root folder
+                    break
+
+                if os.path.isdir(path):
+                    folder_starts.append((path, root_path, root_level, True))
+                else:
+                    file_parent_starts.append((os.path.dirname(path), root_path, root_level, False))
+                break
+
+        # Recursive folder scans go first, since a folder that was already scanned is skipped later
+        return folder_starts + file_parent_starts
+
+    def get_path_level(self, path, root_path, root_level):
+        """Return the permission level of a path, using the closest locked
+        parent folder, or the permission level of the shared root folder."""
+
+        if not self.path_levels:
+            return root_level
+
+        path = os.path.normpath(path)
+        root_path = os.path.normpath(root_path)
+
+        while True:
+            if path == root_path:
+                return root_level
+
+            level = self.path_levels.get(path)
+
+            if level is not None:
+                return level
+
+            parent_path = os.path.dirname(path)
+
+            if parent_path == path:
+                return root_level
+
+            path = parent_path
+
+    def scan_shared_folder(self, shared_folder_path: str, old_mtimes, old_files, permission_level=None,
+                           root_level=None, root_path=None, recursive=True) -> None:
+        """Scan a shared folder for all subfolders, files and their metadata.
+
+        Only files that end up in permission_level are added. Files can have a
+        different permission level than their shared root folder (root_level)
+        when they, or one of their parent folders, are locked.
+        """
+
+        if root_path is None:
+            root_path = shared_folder_path
 
         folder_paths = [shared_folder_path]
 
@@ -580,6 +669,9 @@ class Scanner:
             if virtual_folder_path in self.streams:
                 # Sharing a folder twice, no go
                 continue
+
+            folder_level = self.get_path_level(folder_path, root_path, root_level)
+            has_locked_paths = bool(self.path_levels)
 
             # Skip root folder when applying filters
             if (self.folder_filter_regex and folder_path != shared_folder_path
@@ -610,8 +702,16 @@ class Scanner:
                         path = os.path.join(folder_path, basename)
 
                         if entry.is_dir():
-                            folder_paths.append(path)
+                            if recursive:
+                                folder_paths.append(path)
                             continue
+
+                        if has_locked_paths:
+                            file_level = self.path_levels.get(os.path.normpath(path), folder_level)
+
+                            if file_level != permission_level:
+                                # File belongs to another permission level
+                                continue
 
                         try:
                             if path in self.files:
@@ -667,6 +767,10 @@ class Scanner:
                         {"path": folder_path, "error": error}
                     )
                 )
+
+            if not file_list and folder_level != permission_level:
+                # Folder has no files for this permission level
+                continue
 
             self.streams[virtual_folder_path] = self.get_folder_stream(file_list)
             self.current_folder_count += 1
@@ -1077,6 +1181,34 @@ class Shares:
         shares.append((virtual_name, os.path.normpath(folder_path)))
         return virtual_name
 
+    def get_locked_path_level(self, real_path: str):
+        """Return the permission level a file or folder is locked to, or None if
+        it uses the permission level of its parent folder."""
+        return config.sections["transfers"]["locked_paths"].get(os.path.normpath(real_path))
+
+    def set_locked_paths(self, real_paths, permission_level=None, rescan=True) -> None:
+        """Lock files or folders to a permission level, regardless of the permission
+        level of the shared folder they are in. A permission level of None removes
+        the lock, and the path uses the permission level of its parent folder again."""
+
+        locked_paths = config.sections["transfers"]["locked_paths"]
+
+        for real_path in real_paths:
+            if real_path.startswith("__INVALID_SHARE__"):
+                continue
+
+            real_path = os.path.normpath(real_path)
+
+            if permission_level is None:
+                locked_paths.pop(real_path, None)
+            else:
+                locked_paths[real_path] = str(permission_level)
+
+        config.write_configuration()
+
+        if rescan:
+            self.rescan_shares()
+
     def remove_share(self, virtual_name_or_folder_path: str, share_groups=None) -> bool:
 
         if share_groups is None:
@@ -1283,7 +1415,8 @@ class Shares:
                 len(self.share_dbs.get(destination, {}))
                 for destination in ("public_streams", "buddy_streams", "trusted_streams")
             ),
-            share_filters=config.sections["transfers"]["share_filters"]
+            share_filters=config.sections["transfers"]["share_filters"],
+            path_levels=config.sections["transfers"]["locked_paths"]
         )
         scanner_process = context.Process(target=scanner.run, daemon=True)
         return scanner_process, reader, writer

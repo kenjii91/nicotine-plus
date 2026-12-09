@@ -3314,6 +3314,28 @@ class SharedFileListResponse(PeerMessage):
     buddy_shares: Database | None = field(default=None, repr=False)
     trusted_shares: Database | None = field(default=None, repr=False)
 
+    @staticmethod
+    def _merge_share_groups(share_groups) -> dict[str, bytes]:
+        """Combine folder streams from several share groups. A folder can exist in
+        more than one group when only some of its files are locked, and each folder
+        must only be sent once, or the receiver only keeps one of the copies."""
+
+        folders = {}
+
+        for shares in share_groups:
+            for folder_path in shares:
+                stream = shares[folder_path]
+                existing_stream = folders.get(folder_path)
+
+                if existing_stream is None:
+                    folders[folder_path] = stream
+                    continue
+
+                num_files = UINT32_UNPACK(existing_stream, 0)[0] + UINT32_UNPACK(stream, 0)[0]
+                folders[folder_path] = pack_uint32(num_files) + existing_stream[4:] + stream[4:]
+
+        return folders
+
     def pack(self) -> bytes:
         if self.cached_response is not None:
             return self.cached_response
@@ -3336,24 +3358,22 @@ class SharedFileListResponse(PeerMessage):
             if shares and shares not in public_share_groups:
                 private_share_groups.append(shares)
 
-        num_public_folders = sum(len(shares) for shares in public_share_groups)
-        num_private_folders = sum(len(shares) for shares in private_share_groups)
+        public_folders = self._merge_share_groups(public_share_groups)
+        private_folders = self._merge_share_groups(private_share_groups)
 
         msg = bytearray()
-        msg += pack_uint32(num_public_folders)
+        msg += pack_uint32(len(public_folders))
 
-        for shares in public_share_groups:
-            for folder_path in shares:
-                msg += pack_string(folder_path)
-                msg += shares[folder_path]
+        for folder_path, stream in public_folders.items():
+            msg += pack_string(folder_path)
+            msg += stream
 
         msg += pack_uint32(self.unknown or 0)
-        msg += pack_uint32(num_private_folders)
+        msg += pack_uint32(len(private_folders))
 
-        for shares in private_share_groups:
-            for folder_path in shares:
-                msg += pack_string(folder_path)
-                msg += shares[folder_path]
+        for folder_path, stream in private_folders.items():
+            msg += pack_string(folder_path)
+            msg += stream
 
         self.cached_response = zlib.compress(msg, ZLIB_COMPRESSION_LEVEL)
         return self.cached_response

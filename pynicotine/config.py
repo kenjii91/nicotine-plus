@@ -187,6 +187,7 @@ class Config:
                 "shared": [],
                 "buddyshared": [],
                 "trustedshared": [],
+                "locked_paths": {},
                 "share_filters": [
                     ".*",
                     ".*\\",

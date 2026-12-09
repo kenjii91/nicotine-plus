@@ -34,6 +34,7 @@ from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.treeview import TreeView
+from pynicotine.shares import PermissionLevel
 from pynicotine.slskmessages import UserStatus
 from pynicotine.utils import human_size
 from pynicotine.utils import humanize
@@ -292,9 +293,12 @@ class UserBrowse:
                                            self.on_folder_popup_menu)
 
         if username == config.sections["server"]["login"]:
+            self.folder_lock_popup_menu = self.create_lock_popup_menu(self.on_lock_folders)
             self.folder_popup_menu.add_items(
                 ("#" + "upload_folder", self.on_upload_folder),
                 ("#" + "upload_folder_recursive", self.on_upload_folder_recursive),
+                ("", None),
+                (">" + _("_Lock"), self.folder_lock_popup_menu),
                 ("", None)
             )
             if not self.window.application.isolated_mode:
@@ -375,8 +379,11 @@ class UserBrowse:
             self.window.application, parent=self.file_list_view.widget, callback=self.on_file_popup_menu
         )
         if username == config.sections["server"]["login"]:
+            self.file_lock_popup_menu = self.create_lock_popup_menu(self.on_lock_files)
             self.file_popup_menu.add_items(
                 ("#" + "upload_files", self.on_upload_files),
+                ("", None),
+                (">" + _("_Lock"), self.file_lock_popup_menu),
                 ("", None)
             )
             if not self.window.application.isolated_mode:
@@ -1274,6 +1281,35 @@ class UserBrowse:
             callback=self.on_upload_files_response,
             droplist=sorted(core.buddies.users)
         ).present()
+
+    def create_lock_popup_menu(self, callback):
+
+        lock_popup_menu = PopupMenu(self.window.application)
+        lock_popup_menu.add_items(
+            ("#" + _("Only _Buddies"), callback, PermissionLevel.BUDDY),
+            ("#" + _("Only _Trusted Buddies"), callback, PermissionLevel.TRUSTED),
+            ("#" + _("_Everyone (Unlocked)"), callback, PermissionLevel.PUBLIC),
+            ("", None),
+            ("#" + _("_Same as Parent Folder"), callback, None)
+        )
+        return lock_popup_menu
+
+    def on_lock_folders(self, _action, _state, permission_level):
+
+        real_paths = []
+
+        for iterator in self.folder_tree_view.get_selected_rows():
+            folder_path = self.folder_tree_view.get_row_value(iterator, "folder_path_data")
+            real_paths.append(core.shares.virtual2real(folder_path))
+
+        core.shares.set_locked_paths(real_paths, permission_level)
+
+    def on_lock_files(self, _action, _state, permission_level):
+
+        folder_path = core.shares.virtual2real(self.active_folder_path)
+        real_paths = [os.path.join(folder_path, basename) for basename in self.selected_files]
+
+        core.shares.set_locked_paths(real_paths, permission_level)
 
     def on_open_file(self, *_args):
 
