@@ -18,11 +18,11 @@ class Plugin(BasePlugin):
         super().__init__(*args, **kwargs)
 
         self.settings = {
-            "message": ("Please share at least %files% files in %folders% folders if you would like to "
-                        "download from me. Thanks :)"),
+            "message": ("Hey, Soulseek works because we all share. Share at least %files% files "
+                        "and my music is yours. Cheers!"),
             "open_private_chat": True,
             "deny_leechers": True,
-            "num_files": 1,
+            "num_files": 10,
             "num_folders": 1,
             "detected_leechers": []
         }
