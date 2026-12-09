@@ -107,3 +107,14 @@ class LeechDetectorTest(TestCase):
         self.plugin.upload_finished_notification("leecher", "Music\\song.flac", "/real/path")
 
         self.assertEqual(len(self.sent_messages), 1)
+
+    def test_default_minimum_is_ten_files(self):
+
+        transfer = self.queue("smallsharer")
+        self.stats("smallsharer", files=5, dirs=2)
+
+        self.assertEqual(self.uploads.cleared, [([transfer], TransferRejectReason.FILE_NOT_SHARED)])
+        self.assertEqual(self.sent_messages, [
+            ("smallsharer", "Hey, Soulseek works because we all share. Share at least 10 files "
+                            "and my music is yours. Cheers!")
+        ])
