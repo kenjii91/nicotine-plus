@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from pynicotine.shares import Shares
     from pynicotine.slskproto import NetworkThread
     from pynicotine.transfers import Statistics
+    from pynicotine.accessrequests import AccessRequests
     from pynicotine.uploads import Uploads
     from pynicotine.userbrowse import UserBrowse
     from pynicotine.userinfo import UserInfo
@@ -56,7 +57,7 @@ class Core:
     __slots__ = ("shares", "users", "network_filter", "statistics", "search", "downloads",
                  "uploads", "interests", "userbrowse", "userinfo", "buddies", "privatechat",
                  "chatrooms", "pluginhandler", "now_playing", "portmapper", "notifications",
-                 "port_checker", "update_checker", "_network_thread", "cli_interface_address",
+                 "port_checker", "update_checker", "accessrequests", "_network_thread", "cli_interface_address",
                  "cli_listen_port", "cli_rescanning", "enabled_components")
 
     def __init__(self):
@@ -79,6 +80,7 @@ class Core:
         self.notifications: Notifications | None = None
         self.port_checker: PortChecker | None = None
         self.update_checker: UpdateChecker | None = None
+        self.accessrequests: AccessRequests | None = None
 
         self.cli_interface_address: str | None = None
         self.cli_listen_port: int | None = None
@@ -95,7 +97,7 @@ class Core:
                 "error_handler", "signal_handler", "cli", "portmapper", "network_thread", "shares", "users",
                 "notifications", "network_filter", "now_playing", "statistics", "port_checker", "update_checker",
                 "search", "downloads", "uploads", "interests", "userbrowse", "userinfo", "buddies",
-                "chatrooms", "privatechat", "pluginhandler"
+                "chatrooms", "privatechat", "pluginhandler", "accessrequests"
             }
 
         self.enabled_components = enabled_components
@@ -201,6 +203,10 @@ class Core:
         if "pluginhandler" in enabled_components:
             from pynicotine.pluginsystem import PluginHandler
             self.pluginhandler = PluginHandler(isolated_mode)
+
+        if "accessrequests" in enabled_components:
+            from pynicotine.accessrequests import AccessRequests
+            self.accessrequests = AccessRequests()
 
     def _init_signal_handler(self) -> None:
         """Handle Ctrl+C and "kill" exit gracefully."""

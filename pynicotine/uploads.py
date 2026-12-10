@@ -494,6 +494,11 @@ class Uploads(Transfers):
 
         # Do we actually share that file with the world?
         if not is_file_shared:
+            if core.shares.file_is_locked(username, real_path):
+                # Souldigger: the file is locked for this user. Treat the download
+                # attempt as an access request, since any client can send it.
+                events.emit("locked-file-requested", username, virtual_path)
+
             return False, TransferRejectReason.FILE_NOT_SHARED, real_path, size
 
         return True, None, real_path, size

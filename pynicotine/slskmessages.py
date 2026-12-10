@@ -3361,6 +3361,17 @@ class SharedFileListResponse(PeerMessage):
         public_folders = self._merge_share_groups(public_share_groups)
         private_folders = self._merge_share_groups(private_share_groups)
 
+        if public_folders and private_folders:
+            # Souldigger: a folder with both unlocked and locked files would appear
+            # twice with the same path, and other clients only show one copy of it.
+            # Send the locked files in a "[locked]" sibling folder instead.
+            from pynicotine.shares import LOCKED_FOLDER_SUFFIX
+
+            private_folders = {
+                (folder_path + LOCKED_FOLDER_SUFFIX if folder_path in public_folders else folder_path): stream
+                for folder_path, stream in private_folders.items()
+            }
+
         msg = bytearray()
         msg += pack_uint32(len(public_folders))
 
