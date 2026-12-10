@@ -50,8 +50,21 @@ class WatchedUser:
 class Users:
     __slots__ = ("login_status", "login_username", "public_ip_address", "public_port",
                  "server_hostname", "server_port", "privileges_left", "_should_open_privileges_url",
-                 "addresses", "countries", "statuses", "watched", "privileged", "_ip_requested")
+                 "addresses", "countries", "statuses", "watched", "privileged", "_ip_requested",
+                 "souldigger_users")
     USERNAME_MAX_LENGTH = 30
+
+    def check_souldigger_marker(self, username: str, msg) -> None:
+        """Souldigger prototype: remember users whose responses carry the Souldigger
+        marker. Only for convenience features, never for access, since it can be faked."""
+
+        from pynicotine.slskmessages import is_souldigger_message
+
+        if not is_souldigger_message(msg) or username in self.souldigger_users:
+            return
+
+        self.souldigger_users.add(username)
+        log.add("%s uses Souldigger", username)
 
     def __init__(self):
 
@@ -67,6 +80,7 @@ class Users:
         self.addresses: dict[str, Address] = {}
         self.countries = {}
         self.statuses = {}
+        self.souldigger_users = set()  # Souldigger prototype: users seen with the Souldigger marker
         self.watched = {}
         self.privileged = set()
         self._ip_requested = {}

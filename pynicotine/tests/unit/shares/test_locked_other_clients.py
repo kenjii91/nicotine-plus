@@ -250,3 +250,28 @@ class LockedFilesOtherClientsTest(TestCase):
 def _shared(basename):
     from pynicotine.slskmessages import SharedFile
     return SharedFile(code=1, path=basename, size=100, extension=None, attributes=FileAttributes())
+
+
+class SouldiggerMarkerTest(TestCase):
+    """The obsolete "unknown" field carries a marker that other clients ignore."""
+
+    def test_marker_round_trip(self):
+
+        from pynicotine.slskmessages import SOULDIGGER_MARKER
+        from pynicotine.slskmessages import is_souldigger_message
+
+        sent = SharedFileListResponse(public_shares={}, permission_level=PermissionLevel.PUBLIC)
+        received = SharedFileListResponse.unpack(MessageParser(memoryview(sent.pack())))
+
+        self.assertEqual(received.unknown, SOULDIGGER_MARKER)
+        self.assertTrue(is_souldigger_message(received))
+
+    def test_other_clients_send_zero(self):
+
+        from pynicotine.slskmessages import is_souldigger_message
+
+        sent = SharedFileListResponse(public_shares={}, permission_level=PermissionLevel.PUBLIC, unknown=0)
+        received = SharedFileListResponse.unpack(MessageParser(memoryview(sent.pack())))
+
+        self.assertEqual(received.unknown, 0)
+        self.assertFalse(is_souldigger_message(received))

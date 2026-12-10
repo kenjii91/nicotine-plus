@@ -568,6 +568,7 @@ class UserBrowse:
         username = msg.username
         browsed_user = self.users.get(username)
         num_folders = len(msg.public_folders) + len(msg.private_folders)
+        core.users.check_souldigger_marker(username, msg)
         num_files = 0
         shared_size = 0
 

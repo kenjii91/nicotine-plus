@@ -852,6 +852,7 @@ class Search:
 
         search = self.searches.get(msg.token)
         username = msg.username
+        core.users.check_souldigger_marker(username, msg)
 
         if search is None:
             raise StopEventPropagation()
