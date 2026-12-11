@@ -188,6 +188,8 @@ class Config:
                 "buddyshared": [],
                 "trustedshared": [],
                 "locked_paths": {},
+                "sd_share_downloads": True,  # Souldigger (D-085): share what you download
+                "sd_share_downloads_done": False,
                 "sd_check_files": True,  # Souldigger (D-187): check the files when they finish
                 "sd_stuck_queue_hours": 6,  # Souldigger (D-082): notice when the queue doesn't move; 0 = never
                 "sd_large_folder_files": 1000,  # Souldigger (D-088): ask before downloading more; 0 = never ask

@@ -154,6 +154,32 @@ class SharesTest(TestCase):
             "Trusted\\audiofile3.wav"
         )
 
+    def test_share_downloads_by_default(self):
+        """Souldigger (D-085): the download folder is shared once, by default.
+        If you take it out, it stays out; the switch puts it back."""
+
+        transfers_config = config.sections["transfers"]
+        download_folder_path = os.path.join(DATA_FOLDER_PATH, "downloads-d085")
+        transfers_config["downloaddir"] = download_folder_path
+        transfers_config["shared"] = [("Shares", SHARES_FOLDER_PATH)]
+        transfers_config["sd_share_downloads"] = True
+        transfers_config["sd_share_downloads_done"] = False
+
+        core.shares._share_downloads_by_default()  # pylint: disable=protected-access
+        self.assertIn(("Downloads", download_folder_path), transfers_config["shared"])
+
+        core.shares.set_share_downloads(False)
+        self.assertFalse(core.shares.is_download_folder_shared())
+        self.assertFalse(transfers_config["sd_share_downloads"])
+
+        # Not again by itself
+        transfers_config["sd_share_downloads"] = True
+        core.shares._share_downloads_by_default()  # pylint: disable=protected-access
+        self.assertFalse(core.shares.is_download_folder_shared())
+
+        core.shares.set_share_downloads(True)
+        self.assertTrue(core.shares.is_download_folder_shared())
+
     def test_hidden_file_folder_scan(self):
         """Test that hidden files and folders are excluded."""
 

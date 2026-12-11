@@ -973,7 +973,52 @@ class Shares:
         self.convert_shares()
         self._move_locked_paths_to_database()
         self._move_buddy_shares_to_database()
+        self._share_downloads_by_default()
         self.rescan_shares(init=True, rescan=rescan_startup)
+
+    DOWNLOADS_SHARE_NAME = "Downloads"
+
+    def _share_downloads_by_default(self) -> None:
+        """Souldigger (D-085): what you download is shared, unless you say no.
+        Done once: if you take the folder out of your shares, it stays out."""
+
+        transfers_config = config.sections["transfers"]
+
+        if transfers_config["sd_share_downloads_done"]:
+            return
+
+        transfers_config["sd_share_downloads_done"] = True
+        self.set_share_downloads(transfers_config["sd_share_downloads"])
+
+    def is_download_folder_shared(self) -> bool:
+
+        download_folder_path = os.path.normpath(os.path.expandvars(config.sections["transfers"]["downloaddir"]))
+        return any(os.path.normpath(os.path.expandvars(folder_path)) == download_folder_path
+                   for _virtual_name, folder_path, *_unused in config.sections["transfers"]["shared"])
+
+    def set_share_downloads(self, enabled: bool) -> None:
+        """The switch «Share what you download» (D-085)."""
+
+        transfers_config = config.sections["transfers"]
+        transfers_config["sd_share_downloads"] = enabled
+        download_folder_path = transfers_config["downloaddir"]
+
+        if enabled:
+            if not self.is_download_folder_shared():
+                try:
+                    os.makedirs(encode_path(os.path.expandvars(download_folder_path)), exist_ok=True)
+
+                except OSError as error:
+                    log.add_debug("Cannot create the download folder %s: %s", (download_folder_path, error))
+
+                self.add_share(os.path.expandvars(download_folder_path), virtual_name=self.DOWNLOADS_SHARE_NAME)
+            return
+
+        normalized_path = os.path.normpath(os.path.expandvars(download_folder_path))
+
+        for share in list(transfers_config["shared"]):
+            if os.path.normpath(os.path.expandvars(share[1])) == normalized_path:
+                transfers_config["shared"].remove(share)
 
     def _quit(self) -> None:
 
