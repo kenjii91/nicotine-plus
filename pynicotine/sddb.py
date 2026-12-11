@@ -936,6 +936,14 @@ class SouldiggerDatabase:
         return self._query(f"SELECT * FROM transfer_history {where} ORDER BY finished_at DESC, id DESC LIMIT ?",
                            params)
 
+    def count_finished_transfers(self, username: str, direction: str) -> int:
+        """How many files this person downloaded from us ('up') or we from them ('down')."""
+
+        row = self._query_one(
+            "SELECT COUNT(*) AS num FROM transfer_history WHERE username = ? AND direction = ? AND result = 'done'",
+            (username, direction))
+        return row["num"]
+
     # Wishes (D-068) #
 
     def add_wish(self, query: str, auto_download: bool = False, created_at: int | None = None) -> bool:

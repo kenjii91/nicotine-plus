@@ -11,6 +11,8 @@ import os
 import sys
 import time
 
+from types import SimpleNamespace
+
 from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
@@ -26,6 +28,7 @@ from pynicotine.gtkgui.buddies import Buddies
 from pynicotine.gtkgui.chatrooms import ChatRooms
 from pynicotine.gtkgui.downloads import Downloads
 from pynicotine.gtkgui.interests import Interests
+from pynicotine.gtkgui.myshares import MyShares
 from pynicotine.gtkgui.privatechat import PrivateChats
 from pynicotine.gtkgui.search import Searches
 from pynicotine.gtkgui.uploads import Uploads
@@ -66,6 +69,7 @@ class MainWindow(Window):
 
         # Load UI
 
+        self.myshares_ui = SimpleNamespace()
         (
             self.add_buddy_entry,
             self.buddy_list_container,
@@ -111,6 +115,11 @@ class MainWindow(Window):
             self.log_search_bar,
             self.log_view_container,
             self.message_entry_container,
+            self.myshares_ui.container,
+            self.myshares_ui.end,
+            self.myshares_ui.page,
+            self.myshares_ui.title,
+            self.myshares_ui.toolbar,
             self.private_content,
             self.private_end,
             self.private_entry,
@@ -272,6 +281,7 @@ class MainWindow(Window):
         self.privatechat = PrivateChats(self)
         self.userinfo = UserInfos(self)
         self.userbrowse = UserBrowses(self)
+        self.myshares = MyShares(self)
 
         self.tabs = {
             "chatrooms": self.chatrooms,
@@ -282,7 +292,8 @@ class MainWindow(Window):
             "uploads": self.uploads,
             "userbrowse": self.userbrowse,
             "userinfo": self.userinfo,
-            "userlist": self.buddies
+            "userlist": self.buddies,
+            "myshares": self.myshares
         }
 
         # Actions and menu
@@ -788,7 +799,8 @@ class MainWindow(Window):
             ("private", _("Private Chat"), "mail-unread-symbolic"),
             ("userlist", _("Buddies"), "system-users-symbolic"),
             ("chatrooms", _("Chat Rooms"), "user-available-symbolic"),
-            ("interests", _("Interests"), "emblem-default-symbolic")
+            ("interests", _("Interests"), "emblem-default-symbolic"),
+            ("myshares", _("My Shares"), "changes-prevent-symbolic")
         ):
             tab = self.tabs[tab_id]
             self.notebook.append_page(tab.page, tab_text, focus_callback=tab.on_focus)

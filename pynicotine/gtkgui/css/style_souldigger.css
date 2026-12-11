@@ -761,3 +761,61 @@ treeview.view progressbar, treeview.view .progressbar {
 treeview.view trough, treeview.view .trough { background-color: var(--sd-l3); border: none; border-radius: 2px; }
 
 .border-top { box-shadow: inset 0 1px var(--sd-l2); }
+
+/* Les meves comparticions: pestanyes de text amb ratlla (W-Comparticions) */
+button.sd-view-tab {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 4px 8px;
+    color: var(--sd-t2);
+}
+button.sd-view-tab:hover { color: var(--sd-t0); }
+button.sd-view-tab:checked {
+    color: var(--sd-t0);
+    font-weight: 600;
+    box-shadow: inset 0 -3px var(--sd-accent);
+}
+.sd-chip {
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: var(--sd-fs-small);
+    color: var(--sd-t2);
+    box-shadow: inset 0 0 0 1px var(--sd-l3);
+}
+.sd-chip image { -gtk-icon-size: 12px; }
+.sd-help-line { color: var(--sd-t2); }
+.sd-avatar {
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 12px;
+    font-size: var(--sd-fs-small);
+    font-weight: 600;
+    color: var(--sd-t2);
+    background-color: var(--sd-l2);
+}
+.sd-access-list, .sd-access-list row { background: none; }
+.sd-access-list row:not(:last-child) { box-shadow: inset 0 -1px var(--sd-l2); }
+.sd-avatar.large {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.sd-quote {
+    padding: 10px 12px;
+    border-radius: 4px;
+    background-color: var(--sd-row2);
+    box-shadow: inset 3px 0 var(--sd-accent);
+}
+textview.sd-reply {
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px var(--sd-l3), inset 0 -1px var(--sd-t3);
+}
+button.sd-crumb { color: var(--sd-t2); padding-left: 0; }
+menubutton.suggested-action > button {
+    background-color: var(--sd-accent);
+    color: var(--sd-onA);
+    box-shadow: inset 1px 0 rgba(255, 255, 255, .25);
+}
+.sd-crumb-sep { -gtk-icon-size: 12px; color: var(--sd-t2); }

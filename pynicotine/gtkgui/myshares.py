@@ -1,0 +1,1323 @@
+# SPDX-FileCopyrightText: 2026 Nicotine+ Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""Souldigger: «Les meves comparticions» (W-Comparticions, W-Peticions).
+
+Three views:
+- Files and locks: your shared folders, and who can download each thing (D-010,
+  D-015, D-020, D-028, D-032).
+- Who has access (D-018).
+- Access requests: pending, answered, and automatic rules (D-011, D-017, D-023
+  to D-025, D-031, D-227).
+
+The look follows the Souldigger theme; the lists will move to the new list
+widgets of phase 4.
+"""
+
+import os
+import time
+
+from gi.repository import Gtk
+
+from pynicotine.accessrequests import GrantDuration
+from pynicotine.config import config
+from pynicotine.core import core
+from pynicotine.events import events
+from pynicotine.gtkgui.application import GTK_API_VERSION
+from pynicotine.sddb import PathMode
+from pynicotine.sddb import path_is_inside
+from pynicotine.shares import PermissionLevel
+from pynicotine.utils import encode_path
+from pynicotine.utils import human_size
+
+DURATION_LABELS = {
+    GrantDuration.ONCE: _("Once"),
+    GrantDuration.WEEK: _("7 days"),
+    GrantDuration.MONTH: _("30 days"),
+    GrantDuration.FOREVER: _("Forever")
+}
+
+
+def _get_database():
+
+    if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
+        return core.souldigger.db
+
+    return None
+
+
+def _label(text="", css_classes=(), xalign=0, ellipsize=True, wrap=False):
+
+    label = Gtk.Label(label=text, xalign=xalign, wrap=wrap)
+
+    if ellipsize and not wrap:
+        from gi.repository import Pango  # pylint: disable=import-outside-toplevel
+        label.set_ellipsize(Pango.EllipsizeMode.END)
+
+    for css_class in css_classes:
+        label.add_css_class(css_class)
+
+    return label
+
+
+def _clear(box):
+
+    child = box.get_first_child()
+
+    while child is not None:
+        next_child = child.get_next_sibling()
+        box.remove(child)
+        child = next_child
+
+
+def _format_when(timestamp):
+
+    if not timestamp:
+        return ""
+
+    seconds = time.time() - timestamp
+
+    if seconds < 60:
+        return _("Just now")
+
+    if seconds < 60 * 60:
+        return _("%(minutes)s min ago") % {"minutes": max(int(seconds // 60), 1)}
+
+    if seconds < 24 * 60 * 60:
+        return time.strftime("%H:%M", time.localtime(timestamp))
+
+    return time.strftime("%d/%m/%Y", time.localtime(timestamp))
+
+
+def _format_expiry(grant):
+
+    if grant["group_id"] is not None:
+        return _("While in the group")
+
+    if grant["single_use"]:
+        return _("One download · not done yet")
+
+    if grant["expires_at"] is None:
+        return _("Forever")
+
+    days = max(int((grant["expires_at"] - time.time()) // (24 * 60 * 60)), 0)
+
+    if days < 1:
+        return _("Expires today")
+
+    return _("Expires in %(days)s days") % {"days": days}
+
+
+def _real_name(path):
+    """Paths are stored without case on Windows. Show the real name if the file
+    or folder is still there."""
+
+    database = _get_database()
+
+    if database is None or not database.case_insensitive_paths:
+        return os.path.basename(path.rstrip("\\/")) or path
+
+    parent_path, _separator, name = path.rstrip("\\").rpartition("\\")
+
+    try:
+        with os.scandir(encode_path(parent_path + "\\", prefix=False)) as entries:
+            for entry in entries:
+                real_name = entry.name.decode("utf-8", "replace")
+
+                if real_name.casefold() == name:
+                    return real_name
+
+    except OSError:
+        pass
+
+    return name
+
+
+class MyShares:
+
+    def __init__(self, window):
+
+        self.window = window
+        self.page = window.myshares_ui.page
+        self.page.id = "myshares"
+        self.toolbar = window.myshares_ui.toolbar
+        self.toolbar_start_content = window.myshares_ui.title
+        self.toolbar_end_content = window.myshares_ui.end
+        self.toolbar_default_widget = None
+
+        self.current_folder = None
+        self.current_request_id = None
+        self.request_item_switches = {}
+        self.reply_view = None
+        self.give_button = None
+        self.duration_popover = None
+        self.grant_duration = GrantDuration.WEEK
+
+        if GTK_API_VERSION < 4:
+            window.myshares_ui.container.add(Gtk.Label(label=_("This page needs GTK 4")))  # pylint: disable=no-member
+            return
+
+        self.container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, hexpand=True, vexpand=True,
+                                 margin_start=12, margin_end=12, margin_top=12, margin_bottom=12)
+        self.container.add_css_class("sd-myshares")
+        window.myshares_ui.container.append(self.container)
+
+        # Views
+        self.stack = Gtk.Stack(hexpand=True, vexpand=True,
+                               transition_type=Gtk.StackTransitionType.CROSSFADE)
+
+        # As in the mockup: two text tabs on the left, and «Peticions d'accés» with
+        # its counter on the right
+        self.top_bar = top_bar = Gtk.Box(spacing=12)
+        self.previous_view = "files"
+        self.view_buttons = {}
+        group_button = None
+
+        for page_id, title in (
+            ("files", _("Files and Locks")),
+            ("access", _("Who Has Access"))
+        ):
+            button = Gtk.ToggleButton(label=title, group=group_button)
+            button.add_css_class("sd-view-tab")
+            button.connect("toggled", self.on_view_toggled, page_id)
+            top_bar.append(button)
+            self.view_buttons[page_id] = button
+            group_button = group_button or button
+
+        self.watch_label = _label(_("Automatic rescan"), css_classes=("dim-label",))
+        self.watch_label.set_hexpand(True)
+        self.watch_label.set_xalign(1)
+        top_bar.append(self.watch_label)
+
+        requests_box = Gtk.Box(spacing=8)
+        requests_box.append(Gtk.Label(label=_("Access Requests")))
+        self.requests_badge = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
+        self.requests_badge.add_css_class("sd-badge")
+        requests_box.append(self.requests_badge)
+
+        requests_button = Gtk.ToggleButton(child=requests_box, group=group_button)
+        requests_button.connect("toggled", self.on_view_toggled, "requests")
+        top_bar.append(requests_button)
+        self.view_buttons["requests"] = requests_button
+
+        self.container.append(top_bar)
+        self.container.append(self.stack)
+
+        self.stack.add_named(self._build_files_view(), "files")
+        self.stack.add_named(self._build_access_view(), "access")
+        self.stack.add_named(self._build_requests_view(), "requests")
+        self.view_buttons["files"].set_active(True)
+
+        for event_name, callback in (
+            ("access-request-added", self._requests_changed),
+            ("access-request-removed", self._requests_changed),
+            ("shares-ready", self._shares_ready)
+        ):
+            events.connect(event_name, callback)
+
+    def on_view_toggled(self, button, page_id):
+
+        if not button.get_active():
+            return
+
+        self.stack.set_visible_child_name(page_id)
+        self.top_bar.set_visible(page_id != "requests")
+
+        if page_id != "requests":
+            self.previous_view = page_id
+
+    def show_requests(self):
+        self.view_buttons["requests"].set_active(True)
+
+    def on_focus(self, *_args):
+
+        self.refresh()
+        return True
+
+    def refresh(self):
+
+        if GTK_API_VERSION < 4:
+            return
+
+        self.refresh_folders()
+        self.refresh_files()
+        self.refresh_access()
+        self.refresh_requests()
+
+    def _shares_ready(self, _successful):
+
+        if self.window.current_page_id == self.page.id:
+            self.refresh()
+
+    def _requests_changed(self, *_args):
+        self.refresh_requests()
+        self.refresh_access()
+
+    # Files and locks #
+
+    def _build_files_view(self):
+
+        paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, position=280, wide_handle=True)
+
+        # Folder tree (shared folders and their subfolders)
+        self.folder_store = Gtk.StringList()
+        self.folder_selection = Gtk.SingleSelection(model=self.folder_store, autoselect=False)
+        self.folder_selection.connect("notify::selected", self.on_folder_selected)
+
+        factory = Gtk.SignalListItemFactory()
+        factory.connect("setup", self._setup_folder_row)
+        factory.connect("bind", self._bind_folder_row)
+
+        folder_list = Gtk.ListView(model=self.folder_selection, factory=factory)
+        folder_list.add_css_class("navigation-sidebar")
+        folder_scroll = Gtk.ScrolledWindow(child=folder_list, hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                           vexpand=True)
+
+        # «Com funcionen els candaus? Mostra-ho»
+        help_text = _label(_("Locked: everyone sees it, and asks you for access. Invisible: only people with "
+                             "access see it. Nobody: locked, and nobody has access yet."), wrap=True)
+        help_text.set_max_width_chars(36)
+        help_popover = Gtk.Popover(child=help_text)
+        help_button = Gtk.MenuButton(label=_("Show"), popover=help_popover, valign=Gtk.Align.CENTER)
+        help_button.add_css_class("flat")
+
+        help_box = Gtk.Box(spacing=8, margin_start=6, margin_end=6)
+        help_box.add_css_class("sd-help-line")
+        help_box.append(Gtk.Image(icon_name="dialog-information-symbolic"))
+        help_question = _label(_("How do locks work?"))
+        help_question.set_hexpand(True)
+        help_box.append(help_question)
+        help_box.append(help_button)
+
+        left_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        left_box.append(folder_scroll)
+        left_box.append(Gtk.Separator())
+        left_box.append(help_box)
+        paned.set_start_child(left_box)
+        paned.set_shrink_start_child(False)
+
+        # Contents of the selected folder
+        self.path_label = _label(css_classes=("heading",))
+        self.file_store = Gtk.StringList()
+        self.file_selection = Gtk.MultiSelection(model=self.file_store)
+        self.file_selection.connect("selection-changed", self.on_file_selection_changed)
+
+        self.file_view = Gtk.ColumnView(model=self.file_selection, show_column_separators=False,
+                                        show_row_separators=True, reorderable=False)
+
+        # Checkboxes, as in the mockup: they follow the row selection
+        self.bound_checks = {}
+        check_factory = Gtk.SignalListItemFactory()
+        check_factory.connect("setup", self._setup_check_cell)
+        check_factory.connect("bind", self._bind_check_cell)
+        check_factory.connect("unbind", self._unbind_check_cell)
+        self.file_view.append_column(Gtk.ColumnViewColumn(factory=check_factory))
+
+        for title, key, expand in (
+            (_("Name"), "name", True),
+            (_("Size"), "size", False),
+            (_("Who Can Download It"), "who", True)
+        ):
+            column_factory = Gtk.SignalListItemFactory()
+            column_factory.connect("setup", self._setup_cell)
+            column_factory.connect("bind", self._bind_file_cell, key)
+            column = Gtk.ColumnViewColumn(title=title, factory=column_factory, expand=expand)
+            self.file_view.append_column(column)
+
+        self.file_view.connect("activate", self.on_file_activated)
+        file_scroll = Gtk.ScrolledWindow(child=self.file_view, vexpand=True)
+
+        # Bottom bar: «Posa candau»
+        self.selection_label = _label(css_classes=("heading",), ellipsize=False)
+        lock_label = _label(_("Lock:"), css_classes=("dim-label",), ellipsize=False)
+
+        self.permission_button = Gtk.Button(label=_("With Permission"))
+        self.permission_button.add_css_class("suggested-action")
+        self.permission_button.connect("clicked", self.on_lock_with_permission)
+
+        self.group_button = Gtk.MenuButton(label=_("A Group…"))
+        self.group_popover = Gtk.Popover()
+        self.group_popover.connect("show", self.on_group_popover_show)
+        self.group_button.set_popover(self.group_popover)
+
+        self.nobody_button = Gtk.Button(label=_("Nobody"))
+        self.nobody_button.connect("clicked", self.on_lock_nobody)
+
+        invisible_label = _label(_("Invisible"), ellipsize=False)
+        self.invisible_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.invisible_handler = self.invisible_switch.connect("notify::active", self.on_invisible_toggled)
+
+        self.unlock_button = Gtk.Button(label=_("Remove Lock"))
+        self.unlock_button.connect("clicked", self.on_unlock)
+
+        self.action_bar = Gtk.Box(spacing=8)
+        self.action_bar.add_css_class("toolbar")
+        spacer = Gtk.Box(hexpand=True)
+
+        for widget in (self.selection_label, lock_label, self.permission_button, self.group_button,
+                       self.nobody_button, spacer, invisible_label, self.invisible_switch, self.unlock_button):
+            self.action_bar.append(widget)
+
+        right_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        right_box.append(self.path_label)
+        right_box.append(file_scroll)
+        right_box.append(self.action_bar)
+        paned.set_end_child(right_box)
+
+        self.folder_paths = []
+        self.file_rows = []
+        self._update_action_bar()
+        return paned
+
+    @staticmethod
+    def _setup_folder_row(_factory, list_item):
+
+        box = Gtk.Box(spacing=6)
+        icon = Gtk.Image(icon_name="folder-symbolic")
+        label = _label()
+        label.set_hexpand(True)
+        lock_icon = Gtk.Image(icon_name="changes-prevent-symbolic")
+        box.append(icon)
+        box.append(label)
+        box.append(lock_icon)
+        list_item.set_child(box)
+
+    def _bind_folder_row(self, _factory, list_item):
+
+        depth, folder_path, mode = self.folder_paths[list_item.get_position()]
+        box = list_item.get_child()
+        _icon, label, lock_icon = list(box)
+        box.set_margin_start(depth * 16)
+        label.set_text(folder_path if depth == 0 else os.path.basename(folder_path))
+        lock_icon.set_visible(mode != PathMode.PUBLIC)
+        lock_icon.set_from_icon_name(
+            "view-conceal-symbolic" if mode == PathMode.INVISIBLE else "changes-prevent-symbolic")
+        lock_icon.set_tooltip_text(_("Invisible") if mode == PathMode.INVISIBLE else _("Locked"))
+
+    def _setup_check_cell(self, _factory, list_item):
+
+        check = Gtk.CheckButton(valign=Gtk.Align.CENTER)
+        check.handler = check.connect("toggled", self.on_check_toggled, list_item)
+        list_item.set_child(check)
+
+    def _bind_check_cell(self, _factory, list_item):
+
+        position = list_item.get_position()
+        check = list_item.get_child()
+        check.handler_block(check.handler)
+        check.set_active(self.file_selection.is_selected(position))
+        check.handler_unblock(check.handler)
+        self.bound_checks[position] = check
+
+    def _unbind_check_cell(self, _factory, list_item):
+
+        position = list_item.get_position()
+
+        if self.bound_checks.get(position) is list_item.get_child():
+            del self.bound_checks[position]
+
+    def on_check_toggled(self, check, list_item):
+
+        position = list_item.get_position()
+
+        if check.get_active():
+            self.file_selection.select_item(position, False)
+        else:
+            self.file_selection.unselect_item(position)
+
+    def _sync_checks(self):
+
+        for position, check in self.bound_checks.items():
+            check.handler_block(check.handler)
+            check.set_active(self.file_selection.is_selected(position))
+            check.handler_unblock(check.handler)
+
+    @staticmethod
+    def _setup_cell(_factory, list_item):
+
+        box = Gtk.Box(spacing=6)
+        box.append(Gtk.Image())
+        box.append(_label())
+
+        chip = Gtk.Box(spacing=4, visible=False, valign=Gtk.Align.CENTER)
+        chip.add_css_class("sd-chip")
+        chip.append(Gtk.Image(icon_name="view-conceal-symbolic"))
+        chip.append(Gtk.Label(label=_("invisible")))
+        box.append(chip)
+        list_item.set_child(box)
+
+    def _bind_file_cell(self, _factory, list_item, key):
+
+        row = self.file_rows[list_item.get_position()]
+        icon, label, chip = list(list_item.get_child())
+        icon.set_visible(False)
+        chip.set_visible(False)
+        label.remove_css_class("accent")
+
+        if key == "name":
+            icon.set_from_icon_name("folder-symbolic" if row["is_folder"] else "text-x-generic-symbolic")
+            icon.set_visible(True)
+            label.set_text(row["name"])
+
+        elif key == "size":
+            label.set_text("—" if row["is_folder"] else human_size(row["size"]))
+
+        elif key == "who":
+            label.set_text(row["who"])
+
+            if row["mode"] != PathMode.PUBLIC:
+                icon.set_from_icon_name("changes-prevent-symbolic")
+                icon.set_visible(True)
+                label.add_css_class("accent")
+                chip.set_visible(row["mode"] == PathMode.INVISIBLE)
+
+    def refresh_folders(self):
+
+        selected_path = self.current_folder
+        database = _get_database()
+        self.folder_paths = []
+
+        for shares in core.shares.get_shared_folders():
+            for _virtual_name, root_path, *_unused in shares:
+                self._add_folder_rows(root_path, 0, database)
+
+        self.folder_store.splice(0, self.folder_store.get_n_items(), [path for _depth, path, _l in self.folder_paths])
+
+        for position, (_depth, folder_path, _is_locked) in enumerate(self.folder_paths):
+            if folder_path == selected_path:
+                self.folder_selection.set_selected(position)
+                break
+        else:
+            if self.folder_paths:
+                self.folder_selection.set_selected(0)
+                self.current_folder = self.folder_paths[0][1]
+
+    def _add_folder_rows(self, folder_path, depth, database):
+
+        mode = PathMode.PUBLIC
+
+        if database is not None:
+            mode = database.get_effective_rule(folder_path)[1]
+
+        self.folder_paths.append((depth, folder_path, mode))
+
+        if depth >= 6:
+            return
+
+        try:
+            with os.scandir(encode_path(folder_path, prefix=False)) as entries:
+                subfolders = sorted(
+                    entry.name.decode("utf-8", "replace") for entry in entries
+                    if entry.is_dir() and not entry.name.startswith(b".")
+                )
+
+        except OSError:
+            return
+
+        for name in subfolders:
+            self._add_folder_rows(os.path.join(folder_path, name), depth + 1, database)
+
+    def on_folder_selected(self, selection, _param):
+
+        position = selection.get_selected()
+
+        if position == Gtk.INVALID_LIST_POSITION or position >= len(self.folder_paths):
+            return
+
+        self.current_folder = self.folder_paths[position][1]
+        self.refresh_files()
+
+    def _describe_who(self, path, database):
+        """The «Qui ho pot baixar» column: Tothom, N persones, Grup «x», Ningú encara."""
+
+        if database is None:
+            return PathMode.PUBLIC, _("Everyone")
+
+        _rule_path, mode, _note = database.get_effective_rule(path)
+
+        if mode == PathMode.PUBLIC:
+            return mode, _("Everyone")
+
+        grants = database.get_grants(path)
+        groups = sorted({grant["group_name"] for grant in grants if grant["group_name"]})
+        people = {grant["username"] for grant in grants if grant["username"]}
+
+        if groups and not people:
+            text = _("Group «%(group)s»") % {"group": ", ".join(groups)}
+        elif people and not groups:
+            text = ngettext("%(num)s person", "%(num)s people", len(people)) % {"num": len(people)}
+        elif groups and people:
+            text = ngettext("Group «%(group)s» and %(num)s person", "Group «%(group)s» and %(num)s people",
+                            len(people)) % {"group": ", ".join(groups), "num": len(people)}
+        else:
+            text = _("Nobody yet")
+
+        return mode, text
+
+    def refresh_files(self):
+
+        self.file_rows = []
+        database = _get_database()
+
+        if self.current_folder:
+            self.path_label.set_text(self._breadcrumb(self.current_folder))
+
+            try:
+                with os.scandir(encode_path(self.current_folder, prefix=False)) as entries:
+                    for entry in sorted(entries, key=lambda e: (not e.is_dir(), e.name.lower())):
+                        if entry.name.startswith(b"."):
+                            continue
+
+                        path = os.path.join(self.current_folder, entry.name.decode("utf-8", "replace"))
+                        mode, who = self._describe_who(path, database)
+                        self.file_rows.append({
+                            "path": path,
+                            "name": os.path.basename(path),
+                            "is_folder": entry.is_dir(),
+                            "size": 0 if entry.is_dir() else entry.stat().st_size,
+                            "mode": mode,
+                            "who": who
+                        })
+
+            except OSError:
+                pass
+        else:
+            self.path_label.set_text(_("Add a shared folder in Preferences to start"))
+
+        self.file_store.splice(0, self.file_store.get_n_items(), [row["path"] for row in self.file_rows])
+        self._update_action_bar()
+
+    def _breadcrumb(self, folder_path):
+        """«D:\\Música › Stereolab»: the shared folder, then the subfolders."""
+
+        for _depth, root_path, _mode in self.folder_paths:
+            if _depth == 0 and (folder_path == root_path or folder_path.startswith(root_path.rstrip(os.sep) + os.sep)):
+                parts = [part for part in folder_path[len(root_path):].split(os.sep) if part]
+                return "  ›  ".join([root_path] + parts)
+
+        return folder_path
+
+    def on_file_activated(self, _column_view, position):
+        """Double click on a folder opens it."""
+
+        if position >= len(self.file_rows) or not self.file_rows[position]["is_folder"]:
+            return
+
+        folder_path = self.file_rows[position]["path"]
+
+        for index, (_depth, path, _mode) in enumerate(self.folder_paths):
+            if path == folder_path:
+                self.folder_selection.set_selected(index)
+                return
+
+        self.current_folder = folder_path
+        self.refresh_files()
+
+    def _get_selected_paths(self):
+
+        bitset = self.file_selection.get_selection()
+        return [self.file_rows[bitset.get_nth(index)]["path"] for index in range(bitset.get_size())
+                if bitset.get_nth(index) < len(self.file_rows)]
+
+    def on_file_selection_changed(self, *_args):
+        self._sync_checks()
+        self._update_action_bar()
+
+    def _update_action_bar(self):
+
+        if not hasattr(self, "file_selection"):
+            return
+
+        selected_paths = self._get_selected_paths()
+        num_selected = len(selected_paths)
+        self.action_bar.set_sensitive(num_selected > 0 and _get_database() is not None)
+        self.selection_label.set_text(
+            _("%(num)s selected") % {"num": num_selected} if num_selected else _("Select files or folders"))
+
+        database = _get_database()
+        all_invisible = bool(selected_paths) and database is not None and all(
+            database.get_effective_rule(path)[1] == PathMode.INVISIBLE for path in selected_paths)
+
+        self.invisible_switch.handler_block(self.invisible_handler)
+        self.invisible_switch.set_active(all_invisible)
+        self.invisible_switch.handler_unblock(self.invisible_handler)
+
+    def _apply_lock(self, level, revoke_grants=False, group_id=None, keep_invisible=True):
+
+        database = _get_database()
+        selected_paths = self._get_selected_paths()
+
+        if database is None or not selected_paths:
+            return
+
+        with database.transaction():
+            for path in selected_paths:
+                current_mode = database.get_effective_rule(path)[1]
+                path_level = level
+
+                if keep_invisible and level == PermissionLevel.BUDDY and current_mode == PathMode.INVISIBLE:
+                    path_level = PermissionLevel.TRUSTED
+
+                core.shares.set_locked_paths([path], path_level, rescan=False)
+
+                if revoke_grants:
+                    for grant in database.get_grants(path):
+                        if database.normalize_path(path) == grant["path"]:
+                            database.revoke_grant(grant["id"])
+
+                if group_id is not None:
+                    database.grant(path, group_id=group_id)
+
+        core.shares.rescan_shares()
+        self.refresh_files()
+        self.refresh_folders()
+        self.refresh_access()
+
+    def on_lock_with_permission(self, *_args):
+        self._apply_lock(PermissionLevel.BUDDY)
+
+    def on_lock_nobody(self, *_args):
+        self._apply_lock(PermissionLevel.BUDDY, revoke_grants=True)
+
+    def on_unlock(self, *_args):
+        self._apply_lock(None, keep_invisible=False)
+
+    def on_invisible_toggled(self, switch, _param):
+
+        level = PermissionLevel.TRUSTED if switch.get_active() else PermissionLevel.BUDDY
+        self._apply_lock(level, keep_invisible=False)
+
+    def on_group_popover_show(self, popover):
+
+        database = _get_database()
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=6, margin_end=6,
+                      margin_top=6, margin_bottom=6)
+
+        for group in database.get_groups() if database is not None else []:
+            button = Gtk.Button(label=f"{group['name']} ({group['num_members']})")
+            button.add_css_class("flat")
+            button.connect("clicked", self.on_group_chosen, group["id"])
+            box.append(button)
+
+        entry = Gtk.Entry(placeholder_text=_("New group…"))
+        entry.connect("activate", self.on_new_group)
+        box.append(entry)
+        popover.set_child(box)
+
+    def on_group_chosen(self, _button, group_id):
+
+        self.group_popover.popdown()
+        self._apply_lock(PermissionLevel.BUDDY, group_id=group_id)
+
+    def on_new_group(self, entry):
+
+        name = entry.get_text().strip()
+        database = _get_database()
+
+        if not name or database is None:
+            return
+
+        self.on_group_chosen(None, database.get_or_create_group(name))
+
+    # Who has access #
+
+    def _build_access_view(self):
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        box.add_css_class("card")
+
+        summary_box = Gtk.Box(spacing=6, margin_start=12, margin_end=12, margin_top=8, margin_bottom=8)
+        self.access_summary = _label(css_classes=("heading",), ellipsize=False)
+        self.access_detail = _label(css_classes=("dim-label",), ellipsize=False)
+        self.access_nobody = _label(css_classes=("dim-label",), xalign=1)
+        self.access_nobody.set_hexpand(True)
+
+        for widget in (self.access_summary, self.access_detail, self.access_nobody):
+            summary_box.append(widget)
+
+        self.access_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        self.access_list.add_css_class("sd-access-list")
+        self.access_list.set_placeholder(_label(_("Nobody has access to your locked files"), xalign=0.5,
+                                                css_classes=("dim-label",)))
+
+        note = _label(_("If you remove someone's access, they aren't told. What they already downloaded can't be "
+                        "removed from their computer, but they won't be able to download anything else."),
+                      css_classes=("dim-label",), wrap=True)
+        note.set_margin_start(12)
+        note.set_margin_end(12)
+        note.set_margin_top(8)
+        note.set_margin_bottom(8)
+
+        box.append(summary_box)
+        box.append(Gtk.Separator())
+        box.append(self._access_row_box(
+            _label(_("Person"), css_classes=("dim-label",)),
+            _label(_("What They Can Access"), css_classes=("dim-label",)),
+            _label(_("How"), css_classes=("dim-label",)), _label(_("Expiry"), css_classes=("dim-label",)),
+            None, header=True))
+        box.append(Gtk.Separator())
+        box.append(Gtk.ScrolledWindow(child=self.access_list, vexpand=True))
+        box.append(Gtk.Separator())
+        box.append(note)
+        return box
+
+    @staticmethod
+    def _access_row_box(person, items, how, expiry, button, header=False):
+
+        row_box = Gtk.Box(spacing=12, margin_start=12, margin_end=12,
+                          margin_top=4 if header else 6, margin_bottom=4 if header else 6)
+        person.set_size_request(200, -1)
+        items.set_hexpand(True)
+        items.set_size_request(240, -1)
+        how.set_size_request(260, -1)
+        expiry.set_size_request(260, -1)
+
+        for widget in (person, items, how, expiry):
+            row_box.append(widget)
+
+        end = Gtk.Box(halign=Gtk.Align.END)
+        end.set_size_request(160, -1)
+
+        if button is not None:
+            button.set_hexpand(True)
+            button.set_halign(Gtk.Align.END)
+            end.append(button)
+
+        row_box.append(end)
+        return row_box
+
+    @staticmethod
+    def _avatar(username, large=False, valign=Gtk.Align.CENTER):
+
+        avatar = Gtk.Label(label=username[:1].upper(), valign=valign)
+        avatar.add_css_class("sd-avatar")
+
+        if large:
+            avatar.add_css_class("large")
+
+        return avatar
+
+    @staticmethod
+    def _icon_and_label(icon_name, text, css_classes=()):
+
+        box = Gtk.Box(spacing=6)
+        box.append(Gtk.Image(icon_name=icon_name))
+        box.append(_label(text, css_classes=css_classes))
+        return box
+
+    def refresh_access(self):
+
+        if not hasattr(self, "access_list"):
+            return
+
+        _clear(self.access_list)
+        database = _get_database()
+
+        # One row per person and way of access (D-018 mockup): the things are joined
+        # with «·», and the button removes all of them
+        rows = {}
+        locked_without_access = []
+
+        if database is not None:
+            for grant in database.get_grants():
+                item = _real_name(grant["path"])
+
+                if grant["group_id"] is not None:
+                    for username in database.get_group_members(grant["group_id"]):
+                        key = (username, "group", grant["group_id"])
+                        row = rows.setdefault(key, {
+                            "username": username, "items": [], "grant_ids": [], "group_id": grant["group_id"],
+                            "how": _("Group: %(group)s") % {"group": grant["group_name"]},
+                            "expiry": _format_expiry(grant)})
+                        row["items"].append(item)
+                        row["grant_ids"].append(grant["id"])
+                    continue
+
+                expiry = _format_expiry(grant)
+                key = (grant["username"], "person", expiry)
+                row = rows.setdefault(key, {
+                    "username": grant["username"], "items": [], "grant_ids": [], "group_id": None,
+                    "how": _("Individual · request accepted") if grant["request_id"] else _("Individual"),
+                    "expiry": expiry})
+                row["items"].append(item)
+                row["grant_ids"].append(grant["id"])
+
+            granted_paths = {grant["path"] for grant in database.get_grants()}
+
+            for rule in database.get_path_rules():
+                if rule["mode"] != PathMode.PUBLIC and not any(
+                        path_is_inside(rule["path"], granted_path, database.case_insensitive_paths)
+                        for granted_path in granted_paths):
+                    locked_without_access.append(_real_name(rule["path"]))
+
+        people = {row["username"] for row in rows.values()}
+        num_in_groups = len({row["username"] for row in rows.values() if row["group_id"] is not None})
+        num_individual = len({row["username"] for row in rows.values() if row["group_id"] is None})
+
+        self.access_summary.set_text(
+            ngettext("%(num)s person has access to your locked files",
+                     "%(num)s people have access to your locked files", len(people)) % {"num": len(people)})
+        self.access_detail.set_text(
+            "· " + _("%(groups)s by group, %(people)s individual") % {
+                "groups": num_in_groups, "people": num_individual} if people else "")
+
+        if len(locked_without_access) == 1:
+            self.access_nobody.set_text(
+                _("Nobody can download «%(item)s»") % {"item": locked_without_access[0]})
+        elif locked_without_access:
+            self.access_nobody.set_text(
+                _("Nobody can download %(num)s locked things") % {"num": len(locked_without_access)})
+        else:
+            self.access_nobody.set_text("")
+
+        for row in sorted(rows.values(), key=lambda row: (row["username"].lower(), row["how"])):
+            person = Gtk.Box(spacing=8)
+            person.append(self._avatar(row["username"]))
+            person.append(_label(row["username"], css_classes=("heading",)))
+
+            if row["group_id"] is not None:
+                button = Gtk.Button(label=_("Remove from Group"))
+                button.connect("clicked", self.on_remove_from_group, row["group_id"], row["username"])
+                how_icon = "system-users-symbolic"
+            else:
+                button = Gtk.Button(label=_("Remove Access"))
+                button.connect("clicked", self.on_remove_access, row["grant_ids"])
+                how_icon = "avatar-default-symbolic"
+
+            self.access_list.append(self._access_row_box(
+                person,
+                self._icon_and_label("changes-prevent-symbolic", " · ".join(sorted(set(row["items"])))),
+                self._icon_and_label(how_icon, row["how"], css_classes=("dim-label",)),
+                _label(row["expiry"]),
+                button))
+
+    def on_remove_access(self, _button, grant_ids):
+
+        database = _get_database()
+
+        if database is not None:
+            for grant_id in grant_ids:
+                database.revoke_grant(grant_id)
+
+        self.refresh_access()
+        self.refresh_files()
+
+    def on_remove_from_group(self, _button, group_id, username):
+
+        database = _get_database()
+
+        if database is not None:
+            database.remove_group_member(group_id, username)
+
+        self.refresh_access()
+        self.refresh_files()
+
+    # Access requests #
+
+    def _build_requests_view(self):
+
+        self.requests_stack = Gtk.Stack(vexpand=True)
+
+        # «Les meves comparticions › Peticions d'accés», and the three tabs on the right
+        header = Gtk.Box(spacing=8)
+        back_button = Gtk.Button(label=_("My Shares"))
+        back_button.add_css_class("flat")
+        back_button.add_css_class("sd-crumb")
+        back_button.connect("clicked", self.on_requests_back)
+        header.append(back_button)
+        crumb_separator = Gtk.Image(icon_name="go-next-symbolic")
+        crumb_separator.add_css_class("sd-crumb-sep")
+        header.append(crumb_separator)
+        title = _label(_("Access Requests"), css_classes=("title-3",))
+        title.set_hexpand(True)
+        header.append(title)
+
+        group_button = None
+        self.request_tab_buttons = {}
+
+        for page_id, tab_title in (
+            ("pending", _("Pending")),
+            ("answered", _("Answers")),
+            ("rules", _("Automatic Rules"))
+        ):
+            tab_box = Gtk.Box(spacing=8)
+            tab_box.append(Gtk.Label(label=tab_title))
+
+            if page_id == "pending":
+                self.pending_badge = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
+                self.pending_badge.add_css_class("sd-badge")
+                tab_box.append(self.pending_badge)
+
+            button = Gtk.ToggleButton(child=tab_box, group=group_button)
+            button.add_css_class("sd-view-tab")
+            button.connect("toggled", self.on_request_tab_toggled, page_id)
+            header.append(button)
+            self.request_tab_buttons[page_id] = button
+            group_button = group_button or button
+
+        # Pending: list and detail
+        pending_paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, position=300, wide_handle=True)
+        self.request_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        self.request_list.add_css_class("navigation-sidebar")
+        self.request_list.set_placeholder(_label(
+            _("No pending requests.\nWhen someone wants one of your gems, it will show up here."),
+            xalign=0.5, wrap=True, css_classes=("dim-label",)))
+        self.request_list.connect("row-selected", self.on_request_selected)
+        pending_paned.set_start_child(Gtk.ScrolledWindow(child=self.request_list, vexpand=True))
+        pending_paned.set_shrink_start_child(False)
+
+        self.request_detail = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=16,
+                                      margin_end=8)
+        self.request_detail.add_css_class("sd-request-detail")
+        pending_paned.set_end_child(Gtk.ScrolledWindow(child=self.request_detail, vexpand=True,
+                                                       hscrollbar_policy=Gtk.PolicyType.NEVER))
+        self.requests_stack.add_named(pending_paned, "pending")
+
+        # Answered
+        self.answered_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        self.answered_list.add_css_class("boxed-list")
+        self.answered_list.set_placeholder(_label(_("You haven't answered any request yet"), xalign=0.5,
+                                                  css_classes=("dim-label",)))
+        self.requests_stack.add_named(Gtk.ScrolledWindow(child=self.answered_list, vexpand=True), "answered")
+
+        # Automatic rules
+        self.requests_stack.add_named(self._build_rules(), "rules")
+        self.request_tab_buttons["pending"].set_active(True)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.append(header)
+        box.append(self.requests_stack)
+        return box
+
+    def on_request_tab_toggled(self, button, page_id):
+
+        if button.get_active():
+            self.requests_stack.set_visible_child_name(page_id)
+
+    def on_requests_back(self, *_args):
+        self.view_buttons[self.previous_view].set_active(True)
+
+    def _build_rules(self):
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=6)
+        options = config.sections["souldigger"]
+
+        for key, title, description in (
+            ("requests_accept_groups", _("Automatically accept people in your groups"),
+             _("Someone in a group downloads what you gave to that group without asking. "
+               "Following someone gives them no access.")),
+            ("requests_accept_downloaded", _("Accept people who already downloaded from you without problems"),
+             _("Useful for trusted people who aren't in any group yet.")),
+            ("requests_ignore_repeats", _("Ignore repeated requests from the same user for 24 h"),
+             _("So nobody can pester you."))
+        ):
+            row = Gtk.Box(spacing=12)
+            text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+            text_box.append(_label(title, css_classes=("heading",)))
+            text_box.append(_label(description, css_classes=("dim-label",), wrap=True))
+            switch = Gtk.Switch(active=options[key], valign=Gtk.Align.CENTER)
+            switch.connect("notify::active", self.on_rule_toggled, key)
+            row.append(text_box)
+            row.append(switch)
+            box.append(row)
+
+        box.append(_label(_("Rules answer the requests that match them automatically. The others wait for you "
+                            "in Pending, also those that arrive while you're away."),
+                          css_classes=("dim-label",), wrap=True))
+        return box
+
+    @staticmethod
+    def on_rule_toggled(switch, _param, key):
+        config.sections["souldigger"][key] = switch.get_active()
+        config.write_configuration()
+
+    def refresh_requests(self):
+
+        if not hasattr(self, "request_list"):
+            return
+
+        database = _get_database()
+        pending = database.get_access_requests("pending") if database is not None else []
+
+        _clear(self.request_list)
+        selected_row = None
+
+        for request in pending:
+            items = database.get_access_request_items(request["id"])
+            names = [item["name"] or _real_name(item["path"]) for item in items]
+            item_text = names[0] if len(names) == 1 else _("%(item)s and %(num)s more") % {
+                "item": names[0], "num": len(names) - 1}
+
+            text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+            top = Gtk.Box(spacing=6)
+            user_label = _label(request["username"], css_classes=("heading",))
+            user_label.set_hexpand(True)
+            top.append(user_label)
+            top.append(_label(_format_when(request["created_at"]), css_classes=("dim-label",)))
+            text_box.append(top)
+            text_box.append(self._icon_and_label("changes-prevent-symbolic", item_text))
+
+            row_box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=6, margin_end=6)
+            row_box.append(self._avatar(request["username"], valign=Gtk.Align.START))
+            row_box.append(text_box)
+
+            row = Gtk.ListBoxRow(child=row_box)
+            row.request_id = request["id"]
+            self.request_list.append(row)
+
+            if request["id"] == self.current_request_id:
+                selected_row = row
+
+        if selected_row is None:
+            selected_row = self.request_list.get_row_at_index(0)
+
+        self.request_list.select_row(selected_row)
+
+        if selected_row is None:
+            self.current_request_id = None
+            self._show_request_detail(None)
+
+        # Answers
+        _clear(self.answered_list)
+
+        for request in database.get_access_requests("answered")[:200] if database is not None else []:
+            for item in database.get_access_request_items(request["id"]):
+                row_box = Gtk.Box(spacing=12, margin_start=12, margin_end=12, margin_top=6, margin_bottom=6)
+                user_label = _label(request["username"], css_classes=("heading",))
+                user_label.set_size_request(160, -1)
+                item_label = _label(item["name"] or _real_name(item["path"]))
+                item_label.set_hexpand(True)
+                result = _("Access given") if item["result"] == "granted" else _("Denied")
+                row_box.append(user_label)
+                row_box.append(item_label)
+                row_box.append(_label(result, css_classes=("dim-label",)))
+                row_box.append(_label(_format_when(request["answered_at"]), css_classes=("dim-label",)))
+                self.answered_list.append(row_box)
+
+        # Number of pending requests on the buttons
+        for badge in (self.requests_badge, self.pending_badge):
+            badge.set_text(str(len(pending)))
+            badge.set_visible(bool(pending))
+
+    def on_request_selected(self, _list_box, row):
+
+        if row is None:
+            return
+
+        self.current_request_id = row.request_id
+        self._show_request_detail(row.request_id)
+
+    def _show_request_detail(self, request_id):
+
+        _clear(self.request_detail)
+        self.request_item_switches = {}
+        database = _get_database()
+
+        if request_id is None or database is None:
+            return
+
+        request = database.get_access_request(request_id)
+
+        if request is None:
+            return
+
+        username = request["username"]
+        person = database.get_person(username)
+        is_following = person is not None and bool(person["following"])
+        relation = [_("You follow them") if is_following else _("You don't follow them")]
+
+        if person is not None and person["souldigger"]:
+            relation.append(_("uses Souldigger"))
+
+        # Who: avatar, name, Profile / Follow / Message
+        header = Gtk.Box(spacing=12)
+        header.append(self._avatar(username, large=True))
+        name_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, valign=Gtk.Align.CENTER)
+        name_box.append(_label(username, css_classes=("title-2",)))
+        name_box.append(_label(" · ".join(relation), css_classes=("dim-label",)))
+        header.append(name_box)
+
+        buttons = [
+            ("avatar-default-symbolic", _("Profile"), lambda *_a: core.userinfo.show_user(username))
+        ]
+
+        if not is_following:
+            buttons.append(("list-add-symbolic", _("Follow"), lambda *_a: self.on_follow(username, request_id)))
+
+        buttons.append(("mail-unread-symbolic", _("Message"), lambda *_a: core.privatechat.show_user(username)))
+
+        for icon_name, label, callback in buttons:
+            button = Gtk.Button(child=self._icon_and_label(icon_name, label), valign=Gtk.Align.CENTER)
+            button.connect("clicked", callback)
+            header.append(button)
+
+        self.request_detail.append(header)
+        self.request_detail.append(Gtk.Separator(margin_top=4, margin_bottom=4))
+
+        # What we know about them, from our own history
+        stats = Gtk.Box(spacing=32)
+
+        for title, value in (
+            (_("Downloaded From You"), self._files_text(database.count_finished_transfers(username, "up"))),
+            (_("You Downloaded From Them"), self._files_text(database.count_finished_transfers(username, "down"))),
+            (_("Your Rating"), self._stars_text(person["stars"] if person is not None else None))
+        ):
+            stat = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            stat.append(_label(title, css_classes=("dim-label",)))
+            stat.append(_label(value, css_classes=("heading",)))
+            stats.append(stat)
+
+        self.request_detail.append(stats)
+        self.request_detail.append(Gtk.Separator(margin_top=4, margin_bottom=4))
+
+        # What they ask for: one switch per thing when there's more than one (D-024)
+        items = database.get_access_request_items(request_id)
+        self.request_detail.append(_label(_("Asks for access to"), css_classes=("dim-label",)))
+
+        for item in items:
+            row = Gtk.Box(spacing=8)
+            row.append(Gtk.Image(icon_name="changes-prevent-symbolic"))
+            row.append(_label(item["name"] or _real_name(item["path"]), css_classes=("heading",)))
+            row.append(_label(self._describe_item(item["path"]), css_classes=("dim-label",)))
+
+            if len(items) > 1:
+                switch = Gtk.Switch(active=True, valign=Gtk.Align.CENTER, halign=Gtk.Align.END, hexpand=True)
+                self.request_item_switches[item["path"]] = switch
+                row.append(switch)
+
+            self.request_detail.append(row)
+
+        if len(items) == 1:
+            mode = database.get_effective_rule(items[0]["path"])[1]
+            current = {PathMode.LOCKED: _("With permission"), PathMode.INVISIBLE: _("Invisible")}.get(
+                mode, _("No lock"))
+            self.request_detail.append(_label(_("Current lock: %(lock)s") % {"lock": current},
+                                              css_classes=("dim-label",)))
+
+        if request["message"]:
+            self.request_detail.append(_label(_("Their message"), css_classes=("dim-label",)))
+            message = _label(request["message"], wrap=True)
+            message.add_css_class("sd-quote")
+            self.request_detail.append(message)
+
+        self.request_detail.append(_label(_("Your reply · optional"), css_classes=("dim-label",)))
+        self.reply_view = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, accepts_tab=False,
+                                       top_margin=8, bottom_margin=8, left_margin=10, right_margin=10)
+        self.reply_view.add_css_class("sd-reply")
+        self.reply_view.set_size_request(-1, 64)
+        reply_placeholder = _label(
+            _("For example: «I'll give it to you if you send me Haha Sound» · it arrives as a private message, "
+              "whether you accept or not"), css_classes=("dim-label",), wrap=True)
+        reply_placeholder.set_can_target(False)
+        reply_placeholder.set_valign(Gtk.Align.START)
+        reply_placeholder.set_margin_start(10)
+        reply_placeholder.set_margin_top(8)
+        reply_overlay = Gtk.Overlay(child=self.reply_view)
+        reply_overlay.add_overlay(reply_placeholder)
+        self.reply_view.get_buffer().connect(
+            "changed", lambda buffer: reply_placeholder.set_visible(buffer.get_char_count() == 0))
+        self.request_detail.append(reply_overlay)
+
+        # «Dona accés · 7 dies» with the duration menu, and Deny
+        last_duration = config.sections["souldigger"]["last_grant_duration"]
+        self.grant_duration = last_duration if last_duration in DURATION_LABELS else GrantDuration.WEEK
+
+        self.give_button = Gtk.Button()
+        self.give_button.add_css_class("suggested-action")
+        self.give_button.connect("clicked", self.on_give_access, request_id, items)
+
+        duration_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+        for duration, duration_label in DURATION_LABELS.items():
+            duration_button = Gtk.Button(label=duration_label)
+            duration_button.add_css_class("flat")
+            duration_button.connect("clicked", self.on_duration_chosen, duration)
+            duration_box.append(duration_button)
+
+        self.duration_popover = Gtk.Popover(child=duration_box)
+        duration_button = Gtk.MenuButton(popover=self.duration_popover)
+        duration_button.add_css_class("suggested-action")
+
+        split_button = Gtk.Box()
+        split_button.add_css_class("linked")
+        split_button.append(self.give_button)
+        split_button.append(duration_button)
+        self._update_give_button()
+
+        deny_button = Gtk.Button(child=self._icon_and_label("action-unavailable-symbolic", _("Deny")))
+        deny_button.connect("clicked", self.on_deny, request_id)
+
+        buttons = Gtk.Box(spacing=12, margin_top=12)
+        buttons.append(split_button)
+        buttons.append(_label(_("We remember the last duration"), css_classes=("dim-label",)))
+        buttons.append(Gtk.Box(hexpand=True))
+        buttons.append(deny_button)
+        self.request_detail.append(buttons)
+
+    @staticmethod
+    def _files_text(num):
+        return ngettext("%(num)s file", "%(num)s files", num) % {"num": num}
+
+    @staticmethod
+    def _stars_text(stars):
+        return "★" * stars + "☆" * (5 - stars) if stars is not None else _("Not rated")
+
+    @staticmethod
+    def _describe_item(path):
+        """« · carpeta · 14 fitxers · 612 MB» or « · 18 MB»."""
+
+        encoded_path = encode_path(path, prefix=False)
+
+        try:
+            if not os.path.isdir(encoded_path):
+                return "· " + human_size(os.path.getsize(encoded_path))
+
+            num_files = total_size = 0
+
+            for folder_path, _folders, files in os.walk(encoded_path):
+                for file_name in files:
+                    num_files += 1
+                    total_size += os.path.getsize(os.path.join(folder_path, file_name))
+
+        except OSError:
+            return ""
+
+        return " · ".join(("", _("folder"), ngettext("%(num)s file", "%(num)s files", num_files) % {
+            "num": num_files}, human_size(total_size))).strip()
+
+    def _update_give_button(self):
+        self.give_button.set_label(
+            _("Give Access · %(duration)s") % {"duration": DURATION_LABELS[self.grant_duration].lower()})
+
+    def on_duration_chosen(self, _button, duration):
+
+        self.grant_duration = duration
+        self.duration_popover.popdown()
+        self._update_give_button()
+
+    def on_follow(self, username, request_id):
+
+        database = _get_database()
+
+        if database is not None:
+            database.follow(username)
+
+        self._show_request_detail(request_id)
+
+    def _get_reply(self):
+
+        buffer = self.reply_view.get_buffer()
+        return buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False).strip() or None
+
+    def on_give_access(self, _button, request_id, items):
+
+        duration = self.grant_duration
+        granted_paths = [
+            item["path"] for item in items
+            if item["path"] not in self.request_item_switches or self.request_item_switches[item["path"]].get_active()
+        ]
+        core.accessrequests.answer(request_id, granted_paths, duration=duration,
+                                   reply=self._get_reply())
+
+    def on_deny(self, _button, request_id):
+        core.accessrequests.deny(request_id, reply=self._get_reply())

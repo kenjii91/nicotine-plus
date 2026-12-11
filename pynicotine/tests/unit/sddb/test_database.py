@@ -321,6 +321,8 @@ class OtherDataTest(DatabaseTestCase):
         self.db.add_transfer("up", "anna", "@@y\\b.flac", "denied", locked=True)
         self.assertEqual(len(self.db.get_transfers()), 2)
         self.assertEqual(self.db.get_transfers(direction="up")[0]["locked"], 1)
+        self.assertEqual(self.db.count_finished_transfers("laia_m", "down"), 1)
+        self.assertEqual(self.db.count_finished_transfers("anna", "up"), 0)
 
         self.db.add_tag("/música/a.flac", "to_listen")
         self.assertEqual(self.db.get_tagged("to_listen"), ["/música/a.flac"])

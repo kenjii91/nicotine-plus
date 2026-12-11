@@ -389,7 +389,8 @@ class Config:
                     "userinfo": True,
                     "private": True,
                     "chatrooms": True,
-                    "interests": True
+                    "interests": True,
+                    "myshares": True
                 },
                 "modes_order": [
                     "search",
@@ -400,7 +401,8 @@ class Config:
                     "private",
                     "userlist",
                     "chatrooms",
-                    "interests"
+                    "interests",
+                    "myshares"
                 ],
                 "buddylistinchatrooms": "tab",
                 "trayicon": True,
