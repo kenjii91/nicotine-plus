@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -268,6 +269,141 @@ class Downloads(Transfers):
                 str(error), title=_("Download Folder Error"), high_priority=True)
 
         return incomplete_file_path, offset
+
+    # Albums arrive whole (D-081, D-266) #
+
+    ALBUM_STAGING_FOLDER = "Souldigger albums"
+    ALBUM_STAGING_INFO = "souldigger-album.json"
+
+    def _is_album_download(self, transfer: Transfer) -> bool:
+        """Files of a folder download. Single files go straight to their folder."""
+
+        folder_path = transfer.folder_path
+        return bool(folder_path) and folder_path != self.get_default_download_folder(transfer.username)
+
+    def _get_album_staging_folder(self, folder_path: str) -> str:
+
+        folder_hash = md5(folder_path.encode("utf-8", "replace")).hexdigest()
+        return safe_path_join(self.get_incomplete_download_folder(), self.ALBUM_STAGING_FOLDER, folder_hash)
+
+    def _album_has_unfinished_files(self, transfer: Transfer) -> bool:
+
+        return any(
+            other is not transfer and other.folder_path == transfer.folder_path
+            and other.status != TransferStatus.FINISHED
+            for other in self.transfers.values()
+        )
+
+    def _read_album_staging_info(self, staging_folder_path: str) -> dict:
+
+        info_file_path = encode_path(os.path.join(staging_folder_path, self.ALBUM_STAGING_INFO))
+
+        try:
+            with open(info_file_path, encoding="utf-8") as file_handle:
+                return json.load(file_handle)
+
+        except (OSError, ValueError):
+            return {}
+
+    def _write_album_staging_info(self, staging_folder_path: str, info: dict) -> None:
+
+        with open(encode_path(os.path.join(staging_folder_path, self.ALBUM_STAGING_INFO)), "w",
+                  encoding="utf-8") as file_handle:
+            json.dump(info, file_handle, ensure_ascii=False)
+
+    def _stage_album_file(self, transfer: Transfer, incomplete_file_path) -> str | None:
+        """Keep a finished file of an album aside until the album is whole."""
+
+        staging_folder_path = self._get_album_staging_folder(transfer.folder_path)
+        basename = self.get_download_basename(transfer.virtual_path, staging_folder_path, avoid_conflict=True)
+        staged_file_path = safe_path_join(staging_folder_path, basename)
+
+        try:
+            os.makedirs(encode_path(staging_folder_path), exist_ok=True)
+            shutil.move(incomplete_file_path, encode_path(staged_file_path))
+
+            info = self._read_album_staging_info(staging_folder_path)
+            info["destination"] = transfer.folder_path
+            info.setdefault("files", {})[basename] = [transfer.username, transfer.virtual_path, transfer.size]
+            self._write_album_staging_info(staging_folder_path, info)
+
+        except OSError as error:
+            log.add(_("Couldn't move '%(tempfile)s' to '%(file)s': %(error)s"), {
+                "tempfile": incomplete_file_path.decode("utf-8", "replace"),
+                "file": staged_file_path,
+                "error": error
+            })
+            return None
+
+        log.add_transfer("Album not complete yet, keeping %s aside", staged_file_path)
+        return staged_file_path
+
+    def _move_album_when_whole(self, folder_path: str) -> None:
+        """Move the files kept aside to the album's folder, once nothing else of the
+        album is on its way (or when the album is taken off the list: what's there)."""
+
+        if not folder_path:
+            return
+
+        if any(
+            transfer.folder_path == folder_path and transfer.status != TransferStatus.FINISHED
+            for transfer in self.transfers.values()
+        ):
+            return
+
+        staging_folder_path = self._get_album_staging_folder(folder_path)
+
+        if not os.path.isdir(encode_path(staging_folder_path)):
+            return
+
+        info = self._read_album_staging_info(staging_folder_path)
+        destination = info.get("destination") or folder_path
+        moved_files = []
+
+        try:
+            os.makedirs(encode_path(destination), exist_ok=True)
+
+            with os.scandir(encode_path(staging_folder_path)) as entries:
+                for entry in entries:
+                    basename = entry.name.decode("utf-8", "replace") if isinstance(entry.name, bytes) else entry.name
+
+                    if basename == self.ALBUM_STAGING_INFO or not entry.is_file():
+                        continue
+
+                    final_basename = self.get_download_basename(basename, destination, avoid_conflict=True)
+                    final_file_path = safe_path_join(destination, final_basename)
+                    shutil.move(entry.path, encode_path(final_file_path))
+                    moved_files.append((basename, final_file_path))
+
+            os.remove(encode_path(os.path.join(staging_folder_path, self.ALBUM_STAGING_INFO)))
+            os.rmdir(encode_path(staging_folder_path))
+
+        except OSError as error:
+            log.add(_("Couldn't move the album to '%(folder)s': %(error)s"), {
+                "folder": destination,
+                "error": error
+            })
+
+        if not moved_files:
+            return
+
+        log.add_download(_("Album complete, moved to %s"), destination)
+        files = info.get("files", {})
+
+        for basename, final_file_path in moved_files:
+            username, virtual_path, size = files.get(basename, (None, None, None))
+
+            if username is None:
+                continue
+
+            self._file_downloaded_actions(username, final_file_path)
+            core.pluginhandler.download_finished_notification(username, virtual_path, final_file_path)
+            events.emit("souldigger-download-finished", username, virtual_path, final_file_path, size)
+
+        username = next(iter(files.values()), (None,))[0]
+
+        if username:
+            self._folder_downloaded_actions(username, destination)
 
     def _move_finished_transfer(self, transfer: Transfer, incomplete_file_path):
 
@@ -566,7 +702,14 @@ class Downloads(Transfers):
 
         super()._finish_transfer(transfer)
 
-        if not already_exists:
+        staged = False
+
+        if not already_exists and self._is_album_download(transfer) and self._album_has_unfinished_files(transfer):
+            # The album arrives whole (D-266)
+            download_file_path = self._stage_album_file(transfer, incomplete_file_path)
+            staged = download_file_path is not None
+
+        if not already_exists and not staged:
             download_file_path = self._move_finished_transfer(transfer, incomplete_file_path)
 
             if download_file_path is None:
@@ -582,8 +725,22 @@ class Downloads(Transfers):
 
         core.statistics.append_stat_value(StatType.COMPLETED_DOWNLOADS, 1)
 
+        if staged:
+            log.add_download(
+                _("Download finished: user %(user)s, file %(file)s"), {
+                    "user": username,
+                    "file": virtual_path
+                }
+            )
+            return
+
         # Attempt to show notification and execute commands
         self._file_downloaded_actions(username, download_file_path)
+
+        if self._is_album_download(transfer):
+            # The last file of the album: the rest comes along
+            self._move_album_when_whole(transfer.folder_path)
+
         self._folder_downloaded_actions(username, transfer.folder_path)
 
         core.pluginhandler.download_finished_notification(username, virtual_path, download_file_path)
@@ -620,6 +777,10 @@ class Downloads(Transfers):
         super()._clear_transfer(transfer, denied_message=denied_message)
 
         events.emit("clear-download", transfer, update_parent)
+
+        if self._is_album_download(transfer):
+            # Taking files off the list: if the rest of the album is here, it moves (D-266)
+            self._move_album_when_whole(transfer.folder_path)
 
     def _delete_stale_incomplete_downloads(self) -> None:
 
@@ -853,7 +1014,19 @@ class Downloads(Transfers):
         file_path, file_exists = self.get_complete_download_file_path(
             transfer.username, transfer.virtual_path, transfer.size, transfer.folder_path)
 
-        if file_exists or transfer.status == TransferStatus.FINISHED:
+        if file_exists:
+            return file_path
+
+        if transfer.status == TransferStatus.FINISHED:
+            if self._is_album_download(transfer):
+                # Waiting aside for the rest of the album (D-266)
+                staging_folder_path = self._get_album_staging_folder(transfer.folder_path)
+                staged_file_path, staged_file_exists = self.get_complete_download_file_path(
+                    transfer.username, transfer.virtual_path, transfer.size, staging_folder_path)
+
+                if staged_file_exists:
+                    return staged_file_path
+
             return file_path
 
         return self.get_incomplete_download_file_path(transfer.username, transfer.virtual_path)

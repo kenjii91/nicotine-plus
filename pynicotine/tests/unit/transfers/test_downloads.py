@@ -35,7 +35,8 @@ class DownloadsTest(TestCase):
 
         shutil.copy(TRANSFERS_FILE_PATH, os.path.join(DATA_FOLDER_PATH, TRANSFERS_BASENAME))
 
-        core.init_components(enabled_components={"users", "downloads", "userbrowse"})
+        core.init_components(
+            enabled_components={"users", "downloads", "userbrowse", "statistics", "pluginhandler", "notifications"})
         config.sections["transfers"]["downloaddir"] = DATA_FOLDER_PATH
         config.sections["transfers"]["incompletedir"] = DATA_FOLDER_PATH
 
@@ -357,6 +358,57 @@ class DownloadsTest(TestCase):
         finally:
             events.disconnect("download-large-folder", on_large_folder)
             config.sections["transfers"]["sd_large_folder_files"] = 1000
+
+    def _finish_with_file(self, transfer, content=b"x"):
+
+        incomplete_file_path = os.path.join(DATA_FOLDER_PATH, "INCOMPLETE-" + transfer.virtual_path[-6:])
+
+        with open(incomplete_file_path, "wb") as file_handle:
+            file_handle.write(content)
+
+        transfer.file_handle = open(incomplete_file_path.encode(), "ab")  # pylint: disable=consider-using-with
+        core.downloads._finish_transfer(transfer)  # pylint: disable=protected-access
+
+    def test_album_arrives_whole(self):
+        """Souldigger (D-081, D-266): the files of a folder download wait aside, and
+        the album moves to its folder when the last file is finished."""
+
+        destination = os.path.join(DATA_FOLDER_PATH, "Whole Album")
+        core.downloads.transfers.clear()
+
+        for number in range(1, 4):
+            core.downloads.enqueue_download("albumuser", f"music\\Album\\0{number}.mp3", folder_path=destination,
+                                            size=1)
+
+        transfers = list(core.downloads.transfers.values())
+        self._finish_with_file(transfers[0])
+        self._finish_with_file(transfers[1])
+
+        self.assertFalse(os.path.isdir(destination))
+        staging = core.downloads._get_album_staging_folder(destination)  # pylint: disable=protected-access
+        self.assertEqual(len([name for name in os.listdir(staging) if name.endswith(".mp3")]), 2)
+
+        self._finish_with_file(transfers[2])
+
+        self.assertEqual(sorted(os.listdir(destination)), ["01.mp3", "02.mp3", "03.mp3"])
+        self.assertFalse(os.path.isdir(staging))
+
+    def test_album_moves_when_missing_files_are_removed(self):
+        """If files are missing and you take them off the list, what's there moves."""
+
+        destination = os.path.join(DATA_FOLDER_PATH, "Partial Album")
+        core.downloads.transfers.clear()
+
+        for number in range(1, 3):
+            core.downloads.enqueue_download("albumuser", f"music\\Partial\\0{number}.mp3", folder_path=destination,
+                                            size=1)
+
+        finished, missing = list(core.downloads.transfers.values())
+        self._finish_with_file(finished)
+        self.assertFalse(os.path.isdir(destination))
+
+        core.downloads.clear_downloads(downloads=[missing])
+        self.assertEqual(os.listdir(destination), ["01.mp3"])
 
     def test_delete_stale_incomplete_downloads(self):
         """Verify that only files matching the pattern for incomplete downloads are deleted."""
