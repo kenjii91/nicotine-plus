@@ -213,6 +213,7 @@ class ColumnTreeView:
         self._activate_row_callback = activate_row_callback
         self._select_row_callback = select_row_callback
         self.group_row_class = None
+        self.default_sort_callback = None
         self._search_entry = search_entry  # type-to-search is not supported yet
         self._column_menu = None
         self._column_popover = None
@@ -587,6 +588,13 @@ class ColumnTreeView:
         return self._compare_values(row_a.values[column_index], row_b.values[column_index])
 
     def _compare_default_rows(self, row_a, row_b, *_args):
+
+        if self.default_sort_callback is not None:
+            # e.g. Search: who will download sooner first (D-065)
+            result = self.default_sort_callback(row_a, row_b)
+
+            if result:
+                return Gtk.Ordering.SMALLER if result < 0 else Gtk.Ordering.LARGER
 
         if self._default_sort_column is None:
             return Gtk.Ordering.EQUAL

@@ -663,8 +663,11 @@ class Search:
         self.sd_new_results_revealer = None
         self.sd_new_results_button = None
 
+        self.sd_people = {}
+
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
+            self.tree_view.default_sort_callback = self.compare_result_groups
 
             # "214 results · 38 users" on the right, instead of the counter on the left
             self.results_button.get_parent().set_visible(False)
@@ -1014,11 +1017,13 @@ class Search:
             "length": hidden
         }
 
-    @staticmethod
-    def get_album_title_text(tree_view, row):
-        """File rows: the file name. Folder rows: user, country and folder, as in the mockup."""
+    def get_album_title_text(self, tree_view, row):
+        """File rows: the file name. Folder rows: user, country and folder, as in the mockup.
+        People you banned: at the end, dimmed, with «you banned them» (D-067)."""
 
         filename = tree_view.get_row_value(row, "filename")
+        username = tree_view.get_row_value(row, "user")
+        is_banned = bool(username) and self.get_person_order(username)[0]
 
         if filename:
             text = escape_markup(filename, quote=False)
@@ -1033,16 +1038,21 @@ class Search:
                 text += (f"   <span size='small' foreground='{get_souldigger_accent_text_color()}'>"
                          + escape_markup(_("↑ better quality"), quote=False) + "</span>")
 
-            return text
+            return f"<span alpha='45%'>{text}</span>" if is_banned else text
 
-        username = tree_view.get_row_value(row, "user")
         file_data = tree_view.get_row_value(row, "file_data")
         folder_path = file_data.path if file_data is not None else ""
         country_code = (tree_view.get_row_value(row, "country") or "").rpartition("-")[2].upper()
         details = "   ".join(part for part in (country_code if country_code != "XX" else "", folder_path) if part)
-
-        return (f"<span weight='600'>{escape_markup(username, quote=False)}</span>"
+        text = (f"<span weight='600'>{escape_markup(username, quote=False)}</span>"
                 f"    <span alpha='60%'>{escape_markup(details, quote=False)}</span>")
+
+        if is_banned:
+            text = (f"<span alpha='45%'><span weight='600'>{escape_markup(username, quote=False)}</span>"
+                    f"   <span size='small'>{escape_markup(_('you banned them'), quote=False)}</span>"
+                    f"    {escape_markup(details, quote=False)}</span>")
+
+        return text
 
     @staticmethod
     def get_row_action(tree_view, row):
@@ -1373,6 +1383,51 @@ class Search:
         self.add_row_to_model(row)
         self._start_holding_soon()
         return True
+
+    # Default order (D-065, D-067) #
+
+    def get_person_order(self, username):
+        """(banned, -stars) for a user, looked up once per search."""
+
+        order = self.sd_people.get(username)
+
+        if order is not None:
+            return order
+
+        is_banned = core.network_filter is not None and core.network_filter.is_user_banned(username)
+        stars = 0
+        souldigger = getattr(core, "souldigger", None)
+
+        if souldigger is not None and souldigger.db is not None and souldigger.db.is_open:
+            if souldigger.db.get_ban(username) is not None:
+                is_banned = True
+
+            person = souldigger.db.get_person(username)
+
+            if person is not None and person["stars"]:
+                stars = person["stars"]
+
+        self.sd_people[username] = order = (int(is_banned), -stars)
+        return order
+
+    def compare_result_groups(self, row_a, row_b):
+        """Folders of results: who will download sooner first (free slot, shorter
+        queue, faster), private stars break ties, banned people last (D-065, D-067).
+        Files inside a folder keep their order."""
+
+        if row_a.parent is not None or row_b.parent is not None:
+            return 0
+
+        view = self.tree_view
+        keys = []
+
+        for row in (row_a, row_b):
+            username = view.get_row_value(row, "user")
+            banned, stars = self.get_person_order(username)
+            keys.append((banned, view.get_row_value(row, "in_queue_data"), -view.get_row_value(row, "speed_data"),
+                         stars))
+
+        return (keys[0] > keys[1]) - (keys[0] < keys[1])
 
     # Late results: «Show N new results» (D-063) #
 
