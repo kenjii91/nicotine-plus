@@ -359,7 +359,7 @@ class Transfers:
             **({"to_listen": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
                               "position": 6, "width": 120, "label_callback": self.get_to_listen_button,
                               "click_callback": self.on_to_listen_clicked,
-                              "css_classes": ("sd-row-tag-on", "sd-row-tag-off")}}
+                              "css_classes": ("sd-row-tag-on", "sd-row-tag-off", "sd-row-request")}}
                if self.type == "download" else {}),
             "user": hidden,
             "path": hidden,
@@ -499,7 +499,7 @@ class Transfers:
             # «Clear Finished» and the like leave albums marked «To Listen» in the list.
             # Only «Remove» (with the album selected) takes them away.
             transfers = [transfer for transfer in transfers
-                         if self.get_album_local_path([transfer]) not in self.sd_to_listen]
+                         if self._get_album_local_path([transfer]) not in self.sd_to_listen]
 
         if not self.sd_albums or self.sd_undo_revealer is None:
             self._commit_clear(transfers)
@@ -636,7 +636,7 @@ class Transfers:
         return album[1] if album else []
 
     @staticmethod
-    def get_album_local_path(transfers):
+    def _get_album_local_path(transfers):
         """Where the album is downloaded: what «To Listen» marks."""
 
         for transfer in transfers:
@@ -656,7 +656,11 @@ class Transfers:
 
     @staticmethod
     def is_album_incomplete(transfers):
-        """Some files won't arrive by themselves: they failed, or the other user
+        return Transfers._count_missing(transfers) > 0
+
+    @staticmethod
+    def _count_missing(transfers):
+        """Files that won't arrive by themselves: they failed, or the other user
         doesn't share them any more. Files that are paused, queued or waiting for
         the user to come back are still on their way."""
 
@@ -665,7 +669,7 @@ class Transfers:
             TransferStatus.GETTING_STATUS, TransferStatus.TRANSFERRING, TransferStatus.PAUSED,
             TransferStatus.USER_LOGGED_OFF, TransferStatus.FINISHED
         }
-        return any(transfer.status not in on_their_way for transfer in transfers)
+        return sum(1 for transfer in transfers if transfer.status not in on_their_way)
 
     def is_album_shown(self, row):
 
@@ -675,7 +679,7 @@ class Transfers:
             # Rows that aren't albums (e.g. while switching modes)
             return True
 
-        if self.sd_show == "to_listen" and self.get_album_local_path(transfers) not in (self.sd_to_listen or ()):
+        if self.sd_show == "to_listen" and self._get_album_local_path(transfers) not in (self.sd_to_listen or ()):
             return False
 
         if self.sd_show == "incomplete" and not self.is_album_incomplete(transfers):
@@ -728,7 +732,7 @@ class Transfers:
         self.sd_num_albums = len(albums)
         counts = {
             "all": len(albums),
-            "to_listen": sum(1 for transfers in albums if self.get_album_local_path(transfers) in self.sd_to_listen),
+            "to_listen": sum(1 for transfers in albums if self._get_album_local_path(transfers) in self.sd_to_listen),
             "incomplete": len(incomplete)
         }
         labels = {"all": _("All"), "to_listen": _("To Listen"), "incomplete": _("Incomplete Albums")}
@@ -764,17 +768,37 @@ class Transfers:
         if not transfers:
             return "", None
 
-        if self.get_album_local_path(transfers) in (self.sd_to_listen or ()):
+        if self._get_album_local_path(transfers) in (self.sd_to_listen or ()):
             return _("To Listen"), "sd-row-tag-on"
+
+        if self._count_missing(transfers):
+            return _("Find Missing"), "sd-row-request"
 
         if self._is_album_finished(transfers):
             return _("To Listen"), "sd-row-tag-off"
 
         return "", None
 
+    def find_missing(self, transfers):
+        """«Find Missing» (D-081): search the album, with the same filters as
+        «Find Another Source». Only downloads have it."""
+
+        if transfers:
+            self.search_album(transfers[0].virtual_path.rpartition("\\")[0], transfers)
+
+    def search_album(self, folder_path, transfers):
+        """Downloads search the album again; uploads don't."""
+
     def on_to_listen_clicked(self, _view, row):
 
-        local_path = self.get_album_local_path(self.get_album_transfers(row))
+        transfers = self.get_album_transfers(row)
+
+        if (self._count_missing(transfers)
+                and self._get_album_local_path(transfers) not in (self.sd_to_listen or ())):
+            self.find_missing(transfers)
+            return
+
+        local_path = self._get_album_local_path(transfers)
         database = self.get_database()
 
         if local_path is None or self.sd_to_listen is None:
@@ -1098,6 +1122,13 @@ class Transfers:
 
         num_files = len(child_transfers)
         num_finished = sum(1 for transfer in child_transfers if transfer.status == TransferStatus.FINISHED)
+        num_missing = self._count_missing(child_transfers) if self.type == "download" else 0
+
+        if num_missing:
+            # «9 of 11 · 2 missing» and the «Find Missing» button (D-081)
+            return _("%(finished)s of %(total)s · %(missing)s missing") % {
+                "finished": num_finished, "total": num_files, "missing": num_missing}
+
         text = _("%(finished)s of %(total)s · %(percent)s %%") % {
             "finished": num_finished,
             "total": num_files,

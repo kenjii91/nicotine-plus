@@ -271,6 +271,12 @@ class Downloads(Transfers):
             return
 
         (_username, folder_path), transfers = self.stuck_album
+        self.on_keep_waiting()
+        self.search_album(folder_path, transfers)
+
+    def search_album(self, folder_path, transfers):
+        """Search the same album, with Free Slot and the same quality filters on."""
+
         search_term = self.get_album_name(folder_path).replace(" — ", " ")
         transfer = transfers[0]
         extension = transfer.virtual_path.rpartition(".")[2].lower()
@@ -283,9 +289,7 @@ class Downloads(Transfers):
         elif extension == "mp3" and attributes is not None and (attributes.bitrate or 0) >= 320:
             chips.append("mp3_320")
 
-        self.on_keep_waiting()
         core.search.do_search(search_term, "global")
-
         page = self.window.search.pages.get(max(core.search.searches)) if core.search.searches else None
 
         for chip_id in chips:
