@@ -11,8 +11,10 @@
 import os
 import time
 
+from gi.repository import GLib
 from gi.repository import Gtk
 
+from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
 from pynicotine.gtkgui.application import GTK_API_VERSION
@@ -57,6 +59,7 @@ class Downloads(Transfers):
             window.downloads_content.add(self.container)
 
         self._create_own_minimum_banner()
+        self._create_stuck_banner()
 
         self.popup_menu_clear.add_items(
             ("#" + _("Finished / Filtered"), self.on_clear_finished_filtered),
@@ -124,6 +127,173 @@ class Downloads(Transfers):
         # Under the toolbar, so that it's also seen when the list is empty
         self.toolbar.get_parent().insert_child_after(self.own_minimum_banner, self.toolbar)
 
+    # Stuck queue (D-082): after 6 h without moving, a notice and the user decides #
+
+    def _create_stuck_banner(self):
+
+        self.stuck_banner = None
+        self.stuck_timer_id = None
+        self.stuck_album = None
+        self.queue_watch = {}
+
+        if GTK_API_VERSION < 4 or not self.sd_albums:
+            return
+
+        self.stuck_banner = Gtk.Box(spacing=12, visible=False)
+        self.stuck_banner.add_css_class("sd-own-minimum")
+        self.stuck_banner.add_css_class("sd-stuck")
+
+        icon = Gtk.Image(icon_name="alarm-symbolic", valign=Gtk.Align.CENTER)
+        text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+        self.stuck_title = Gtk.Label(xalign=0, wrap=True)
+        self.stuck_title.add_css_class("sd-banner-title")
+        self.stuck_text = Gtk.Label(xalign=0, wrap=True)
+        text_box.append(self.stuck_title)
+        text_box.append(self.stuck_text)
+
+        search_button = Gtk.Button(label=_("Find Another Source"), valign=Gtk.Align.CENTER)
+        search_button.connect("clicked", self.on_find_another_source)
+        wait_button = Gtk.Button(label=_("Keep Waiting"), valign=Gtk.Align.CENTER)
+        wait_button.add_css_class("flat")
+        wait_button.connect("clicked", self.on_keep_waiting)
+
+        for widget in (icon, text_box, search_button, wait_button):
+            self.stuck_banner.append(widget)
+
+        anchor = self.own_minimum_banner if self.own_minimum_banner is not None else self.toolbar
+        anchor.get_parent().insert_child_after(self.stuck_banner, anchor)
+
+        self.stuck_timer_id = GLib.timeout_add_seconds(
+            min(60, max(1, self.get_stuck_seconds() // 2)) if self.get_stuck_seconds() else 60,
+            self.check_stuck_queues)
+
+    @staticmethod
+    def get_stuck_seconds():
+
+        test_seconds = os.environ.get("SOULDIGGER_STUCK_SECONDS")
+
+        if test_seconds:
+            return int(test_seconds)
+
+        return config.sections["transfers"]["sd_stuck_queue_hours"] * 3600
+
+    def check_stuck_queues(self):
+        """Remember since when each queued file keeps the same place in the other user's queue."""
+
+        now = time.monotonic()
+        stuck_seconds = self.get_stuck_seconds()
+        watched = {}
+        stuck_albums = {}
+
+        for transfer in core.downloads.transfers.values():
+            if transfer.status != TransferStatus.QUEUED:
+                continue
+
+            position = transfer.queue_position
+            previous = self.queue_watch.get(transfer)
+            since = previous[1] if previous is not None and previous[0] == position else now
+            watched[transfer] = (position, since)
+
+            if stuck_seconds and now - since >= stuck_seconds:
+                album_key = (transfer.username, transfer.virtual_path.rpartition("\\")[0])
+                stuck_albums.setdefault(album_key, []).append(transfer)
+
+        self.queue_watch = watched
+        self.update_stuck_banner(stuck_albums, now)
+        return True
+
+    def update_stuck_banner(self, stuck_albums, now):
+
+        if self.stuck_banner is None:
+            return
+
+        if not stuck_albums:
+            self.stuck_album = None
+            self.stuck_banner.set_visible(False)
+            return
+
+        # The one that has waited longest
+        album_key, transfers = max(
+            stuck_albums.items(), key=lambda item: max(now - self.queue_watch[transfer][1] for transfer in item[1]))
+        username, folder_path = album_key
+        waited_hours = int(max(now - self.queue_watch[transfer][1] for transfer in transfers) // 3600)
+        positions = [transfer.queue_position for transfer in transfers if transfer.queue_position]
+        self.stuck_album = (album_key, transfers)
+
+        self.stuck_title.set_text(
+            _("You've been waiting %(hours)s h for %(album)s") % {
+                "hours": max(waited_hours, 1), "album": self.get_album_name(folder_path)})
+
+        if positions:
+            text = _("You're number %(position)s in %(user)s's queue and it hasn't moved.") % {
+                "position": humanize(min(positions)), "user": username}
+        else:
+            text = _("Your place in %(user)s's queue hasn't moved.") % {"user": username}
+
+        text += " " + _("We can look for the same album, in the same quality, from someone with a free slot.")
+
+        if len(stuck_albums) > 1:
+            text += " " + _("%(num)s more albums are waiting too.") % {"num": humanize(len(stuck_albums) - 1)}
+
+        self.stuck_text.set_text(text)
+        self.stuck_banner.set_visible(True)
+
+    @staticmethod
+    def get_album_name(folder_path):
+        """"Artist — Album" from the last two folders, as in the album rows."""
+
+        parts = [part for part in folder_path.split("\\") if part and not part.startswith("@@")]
+
+        if len(parts) >= 2:
+            return f"{parts[-2]} — {parts[-1]}"
+
+        return parts[-1] if parts else folder_path
+
+    def on_keep_waiting(self, *_args):
+        """Ask again only after the same time has passed."""
+
+        if self.stuck_album is None:
+            return
+
+        now = time.monotonic()
+
+        for transfer in self.stuck_album[1]:
+            if transfer in self.queue_watch:
+                self.queue_watch[transfer] = (self.queue_watch[transfer][0], now)
+
+        self.check_stuck_queues()
+
+    def on_find_another_source(self, *_args):
+        """Search the same album, with Free Slot and the same quality filters on.
+        The files stay in the queue: the user decides what to do with them."""
+
+        if self.stuck_album is None:
+            return
+
+        (_username, folder_path), transfers = self.stuck_album
+        search_term = self.get_album_name(folder_path).replace(" — ", " ")
+        transfer = transfers[0]
+        extension = transfer.virtual_path.rpartition(".")[2].lower()
+        attributes = transfer.file_attributes
+        chips = ["free_slot"]
+
+        if extension == "flac":
+            chips.append("flac")
+
+        elif extension == "mp3" and attributes is not None and (attributes.bitrate or 0) >= 320:
+            chips.append("mp3_320")
+
+        self.on_keep_waiting()
+        core.search.do_search(search_term, "global")
+
+        page = self.window.search.pages.get(max(core.search.searches)) if core.search.searches else None
+
+        for chip_id in chips:
+            chip = getattr(page, "sd_chips", {}).get(chip_id) if page is not None else None
+
+            if chip is not None:
+                chip.set_active(True)
+
     def update_own_minimum_banner(self, *_args):
 
         leechrules = core.leechrules
@@ -172,6 +342,11 @@ class Downloads(Transfers):
         self.window.application.on_preferences(page_id="shares")
 
     def destroy(self):
+
+        if self.stuck_timer_id is not None:
+            GLib.source_remove(self.stuck_timer_id)
+            self.stuck_timer_id = None
+
         self.download_speeds.destroy()
         super().destroy()
 

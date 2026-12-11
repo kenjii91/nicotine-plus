@@ -578,7 +578,7 @@ class Transfers:
 
     def create_show_bar(self):
 
-        show_bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_bottom=8)
+        show_bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_top=8, margin_bottom=8)
         add_css_class(show_bar, "sd-show-bar")
 
         show_label = Gtk.Label(label=_("Show"), valign=Gtk.Align.CENTER)

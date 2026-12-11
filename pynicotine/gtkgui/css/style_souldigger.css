@@ -1078,3 +1078,7 @@ columnview > listview > row:not(:hover):not(:selected) button.sd-row-tag-off { o
 progressbar.sd-undo-progress > trough { min-height: 2px; background: transparent; }
 progressbar.sd-undo-progress > trough > progress { min-height: 2px; border-radius: 0 0 0 4px; background-color: var(--sd-accent); }
 button.sd-undo-button { color: var(--sd-accent); font-weight: 600; }
+
+/* Stuck queue notice (D-082) */
+.sd-own-minimum.sd-stuck > image { color: var(--sd-warn); }
+.sd-own-minimum.sd-stuck { box-shadow: inset 3px 0 0 var(--sd-warn); }
