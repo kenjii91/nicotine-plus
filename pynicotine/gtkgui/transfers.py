@@ -354,7 +354,7 @@ class Transfers:
 
         self.sd_summary_label = Gtk.Label(valign=Gtk.Align.CENTER)
         add_css_class(self.sd_summary_label, "sd-toolbar-summary")
-        self.toolbar_start_content.append(self.sd_summary_label)
+        self.toolbar_start_content.append(self.sd_summary_label)  # pylint: disable=no-member
 
         # Expand and grouping buttons: albums are opened and closed one by one
         self.expand_button.get_parent().set_visible(False)
@@ -372,7 +372,7 @@ class Transfers:
         buttons += [
             None,
             ("user-trash-symbolic", _("_Remove"), self.on_remove_transfer),
-            ("edit-clear-all-symbolic", _("Clear _Finished"), self.on_clear_finished)
+            ("edit-clear-all-symbolic", _("Clear _Finished"), self.on_clear_finished)  # pylint: disable=no-member
         ]
 
         for button_data in buttons:
@@ -392,7 +392,7 @@ class Transfers:
             button.connect("clicked", callback)
             actions.append(button)
 
-        self.toolbar_end_content.append(actions)
+        self.toolbar_end_content.append(actions)  # pylint: disable=no-member
 
         # The old action bar at the bottom of the list
         self.container.get_last_child().set_visible(False)
