@@ -644,6 +644,8 @@ class Search:
         )
 
         self.sd_summary_label = None
+        self.sd_chips = {}
+        self.sd_updating_chips = False
 
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
@@ -655,6 +657,7 @@ class Search:
             add_css_class(self.sd_summary_label, "sd-toolbar-summary")
             self.add_wish_button.get_parent().insert_child_after(
                 self.sd_summary_label, self.results_button.get_parent())
+            self._create_filter_chips()
 
         # Popup menus
         self.popup_menu_users = UserPopupMenu(self.window.application, tab_name="search")
@@ -761,6 +764,56 @@ class Search:
 
     def clear(self):
         self.clear_model(stored_results=True)
+
+    def _create_filter_chips(self):
+        """Quick filters of the mockup. They only fill in the result filters of Nicotine+."""
+
+        chips_box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+        add_css_class(chips_box, "sd-filter-chips")
+
+        for chip_id, label in (
+            ("flac", _("FLAC")),
+            ("mp3_320", _("MP3 320")),
+            ("free_slot", _("Free Slot"))
+        ):
+            chip = Gtk.ToggleButton(label=label)
+            add_css_class(chip, "sd-chip")
+            chip.connect("toggled", self.on_filter_chip_toggled, chip_id)
+            chips_box.append(chip)
+            self.sd_chips[chip_id] = chip
+
+        self.add_wish_button.get_parent().prepend(chips_box)
+
+    def on_filter_chip_toggled(self, chip, chip_id):
+
+        if self.sd_updating_chips:
+            return
+
+        self.sd_updating_chips = True
+        active = chip.get_active()
+
+        if chip_id == "free_slot":
+            self.filter_slot_available_button.set_active(active)
+        else:
+            other_chip = self.sd_chips["mp3_320" if chip_id == "flac" else "flac"]
+
+            if active:
+                other_chip.set_active(False)
+
+            file_type = bitrate = ""
+
+            if active and chip_id == "flac":
+                file_type = "flac"
+
+            elif active:
+                file_type = "mp3"
+                bitrate = ">=320"
+
+            self.filter_file_type_combobox.set_text(file_type)
+            self.filter_bitrate_combobox.set_text(bitrate)
+
+        self.sd_updating_chips = False
+        self.on_refilter()
 
     def get_album_column_overrides(self):
         """Columns of the mockup, in order: File, Size, Quality, Queue · speed."""
@@ -1469,7 +1522,14 @@ class Search:
 
     def update_result_filters_label(self):
 
-        if self.num_enabled_filters > 0:
+        if self.sd_albums:
+            # As in the mockup: "Filters 2"
+            label = _("_Filters")
+
+            if self.num_enabled_filters > 0:
+                label += f"  {self.num_enabled_filters}"
+
+        elif self.num_enabled_filters > 0:
             label = _("_Result Filters [%d]") % self.num_enabled_filters
         else:
             label = _("_Result Filters")
