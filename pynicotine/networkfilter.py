@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+import time
 
 from bisect import bisect_left
 from enum import StrEnum
@@ -312,6 +313,155 @@ class NetworkFilter:
                 if isinstance(username, str):
                     target_set.add(username)
 
+        self.sync_bans_with_database()
+
+    # Souldigger: bans live in the database, with a duration, a note and two
+    # switches (D-019, D-022). The ban and ignore lists of the config file are
+    # kept as a copy, for the screens that still read them. #
+
+    @staticmethod
+    def _get_database():
+
+        if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
+            return core.souldigger.db
+
+        return None
+
+    def sync_bans_with_database(self) -> None:
+        """The first time, bans in the config file that the database doesn't have are
+        added to it (forever, without a note). Then the copy in the config file is made
+        equal to the database: bans that expired go away from it too."""
+
+        database = self._get_database()
+
+        if database is None:
+            return
+
+        if database.get_meta("config_bans_imported") != "1":
+            with database.transaction():
+                for username in self._banned_users | self._ignored_users:
+                    if database.get_ban(username) is None:
+                        database.ban(username, hide_messages=(username in self._ignored_users),
+                                     block_downloads=(username in self._banned_users))
+
+                database.set_meta("config_bans_imported", "1")
+
+        banned_users = set()
+        ignored_users = set()
+
+        for ban in database.get_bans():
+            if ban["block_downloads"]:
+                banned_users.add(ban["username"])
+
+            if ban["hide_messages"]:
+                ignored_users.add(ban["username"])
+
+        for username in self._banned_users - banned_users:
+            self._set_banned_copy(username, False)
+
+        for username in banned_users - self._banned_users:
+            self._set_banned_copy(username, True)
+
+        for username in self._ignored_users - ignored_users:
+            self._set_ignored_copy(username, False)
+
+        for username in ignored_users - self._ignored_users:
+            self._set_ignored_copy(username, True)
+
+    def _set_banned_copy(self, username: str, is_banned: bool) -> None:
+
+        banlist = config.sections["server"]["banlist"]
+
+        if is_banned and username not in self._banned_users:
+            self._banned_users.add(username)
+
+            if username not in banlist:
+                banlist.append(username)
+
+            events.emit("ban-user", username)
+
+        elif not is_banned and username in self._banned_users:
+            self._banned_users.discard(username)
+
+            if username in banlist:
+                banlist.remove(username)
+
+            events.emit("unban-user", username)
+
+    def _set_ignored_copy(self, username: str, is_ignored: bool) -> None:
+
+        ignorelist = config.sections["server"]["ignorelist"]
+
+        if is_ignored and username not in self._ignored_users:
+            self._ignored_users.add(username)
+
+            if username not in ignorelist:
+                ignorelist.append(username)
+
+            events.emit("ignore-user", username)
+
+        elif not is_ignored and username in self._ignored_users:
+            self._ignored_users.discard(username)
+
+            if username in ignorelist:
+                ignorelist.remove(username)
+
+            events.emit("unignore-user", username)
+
+    def ban(self, username: str, duration: int | None = None, note: str | None = None,
+            hide_messages: bool = False, block_downloads: bool = True) -> None:
+        """The ban dialog (W-Dialegs): for a while or forever, with a private note,
+        and with «No vull veure els seus missatges» and «No em pot baixar res»."""
+
+        database = self._get_database()
+        expires_at = int(time.time()) + duration if duration else None
+
+        if database is not None:
+            database.ban(username, expires_at=expires_at, note=note, hide_messages=hide_messages,
+                         block_downloads=block_downloads)
+
+        self._set_banned_copy(username, block_downloads)
+        self._set_ignored_copy(username, hide_messages)
+        config.write_configuration()
+
+    def remove_ban(self, username: str) -> None:
+
+        database = self._get_database()
+
+        if database is not None:
+            database.unban(username)
+
+        self._set_banned_copy(username, False)
+        self._set_ignored_copy(username, False)
+        config.write_configuration()
+
+    def _set_database_switch(self, username: str, block_downloads: bool | None = None,
+                             hide_messages: bool | None = None) -> None:
+        """Turn one of the two switches of a ban on or off, keeping the rest of it."""
+
+        database = self._get_database()
+
+        if database is None:
+            return
+
+        ban = database.get_ban(username)
+
+        if ban is not None:
+            new_block_downloads = bool(ban["block_downloads"]) if block_downloads is None else block_downloads
+            new_hide_messages = bool(ban["hide_messages"]) if hide_messages is None else hide_messages
+            expires_at, note, ip_address = ban["expires_at"], ban["note"], ban["ip_address"]
+        else:
+            new_block_downloads = bool(block_downloads)
+            new_hide_messages = bool(hide_messages)
+            expires_at = note = ip_address = None
+
+        if not new_block_downloads and not new_hide_messages:
+            database.unban(username)
+            return
+
+        database.ban(username, expires_at=expires_at, note=note, hide_messages=new_hide_messages,
+                     block_downloads=new_block_downloads, ip_address=ip_address)
+
     def _populate_ip_country_data(self) -> None:
 
         if self._loaded_ip_country_data:
@@ -583,6 +733,8 @@ class NetworkFilter:
 
     def ban_user(self, username: str) -> None:
 
+        self._set_database_switch(username, block_downloads=True)
+
         if not self.is_user_banned(username):
             self._banned_users.add(username)
             config.sections["server"]["banlist"].append(username)
@@ -591,6 +743,8 @@ class NetworkFilter:
         events.emit("ban-user", username)
 
     def unban_user(self, username: str) -> None:
+
+        self._set_database_switch(username, block_downloads=False)
 
         if self.is_user_banned(username):
             self._banned_users.remove(username)
@@ -637,6 +791,8 @@ class NetworkFilter:
 
     def ignore_user(self, username: str) -> None:
 
+        self._set_database_switch(username, hide_messages=True)
+
         if not self.is_user_ignored(username):
             self._ignored_users.add(username)
             config.sections["server"]["ignorelist"].append(username)
@@ -645,6 +801,8 @@ class NetworkFilter:
         events.emit("ignore-user", username)
 
     def unignore_user(self, username: str) -> None:
+
+        self._set_database_switch(username, hide_messages=False)
 
         if self.is_user_ignored(username):
             self._ignored_users.remove(username)

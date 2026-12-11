@@ -1220,7 +1220,8 @@ class Shares:
                     if shared_files is None or real_path not in shared_files:
                         continue
 
-                    if self.path_is_granted(real_path, self.get_granted_paths(username)):
+                    if (self.path_is_granted(real_path, self.get_granted_paths(username))
+                            or self._is_upload_in_queue(username, virtual_path)):
                         file_is_shared = True
                         _file_name, size, *_unused = shared_files[real_path]
                     break
@@ -1231,6 +1232,12 @@ class Shares:
             return False, size
 
         return True, size
+
+    @staticmethod
+    def _is_upload_in_queue(username: str, virtual_path: str) -> bool:
+        """Access that ends (or a single-use access that is spent) while a download is
+        queued or running doesn't stop it: what was started finishes (D-027)."""
+        return core.uploads is not None and (username + virtual_path) in core.uploads.transfers
 
     def check_user_permission(self, username: str, ip_address: str | None = None):
         """Check if this user is banned or geoip-blocked. In Souldigger, following

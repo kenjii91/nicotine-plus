@@ -301,6 +301,25 @@ class LockedFilesOtherClientsTest(TestCase):
             self.assertTrue(allowed, virtual_path)
             self.assertTrue(os.path.isfile(real_path))
 
+    def test_single_use_access_and_history(self):
+
+        gem = os.path.join(self.locked_album_path, "01 Gem.flac")
+        core.souldigger.db.grant(self.locked_album_path, username="friend", single_use=True)
+
+        allowed, *_unused = self.try_download("friend", "Music\\Artist\\Locked Album\\01 Gem.flac")
+        self.assertTrue(allowed)
+
+        core.souldigger._upload_finished(  # pylint: disable=protected-access
+            "friend", "Music\\Artist\\Locked Album\\01 Gem.flac", gem, 100)
+
+        # Spent: a new download is a new request
+        allowed, *_unused = self.try_download("friend", "Music\\Artist\\Locked Album\\02 Gem.flac")
+        self.assertFalse(allowed)
+
+        history = core.souldigger.db.get_transfers(direction="up")
+        self.assertEqual((history[0]["username"], history[0]["locked"]), ("friend", 1))
+        self.assertIn("locked_download", {row["kind"] for row in core.souldigger.db.get_activity()})
+
     def test_single_item_message_and_deny_waits(self):
 
         sent_messages = []

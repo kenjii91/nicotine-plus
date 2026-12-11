@@ -18,6 +18,7 @@ Rules (see documentacio/fitxa-dades.md):
   of a file that may be half written.
 """
 
+import json
 import os
 import sqlite3
 import sys
@@ -28,6 +29,7 @@ from contextlib import contextmanager
 from enum import Enum
 
 from pynicotine.config import config
+from pynicotine.core import core
 from pynicotine.events import events
 from pynicotine.logfacility import log
 from pynicotine.utils import encode_path
@@ -1080,15 +1082,19 @@ class Souldigger:
     """Core component: opens the database at start, closes it at quit, and
     does the hourly maintenance and the weekly backup."""
 
-    __slots__ = ("db", "_maintenance_timer_id")
+    __slots__ = ("db", "_maintenance_timer_id", "_notified_locked_downloads")
 
     def __init__(self):
 
         self.db = None
         self._maintenance_timer_id = None
 
+        self._notified_locked_downloads = set()
+
         for event_name, callback in (
             ("quit", self._quit),
+            ("souldigger-download-finished", self._download_finished),
+            ("souldigger-upload-finished", self._upload_finished),
             ("start", self._start)
         ):
             events.connect(event_name, callback)
@@ -1144,16 +1150,56 @@ class Souldigger:
             self.db.close()
             self.db = None
 
+    def _download_finished(self, username: str, virtual_path: str, local_path: str, size: int | None) -> None:
+        """Every finished download goes to the history, which stays when
+        Transferències is cleaned (D-100)."""
+
+        if self.db is not None:
+            self.db.add_transfer("down", username, virtual_path, "done", local_path=local_path, size=size)
+
+    def _upload_finished(self, username: str, virtual_path: str, real_path: str, size: int | None) -> None:
+
+        if self.db is None:
+            return
+
+        is_locked = core.shares is not None and any(
+            real_path in core.shares.share_dbs.get(destination, {})
+            for destination in ("buddy_files", "trusted_files")
+        )
+
+        self.db.add_transfer("up", username, virtual_path, "done", local_path=real_path, size=size, locked=is_locked)
+
+        if not is_locked:
+            return
+
+        # «Accés una vegada» is spent when a download finishes. The rest of what was
+        # queued still finishes (D-027).
+        self.db.use_grant(username, real_path)
+
+        # D-033: a discreet note in the activity center, once a day per person and folder
+        folder_path = os.path.dirname(real_path)
+        key = (username, folder_path, time.strftime("%Y-%m-%d"))
+
+        if key not in self._notified_locked_downloads:
+            self._notified_locked_downloads.add(key)
+            self.db.add_activity("locked_download", json.dumps(
+                {"user": username, "folder": os.path.basename(folder_path), "path": virtual_path}))
+
     def _run_maintenance(self) -> None:
 
         if self.db is None:
             return
 
         try:
-            self.db.clean_up()
+            removed = self.db.clean_up()
 
         except sqlite3.Error as error:
             log.add_debug("Souldigger database cleaning failed: %s", error)
+            removed = {}
+
+        if removed.get("bans") and core.network_filter is not None:
+            # Bans that expired (D-019) also leave the copy in the config file
+            core.network_filter.sync_bans_with_database()
 
         if config.sections["souldigger"]["backup_weekly"] and self.is_backup_due():
             self.backup_now()

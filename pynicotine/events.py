@@ -193,6 +193,8 @@ EVENT_NAMES = {
     "locked-file-requested",
     "access-request-added",
     "access-request-removed",
+    "souldigger-download-finished",
+    "souldigger-upload-finished",
     "upload-failed",
     "upload-file-error",
     "uploads-shutdown-request",
