@@ -97,6 +97,8 @@ else:
     def read_color_scheme():
         return None
 
+SOULDIGGER_CSS_PROVIDERS = []
+
 if LIBADWAITA_API_VERSION:
     from gi.repository import Adw  # pylint: disable=no-name-in-module,ungrouped-imports
 
@@ -117,12 +119,31 @@ if LIBADWAITA_API_VERSION:
 
         Adw.StyleManager.get_default().connect("notify::dark", on_dark_mode_win32)
 
+    if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20):
+        def on_dark_mode_media_query(style_manager, *_args):
+            # PROVA Souldigger: fa que «@media (prefers-color-scheme: dark)» del nostre CSS
+            # segueixi el mode fosc de libadwaita (el triat a Aspecte o el del sistema)
+            color_scheme = (
+                Gtk.InterfaceColorScheme.DARK if style_manager.get_dark() else Gtk.InterfaceColorScheme.LIGHT
+            )
+            Gtk.Settings.get_default().props.gtk_interface_color_scheme = color_scheme
+
+            # Cada proveïdor de CSS té la seva pròpia propietat (GTK 4.20+)
+            for css_provider in SOULDIGGER_CSS_PROVIDERS:
+                css_provider.props.prefers_color_scheme = color_scheme
+
+        Adw.StyleManager.get_default().connect("notify::dark", on_dark_mode_media_query)
+
 
 def set_dark_mode(enabled):
 
     if LIBADWAITA_API_VERSION:
         color_scheme = Adw.ColorScheme.FORCE_DARK if enabled else Adw.ColorScheme.DEFAULT
-        Adw.StyleManager.get_default().set_color_scheme(color_scheme)
+        style_manager = Adw.StyleManager.get_default()
+        style_manager.set_color_scheme(color_scheme)
+
+        if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20):
+            on_dark_mode_media_query(style_manager)
         return
 
     if use_color_scheme_portal and not enabled:
@@ -196,6 +217,7 @@ def set_visual_settings(isolated_mode=False):
 def set_global_css():
 
     global_css_provider = Gtk.CssProvider()
+    SOULDIGGER_CSS_PROVIDERS.append(global_css_provider)
     css_folder_path = os.path.join(GTK_GUI_FOLDER_PATH, "css")
     css = bytearray()
 
@@ -225,6 +247,11 @@ def set_global_css():
             with open(encode_path(os.path.join(css_folder_path, "style_libadwaita.css")), "rb") as file_handle:
                 css += file_handle.read()
 
+        if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 16) and os.environ.get("SOULDIGGER_THEME", "1") == "1":
+            # PROVA: aspecte Windows 11 de Souldigger (necessita variables CSS, GTK 4.16+)
+            with open(encode_path(os.path.join(css_folder_path, "style_souldigger.css")), "rb") as file_handle:
+                css += file_handle.read()
+
         load_css(global_css_provider, css)
 
     else:
@@ -237,6 +264,10 @@ def set_global_css():
         load_css(global_css_provider, css)
 
     add_provider_func(display, global_css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+    if LIBADWAITA_API_VERSION and (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20):
+        # El proveïdor es crea després de triar el mode fosc: li apliquem ara
+        on_dark_mode_media_query(Adw.StyleManager.get_default())
     add_provider_func(display, CUSTOM_CSS_PROVIDER, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:gpa="https://www.gtk.org/grappa" width="16" height="16" viewBox="0 0 16 16" gpa:version="1" gpa:state="0" gpa:state-names="tancat obert">
+  <!-- Cos del candau: no es mou -->
+  <rect id="cos" x="3" y="7" width="10" height="7.5" rx="1.5" stroke-width="1.2" stroke="rgb(0,0,0)" fill="none" gpa:stroke="foreground"/>
+  <circle id="forat" cx="8" cy="10.75" r="1" fill="rgb(0,0,0)" gpa:fill="foreground"/>
+  <!-- L'arc: només es mou aquesta peça (D-209) -->
+  <path id="arc" d="M 5.5 7 L 5.5 4.5 C 5.5 3.1 6.6 2 8 2 C 9.4 2 10.5 3.1 10.5 4.5 L 10.5 7" stroke-width="1.2" stroke-linecap="round" stroke="rgb(0,0,0)" fill="none" gpa:stroke="foreground"/>
+  <animate href="#arc" attributeName="transform" begin="StateChange(0, 1)" dur="250ms" fill="freeze" from="translate(0,0)" to="translate(0,-1.6)" calcMode="spline" keyTimes="0;1" keySplines="0 0 0 1"/>
+  <animate href="#arc" attributeName="transform" begin="StateChange(1, 0)" dur="250ms" fill="freeze" from="translate(0,-1.6)" to="translate(0,0)" calcMode="spline" keyTimes="0;1" keySplines="0 0 0 1"/>
+</svg>

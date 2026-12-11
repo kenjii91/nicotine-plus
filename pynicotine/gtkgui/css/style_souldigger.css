@@ -1,0 +1,359 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Souldigger
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/* PROVA (branca de proves): aspecte «B amb toc Windows 11» del design system de Souldigger.
+ * Necessita GTK >= 4.16 (variables CSS) i libadwaita >= 1.6 (variables d'accent).
+ * Valors: documentacio/design-system.md (D-123, D-125, D-196, D-200, D-201, D-202, D-204, D-205, D-206, D-208).
+ */
+
+/* ---------- Colors (D-125, D-202, D-203) ---------- */
+
+:root {
+    --sd-accent: #228175;          /* Turquesa ajustat a 4,5:1 sobre --card en clar */
+    --sd-win: #f3f3f3;
+    --sd-card: #fbfbfb;
+    --sd-fly: rgba(249, 249, 249, 0.96);
+    --sd-t00: #1b1b1b;
+    --sd-t0: #1b1b1b;
+    --sd-t2: #555555;
+    --sd-t3: #666666;
+    --sd-l2: #e5e5e5;
+    --sd-l3: #d1d1d1;
+    --sd-l4: #bdbdbd;
+    --sd-warn: #9d5d00;
+    --sd-hover: rgba(0, 0, 0, 0.037);
+    --sd-tint: rgba(34, 129, 117, 0.12);
+    --sd-onA: #ffffff;
+    --sd-e1: 0 8px 16px rgba(0, 0, 0, 0.14);
+    --sd-e2: 0 32px 64px rgba(0, 0, 0, 0.19), 0 2px 21px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --sd-accent: #35a295;      /* Turquesa ajustat a 4,5:1 sobre --card en fosc */
+        --sd-win: #202020;
+        --sd-card: #2b2b2b;
+        --sd-fly: rgba(44, 44, 44, 0.96);
+        --sd-t00: #ffffff;
+        --sd-t0: #ececec;
+        --sd-t2: #ababab;
+        --sd-t3: #959595;
+        --sd-l2: #383838;
+        --sd-l3: #404040;
+        --sd-l4: #4a4a4a;
+        --sd-warn: #fce100;
+        --sd-hover: rgba(255, 255, 255, 0.055);
+        --sd-tint: rgba(53, 162, 149, 0.16);
+        --sd-onA: #111111;
+        --sd-e1: 0 8px 16px rgba(0, 0, 0, 0.26);
+        --sd-e2: 0 32px 64px rgba(0, 0, 0, 0.37), 0 2px 21px rgba(0, 0, 0, 0.32);
+    }
+}
+
+/* libadwaita fa servir aquestes variables a tots els seus estils */
+:root {
+    --accent-bg-color: var(--sd-accent);
+    --accent-fg-color: var(--sd-onA);
+    --accent-color: var(--sd-accent);
+    --window-bg-color: var(--sd-win);
+    --window-fg-color: var(--sd-t0);
+    --view-bg-color: var(--sd-card);
+    --view-fg-color: var(--sd-t0);
+    --headerbar-bg-color: var(--sd-win);
+    --headerbar-fg-color: var(--sd-t0);
+    --popover-bg-color: var(--sd-fly);
+    --popover-fg-color: var(--sd-t0);
+    --dialog-bg-color: var(--sd-card);
+    --card-bg-color: var(--sd-card);
+    --border-color: var(--sd-l2);
+}
+
+/* ---------- Lletres (D-201): Cos 14/20, Llista 12/16 ---------- */
+
+window {
+    font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+.heading,
+.title-2 {
+    font-weight: 600;
+}
+
+/* ---------- Pestanyes principals: sense caixa, ratlleta d'accent (D-129) ---------- */
+
+notebook > header {
+    background: var(--sd-win);
+    box-shadow: inset 0 -1px var(--sd-l2);
+}
+
+notebook > header > tabs > tab {
+    min-height: 32px;
+    padding: 4px 12px;
+    margin: 4px 0;
+    border-radius: 4px;
+    color: var(--sd-t2);
+    box-shadow: none;
+    transition: background-color 83ms linear, color 83ms linear;
+}
+
+notebook > header > tabs > tab:hover {
+    background-color: var(--sd-hover);
+    color: var(--sd-t0);
+}
+
+notebook > header > tabs > tab:checked {
+    color: var(--sd-t00);
+    font-weight: 600;
+    /* La ratlleta de 3 px i 16 px d'ample, centrada a sota, com WinUI */
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 16px 3px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+notebook > header > tabs > tab:checked:hover {
+    background-color: var(--sd-hover);
+}
+
+/* Separadors verticals curts entre pestanyes (D-129) */
+notebook > header > tabs > tab + tab {
+    margin-left: 1px;
+}
+
+notebook > header.top > tabs > tab:not(:first-child) {
+    border-left: none;
+}
+
+/* libadwaita dibuixa una línia sota la pestanya activa; la traiem */
+notebook > header.top > tabs > tab:checked {
+    box-shadow: none;
+}
+
+/* ---------- Botons (D-123, D-200): 32 px, cantonades de 4 px ---------- */
+
+button {
+    font-weight: normal;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    transition: background-color 83ms linear, opacity 83ms linear;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+button.image-button {
+    min-width: 32px;
+    padding: 0;
+}
+
+/* Barra d'ordres com Windows 11: icona + text, sense vora */
+.action-area button,
+button.flat {
+    background: none;
+    font-weight: normal;
+}
+
+.action-area button:hover,
+button.flat:hover {
+    background-color: var(--sd-hover);
+}
+
+button.suggested-action {
+    background-color: var(--sd-accent);
+    color: var(--sd-onA);
+}
+
+/* Focus: vora de 2 px només amb el tabulador (:focus-visible) */
+button:focus-visible,
+entry:focus-visible,
+switch:focus-visible,
+notebook > header > tabs > tab:focus-visible {
+    outline: 2px solid var(--sd-t00);
+    outline-offset: 1px;
+}
+
+/* Desactivat (D-194): només el text i la icona al 36 %, el fons no canvia */
+button:disabled {
+    opacity: 1;
+    color: alpha(currentColor, 0.36);
+}
+
+/* ---------- Camps ---------- */
+
+entry {
+    min-height: 32px;
+    border-radius: 4px;
+    box-shadow: inset 0 -1px var(--sd-l3);
+}
+
+entry:focus-within {
+    box-shadow: inset 0 -2px var(--sd-accent);
+    outline: none;
+}
+
+/* ---------- Interruptors WinUI: 40×20, bola que creix ---------- */
+
+switch {
+    min-width: 40px;
+    min-height: 20px;
+    border-radius: 10px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--sd-t2);
+}
+
+switch > slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: 3px;
+    border-radius: 6px;
+    background: var(--sd-t2);
+    box-shadow: none;
+    transition: all 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+switch:hover > slider {
+    min-width: 14px;
+    min-height: 14px;
+    margin: 2px;
+}
+
+switch:active > slider {
+    min-width: 17px;
+}
+
+switch:checked {
+    background: var(--sd-accent);
+    border-color: var(--sd-accent);
+}
+
+switch:checked > slider {
+    background: var(--sd-onA);
+}
+
+/* ---------- Llistes (D-196, D-198, D-200) ---------- */
+
+/* La llista va dins d'una targeta amb vora i cantonades de 8 px.
+ * GTK no admet :has(), per això el codi posa la classe sd-list-card al contenidor. */
+.sd-list-card {
+    margin: 0 12px 12px 12px;
+    border: 1px solid var(--sd-l2);
+    border-radius: 8px;
+    background: var(--sd-card);
+}
+
+treeview.view {
+    font-size: 12px;
+    background-color: var(--sd-card);
+    color: var(--sd-t2);
+}
+
+treeview.view > header > button {
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--sd-t3);
+    background: var(--sd-card);
+    box-shadow: inset 0 -1px var(--sd-l2), inset -1px 0 var(--sd-l2);
+}
+
+treeview.view:hover {
+    background-color: var(--sd-hover);
+}
+
+treeview.view:selected {
+    background-color: var(--sd-tint);
+    color: var(--sd-t00);
+    border-radius: 4px;
+}
+
+/* Barra de progrés WinUI: fil d'1 px i indicador de 3 px */
+treeview.view progressbar,
+treeview.view .progressbar {
+    margin: 9px 0;
+    color: transparent;
+    background-color: var(--sd-accent);
+    border-radius: 2px;
+    border: none;
+    box-shadow: none;
+    background-image: none;
+}
+
+treeview.view trough,
+treeview.view .trough {
+    margin: 9px 0;
+    background-color: var(--sd-l3);
+    border-radius: 2px;
+    border: none;
+}
+
+/* ---------- Barra de desplaçament fina com Windows 11 ---------- */
+
+scrollbar slider {
+    min-width: 2px;
+    min-height: 2px;
+    border-radius: 2px;
+    background-color: var(--sd-t3);
+}
+
+scrollbar:hover slider {
+    min-width: 6px;
+    min-height: 6px;
+    border-radius: 3px;
+}
+
+/* ---------- Menús i flyouts (D-123, D-205): 8 px, ombra --e1 ---------- */
+
+popover > contents,
+popover > arrow {
+    border-radius: 8px;
+    background-color: var(--sd-fly);
+    border: 1px solid var(--sd-l2);
+    box-shadow: var(--sd-e1);
+}
+
+popover.menu modelbutton,
+popover.menu row {
+    min-height: 32px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+tooltip {
+    border-radius: 4px;
+    background-color: var(--sd-card);
+    color: var(--sd-t0);
+    border: 1px solid var(--sd-l2);
+    box-shadow: var(--sd-e1);
+    font-size: 12px;
+}
+
+/* ---------- Diàlegs (D-205): opacs, 8 px, ombra --e2 ---------- */
+
+window.dialog.csd,
+window.messagedialog.csd {
+    border-radius: 8px;
+    box-shadow: var(--sd-e2);
+}
+
+/* ---------- Barra d'estat ---------- */
+
+.border-top {
+    box-shadow: inset 0 1px var(--sd-l2);
+}
+
+/* ---------- Moviment (D-208): «reduir el moviment» ho para tot ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none;
+        animation: none;
+    }
+}

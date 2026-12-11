@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:gpa="https://www.gtk.org/grappa" width="16" height="16" viewBox="0 0 16 16" gpa:version="1" gpa:state="0" gpa:state-names="quieta gronxa">
+  <g id="campana">
+    <path d="M 8 2 C 5.8 2 4.5 3.7 4.5 5.8 L 4.5 9 L 3 11.5 L 13 11.5 L 11.5 9 L 11.5 5.8 C 11.5 3.7 10.2 2 8 2 Z" stroke-width="1.2" stroke-linejoin="round" stroke="rgb(0,0,0)" fill="none" gpa:stroke="foreground"/>
+  </g>
+  <!-- El batall es queda quiet -->
+  <path id="batall" d="M 6.5 13 C 6.8 13.9 7.3 14.3 8 14.3 C 8.7 14.3 9.2 13.9 9.5 13" stroke-width="1.2" stroke-linecap="round" stroke="rgb(0,0,0)" fill="none" gpa:stroke="foreground"/>
+  <!-- La campana es gronxa, cada cop menys (D-209), sense passar del punt d'origen al final -->
+  <animate href="#campana" attributeName="transform" begin="StateChange(0, 1)" dur="600ms" fill="freeze"
+           values="rotate(0 8 2);rotate(14 8 2);rotate(-9 8 2);rotate(5 8 2);rotate(0 8 2)" keyTimes="0;0.25;0.5;0.75;1"/>
+</svg>

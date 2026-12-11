@@ -119,6 +119,10 @@ class TreeView:
 
         add_css_class(self.widget, "treeview-spacing")
 
+        if GTK_API_VERSION >= 4:
+            # PROVA Souldigger: GTK no admet :has(), així que marquem el contenidor de la llista
+            add_css_class(parent, "sd-list-card")
+
     def destroy(self):
 
         # Prevent updates while destroying widget
@@ -342,7 +346,7 @@ class TreeView:
 
             elif column_type == "progress":
                 xalign = 1
-                renderer = Gtk.CellRendererProgress(mode=mode, ypad=progress_padding)
+                renderer = Gtk.CellRendererProgress(mode=mode, ypad=progress_padding, text="")
                 column = Gtk.TreeViewColumn(title=title, cell_renderer=renderer, value=column_index)
                 column.set_alignment(xalign)
 
