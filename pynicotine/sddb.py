@@ -552,6 +552,10 @@ class SouldiggerDatabase:
         return [row["username"] for row in self._query(
             "SELECT username FROM group_members WHERE group_id = ? ORDER BY username COLLATE NOCASE", (group_id,))]
 
+    def get_all_group_members(self) -> set[str]:
+        """Everyone who is in at least one of your groups."""
+        return {row["username"] for row in self._query("SELECT DISTINCT username FROM group_members")}
+
     def get_user_groups(self, username: str) -> list[int]:
         return [row["group_id"] for row in self._query(
             "SELECT group_id FROM group_members WHERE username = ?", (username,))]

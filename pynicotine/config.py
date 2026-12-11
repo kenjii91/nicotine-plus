@@ -270,7 +270,9 @@ class Config:
                 "heavy_downloaders": True,
                 "heavy_downloaders_files": 50,
                 "heavy_downloaders_action": "slow",
-                "slow_upload_speed": 20
+                "slow_upload_speed": 20,
+                "queue_order": "levels",
+                "groups_no_limits": False
             },
             "words": {
                 "censored": [],

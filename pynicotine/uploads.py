@@ -163,32 +163,54 @@ class Uploads(Transfers):
 
     # Privileges #
 
-    def is_privileged(self, username: str) -> bool:
+    # Souldigger: the queue has three levels (D-045): Soulseek's privileged users,
+    # then people in your groups, then the rest. «Com Soulseek»: only the first and
+    # the last. Inside each level, by turns (D-046) or in order of arrival.
+    LEVEL_PRIVILEGED = 0
+    LEVEL_GROUPS = 1
+    LEVEL_REST = 2
+
+    def get_queue_level(self, username: str, group_members: set[str] | None = None) -> int:
+        """group_members: everyone in your groups, when asking for many people at once."""
 
         if not username:
-            return False
+            return self.LEVEL_REST
 
         if username in core.users.privileged:
-            return True
+            return self.LEVEL_PRIVILEGED
 
-        return self.is_buddy_prioritized(username)
+        if config.sections["souldigger"]["queue_order"] == "levels":
+            is_in_my_groups = (username in group_members) if group_members is not None else \
+                self._is_in_my_groups(username)
 
-    def is_buddy_prioritized(self, username: str) -> bool:
+            if is_in_my_groups:
+                return self.LEVEL_GROUPS
 
-        if not username:
+        return self.LEVEL_REST
+
+    @staticmethod
+    def _get_group_members() -> set[str]:
+
+        database = core.souldigger.db if core.souldigger is not None else None
+
+        if database is None or not database.is_open:
+            return set()
+
+        return database.get_all_group_members()
+
+    @staticmethod
+    def _is_in_my_groups(username: str) -> bool:
+
+        database = core.souldigger.db if core.souldigger is not None else None
+
+        if database is None or not database.is_open:
             return False
 
-        if username not in core.buddies.users:
-            return False
+        return bool(database.get_user_groups(username))
 
-        user_data = core.buddies.users[username]
-
-        # All users
-        if config.sections["transfers"]["preferfriends"]:
-            return True
-
-        # Only explicitly prioritized users
-        return bool(user_data.is_prioritized)
+    def is_privileged(self, username: str) -> bool:
+        """Ahead of the rest of the queue: Soulseek privileges or one of your groups."""
+        return self.get_queue_level(username) < self.LEVEL_REST
 
     # Stats/Limits #
 
@@ -233,6 +255,10 @@ class Uploads(Transfers):
 
     def has_active_uploads(self) -> bool:
         return bool(self.active_users or self.queued_users)
+
+    def queue_limits_apply(self, username: str) -> bool:
+        """Souldigger (D-180): optionally, no queue limits for your groups."""
+        return not (config.sections["souldigger"]["groups_no_limits"] and self._is_in_my_groups(username))
 
     def is_queue_limit_reached(self, username: str):
 
@@ -482,13 +508,7 @@ class Uploads(Transfers):
             return False, TransferRejectReason.PENDING_SHUTDOWN, real_path, size
 
         # Has user hit queue limit?
-        enable_limits = True
-
-        if config.sections["transfers"]["friendsnolimits"]:
-            if username in core.buddies.users:
-                enable_limits = False
-
-        if enable_limits:
+        if self.queue_limits_apply(username):
             limit_reached, reason = self.is_queue_limit_reached(username)
 
             if limit_reached:
@@ -534,31 +554,29 @@ class Uploads(Transfers):
         oldest_time = None
         target_username = None
         upload_candidate = None
-        privileged_users = set()
 
         if not self._user_update_counters:
             # No queued uploads to start right now
             return upload_candidate, has_active_uploads
 
-        for username in self._user_update_counters:
-            if self.is_privileged(username):
-                privileged_users.add(username)
+        # Only the highest level that has someone waiting (D-045)
+        group_members = self._get_group_members()
+        user_levels = {
+            username: self.get_queue_level(username, group_members) for username in self._user_update_counters}
+        top_level = min(user_levels.values())
 
         if is_fifo_queue:
             for upload in self.queued_transfers:
                 username = upload.username
 
-                if privileged_users and username not in privileged_users:
-                    continue
-
-                if username not in self._user_update_counters:
+                if user_levels.get(username) != top_level:
                     continue
 
                 target_username = username
                 break
         else:
             for username, update_time in self._user_update_counters.items():
-                if privileged_users and username not in privileged_users:
+                if user_levels[username] != top_level:
                     continue
 
                 if not oldest_time:
@@ -572,6 +590,42 @@ class Uploads(Transfers):
             upload_candidate = next(iter(self.queued_users[target_username].values()), None)
 
         return upload_candidate, has_active_uploads
+
+    def get_queue_position(self, upload: Transfer) -> int:
+        """Position in our queue, with the levels (D-045): everything queued by people
+        in a higher level goes first."""
+
+        username = upload.username
+        group_members = self._get_group_members()
+        level = self.get_queue_level(username, group_members)
+        user_levels = {
+            i_username: self.get_queue_level(i_username, group_members) for i_username in self.queued_users}
+
+        if config.sections["transfers"]["fifoqueue"]:
+            position = 0
+
+            for i_upload in self.queued_transfers:
+                if user_levels.get(i_upload.username, self.LEVEL_REST) <= level:
+                    position += 1
+
+                if i_upload is upload:
+                    return position
+
+            return 0
+
+        # By turns: one file of each person of the same level, after the higher levels
+        queue_position = sum(
+            len(queued_uploads) for i_username, queued_uploads in self.queued_users.items()
+            if user_levels[i_username] < level
+        )
+        num_same_level_users = sum(1 for i_level in user_levels.values() if i_level == level)
+        user_position = 0
+
+        for user_position, i_upload in enumerate(self.queued_users.get(username, {}).values(), start=1):
+            if i_upload is upload:
+                break
+
+        return queue_position + num_same_level_users + user_position
 
     def _update_user_counter(self, username: str) -> None:
         """Called when an upload associated with a user has changed.
@@ -1324,51 +1378,7 @@ class Uploads(Transfers):
         if upload is None:
             return
 
-        is_fifo_queue = config.sections["transfers"]["fifoqueue"]
-        is_privileged_queue = self.is_privileged(username)
-        privileged_queued_users = {k: len(v) for k, v in self.queued_users.items() if self.is_privileged(k)}
-        queue_position = 0
-
-        if is_fifo_queue:
-            if is_privileged_queue != self._privileged_position_requested or upload not in self._queue_positions:
-                self._queue_position_users.clear()
-
-                if is_privileged_queue:
-                    self._queue_positions.clear()
-                    position = 1
-
-                    for i_upload in self.queued_transfers:
-                        if i_upload.username in privileged_queued_users:
-                            self._queue_positions[i_upload] = position
-                            position += 1
-                else:
-                    self._queue_positions = {
-                        i_upload: position
-                        for position, i_upload in enumerate(self.queued_transfers, start=1)
-                    }
-
-            queue_position = self._queue_positions[upload]
-        else:
-            user_queue_positions = self._queue_position_users[username]
-
-            if upload not in user_queue_positions:
-                self._queue_positions.clear()
-                user_queue_positions.update({
-                    i_upload: position
-                    for position, i_upload in enumerate(self.queued_users[username].values(), start=1)
-                })
-
-            if is_privileged_queue:
-                num_queued_users = len(privileged_queued_users)
-            else:
-                # Cycling through privileged users first
-                queue_position += sum(
-                    num_queued_uploads for num_queued_uploads in privileged_queued_users.values())
-                num_queued_users = len(self.queued_users)
-
-            queue_position += num_queued_users + user_queue_positions[upload]
-
-        self._privileged_position_requested = is_privileged_queue
+        queue_position = self.get_queue_position(upload)
 
         if queue_position > 0:
             core.send_message_to_peer(username, PlaceInQueueResponse(
