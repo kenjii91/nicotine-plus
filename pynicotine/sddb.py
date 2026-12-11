@@ -970,6 +970,15 @@ class SouldiggerDatabase:
                 (direction, username, virtual_path, local_path, size, quality, started_at,
                  finished_at if finished_at is not None else _now(), result, int(locked), check_result)).lastrowid
 
+    def set_check_result(self, local_path: str, check_result: str) -> None:
+        """Result of checking a downloaded file (D-187), on its latest history entry."""
+
+        with self.transaction() as connection:
+            connection.execute(
+                """UPDATE transfer_history SET check_result = ? WHERE id = (
+                   SELECT MAX(id) FROM transfer_history WHERE direction = 'down' AND local_path = ?)""",
+                (check_result, local_path))
+
     def get_transfers(self, direction: str | None = None, username: str | None = None,
                       limit: int = 500) -> list[sqlite3.Row]:
 

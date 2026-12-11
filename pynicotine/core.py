@@ -46,6 +46,7 @@ if TYPE_CHECKING:
     from pynicotine.sddb import Souldigger
     from pynicotine.sdleech import LeechRules
     from pynicotine.sdslowdown import UploadSlowdown
+    from pynicotine.sdcheck import FileChecker
     from pynicotine.uploads import Uploads
     from pynicotine.userbrowse import UserBrowse
     from pynicotine.userinfo import UserInfo
@@ -61,7 +62,7 @@ class Core:
                  "uploads", "interests", "userbrowse", "userinfo", "buddies", "privatechat",
                  "chatrooms", "pluginhandler", "now_playing", "portmapper", "notifications",
                  "port_checker", "update_checker", "accessrequests", "souldigger", "leechrules", "slowdown",
-                 "_network_thread",
+                 "filechecker", "_network_thread",
                  "cli_interface_address", "cli_listen_port", "cli_rescanning", "enabled_components")
 
     def __init__(self):
@@ -88,6 +89,7 @@ class Core:
         self.souldigger: Souldigger | None = None
         self.leechrules: LeechRules | None = None
         self.slowdown: UploadSlowdown | None = None
+        self.filechecker: FileChecker | None = None
 
         self.cli_interface_address: str | None = None
         self.cli_listen_port: int | None = None
@@ -105,7 +107,7 @@ class Core:
                 "notifications", "network_filter", "now_playing", "statistics", "port_checker", "update_checker",
                 "search", "downloads", "uploads", "interests", "userbrowse", "userinfo", "buddies",
                 "chatrooms", "privatechat", "pluginhandler", "accessrequests", "souldigger", "leechrules",
-                "slowdown"
+                "slowdown", "filechecker"
             }
 
         self.enabled_components = enabled_components
@@ -154,6 +156,11 @@ class Core:
             # Souldigger: «Frena les pujades» (D-051, D-053, D-054, D-179)
             from pynicotine.sdslowdown import UploadSlowdown
             self.slowdown = UploadSlowdown()
+
+        if "filechecker" in enabled_components:
+            # Souldigger: check the files when they finish (D-083, D-084, D-187)
+            from pynicotine.sdcheck import FileChecker
+            self.filechecker = FileChecker()
 
         if "shares" in enabled_components:
             # Initialized before "users" component in order to send share stats to server

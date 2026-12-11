@@ -80,6 +80,7 @@ class Downloads(Transfers):
             ("add-buddy", self.update_buddy),
             ("clear-download", self.clear_transfer),
             ("clear-downloads", self.clear_transfers),
+            ("souldigger-file-checked", self.file_checked),
             ("download-large-folder", self.download_large_folder),
             ("folder-download-finished", self.folder_download_finished),
             ("remove-buddy", self.update_buddy),
@@ -344,6 +345,13 @@ class Downloads(Transfers):
 
     def on_share_folder(self, *_args):
         self.window.application.on_preferences(page_id="shares")
+
+    def file_checked(self, username, virtual_path, _result):
+
+        transfer = core.downloads.transfers.get(username + virtual_path)
+
+        if transfer is not None:
+            self.update_model(transfer)
 
     def destroy(self):
 

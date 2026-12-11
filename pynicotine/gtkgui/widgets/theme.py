@@ -130,6 +130,26 @@ def update_souldigger_css():
         _windows_accent_state["timer_id"] = None
 
 
+# The same values as --sd-ok, --sd-warn and --sd-red in style_souldigger.css
+SOULDIGGER_LIGHT_COLORS = {"ok": "#0f7b0f", "warn": "#9d5d00", "red": "#c42b1c"}
+SOULDIGGER_DARK_COLORS = {"ok": "#6ccb5f", "warn": "#fce100", "red": "#ff8a80"}
+
+
+def _is_dark():
+
+    if LIBADWAITA_API_VERSION:
+        from gi.repository import Adw as Adwaita  # pylint: disable=no-name-in-module
+        return Adwaita.StyleManager.get_default().get_dark()
+
+    return bool(GTK_SETTINGS.props.gtk_application_prefer_dark_theme)
+
+
+def get_souldigger_semantic_color(name):
+    """--sd-ok, --sd-warn or --sd-red for the current mode, for Pango markup."""
+
+    return (SOULDIGGER_DARK_COLORS if _is_dark() else SOULDIGGER_LIGHT_COLORS)[name]
+
+
 def get_souldigger_accent_text_color():
     """The accent as text colour (#rrggbb) for the current mode, for Pango markup (D-186)."""
 
@@ -137,13 +157,7 @@ def get_souldigger_accent_text_color():
 
     accent = os.environ.get("SOULDIGGER_ACCENT", config.sections["ui"]["sd_accent"] or sdtheme.DEFAULT_ACCENT)
 
-    if LIBADWAITA_API_VERSION:
-        from gi.repository import Adw as Adwaita  # pylint: disable=no-name-in-module
-        dark = Adwaita.StyleManager.get_default().get_dark()
-    else:
-        dark = bool(GTK_SETTINGS.props.gtk_application_prefer_dark_theme)
-
-    return sdtheme.adjust_accent(sdtheme.resolve_accent(accent), dark=dark)
+    return sdtheme.adjust_accent(sdtheme.resolve_accent(accent), dark=_is_dark())
 
 
 def _check_windows_accent():

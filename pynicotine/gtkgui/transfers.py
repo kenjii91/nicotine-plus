@@ -32,6 +32,7 @@ from pynicotine.gtkgui.widgets.popupmenu import FilePopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
+from pynicotine.gtkgui.widgets.theme import get_souldigger_semantic_color
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
 from pynicotine.gtkgui.widgets.columnview import format_quality
@@ -353,7 +354,7 @@ class Transfers:
             "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0},
             "size": {"position": 1, "width": 90},
             "quality": {"position": 2, "use_markup": True, "text_callback": self.get_quality_markup},
-            "status": {"position": 3, "width": 220},
+            "status": {"position": 3, "width": 220, "use_markup": True, "text_callback": self.get_status_markup},
             "percent": {"title": _("Progress"), "position": 4, "width": 110},
             "speed": {"position": 5, "width": 90},
             **({"to_listen": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
@@ -964,7 +965,38 @@ class Transfers:
                 if retry_time is not None:
                     return _("Queue full · back at %s") % time.strftime("%H:%M", time.localtime(retry_time))
 
+        if self.type == "download" and status == TransferStatus.FINISHED and core.filechecker is not None:
+            # Result of checking the file (D-083, D-084, D-187)
+            result = core.filechecker.get_result(transfer.username, transfer.virtual_path)
+            is_flac = transfer.virtual_path.lower().endswith(".flac")
+
+            if result == "suspect":
+                return _("FLAC suspect")
+
+            if result == "broken":
+                return _("Broken file")
+
+            if result == "ok" and is_flac:
+                return _("Finished · FLAC checked")
+
         return self.translate_status(status)
+
+    def get_status_markup(self, view, row):
+        """Status in colour when the check found something (D-083, D-084)."""
+
+        text = escape_markup(view.get_row_value(row, "status") or "", quote=False)
+        transfer = view.get_row_value(row, "transfer_data")
+
+        if not isinstance(transfer, Transfer) or core.filechecker is None:
+            return text
+
+        result = core.filechecker.get_result(transfer.username, transfer.virtual_path)
+
+        if result in {"suspect", "broken"} and transfer.status == TransferStatus.FINISHED:
+            color = get_souldigger_semantic_color("warn" if result == "suspect" else "red")
+            return f"<span foreground='{color}'>⚠ {text}</span>"
+
+        return text
 
     def translate_status(self, status):
 
