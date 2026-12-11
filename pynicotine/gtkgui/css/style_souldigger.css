@@ -44,7 +44,7 @@
     --sd-l1: #e5e5e5;
     --sd-l2: #d9d9d9;
     --sd-l3: #cfcfcf;
-    --sd-l4: #c4c4c4;
+    --sd-l4: #bdbdbd;
 
     /* Estats */
     --sd-ok: #0f7b0f;
@@ -483,8 +483,8 @@ list.sd-rows { background: transparent; }
 /* Xip de filtre (GtkToggleButton), 24 px. Encès = s'omple d'accent (fitxa W-Components) */
 button.sd-chip {
     min-height: 24px;
-    padding: 0 10px;
-    border-radius: 12px;
+    padding: 0 12px;
+    border-radius: 4px;     /* D-123: control = 4 px (la «pastilla» Per escoltar sí que és rodona) */
     font-size: var(--sd-fs-list);
     background-color: transparent;
     color: var(--sd-t0);

@@ -135,7 +135,7 @@ def souldigger_mark(size):
     return Gtk.Svg.new_from_bytes(GLib.Bytes.new(svg.encode().replace(b"#35a295", ACCENT[0].encode())))
 
 
-def tabs():
+def tabs(active="Transferències"):
     bar = Gtk.Box(spacing=0)
     bar.add_css_class("sd-tabbar")
     entries = (("search", "Cerca", None), ("arrow-swap", "Transferències", None), ("chat", "Xat", "3"),
@@ -150,7 +150,7 @@ def tabs():
         box.append(Gtk.Label(label=text))
         if count:
             box.append(label(count, "sd-badge", xalign=0.5, valign=Gtk.Align.CENTER))
-        widget = Gtk.ToggleButton(child=box, active=text == "Transferències")
+        widget = Gtk.ToggleButton(child=box, active=text == active)
         widget.add_css_class("sd-tab")
         bar.append(widget)
     bar.append(Gtk.Box(hexpand=True))
@@ -159,7 +159,8 @@ def tabs():
     dot.add_css_class("sd-dot")
     dot.add_css_class("sd-new")
     bell.add_overlay(dot)
-    for child in (bell, icon("weather-sunny"), icon("settings"), icon("more-horizontal")):
+    theme_icon = "weather-moon" if "--clar" in sys.argv else "weather-sunny"   # com la maqueta: en clar surt la lluna
+    for child in (bell, icon(theme_icon), icon("settings"), icon("more-horizontal")):
         widget = Gtk.Button(child=child, valign=Gtk.Align.CENTER)
         widget.add_css_class("sd-icon")
         bar.append(widget)
