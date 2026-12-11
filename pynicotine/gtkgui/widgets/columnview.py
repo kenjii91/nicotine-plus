@@ -1056,15 +1056,20 @@ class _ColumnInfo:
         self.id = column_id
 
 
-def format_quality(basename, attributes):
-    """Format and quality, as in the mockup: "FLAC 24 bits · 96 kHz", "MP3 320 kbps"."""
+def format_quality(basename, attributes, markup=False):
+    """Format and quality, as in the mockup: "FLAC 24 bits · 96 kHz", "MP3 320 kbps" (D-186).
+
+    With markup, "24 bits" (and more) goes in the accent colour. If the other client
+    sends no quality, "—"."""
 
     _name, dot, extension = basename.rpartition(".")
     file_format = extension.upper() if dot and len(extension) <= 5 else ""
     quality = ""
+    high_resolution = False
 
     if attributes is not None:
         if attributes.bit_depth and attributes.sample_rate:
+            high_resolution = attributes.bit_depth >= 24
             quality = _("%(bits)s bits · %(rate)s kHz") % {
                 "bits": attributes.bit_depth, "rate": f"{attributes.sample_rate / 1000:g}"}
 
@@ -1073,6 +1078,22 @@ def format_quality(basename, attributes):
                 quality = _("~%(bitrate)s kbps · VBR") % {"bitrate": attributes.bitrate}
             else:
                 quality = _("%(bitrate)s kbps") % {"bitrate": attributes.bitrate}
+
+    if not quality:
+        return f"{file_format} · —" if file_format else "—"
+
+    if not markup:
+        return f"{file_format} {quality}".strip()
+
+    from pynicotine.gtkgui.widgets.theme import get_souldigger_accent_text_color
+    from html import escape as escape_markup
+
+    file_format = escape_markup(file_format, quote=False)
+    quality = escape_markup(quality, quote=False)
+
+    if high_resolution:
+        bits, separator, rest = quality.partition(" · ")
+        quality = f"<span foreground='{get_souldigger_accent_text_color()}'>{bits}</span>{separator}{rest}"
 
     return f"{file_format} {quality}".strip()
 

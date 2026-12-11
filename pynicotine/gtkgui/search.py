@@ -124,7 +124,7 @@ class Searches(IconNotebook):
             add_css_class(self.widget, "sd-search-tabs")
 
             # "Search" button next to the search field
-            search_button = Gtk.Button(label=_("Search"), valign=Gtk.Align.CENTER)
+            search_button = Gtk.Button(label=_("Search"), valign=Gtk.Align.CENTER, margin_start=8)
             add_css_class(search_button, "suggested-action")
             add_css_class(search_button, "sd-search-button")
             search_button.connect("clicked", lambda *_args: self.on_search())
@@ -824,7 +824,7 @@ class Search:
             "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0,
                          "text_callback": self.get_album_title_text, "sensitive_column": None},
             "size": {"position": 1, "width": 90, "sensitive_column": None},
-            "quality": {"column_type": "text", "position": 2, "width": 170,
+            "quality": {"column_type": "text", "position": 2, "width": 170, "use_markup": True,
                         "text_callback": self.get_quality_text, "sensitive_column": None},
             "speed": {"column_type": "text", "title": _("Queue · Speed"), "position": 3, "width": 170,
                       "text_callback": self.get_queue_speed_text, "sensitive_column": None},
@@ -889,7 +889,7 @@ class Search:
         if not filename or file_data is None:
             return ""
 
-        return format_quality(filename, file_data.attributes)
+        return format_quality(filename, file_data.attributes, markup=True)
 
     @staticmethod
     def get_queue_speed_text(tree_view, row):

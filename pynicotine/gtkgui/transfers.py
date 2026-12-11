@@ -322,14 +322,24 @@ class Transfers:
         )
 
     @staticmethod
-    def get_album_column_overrides():
+    def get_quality_markup(view, row):
+        """Quality column with "24 bits" in the accent colour (D-186)."""
+
+        transfer = view.get_row_value(row, "transfer_data")
+
+        if not isinstance(transfer, Transfer):
+            return escape_markup(view.get_row_value(row, "quality") or "", quote=False)
+
+        return format_quality(transfer.virtual_path.rpartition("\\")[2], transfer.file_attributes, markup=True)
+
+    def get_album_column_overrides(self):
         """Columns of the mockup, in order: File, Size, Quality, Status, Progress, Speed."""
 
         hidden = {"default_visible": False}
         return {
             "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0},
             "size": {"position": 1, "width": 90},
-            "quality": {"position": 2},
+            "quality": {"position": 2, "use_markup": True, "text_callback": self.get_quality_markup},
             "status": {"position": 3, "width": 220},
             "percent": {"title": _("Progress"), "position": 4, "width": 110},
             "speed": {"position": 5, "width": 90},
@@ -352,7 +362,7 @@ class Transfers:
         for counter in (self.user_counter, self.file_counter):
             counter.get_parent().get_parent().set_visible(False)
 
-        self.sd_summary_label = Gtk.Label(valign=Gtk.Align.CENTER)
+        self.sd_summary_label = Gtk.Label(valign=Gtk.Align.CENTER, margin_start=12)
         add_css_class(self.sd_summary_label, "sd-toolbar-summary")
         self.toolbar_start_content.append(self.sd_summary_label)  # pylint: disable=no-member
 

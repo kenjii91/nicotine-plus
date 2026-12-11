@@ -1017,7 +1017,7 @@ menubutton.sd-icon-button > button:hover { background-color: var(--sd-hover); }
 .sd-subtabs button.sd-view-tab { font-size: var(--sd-fs-list); min-height: 28px; padding: 0 12px; }
 
 /* Barra de Transferències com B-Win11 (D-249): resum i accions a dalt */
-.sd-toolbar-summary { font-size: var(--sd-fs-list); color: var(--sd-t2); margin-start: 12px; }
+.sd-toolbar-summary { font-size: var(--sd-fs-list); color: var(--sd-t2); }
 .sd-toolbar-actions button.sd-toolbar-button {
     min-height: 28px;
     padding: 0 8px;
@@ -1026,7 +1026,7 @@ menubutton.sd-icon-button > button:hover { background-color: var(--sd-hover); }
 }
 .sd-toolbar-actions button.sd-toolbar-button image { -gtk-icon-size: 16px; }
 .sd-toolbar-actions .sd-tab-sep { margin: 0 6px; }
-button.sd-search-button { min-height: 32px; padding: 0 16px; margin-start: 8px; }
+button.sd-search-button { min-height: 32px; padding: 0 16px; }
 
 /* Pestanyes de cerques en forma de xip, com B-Win11 (D-255) */
 notebook.sd-search-tabs > header { padding: 0 8px; }

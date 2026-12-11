@@ -130,6 +130,22 @@ def update_souldigger_css():
         _windows_accent_state["timer_id"] = None
 
 
+def get_souldigger_accent_text_color():
+    """The accent as text colour (#rrggbb) for the current mode, for Pango markup (D-186)."""
+
+    from pynicotine.gtkgui.widgets import sdtheme
+
+    accent = os.environ.get("SOULDIGGER_ACCENT", config.sections["ui"]["sd_accent"] or sdtheme.DEFAULT_ACCENT)
+
+    if LIBADWAITA_API_VERSION:
+        from gi.repository import Adw  # pylint: disable=no-name-in-module
+        dark = Adw.StyleManager.get_default().get_dark()
+    else:
+        dark = bool(GTK_SETTINGS.props.gtk_application_prefer_dark_theme)
+
+    return sdtheme.adjust_accent(sdtheme.resolve_accent(accent), dark=dark)
+
+
 def _check_windows_accent():
 
     from pynicotine.gtkgui.widgets import sdtheme
