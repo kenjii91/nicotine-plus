@@ -250,10 +250,15 @@ class ColumnTreeView:
         self._row_sorter = Gtk.TreeListRowSorter.new(self._sorter)
         self.sort_model = Gtk.SortListModel(model=self.tree_model, sorter=self._row_sorter)
 
+        # Optional filter on root rows (e.g. «Show: To Listen»); children follow their root row
+        self._root_filter_callback = None
+        self._filter = Gtk.CustomFilter.new(self._filter_tree_row)
+        self.view_model = Gtk.FilterListModel(model=self.sort_model, filter=self._filter)
+
         if multi_select:
-            self.selection = Gtk.MultiSelection(model=self.sort_model)
+            self.selection = Gtk.MultiSelection(model=self.view_model)
         else:
-            self.selection = Gtk.SingleSelection(model=self.sort_model, autoselect=False, can_unselect=True)
+            self.selection = Gtk.SingleSelection(model=self.view_model, autoselect=False, can_unselect=True)
 
         self.widget.set_model(self.selection)
         parent.set_child(self.widget)
@@ -264,7 +269,7 @@ class ColumnTreeView:
         self._keep_top_timer_id = None
         self._vadjustment = parent.get_vadjustment()
         self._vadjustment.connect("value-changed", self.on_vadjustment_changed)
-        self.sort_model.connect("items-changed", self.on_items_changed)
+        self.view_model.connect("items-changed", self.on_items_changed)
 
         self.widget.connect("activate", self.on_activate)
 
@@ -667,6 +672,28 @@ class ColumnTreeView:
 
     # Model #
 
+    def set_root_filter(self, callback):
+        """Show only the root rows (and their children) for which callback(row) is true.
+        None shows everything. Call refilter() when the answer may have changed."""
+
+        self._root_filter_callback = callback
+        self.refilter()
+
+    def refilter(self):
+        self._filter.changed(Gtk.FilterChange.DIFFERENT)
+
+    def _filter_tree_row(self, tree_row):
+
+        if self._root_filter_callback is None:
+            return True
+
+        row = tree_row.get_item()
+
+        while row.parent is not None:
+            row = row.parent
+
+        return self._root_filter_callback(row)
+
     @staticmethod
     def _create_child_model(row):
         return row.children
@@ -703,8 +730,8 @@ class ColumnTreeView:
     def _get_row_position(self, row):
         """Position of a row in the sorted list, or None if it's not shown."""
 
-        for position in range(self.sort_model.get_n_items()):
-            if self.sort_model.get_item(position).get_item() is row:
+        for position in range(self.view_model.get_n_items()):
+            if self.view_model.get_item(position).get_item() is row:
                 return position
 
         return None
@@ -811,7 +838,7 @@ class ColumnTreeView:
         valid, iterator, position = Gtk.BitsetIter.init_first(bitset)
 
         while valid:
-            tree_row = self.sort_model.get_item(position)
+            tree_row = self.view_model.get_item(position)
 
             if tree_row is not None:
                 yield tree_row.get_item()
@@ -827,7 +854,7 @@ class ColumnTreeView:
     def select_row(self, iterator=None, expand_rows=True, should_scroll=True):
 
         if iterator is None:
-            position = 0 if self.sort_model.get_n_items() else None
+            position = 0 if self.view_model.get_n_items() else None
         else:
             if expand_rows:
                 parent = iterator.parent
@@ -974,7 +1001,7 @@ class ColumnTreeView:
         if self._activate_row_callback is None:
             return
 
-        tree_row = self.sort_model.get_item(position)
+        tree_row = self.view_model.get_item(position)
 
         if tree_row is not None:
             self._activate_row_callback(self, tree_row.get_item(), None)
@@ -1092,8 +1119,10 @@ def format_quality(basename, attributes, markup=False):
     quality = escape_markup(quality, quote=False)
 
     if high_resolution:
+        # "FLAC 24 bits" in the accent colour, as in the mockup
         bits, separator, rest = quality.partition(" · ")
-        quality = f"<span foreground='{get_souldigger_accent_text_color()}'>{bits}</span>{separator}{rest}"
+        highlighted = f"{file_format} {bits}".strip()
+        return f"<span foreground='{get_souldigger_accent_text_color()}'>{highlighted}</span>{separator}{rest}"
 
     return f"{file_format} {quality}".strip()
 

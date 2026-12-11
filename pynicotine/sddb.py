@@ -47,6 +47,7 @@ REQUEST_EXPIRY_DAYS = 30                     # D-025: unanswered requests expire
 DENIED_WAIT_DAYS = 7                         # D-031: after a "no", wait 7 days before asking again
 PUBLIC_NOTE_MAX_LENGTH = 80                  # D-032
 DAY = 24 * 60 * 60
+TO_LISTEN_TAG = "to_listen"  # «Per escoltar» (D-090)
 
 
 class PathMode(str, Enum):

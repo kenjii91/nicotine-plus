@@ -138,8 +138,8 @@ def get_souldigger_accent_text_color():
     accent = os.environ.get("SOULDIGGER_ACCENT", config.sections["ui"]["sd_accent"] or sdtheme.DEFAULT_ACCENT)
 
     if LIBADWAITA_API_VERSION:
-        from gi.repository import Adw  # pylint: disable=no-name-in-module
-        dark = Adw.StyleManager.get_default().get_dark()
+        from gi.repository import Adw as Adwaita  # pylint: disable=no-name-in-module
+        dark = Adwaita.StyleManager.get_default().get_dark()
     else:
         dark = bool(GTK_SETTINGS.props.gtk_application_prefer_dark_theme)
 

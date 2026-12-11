@@ -38,6 +38,7 @@ from pynicotine.gtkgui.widgets.columnview import format_quality
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.slskmessages import TransferRejectReason
+from pynicotine.sddb import TO_LISTEN_TAG
 from pynicotine.transfers import Transfer
 from pynicotine.transfers import TransferStatus
 from pynicotine.utils import UINT64_LIMIT
@@ -257,6 +258,12 @@ class Transfers:
 
         self.sd_summary_label = None
         self.sd_summary_timer_id = None
+        self.sd_show = "all"
+        self.sd_show_chips = {}
+        self.sd_search_entry = None
+        self.sd_to_listen = None
+        self.sd_incomplete = frozenset()
+        self.sd_num_albums = 0
 
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
@@ -343,6 +350,11 @@ class Transfers:
             "status": {"position": 3, "width": 220},
             "percent": {"title": _("Progress"), "position": 4, "width": 110},
             "speed": {"position": 5, "width": 90},
+            **({"to_listen": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
+                              "position": 6, "width": 120, "label_callback": self.get_to_listen_button,
+                              "click_callback": self.on_to_listen_clicked,
+                              "css_classes": ("sd-row-tag-on", "sd-row-tag-off")}}
+               if self.type == "download" else {}),
             "user": hidden,
             "path": hidden,
             "file_type": hidden,
@@ -407,8 +419,236 @@ class Transfers:
         # The old action bar at the bottom of the list
         self.container.get_last_child().set_visible(False)
 
+        if self.type == "download":
+            self.create_show_bar()
+
         self.update_album_summary()
         self.sd_summary_timer_id = GLib.timeout_add_seconds(1, self.update_album_summary)
+
+    # «Show: All / To Listen / Incomplete Albums» and the search field (D-090) #
+
+    def create_show_bar(self):
+
+        bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_bottom=8)
+        add_css_class(bar, "sd-show-bar")
+
+        show_label = Gtk.Label(label=_("Show"), valign=Gtk.Align.CENTER)
+        add_css_class(show_label, "sd-show-label")
+        bar.append(show_label)
+
+        group = None
+
+        for show_id in ("all", "to_listen", "incomplete"):
+            chip = Gtk.ToggleButton(valign=Gtk.Align.CENTER, active=(show_id == "all"))
+            add_css_class(chip, "sd-chip")
+
+            if group is None:
+                group = chip
+            else:
+                chip.set_group(group)
+
+            chip.connect("toggled", self.on_show_chip_toggled, show_id)
+            bar.append(chip)
+            self.sd_show_chips[show_id] = chip
+
+        self.sd_search_entry = Gtk.SearchEntry(
+            placeholder_text=_("Search downloads"), hexpand=True, halign=Gtk.Align.END, width_chars=26,
+            valign=Gtk.Align.CENTER)
+        add_css_class(self.sd_search_entry, "sd-show-search")
+        self.sd_search_entry.connect("search-changed", self.on_show_search_changed)
+        bar.append(self.sd_search_entry)
+
+        Accelerator("<Primary>f", self.container, self.on_show_search_accelerator)
+
+        list_box = self.tree_container.get_parent()
+        list_box.get_parent().insert_child_after(bar, list_box.get_prev_sibling())
+        self.tree_view.set_root_filter(self.is_album_shown)
+        self.update_show_chips()
+
+    @staticmethod
+    def get_database():
+
+        souldigger = getattr(core, "souldigger", None)
+
+        if souldigger is not None and souldigger.db is not None and souldigger.db.is_open:
+            return souldigger.db
+
+        return None
+
+    def get_album_transfers(self, row):
+        """The file transfers of an album row."""
+
+        transfer = self.tree_view.get_row_value(row, "transfer_data")
+
+        if isinstance(transfer, Transfer) or transfer is None:
+            return []
+
+        album = self.paths.get(transfer.username + transfer.folder_path)
+        return album[1] if album else []
+
+    @staticmethod
+    def get_album_local_path(transfers):
+        """Where the album is downloaded: what «To Listen» marks."""
+
+        for transfer in transfers:
+            if transfer.folder_path:
+                return transfer.folder_path
+
+        if not transfers:
+            return None
+
+        # Downloaded to the default folder
+        transfer = transfers[0]
+        return core.downloads.get_folder_destination(transfer.username, transfer.virtual_path.rpartition("\\")[0])
+
+    @staticmethod
+    def is_album_finished(transfers):
+        return bool(transfers) and all(transfer.status == TransferStatus.FINISHED for transfer in transfers)
+
+    @staticmethod
+    def is_album_incomplete(transfers):
+        """Some files won't arrive by themselves: they failed, or the other user
+        doesn't share them any more. Files that are paused, queued or waiting for
+        the user to come back are still on their way."""
+
+        on_their_way = {
+            TransferStatus.QUEUED, TransferStatus.QUEUED_PRIORITIZED, TransferStatus.QUEUED_PRIVILEGED,
+            TransferStatus.GETTING_STATUS, TransferStatus.TRANSFERRING, TransferStatus.PAUSED,
+            TransferStatus.USER_LOGGED_OFF, TransferStatus.FINISHED
+        }
+        return any(transfer.status not in on_their_way for transfer in transfers)
+
+    def is_album_shown(self, row):
+
+        transfers = self.get_album_transfers(row)
+
+        if not transfers:
+            # Rows that aren't albums (e.g. while switching modes)
+            return True
+
+        if self.sd_show == "to_listen" and self.get_album_local_path(transfers) not in (self.sd_to_listen or ()):
+            return False
+
+        if self.sd_show == "incomplete" and not self.is_album_incomplete(transfers):
+            return False
+
+        search_text = self.sd_search_entry.get_text().strip().lower() if self.sd_search_entry else ""
+
+        if search_text:
+            transfer = self.tree_view.get_row_value(row, "transfer_data")
+            haystack = " ".join(
+                [transfer.username, transfer.folder_path]
+                + [file_transfer.virtual_path.rpartition("\\")[2] for file_transfer in transfers]).lower()
+
+            if not all(word in haystack for word in search_text.split()):
+                return False
+
+        return True
+
+    def update_show_chips(self):
+
+        if not self.sd_show_chips:
+            return
+
+        if self.sd_to_listen is None:
+            # The database opens after the window is built
+            database = self.get_database()
+
+            if database is None:
+                return
+
+            self.sd_to_listen = set(database.get_tagged(TO_LISTEN_TAG))
+            self.tree_view.refilter()
+
+            for iterator, _children in self.paths.values():
+                for cell in iterator.cells:
+                    cell.update()
+
+        albums = [self.get_album_transfers(iterator) for iterator, _children in self.paths.values()]
+        incomplete = frozenset(id(transfers) for transfers in albums if self.is_album_incomplete(transfers))
+
+        if incomplete != self.sd_incomplete and self.sd_show == "incomplete":
+            # Albums come and go from this view as their files finish or fail
+            self.tree_view.refilter()
+
+        if self.sd_show != "all" and len(albums) != self.sd_num_albums:
+            # A new album: is it one to show?
+            self.tree_view.refilter()
+
+        self.sd_incomplete = incomplete
+        self.sd_num_albums = len(albums)
+        counts = {
+            "all": len(albums),
+            "to_listen": sum(1 for transfers in albums if self.get_album_local_path(transfers) in self.sd_to_listen),
+            "incomplete": len(incomplete)
+        }
+        labels = {"all": _("All"), "to_listen": _("To Listen"), "incomplete": _("Incomplete Albums")}
+
+        for show_id, chip in self.sd_show_chips.items():
+            text = f"{labels[show_id]}  {humanize(counts[show_id])}"
+
+            if chip.get_label() != text:
+                chip.set_label(text)
+
+    def on_show_chip_toggled(self, chip, show_id):
+
+        if not chip.get_active():
+            return
+
+        self.sd_show = show_id
+        self.tree_view.refilter()
+
+    def on_show_search_changed(self, *_args):
+        self.tree_view.refilter()
+
+    def on_show_search_accelerator(self, *_args):
+        """Ctrl+F: search the downloads."""
+
+        self.sd_search_entry.grab_focus()
+        return True
+
+    def get_to_listen_button(self, _view, row):
+        """Album rows: the «To Listen» mark when it's on, or to put it on a finished album."""
+
+        transfers = self.get_album_transfers(row)
+
+        if not transfers:
+            return "", None
+
+        if self.get_album_local_path(transfers) in (self.sd_to_listen or ()):
+            return _("To Listen"), "sd-row-tag-on"
+
+        if self.is_album_finished(transfers):
+            return _("To Listen"), "sd-row-tag-off"
+
+        return "", None
+
+    def on_to_listen_clicked(self, _view, row):
+
+        local_path = self.get_album_local_path(self.get_album_transfers(row))
+        database = self.get_database()
+
+        if local_path is None or self.sd_to_listen is None:
+            return
+
+        if local_path in self.sd_to_listen:
+            self.sd_to_listen.discard(local_path)
+
+            if database is not None:
+                database.remove_tag(local_path, TO_LISTEN_TAG)
+        else:
+            self.sd_to_listen.add(local_path)
+
+            if database is not None:
+                database.add_tag(local_path, TO_LISTEN_TAG)
+
+        for cell in row.cells:
+            cell.update()
+
+        self.update_show_chips()
+
+        if self.sd_show == "to_listen":
+            self.tree_view.refilter()
 
     def update_album_summary(self):
 
@@ -429,6 +669,7 @@ class Transfers:
         if self.sd_summary_label.get_text() != text:
             self.sd_summary_label.set_text(text)
 
+        self.update_show_chips()
         return True
 
     def destroy(self):

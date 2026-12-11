@@ -1062,3 +1062,12 @@ button.sd-row-download:hover { background-color: var(--sd-hover); }
 columnview > listview > row:not(:hover):not(:selected) button.sd-row-download { opacity: 0; }
 button.sd-row-request { background-color: transparent; color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); }
 button.sd-row-request:hover { background-color: color-mix(in srgb, var(--sd-accent) 12%, transparent); }
+
+/* Downloads: «Show: All / To Listen / Incomplete Albums» and the search field (D-090) */
+.sd-show-bar { min-height: 32px; }
+.sd-show-label { font-size: var(--sd-fs-list); color: var(--sd-t2); }
+button.sd-row-tag-on { background-color: transparent; color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); border-radius: 10px; }
+button.sd-row-tag-on:hover { background-color: color-mix(in srgb, var(--sd-accent) 12%, transparent); }
+button.sd-row-tag-off { background-color: transparent; color: var(--sd-t2); box-shadow: inset 0 0 0 1px var(--sd-l3); border-radius: 10px; }
+button.sd-row-tag-off:hover { background-color: var(--sd-hover); }
+columnview > listview > row:not(:hover):not(:selected) button.sd-row-tag-off { opacity: 0; }
