@@ -4,13 +4,14 @@
 import os
 import shutil
 import tempfile
-import zlib
 
 from unittest import TestCase
 
 from pynicotine.config import config
 from pynicotine.core import core
+from pynicotine.sddb import SouldiggerDatabase
 from pynicotine.shares import PermissionLevel
+from pynicotine.shares import Scanner
 from pynicotine.slskmessages import MessageParser
 from pynicotine.slskmessages import SharedFileListResponse
 
@@ -40,22 +41,27 @@ class LockedPathsTest(TestCase):
 
         config.set_data_folder(data_folder_path)
         config.set_config_file(os.path.join(data_folder_path, "temp_config"))
-        core.init_components(enabled_components={"shares", "buddies"})
+        core.init_components(enabled_components={"users", "shares", "buddies", "network_filter", "souldigger"})
+        core.souldigger.db = SouldiggerDatabase(":memory:")
+        core.souldigger.db.open()
+        config.sections["souldigger"]["requests_accept_groups"] = True
 
         config.sections["transfers"]["shared"] = [("Music", self.music_path)]
         config.sections["transfers"]["buddyshared"] = []
         config.sections["transfers"]["trustedshared"] = []
-        config.sections["transfers"]["locked_paths"] = {
-            # Whole album only for buddies, except the bonus track which stays public
-            self.album_a_path: "buddy",
-            os.path.join(self.album_a_path, "02 Bonus.mp3"): "public",
-            # A single file only for trusted buddies
-            os.path.join(self.music_path, "loose.mp3"): "trusted"
-        }
+
+        # Whole album locked, except the bonus track which stays public
+        core.shares.set_locked_paths([self.album_a_path], PermissionLevel.BUDDY, rescan=False)
+        core.shares.set_locked_paths([os.path.join(self.album_a_path, "02 Bonus.mp3")], PermissionLevel.PUBLIC,
+                                     rescan=False)
+        # A single invisible file
+        core.shares.set_locked_paths([os.path.join(self.music_path, "loose.mp3")], PermissionLevel.TRUSTED,
+                                     rescan=False)
 
         self.rescan()
 
     def tearDown(self):
+        core.souldigger.db.close()
         core.quit()
         shutil.rmtree(self.temp_path)
 
@@ -91,6 +97,62 @@ class LockedPathsTest(TestCase):
         is_shared, _size = core.shares.file_is_shared("stranger", "Music\\Artist\\Album A\\02 Bonus.mp3", bonus)
         self.assertTrue(is_shared)
 
+    def test_grant_gives_access(self):
+
+        song = os.path.join(self.album_a_path, "01 Song.mp3")
+        loose = os.path.join(self.music_path, "loose.mp3")
+        core.souldigger.db.grant(song, username="friend")
+
+        is_shared, _size = core.shares.file_is_shared("friend", "Music\\Artist\\Album A\\01 Song.mp3", song)
+        self.assertTrue(is_shared)
+
+        is_shared, _size = core.shares.file_is_shared("friend", "Music\\loose.mp3", loose)
+        self.assertFalse(is_shared)
+
+        # Access through a group
+        group_id = core.souldigger.db.create_group("amics del vinil")
+        core.souldigger.db.add_group_member(group_id, "laia_m")
+        core.souldigger.db.grant(loose, group_id=group_id)
+
+        is_shared, _size = core.shares.file_is_shared("laia_m", "Music\\loose.mp3", loose)
+        self.assertTrue(is_shared)
+
+    def test_following_gives_no_access(self):
+        """Following someone (a buddy in Nicotine+) doesn't unlock anything (D-014)."""
+
+        from pynicotine.buddies import Buddy
+        core.buddies.users["friend"] = Buddy(
+            username="friend", note="", notify_status=False, is_prioritized=False, is_trusted=True,
+            last_seen="", country="", status=0)
+        song = os.path.join(self.album_a_path, "01 Song.mp3")
+
+        permission_level, _reason = core.shares.check_user_permission("friend")
+        is_shared, _size = core.shares.file_is_shared("friend", "Music\\Artist\\Album A\\01 Song.mp3", song)
+
+        self.assertEqual(permission_level, PermissionLevel.PUBLIC)
+        self.assertFalse(is_shared)
+
+    def test_ban_in_database(self):
+
+        core.souldigger.db.ban("leech", note="leecher")
+        permission_level, _reason = core.shares.check_user_permission("leech")
+        self.assertEqual(permission_level, PermissionLevel.BANNED)
+
+        # «No vull veure els seus missatges» alone doesn't block downloads (D-022)
+        core.souldigger.db.ban("chatty", hide_messages=True, block_downloads=False)
+        permission_level, _reason = core.shares.check_user_permission("chatty")
+        self.assertEqual(permission_level, PermissionLevel.PUBLIC)
+
+    def test_old_config_locks_move_to_database(self):
+
+        core.souldigger.db.remove_path_rule(self.album_a_path)
+        config.sections["transfers"]["locked_paths"] = {self.album_a_path: "buddy"}
+
+        core.shares._move_locked_paths_to_database()  # pylint: disable=protected-access
+
+        self.assertEqual(config.sections["transfers"]["locked_paths"], {})
+        self.assertEqual(core.shares.get_locked_path_level(self.album_a_path), PermissionLevel.BUDDY)
+
     def test_unlock_path(self):
 
         core.shares.set_locked_paths([self.album_a_path], permission_level=None, rescan=False)
@@ -101,14 +163,10 @@ class LockedPathsTest(TestCase):
         self.assertIn(song, self.get_files(PermissionLevel.PUBLIC))
         self.assertNotIn(song, self.get_files(PermissionLevel.BUDDY))
 
-    def test_buddies_receive_each_folder_once(self):
+    def test_access_receives_each_folder_once(self):
 
-        msg = SharedFileListResponse(
-            public_shares=core.shares.share_dbs["public_streams"],
-            buddy_shares=core.shares.share_dbs["buddy_streams"],
-            trusted_shares=core.shares.share_dbs["trusted_streams"],
-            permission_level=PermissionLevel.BUDDY
-        )
+        core.souldigger.db.grant(self.album_a_path, username="friend")
+        msg = core.shares.create_shares_message_for(core.shares.get_granted_paths("friend"))
         parser = MessageParser(memoryview(msg.pack()))
         received = SharedFileListResponse.unpack(parser)
 
@@ -120,6 +178,7 @@ class LockedPathsTest(TestCase):
             if folder_path == "Music\\Artist\\Album A" for shared_file in files
         }
         self.assertEqual(album_a_files, {"01 Song.mp3", "02 Bonus.mp3"})
+        self.assertFalse(received.private_folders)
 
         # Strangers see the locked song as a private (locked) file
         msg = SharedFileListResponse(
@@ -137,3 +196,28 @@ class LockedPathsTest(TestCase):
 
         self.assertNotIn("Music\\Artist\\Album A\\01 Song.mp3", public_paths)
         self.assertIn("Music\\Artist\\Album A\\02 Bonus.mp3", public_paths)
+
+
+class WindowsPathsScanTest(TestCase):
+    """On Windows, rules are stored without case. The scanner must still find
+    the files and keep their real names in the virtual paths."""
+
+    def setUp(self):
+
+        self.temp_path = tempfile.mkdtemp()
+        self.album_path = os.path.join(self.temp_path, "Music", "Artist", "Album A")
+        os.makedirs(self.album_path)
+
+    def tearDown(self):
+        shutil.rmtree(self.temp_path)
+
+    def test_real_case_path(self):
+
+        root_path = os.path.join(self.temp_path, "Music")
+        scanner = Scanner(writer=None, share_groups=([("Music", root_path)], [], []), share_db_paths={},
+                          path_levels={os.path.join(root_path, "artist", "album a").casefold(): "buddy"},
+                          casefold_paths=True)
+
+        suffix = os.sep + os.path.join("artist", "album a")
+        self.assertEqual(scanner.get_real_case_path(root_path, suffix.replace(os.sep, "\\")), self.album_path)
+        self.assertIsNone(scanner.get_real_case_path(root_path, "\\artist\\nope"))

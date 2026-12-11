@@ -15,6 +15,7 @@ from unittest.mock import patch
 from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
+from pynicotine.sddb import SouldiggerDatabase
 from pynicotine.shares import LOCKED_FOLDER_SUFFIX
 from pynicotine.shares import PermissionLevel
 from pynicotine.slskmessages import FileAttributes
@@ -75,8 +76,11 @@ class LockedFilesOtherClientsTest(TestCase):
         config.set_config_file(os.path.join(data_folder_path, "temp_config"))
         core.init_components(enabled_components={
             "users", "shares", "buddies", "network_filter", "search", "uploads", "privatechat",
-            "accessrequests"
+            "accessrequests", "souldigger"
         })
+        core.souldigger.db = SouldiggerDatabase(":memory:")
+        core.souldigger.db.open()
+        config.sections["souldigger"]["requests_accept_groups"] = True
 
         config.sections["words"]["buddies"] = False
 
@@ -85,19 +89,17 @@ class LockedFilesOtherClientsTest(TestCase):
         config.sections["transfers"]["buddyshared"] = []
         config.sections["transfers"]["trustedshared"] = []
 
-        # ...with one whole album and one single file locked inside it
-        config.sections["transfers"]["locked_paths"] = {
-            self.locked_album_path: "buddy",
-            os.path.join(self.mixed_album_path, "02 Rare.flac"): "buddy"
-        }
-
-        # Locked files are visible to everyone, but only buddies can download them
-        config.sections["transfers"]["reveal_buddy_shares"] = True
+        # ...with one whole album and one single file locked inside it. Locked files
+        # are visible to everyone, but only people with access can download them.
+        core.shares.set_locked_paths(
+            [self.locked_album_path, os.path.join(self.mixed_album_path, "02 Rare.flac")], PermissionLevel.BUDDY,
+            rescan=False)
 
         core.shares.rescan_shares(rebuild=True, use_thread=False)
         core.shares.load_shares(core.shares.share_dbs, core.shares.share_db_paths)
 
     def tearDown(self):
+        core.souldigger.db.close()
         core.quit()
         shutil.rmtree(self.temp_path)
 
@@ -144,26 +146,55 @@ class LockedFilesOtherClientsTest(TestCase):
 
         self.assertEqual(view, {"Music\\Mixed Album": (False, {"01 Normal.mp3"})})
 
-    def test_buddy_sees_normal_folders(self):
+    def test_person_with_access_sees_normal_folders(self):
 
-        msg = self.browse_as(PermissionLevel.BUDDY)
+        core.souldigger.db.grant(self.locked_album_path, username="friend")
+        core.souldigger.db.grant(os.path.join(self.mixed_album_path, "02 Rare.flac"), username="friend")
+
+        msg = core.shares.create_shares_message_for(core.shares.get_granted_paths("friend"))
+        msg = SharedFileListResponse.unpack(MessageParser(memoryview(msg.pack())))
         view = nicotine_plus_browse_view(msg)
 
         self.assertFalse(msg.private_folders)
         self.assertEqual(view["Music\\Artist\\Mixed Album"], (False, {"01 Normal.mp3", "02 Rare.flac"}))
         self.assertEqual(view["Music\\Artist\\Locked Album"], (False, {"01 Gem.flac", "02 Gem.flac"}))
 
-    def test_locked_files_hidden_when_not_revealed(self):
-        """With "reveal" off, strangers don't see locked files at all (the classic
-        buddy-only shares of Nicotine+)."""
+    def test_partial_access(self):
+        """Access to only one file of the locked album: that file becomes normal,
+        and the other one stays locked."""
 
-        config.sections["transfers"]["reveal_buddy_shares"] = False
+        core.souldigger.db.grant(os.path.join(self.locked_album_path, "01 Gem.flac"), username="friend")
+
+        msg = core.shares.create_shares_message_for(core.shares.get_granted_paths("friend"))
+        view = nicotine_plus_browse_view(SharedFileListResponse.unpack(MessageParser(memoryview(msg.pack()))))
+
+        self.assertEqual(view["Music\\Artist\\Locked Album"], (False, {"01 Gem.flac"}))
+        self.assertEqual(view["Music\\Artist\\Locked Album" + LOCKED_FOLDER_SUFFIX], (True, {"02 Gem.flac"}))
+
+    def test_invisible_files_are_not_sent(self):
+
+        core.shares.set_locked_paths([self.locked_album_path], PermissionLevel.TRUSTED, rescan=False)
         core.shares.rescan_shares(rebuild=True, use_thread=False)
 
         msg = core.shares.compressed_shares[PermissionLevel.PUBLIC]
         received = SharedFileListResponse.unpack(MessageParser(memoryview(msg.pack())))
+        view = nicotine_plus_browse_view(received)
 
-        self.assertFalse(received.private_folders)
+        self.assertNotIn("Music\\Artist\\Locked Album", view)
+
+    def test_group_access_and_rule_switch(self):
+
+        db = core.souldigger.db
+        group_id = db.create_group("amics del vinil")
+        db.add_group_member(group_id, "laia_m")
+        db.grant(self.locked_album_path, group_id=group_id)
+        gem = os.path.join(self.locked_album_path, "01 Gem.flac")
+
+        self.assertTrue(core.shares.file_is_shared("laia_m", gem, gem)[0])
+
+        # With «Accepta automàticament la gent dels teus grups» off, it becomes a request (D-227)
+        config.sections["souldigger"]["requests_accept_groups"] = False
+        self.assertFalse(core.shares.file_is_shared("laia_m", gem, gem)[0])
 
     # Searching #
 
@@ -172,7 +203,7 @@ class LockedFilesOtherClientsTest(TestCase):
         indices = set(range(len(core.shares.file_path_index)))
 
         num_results, public_results, private_results = core.search._create_file_info_list(
-            indices, max_results=100, permission_level=PermissionLevel.PUBLIC)
+            set(indices), max_results=100, permission_level=PermissionLevel.PUBLIC)
 
         public_names = {fileinfo[0].rpartition("\\")[2] for fileinfo in public_results}
         private_names = {fileinfo[0].rpartition("\\")[2] for fileinfo in private_results}
@@ -180,6 +211,14 @@ class LockedFilesOtherClientsTest(TestCase):
         self.assertEqual(num_results, 5)
         self.assertEqual(public_names, {"01 Open.mp3", "01 Normal.mp3"})
         self.assertEqual(private_names, {"01 Gem.flac", "02 Gem.flac", "02 Rare.flac"})
+
+        # Someone with access to the album gets it as normal results
+        core.souldigger.db.grant(self.locked_album_path, username="friend")
+        _num_results, public_results, private_results = core.search._create_file_info_list(
+            set(indices), max_results=100, permission_level=PermissionLevel.PUBLIC,
+            granted_paths=core.shares.get_granted_paths("friend"))
+
+        self.assertEqual({fileinfo[0].rpartition("\\")[2] for fileinfo in private_results}, {"02 Rare.flac"})
 
     # Downloading #
 
@@ -201,9 +240,14 @@ class LockedFilesOtherClientsTest(TestCase):
                 self.assertFalse(allowed)
                 self.assertEqual(reason, TransferRejectReason.FILE_NOT_SHARED)
 
-        request = core.accessrequests.requests["qt_user"]
-        self.assertEqual(len(request.virtual_paths), 3)
-        self.assertEqual(len(added_requests), 3)
+        # One request with two things: the locked album, and the locked file (D-024)
+        requests = core.accessrequests.get_pending()
+        self.assertEqual(len(requests), 1)
+        items = core.souldigger.db.get_access_request_items(requests[0]["id"])
+        self.assertEqual({item["name"] for item in items}, {"Locked Album", "02 Rare.flac"})
+
+        # The second file of the album is a repeat of the same request (ignored for 24 h)
+        self.assertEqual(len(added_requests), 2)
 
         # The user gets one private message, not one per file
         self.assertEqual(len(sent_messages), 1)
@@ -215,14 +259,14 @@ class LockedFilesOtherClientsTest(TestCase):
 
         self.assertTrue(allowed)
         self.assertIsNone(reason)
-        self.assertNotIn("qt_user", core.accessrequests.requests)
+        self.assertEqual(core.accessrequests.get_pending(), [])
 
     def test_missing_file_is_not_an_access_request(self):
 
         allowed, _reason, _real_path, _size = self.try_download("qt_user", "Music\\Artist\\Nope.mp3")
 
         self.assertFalse(allowed)
-        self.assertNotIn("qt_user", core.accessrequests.requests)
+        self.assertEqual(core.accessrequests.get_pending(), [])
 
     def test_grant_access(self):
 
@@ -231,10 +275,21 @@ class LockedFilesOtherClientsTest(TestCase):
         with patch.object(type(core.privatechat), "send_automatic_message",
                           lambda _self, _username, text: sent_messages.append(text)):
             self.try_download("qt_user", "Music\\Artist\\Locked Album\\01 Gem.flac")
-            core.accessrequests.grant("qt_user")
+            self.try_download("qt_user", "Music\\Artist\\Mixed Album" + LOCKED_FOLDER_SUFFIX + "\\02 Rare.flac")
 
-        self.assertNotIn("qt_user", core.accessrequests.requests)
-        self.assertEqual(len(sent_messages), 2)
+            request = core.accessrequests.get_pending()[0]
+            items = core.souldigger.db.get_access_request_items(request["id"])
+            core.accessrequests.answer(request["id"], [item["path"] for item in items], duration="forever",
+                                       reply="T'ho dono si em passes el Haha Sound")
+
+        self.assertEqual(core.accessrequests.get_pending(), [])
+        self.assertEqual(sent_messages, [
+            "Hey! The files you tried to download are locked. I've received your access request and I'll tell "
+            "you here if I unlock them for you. Cheers!",
+            "T'ho dono si em passes el Haha Sound",
+            "Hey! I've unlocked «what you asked for» for you. Try downloading it again. Cheers!"
+        ])
+        self.assertEqual(config.sections["souldigger"]["last_grant_duration"], "forever")
 
         # Both the real path and the "[locked]" sibling path work after access is granted
         for virtual_path in (
@@ -245,6 +300,28 @@ class LockedFilesOtherClientsTest(TestCase):
             allowed, _reason, real_path, _size = self.try_download("qt_user", virtual_path)
             self.assertTrue(allowed, virtual_path)
             self.assertTrue(os.path.isfile(real_path))
+
+    def test_single_item_message_and_deny_waits(self):
+
+        sent_messages = []
+
+        with patch.object(type(core.privatechat), "send_automatic_message",
+                          lambda _self, _username, text: sent_messages.append(text)):
+            self.try_download("qt_user", "Music\\Artist\\Locked Album\\01 Gem.flac")
+            request = core.accessrequests.get_pending()[0]
+            core.accessrequests.deny(request["id"])
+
+            # Denied: asking again in the next 7 days does nothing (D-031)
+            self.try_download("qt_user", "Music\\Artist\\Locked Album\\02 Gem.flac")
+            self.assertEqual(core.accessrequests.get_pending(), [])
+
+            self.try_download("other", "Music\\Artist\\Locked Album\\01 Gem.flac")
+            request = core.accessrequests.get_pending()[0]
+            core.accessrequests.answer(request["id"], [core.souldigger.db.get_access_request_items(
+                request["id"])[0]["path"]], duration="once")
+
+        self.assertEqual(sent_messages[-1],
+                         "Hey! I've unlocked «Locked Album» for you. Try downloading it again. Cheers!")
 
 
 def _shared(basename):

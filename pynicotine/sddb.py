@@ -207,6 +207,12 @@ SCHEMA_MIGRATIONS = (
     );
     CREATE INDEX activity_time ON activity(time);
     """,
+
+    # Version 2: the name of what was asked for, with its real case (on Windows,
+    # paths are stored without case), for the screens and the messages (D-222)
+    """
+    ALTER TABLE access_request_items ADD COLUMN name TEXT;
+    """,
 )
 
 SCHEMA_VERSION = len(SCHEMA_MIGRATIONS)
@@ -218,6 +224,40 @@ class DatabaseError(Exception):
 
 def _now() -> int:
     return int(time.time())
+
+
+def normalize_path(path: str, case_insensitive: bool) -> str:
+    """Real paths are stored like this, so that the same folder always has the same key.
+    The shares scanner runs in another process, and uses this too."""
+
+    path = os.path.normpath(path)
+
+    if case_insensitive:
+        path = path.replace("/", "\\").casefold()
+
+    return path
+
+
+def path_is_inside(path: str, folder_path: str, case_insensitive: bool) -> bool:
+    """True if path is folder_path or something inside it. Both must be normalized."""
+
+    if path == folder_path:
+        return True
+
+    separator = "\\" if case_insensitive else os.sep
+    prefix = folder_path if folder_path.endswith(separator) else folder_path + separator
+    return path.startswith(prefix)
+
+
+# How each mode is stored by the shares scanner (pynicotine.shares.PermissionLevel):
+# public files go to the public database, locked files to the "buddy" database (sent
+# to everyone as private folders), and invisible files to the "trusted" database
+# (never sent, unless the person has access).
+SCAN_LEVELS = {
+    "public": "public",
+    "locked": "buddy",
+    "invisible": "trusted"
+}
 
 
 class SouldiggerDatabase:
@@ -381,27 +421,10 @@ class SouldiggerDatabase:
     # Paths #
 
     def normalize_path(self, path: str) -> str:
-        """Real paths are stored like this, so that the same folder always has the same key."""
-
-        path = os.path.normpath(path)
-
-        if self.case_insensitive_paths:
-            path = path.replace("/", "\\").casefold()
-
-        return path
-
-    def _separator(self) -> str:
-        return "\\" if self.case_insensitive_paths else os.sep
+        return normalize_path(path, self.case_insensitive_paths)
 
     def is_inside(self, path: str, folder_path: str) -> bool:
-        """True if path is folder_path or something inside it. Both must be normalized."""
-
-        if path == folder_path:
-            return True
-
-        separator = self._separator()
-        prefix = folder_path if folder_path.endswith(separator) else folder_path + separator
-        return path.startswith(prefix)
+        return path_is_inside(path, folder_path, self.case_insensitive_paths)
 
     # People (D-014, D-065, D-172) #
 
@@ -539,6 +562,16 @@ class SouldiggerDatabase:
     def get_path_rules(self) -> list[sqlite3.Row]:
         return self._query("SELECT * FROM path_rules ORDER BY path")
 
+    def get_path_mode(self, path: str) -> PathMode | None:
+        """The rule of exactly this path, or None if it inherits."""
+
+        row = self._query_one("SELECT mode FROM path_rules WHERE path = ?", (self.normalize_path(path),))
+        return PathMode(row["mode"]) if row is not None else None
+
+    def get_scan_levels(self) -> dict[str, str]:
+        """{normalized path: shares permission level} for the shares scanner."""
+        return {row["path"]: SCAN_LEVELS[row["mode"]] for row in self._query("SELECT path, mode FROM path_rules")}
+
     def get_effective_rule(self, path: str) -> tuple[str | None, PathMode, str | None]:
         """Returns (folder the rule comes from, mode, public note).
 
@@ -591,6 +624,24 @@ class SouldiggerDatabase:
 
         path = self.normalize_path(path)
         return [row for row in rows if self.is_inside(path, row["path"])]
+
+    def get_granted_paths(self, username: str, now: int | None = None, include_groups: bool = True) -> list[str]:
+        """Every path this person has access to right now, alone or through a group.
+
+        include_groups=False: only what was given to the person. With the rule
+        «Accepta automàticament la gent dels teus grups» off, what's given to a
+        group goes through a request too (D-227)."""
+
+        if now is None:
+            now = _now()
+
+        return [row["path"] for row in self._query(
+            """SELECT DISTINCT gr.path FROM grants gr
+               LEFT JOIN group_members m ON m.group_id = gr.group_id AND m.username = ? AND ?
+               WHERE (gr.username = ? OR m.username IS NOT NULL)
+                 AND (gr.expires_at IS NULL OR gr.expires_at > ?)
+                 AND (gr.single_use = 0 OR gr.used_at IS NULL)""",
+            (username, int(include_groups), username, now))]
 
     def _find_grant(self, username: str, path: str, now: int) -> sqlite3.Row | None:
 
@@ -665,11 +716,16 @@ class SouldiggerDatabase:
 
     # Access requests (D-011, D-017, D-023 to D-025, D-031) #
 
-    def add_access_request(self, username: str, paths: list[str], message: str | None = None) -> int:
+    def add_access_request(self, username: str, paths: list[str], message: str | None = None,
+                           names: list[str] | None = None) -> int:
         """A request can ask for several things (D-024). If the person already has a
-        pending request, the new paths are added to it."""
+        pending request, the new paths are added to it. names: how to show each
+        path (its real name), if it's not the last part of the path."""
 
         normalized_paths = [self.normalize_path(path) for path in paths]
+
+        if names is None:
+            names = [os.path.basename(os.path.normpath(path)) for path in paths]
 
         with self.transaction() as connection:
             row = connection.execute(
@@ -686,11 +742,31 @@ class SouldiggerDatabase:
                     "INSERT INTO access_requests (username, created_at, message) VALUES (?, ?, ?)",
                     (username, _now(), message or None)).lastrowid
 
-            for path in normalized_paths:
+            for path, name in zip(normalized_paths, names):
                 connection.execute(
-                    "INSERT OR IGNORE INTO access_request_items (request_id, path) VALUES (?, ?)", (request_id, path))
+                    "INSERT OR IGNORE INTO access_request_items (request_id, path, name) VALUES (?, ?, ?)",
+                    (request_id, path, name))
 
             return request_id
+
+    def get_access_request(self, request_id: int) -> sqlite3.Row | None:
+        return self._query_one("SELECT * FROM access_requests WHERE id = ?", (request_id,))
+
+    def was_requested_since(self, username: str, path: str, since: int) -> bool:
+        """True if this person asked for this path after `since` (for «Ignora
+        peticions repetides del mateix usuari durant 24 h»)."""
+
+        return self._query_one(
+            """SELECT 1 FROM access_request_items i JOIN access_requests r ON r.id = i.request_id
+               WHERE r.username = ? AND i.path = ? AND r.created_at >= ?""",
+            (username, self.normalize_path(path), since)) is not None
+
+    def has_downloaded_from_me(self, username: str) -> bool:
+        """True if this person has downloaded something from us without problems."""
+
+        return self._query_one(
+            "SELECT 1 FROM transfer_history WHERE username = ? AND direction = 'up' AND result = 'done' LIMIT 1",
+            (username,)) is not None
 
     def get_access_requests(self, state: str | None = "pending") -> list[sqlite3.Row]:
 

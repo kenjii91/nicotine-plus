@@ -52,6 +52,25 @@ class SchemaTest(DatabaseTestCase):
         self.assertEqual(self.db.get_following(), ["laia_m"])
         self.assertEqual(self.db.schema_version, SCHEMA_VERSION)
 
+    def test_upgrade_from_version_1(self):
+
+        from pynicotine.sddb import SCHEMA_MIGRATIONS
+
+        self.db.close()
+        os.remove(self.db.file_path)
+
+        with closing(sqlite3.connect(self.db.file_path)) as connection:
+            connection.executescript(SCHEMA_MIGRATIONS[0])
+            connection.execute("INSERT INTO access_requests (username, created_at) VALUES ('anna', 1)")
+            connection.execute("INSERT INTO access_request_items (request_id, path) VALUES (1, '/a')")
+            connection.execute("PRAGMA user_version = 1")
+            connection.commit()
+
+        self.db.open()
+
+        self.assertEqual(self.db.schema_version, SCHEMA_VERSION)
+        self.assertIsNone(self.db.get_access_request_items(1)[0]["name"])
+
     def test_newer_schema_is_refused(self):
 
         self.db.close()

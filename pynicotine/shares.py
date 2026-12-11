@@ -39,6 +39,8 @@ from pynicotine.core import core
 from pynicotine.events import StopEventPropagation, events
 from pynicotine.external.tinytag import TinyTag, UnsupportedFormatError
 from pynicotine.logfacility import log
+from pynicotine.sddb import normalize_path
+from pynicotine.sddb import path_is_inside
 from pynicotine.slskmessages import (
     FolderContentsRequest,
     FolderContentsResponse,
@@ -99,6 +101,19 @@ class FileTypes:
 # (e.g. Nicotine+) only show one copy of a folder path, and would otherwise hide
 # the locked files of mixed folders.
 LOCKED_FOLDER_SUFFIX = " [locked]"
+
+# Souldigger (D-010, D-020): locked files ("buddy" database) are shown to everyone as
+# private folders, and invisible files ("trusted" database) are never shown to people
+# without access. These replace the "reveal" options of Nicotine+.
+REVEAL_LOCKED_FILES = True
+REVEAL_INVISIBLE_FILES = False
+
+# Permission level of the scanner → mode of the database (pynicotine.sddb.PathMode)
+PATH_MODES = {
+    "public": "public",
+    "buddy": "locked",
+    "trusted": "invisible"
+}
 
 
 class PermissionLevel(StrEnum):
@@ -274,11 +289,11 @@ class Scanner:
                  "files", "streams", "mtimes", "word_index", "processed_share_names",
                  "processed_share_paths", "current_file_index", "current_folder_count",
                  "lowercase_paths", "share_filters", "file_filter_regex", "folder_filter_regex",
-                 "num_previous_folders", "path_levels")
+                 "num_previous_folders", "path_levels", "casefold_paths")
 
     def __init__(self, writer, share_groups, share_db_paths: dict[str, str], init: bool = False, rescan: bool = True,
                  rebuild: bool = False, reveal_buddy_shares: bool = False, reveal_trusted_shares: bool = False,
-                 num_previous_folders: int = 0, share_filters=None, path_levels=None):
+                 num_previous_folders: int = 0, share_filters=None, path_levels=None, casefold_paths=False):
 
         self.writer = writer
         self.share_groups = share_groups
@@ -291,8 +306,11 @@ class Scanner:
         self.reveal_trusted_shares = reveal_trusted_shares
         self.num_previous_folders = num_previous_folders
         self.share_filters = share_filters
+        # Souldigger: path_levels come from the rules of the database (D-015), already
+        # normalized. On Windows, paths are compared without case (casefold_paths).
+        self.casefold_paths = casefold_paths
         self.path_levels = {
-            os.path.normpath(path): level for path, level in (path_levels or {}).items()
+            normalize_path(path, casefold_paths): level for path, level in (path_levels or {}).items()
             if level in {PermissionLevel.PUBLIC, PermissionLevel.BUDDY, PermissionLevel.TRUSTED}
         }
         self.files = {}
@@ -611,23 +629,58 @@ class Scanner:
                 continue
 
             for root_path, root_level in self.get_root_folders():
-                normalized_root_path = os.path.normpath(root_path)
+                normalized_root_path = normalize_path(root_path, self.casefold_paths)
 
-                if path == normalized_root_path or not path.startswith(normalized_root_path.rstrip(os.sep) + os.sep):
+                if path == normalized_root_path or not path_is_inside(path, normalized_root_path, self.casefold_paths):
                     continue
 
                 if root_level == permission_level:
                     # Already scanned as part of its root folder
                     break
 
-                if os.path.isdir(path):
-                    folder_starts.append((path, root_path, root_level, True))
+                real_path = self.get_real_case_path(root_path, path[len(normalized_root_path):])
+
+                if real_path is None:
+                    # The locked file or folder doesn't exist anymore
+                    break
+
+                if os.path.isdir(real_path):
+                    folder_starts.append((real_path, root_path, root_level, True))
                 else:
-                    file_parent_starts.append((os.path.dirname(path), root_path, root_level, False))
+                    file_parent_starts.append((os.path.dirname(real_path), root_path, root_level, False))
                 break
 
         # Recursive folder scans go first, since a folder that was already scanned is skipped later
         return folder_starts + file_parent_starts
+
+    def get_real_case_path(self, root_path, normalized_suffix):
+        """Rules are stored without case on Windows. Find the real name of each
+        part of the path, so that virtual paths keep their case."""
+
+        if not self.casefold_paths:
+            return os.path.join(root_path, normalized_suffix.lstrip(os.sep))
+
+        real_path = root_path
+
+        for part in normalized_suffix.replace("/", "\\").split("\\"):
+            if not part:
+                continue
+
+            try:
+                with os.scandir(encode_path(real_path, prefix=False)) as entries:
+                    names = [entry.name.decode("utf-8", "replace") for entry in entries]
+
+            except OSError:
+                return None
+
+            for name in names:
+                if name.casefold() == part:
+                    real_path = os.path.join(real_path, name)
+                    break
+            else:
+                return None
+
+        return real_path
 
     def get_path_level(self, path, root_path, root_level):
         """Return the permission level of a path, using the closest locked
@@ -636,8 +689,8 @@ class Scanner:
         if not self.path_levels:
             return root_level
 
-        path = os.path.normpath(path)
-        root_path = os.path.normpath(root_path)
+        path = normalize_path(path, self.casefold_paths)
+        root_path = normalize_path(root_path, self.casefold_paths)
 
         while True:
             if path == root_path:
@@ -714,7 +767,7 @@ class Scanner:
                             continue
 
                         if has_locked_paths:
-                            file_level = self.path_levels.get(os.path.normpath(path), folder_level)
+                            file_level = self.path_levels.get(normalize_path(path, self.casefold_paths), folder_level)
 
                             if file_level != permission_level:
                                 # File belongs to another permission level
@@ -918,6 +971,7 @@ class Shares:
                           and not config.need_config())
 
         self.convert_shares()
+        self._move_locked_paths_to_database()
         self.rescan_shares(init=True, rescan=rescan_startup)
 
     def _quit(self) -> None:
@@ -1065,14 +1119,91 @@ class Shares:
             cls.close_shares(share_dbs)
             raise exception
 
+    # Souldigger access (D-015): who can download what #
+
+    @staticmethod
+    def _get_database():
+        """Souldigger's database, or None if it's not available."""
+
+        if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
+            return core.souldigger.db
+
+        return None
+
+    def get_scan_levels(self) -> dict[str, str]:
+        """{path: permission level} of the lock rules, for the scanner. When the
+        program only rescans (--rescan), the database is opened just for this:
+        without the rules, locked files would end up public."""
+
+        database = self._get_database()
+
+        if database is not None:
+            return database.get_scan_levels()
+
+        from pynicotine.sddb import DATABASE_FILE_NAME, SouldiggerDatabase
+        file_path = os.path.join(config.data_folder_path, DATABASE_FILE_NAME)
+
+        if not os.path.isfile(encode_path(file_path)):
+            return {}
+
+        database = SouldiggerDatabase(file_path)
+
+        try:
+            database.open()
+            return database.get_scan_levels()
+
+        finally:
+            database.close()
+
+    def _move_locked_paths_to_database(self) -> None:
+        """The first prototype saved locks in the config file. Move them to the database."""
+
+        locked_paths = config.sections["transfers"].get("locked_paths")
+        database = self._get_database()
+
+        if not locked_paths or database is None:
+            return
+
+        with database.transaction():
+            for real_path, level in locked_paths.items():
+                mode = PATH_MODES.get(level)
+
+                if mode is not None and database.get_path_mode(real_path) is None:
+                    database.set_path_mode(real_path, mode)
+
+        config.sections["transfers"]["locked_paths"] = {}
+        config.write_configuration()
+
+    def get_granted_paths(self, username: str) -> list[str]:
+        """Normalized paths this person has access to. Empty for nearly everyone."""
+
+        database = self._get_database()
+
+        if database is None or not username:
+            return []
+
+        return database.get_granted_paths(
+            username, include_groups=config.sections["souldigger"]["requests_accept_groups"])
+
+    def path_is_granted(self, real_path: str, granted_paths: list[str]) -> bool:
+
+        if not granted_paths:
+            return False
+
+        database = self._get_database()
+
+        if database is None:
+            return False
+
+        normalized_path = database.normalize_path(real_path)
+        return any(database.is_inside(normalized_path, granted_path) for granted_path in granted_paths)
+
     def file_is_shared(self, username: str, virtual_path: str, real_path: str):
 
         log.add_transfer("Checking if file is shared: %s with real path %s",
                          (virtual_path, real_path))
 
         public_shared_files = self.share_dbs.get("public_files")
-        buddy_shared_files = self.share_dbs.get("buddy_files")
-        trusted_shared_files = self.share_dbs.get("trusted_files")
         file_is_shared = False
         size = None
 
@@ -1081,17 +1212,18 @@ class Shares:
                 file_is_shared = True
                 _file_name, size, *_unused = public_shared_files[real_path]
 
-            elif (buddy_shared_files is not None and username in core.buddies.users
-                    and real_path in buddy_shared_files):
-                file_is_shared = True
-                _file_name, size, *_unused = buddy_shared_files[real_path]
+            else:
+                # Locked or invisible: only with access (D-016)
+                for destination in ("buddy_files", "trusted_files"):
+                    shared_files = self.share_dbs.get(destination)
 
-            elif trusted_shared_files is not None:
-                user_data = core.buddies.users.get(username)
+                    if shared_files is None or real_path not in shared_files:
+                        continue
 
-                if user_data and user_data.is_trusted and real_path in trusted_shared_files:
-                    file_is_shared = True
-                    _file_name, size, *_unused = trusted_shared_files[real_path]
+                    if self.path_is_granted(real_path, self.get_granted_paths(username)):
+                        file_is_shared = True
+                        _file_name, size, *_unused = shared_files[real_path]
+                    break
 
         if not file_is_shared:
             log.add_transfer("File is not present in the database of shared files, not sharing: "
@@ -1101,29 +1233,19 @@ class Shares:
         return True, size
 
     def check_user_permission(self, username: str, ip_address: str | None = None):
-        """Check if this user is banned, geoip-blocked, and which shares it is
-        allowed to access based on transfer and shares settings."""
+        """Check if this user is banned or geoip-blocked. In Souldigger, following
+        someone doesn't give access to anything: access is given per path
+        (get_granted_paths)."""
 
-        if core.network_filter.is_user_banned(username) or core.network_filter.is_user_ip_banned(username, ip_address):
+        database = self._get_database()
+
+        if (core.network_filter.is_user_banned(username) or core.network_filter.is_user_ip_banned(username, ip_address)
+                or (database is not None and self._is_banned_in_database(database, username))):
             if config.sections["transfers"]["usecustomban"]:
                 ban_message = config.sections["transfers"]["customban"]
                 return PermissionLevel.BANNED, ban_message
 
             return PermissionLevel.BANNED, ""
-
-        # Since username spoofing can't be fully prevented in the Soulseek protocol, only give
-        # our own username a 'public' permission level, regardless of buddy status. It's quite
-        # common for users to add themselves to their buddy list, making their own username the
-        # easiest/most obvious choice for someone to spoof.
-
-        if username != core.users.login_username:
-            user_data = core.buddies.users.get(username)
-
-            if user_data:
-                if user_data.is_trusted:
-                    return PermissionLevel.TRUSTED, ""
-
-                return PermissionLevel.BUDDY, ""
 
         if ip_address is None or not config.sections["transfers"]["geoblock"]:
             return PermissionLevel.PUBLIC, ""
@@ -1141,6 +1263,11 @@ class Shares:
             return PermissionLevel.BANNED, ""
 
         return PermissionLevel.PUBLIC, ""
+
+    @staticmethod
+    def _is_banned_in_database(database, username: str) -> bool:
+        ban = database.get_ban(username)
+        return ban is not None and bool(ban["block_downloads"])
 
     def get_shared_folders(self):
 
@@ -1205,46 +1332,55 @@ class Shares:
         return virtual_name
 
     def file_is_locked(self, username: str, real_path: str) -> bool:
-        """Return True if a file is shared, but locked for this user: it is
-        only shared with buddies or trusted buddies, and the user is not one."""
+        """Return True if a file is shared, but locked for this user: it has a
+        lock and the user has no access to it. Invisible files don't count,
+        since nobody without access can see them (D-020)."""
 
         is_file_shared, _size = self.file_is_shared(username, real_path, real_path)
 
         if is_file_shared:
             return False
 
-        for destination in ("buddy_files", "trusted_files"):
-            shared_files = self.share_dbs.get(destination)
-
-            if shared_files is not None and real_path in shared_files:
-                return True
-
-        return False
+        shared_files = self.share_dbs.get("buddy_files")
+        return shared_files is not None and real_path in shared_files
 
     def get_locked_path_level(self, real_path: str):
         """Return the permission level a file or folder is locked to, or None if
         it uses the permission level of its parent folder."""
-        return config.sections["transfers"]["locked_paths"].get(os.path.normpath(real_path))
+
+        database = self._get_database()
+
+        if database is None:
+            return None
+
+        mode = database.get_path_mode(real_path)
+
+        if mode is None:
+            return None
+
+        from pynicotine.sddb import SCAN_LEVELS
+        return PermissionLevel(SCAN_LEVELS[mode.value])
 
     def set_locked_paths(self, real_paths, permission_level=None, rescan=True) -> None:
-        """Lock files or folders to a permission level, regardless of the permission
-        level of the shared folder they are in. A permission level of None removes
-        the lock, and the path uses the permission level of its parent folder again."""
+        """Lock files or folders (buddy level = locked, trusted level = invisible),
+        or make them public. A permission level of None removes the rule, and the
+        path uses the rule of its parent folder again."""
 
-        locked_paths = config.sections["transfers"]["locked_paths"]
+        database = self._get_database()
 
-        for real_path in real_paths:
-            if real_path.startswith("__INVALID_SHARE__"):
-                continue
+        if database is None:
+            log.add(_("Cannot change locks: the Souldigger database is not available"))
+            return
 
-            real_path = os.path.normpath(real_path)
+        with database.transaction():
+            for real_path in real_paths:
+                if real_path.startswith("__INVALID_SHARE__"):
+                    continue
 
-            if permission_level is None:
-                locked_paths.pop(real_path, None)
-            else:
-                locked_paths[real_path] = str(permission_level)
-
-        config.write_configuration()
+                if permission_level is None:
+                    database.remove_path_rule(real_path)
+                else:
+                    database.set_path_mode(real_path, PATH_MODES[str(permission_level)])
 
         if rescan:
             self.rescan_shares()
@@ -1449,14 +1585,15 @@ class Shares:
             init,
             rescan,
             rebuild,
-            reveal_buddy_shares=config.sections["transfers"]["reveal_buddy_shares"],
-            reveal_trusted_shares=config.sections["transfers"]["reveal_trusted_shares"],
+            reveal_buddy_shares=REVEAL_LOCKED_FILES,
+            reveal_trusted_shares=REVEAL_INVISIBLE_FILES,
             num_previous_folders=sum(
                 len(self.share_dbs.get(destination, {}))
                 for destination in ("public_streams", "buddy_streams", "trusted_streams")
             ),
             share_filters=config.sections["transfers"]["share_filters"],
-            path_levels=config.sections["transfers"]["locked_paths"]
+            path_levels=self.get_scan_levels(),
+            casefold_paths=(sys.platform == "win32")
         )
         scanner_process = context.Process(target=scanner.run, daemon=True)
         return scanner_process, reader, writer
@@ -1560,10 +1697,83 @@ class Shares:
         log.add(_("User %(user)s is browsing your list of shared files"), {"user": username})
 
         permission_level, _reject_reason = self.check_user_permission(username, msg.addr.ip)
-        shares_list = self.compressed_shares.get(permission_level)
-        shares_list.username = shares_list.sock = None  # Reset previous connection
+        granted_paths = self.get_granted_paths(username) if permission_level != PermissionLevel.BANNED else []
+
+        if granted_paths:
+            # Souldigger: this person has access to some locked or invisible files
+            shares_list = self.create_shares_message_for(granted_paths)
+        else:
+            shares_list = self.compressed_shares.get(permission_level)
+            shares_list.username = shares_list.sock = None  # Reset previous connection
 
         core.send_message_to_peer(username, shares_list)
+
+    def _get_granted_files(self, granted_paths):
+        """Locked and invisible files this person has access to, grouped by
+        virtual folder, and the locked folders that have some of them."""
+
+        granted_folders = defaultdict(list)
+        touched_locked_folders = set()
+
+        for destination in ("buddy_files", "trusted_files"):
+            shared_files = self.share_dbs.get(destination, {})
+
+            for real_path in shared_files:
+                if not self.path_is_granted(real_path, granted_paths):
+                    continue
+
+                file_data = shared_files[real_path]
+                virtual_folder_path, _separator, basename = file_data[0].rpartition("\\")
+                basename_data = file_data[:]
+                basename_data[0] = basename
+                granted_folders[virtual_folder_path].append(basename_data)
+
+                if destination == "buddy_files":
+                    touched_locked_folders.add(virtual_folder_path)
+
+        return granted_folders, touched_locked_folders
+
+    def create_shares_message_for(self, granted_paths) -> SharedFileListResponse:
+        """The list of shared files for someone with access to some locked or
+        invisible files: those files are sent as normal files, and the rest of
+        the locked files stay private."""
+
+        granted_folders, touched_locked_folders = self._get_granted_files(granted_paths)
+        buddy_streams = self.share_dbs.get("buddy_streams", {})
+        remaining_locked_folders = defaultdict(list)
+
+        if touched_locked_folders:
+            locked_files = self.share_dbs.get("buddy_files", {})
+
+            for real_path in locked_files:
+                file_data = locked_files[real_path]
+                virtual_folder_path, _separator, basename = file_data[0].rpartition("\\")
+
+                if virtual_folder_path not in touched_locked_folders or self.path_is_granted(real_path, granted_paths):
+                    continue
+
+                basename_data = file_data[:]
+                basename_data[0] = basename
+                remaining_locked_folders[virtual_folder_path].append(basename_data)
+
+        granted_streams = {
+            folder_path: Scanner.get_folder_stream(sorted(file_list))
+            for folder_path, file_list in granted_folders.items()
+        }
+        private_streams = {
+            folder_path: buddy_streams[folder_path] for folder_path in buddy_streams
+            if folder_path not in touched_locked_folders
+        }
+        private_streams.update({
+            folder_path: Scanner.get_folder_stream(sorted(file_list))
+            for folder_path, file_list in remaining_locked_folders.items()
+        })
+
+        public_streams = SharedFileListResponse.merge_share_groups(
+            (self.share_dbs.get("public_streams", {}), granted_streams))
+
+        return SharedFileListResponse(
+            public_shares=public_streams, buddy_shares=private_streams, permission_level=PermissionLevel.PUBLIC)
 
     def _folder_contents_request(self, msg: FolderContentsRequest) -> None:
         """Peer code 36."""
@@ -1574,20 +1784,29 @@ class Shares:
         stream = None
 
         if permission_level != PermissionLevel.BANNED:
-            stream = self.share_dbs.get("public_streams", {}).get(folder_path)
+            public_streams = self.share_dbs.get("public_streams", {})
 
-            if stream is None and folder_path.endswith(LOCKED_FOLDER_SUFFIX):
+            if folder_path.endswith(LOCKED_FOLDER_SUFFIX) and folder_path not in public_streams:
                 # Virtual "[locked]" sibling folder (see LOCKED_FOLDER_SUFFIX)
                 folder_path = folder_path[:-len(LOCKED_FOLDER_SUFFIX)]
 
-            if (stream is None
-                    and (config.sections["transfers"]["reveal_buddy_shares"]
-                         or permission_level in {PermissionLevel.BUDDY, PermissionLevel.TRUSTED})):
+            stream = self.share_dbs.get("public_streams", {}).get(folder_path)
+            granted_paths = self.get_granted_paths(username)
+
+            if granted_paths:
+                granted_folders, _touched = self._get_granted_files(granted_paths)
+                granted_files = granted_folders.get(folder_path)
+
+                if granted_files:
+                    granted_stream = Scanner.get_folder_stream(sorted(granted_files))
+                    stream = SharedFileListResponse.merge_share_groups(
+                        ({folder_path: stream} if stream is not None else {}, {folder_path: granted_stream})
+                    )[folder_path]
+
+            if stream is None and REVEAL_LOCKED_FILES:
                 stream = self.share_dbs.get("buddy_streams", {}).get(folder_path)
 
-            if (stream is None
-                    and (config.sections["transfers"]["reveal_trusted_shares"]
-                         or permission_level == PermissionLevel.TRUSTED)):
+            if stream is None and REVEAL_INVISIBLE_FILES:
                 stream = self.share_dbs.get("trusted_streams", {}).get(folder_path)
 
         core.send_message_to_peer(

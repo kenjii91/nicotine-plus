@@ -1286,9 +1286,11 @@ class UserBrowse:
 
         lock_popup_menu = PopupMenu(self.window.application)
         lock_popup_menu.add_items(
-            ("#" + _("Only _Buddies"), callback, PermissionLevel.BUDDY),
-            ("#" + _("Only _Trusted Buddies"), callback, PermissionLevel.TRUSTED),
-            ("#" + _("_Everyone (Unlocked)"), callback, PermissionLevel.PUBLIC),
+            # Souldigger (D-010, D-020): the buddy level holds locked files, and the
+            # trusted level invisible files. Access is given per person or group.
+            ("#" + _("_Everyone"), callback, PermissionLevel.PUBLIC),
+            ("#" + _("_Locked"), callback, PermissionLevel.BUDDY),
+            ("#" + _("_Invisible"), callback, PermissionLevel.TRUSTED),
             ("", None),
             ("#" + _("_Same as Parent Folder"), callback, None)
         )

@@ -3326,7 +3326,7 @@ class SharedFileListResponse(PeerMessage):
     trusted_shares: Database | None = field(default=None, repr=False)
 
     @staticmethod
-    def _merge_share_groups(share_groups) -> dict[str, bytes]:
+    def merge_share_groups(share_groups) -> dict[str, bytes]:
         """Combine folder streams from several share groups. A folder can exist in
         more than one group when only some of its files are locked, and each folder
         must only be sent once, or the receiver only keeps one of the copies."""
@@ -3369,8 +3369,8 @@ class SharedFileListResponse(PeerMessage):
             if shares and shares not in public_share_groups:
                 private_share_groups.append(shares)
 
-        public_folders = self._merge_share_groups(public_share_groups)
-        private_folders = self._merge_share_groups(private_share_groups)
+        public_folders = self.merge_share_groups(public_share_groups)
+        private_folders = self.merge_share_groups(private_share_groups)
 
         if public_folders and private_folders:
             # Souldigger: a folder with both unlocked and locked files would appear

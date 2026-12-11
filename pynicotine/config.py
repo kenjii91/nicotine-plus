@@ -255,7 +255,11 @@ class Config:
             "souldigger": {
                 "backup_weekly": True,
                 "backup_folder": "",
-                "backup_keep": 4
+                "backup_keep": 4,
+                "requests_accept_groups": True,
+                "requests_accept_downloaded": False,
+                "requests_ignore_repeats": True,
+                "last_grant_duration": "week"
             },
             "words": {
                 "censored": [],

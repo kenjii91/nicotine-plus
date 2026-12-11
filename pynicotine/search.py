@@ -898,22 +898,22 @@ class Search:
         file_list.append(fileinfo)
 
     def _create_file_info_list(
-        self, results, max_results, permission_level
+        self, results, max_results, permission_level, granted_paths=None  # pylint: disable=unused-argument
     ) -> tuple[int, list[FileInfo], list[FileInfo]]:
-        """Given a list of file indices, retrieve the file information for each index."""
+        """Given a list of file indices, retrieve the file information for each index.
 
-        reveal_buddy_shares = config.sections["transfers"]["reveal_buddy_shares"]
-        reveal_trusted_shares = config.sections["transfers"]["reveal_trusted_shares"]
-        is_buddy = (permission_level == PermissionLevel.BUDDY)
-        is_trusted = (permission_level == PermissionLevel.TRUSTED)
+        Souldigger: locked files are sent as private results, unless the person has
+        access to them. Invisible files are only sent to people with access."""
+
+        from pynicotine.shares import REVEAL_INVISIBLE_FILES, REVEAL_LOCKED_FILES
 
         fileinfos: list[FileInfo] = []
         private_fileinfos: list[FileInfo] = []
         num_fileinfos = 0
 
         public_files = core.shares.share_dbs["public_files"]
-        buddy_files = core.shares.share_dbs["buddy_files"]
-        trusted_files = core.shares.share_dbs["trusted_files"]
+        locked_files = core.shares.share_dbs["buddy_files"]
+        invisible_files = core.shares.share_dbs["trusted_files"]
 
         for index in islice(results, min(len(results), max_results)):
             file_path = core.shares.file_path_index[index]
@@ -922,22 +922,17 @@ class Search:
                 self._append_file_info(fileinfos, public_files[file_path])
                 continue
 
-            if (is_buddy or reveal_buddy_shares) and file_path in buddy_files:
-                fileinfo = buddy_files[file_path]
+            for shared_files, is_revealed in ((locked_files, REVEAL_LOCKED_FILES),
+                                              (invisible_files, REVEAL_INVISIBLE_FILES)):
+                if file_path not in shared_files:
+                    continue
 
-                if is_buddy:
-                    self._append_file_info(fileinfos, fileinfo)
-                else:
-                    self._append_file_info(private_fileinfos, fileinfo)
-                continue
+                if core.shares.path_is_granted(file_path, granted_paths):
+                    self._append_file_info(fileinfos, shared_files[file_path])
 
-            if (is_trusted or reveal_trusted_shares) and file_path in trusted_files:
-                fileinfo = trusted_files[file_path]
-
-                if is_trusted:
-                    self._append_file_info(fileinfos, fileinfo)
-                else:
-                    self._append_file_info(private_fileinfos, fileinfo)
+                elif is_revealed:
+                    self._append_file_info(private_fileinfos, shared_files[file_path])
+                break
 
         results.clear()
 
@@ -1136,7 +1131,7 @@ class Search:
 
         # Get file information for each file index in result list
         num_results, fileinfos, private_fileinfos = self._create_file_info_list(
-            results, max_results, permission_level)
+            results, max_results, permission_level, core.shares.get_granted_paths(username))
 
         if not num_results:
             return
