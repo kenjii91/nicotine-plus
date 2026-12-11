@@ -108,6 +108,27 @@ class ImportNicotineTest(TestCase):
         import_nicotine(self.db, self.sections)
         self.assertEqual(self.db.get_effective_rule(self.friends_folder)[1], PathMode.LOCKED)
 
+    def test_buddy_queue_options(self):
+        """D-256: «Prioritize buddies» and «No limits for buddies» put them in the «Friends» group."""
+
+        self.sections["transfers"] = {"preferfriends": True, "friendsnolimits": True, "uploadallowed": 2}
+        result = import_nicotine(self.db, self.sections)
+        names = group_names()
+
+        self.assertEqual(self.db.get_group_members(self.db.get_group_id(names["buddies"])), ["laia_m", "pere.k"])
+        self.assertTrue(result.groups_no_limits)
+        self.assertEqual(result.upload_allowed, 3)
+
+    def test_plain_buddies_only_followed(self):
+        """D-258: buddies with nothing special are only followed."""
+
+        self.sections["transfers"] = {"uploadallowed": 0}
+        result = import_nicotine(self.db, self.sections)
+
+        self.assertIsNone(self.db.get_group_id(group_names()["buddies"]))
+        self.assertFalse(result.groups_no_limits)
+        self.assertEqual(result.upload_allowed, 0)
+
     def test_only_adds_what_is_missing(self):
 
         self.db.set_private_note("laia_m", "my own note")

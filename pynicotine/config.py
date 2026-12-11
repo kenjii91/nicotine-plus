@@ -714,6 +714,16 @@ class Config:
             self.sections["transfers"]["trustedshared"] = buddy_shares[:]
             buddy_shares.clear()
 
+        # Souldigger (D-260): who can send you files is "No one" or "People in your groups".
+        # "Everyone" was always rejected; "Buddies" now means your groups, like "Trusted".
+        upload_allowed = self.sections["transfers"].get("uploadallowed")
+
+        if upload_allowed == 1:
+            self.sections["transfers"]["uploadallowed"] = 0
+
+        elif upload_allowed == 2:
+            self.sections["transfers"]["uploadallowed"] = 3
+
         # Migrate old media player command to new format (3.3.0)
         old_default_player = self.sections["players"].get("default", None)
 

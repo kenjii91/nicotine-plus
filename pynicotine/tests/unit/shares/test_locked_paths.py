@@ -9,6 +9,7 @@ from unittest import TestCase
 
 from pynicotine.config import config
 from pynicotine.core import core
+from pynicotine.sddb import Access
 from pynicotine.sddb import SouldiggerDatabase
 from pynicotine.shares import PermissionLevel
 from pynicotine.shares import Scanner
@@ -152,6 +153,37 @@ class LockedPathsTest(TestCase):
 
         self.assertEqual(config.sections["transfers"]["locked_paths"], {})
         self.assertEqual(core.shares.get_locked_path_level(self.album_a_path), PermissionLevel.BUDDY)
+
+    def test_old_buddy_locks_give_access_to_friends(self):
+        """D-256: an «Only Buddies» lock of the prototype gives access to the «Friends» group."""
+
+        core.souldigger.db.remove_path_rule(self.album_a_path)
+        config.sections["server"]["userlist"] = [["laia_m", "", False, False, False]]
+        config.sections["transfers"]["locked_paths"] = {self.album_a_path: "buddy"}
+
+        core.shares._move_locked_paths_to_database()  # pylint: disable=protected-access
+
+        song = os.path.join(self.album_a_path, "01 Song.mp3")
+        self.assertEqual(core.souldigger.db.check_access("laia_m", song), Access.ALLOWED)
+        self.assertEqual(core.souldigger.db.check_access("anna", song), Access.LOCKED)
+
+    def test_buddy_shares_become_rules(self):
+        """D-256: shared folders «for buddies» become normal shared folders with a rule."""
+
+        other_path = os.path.join(self.temp_path, "Demos")
+        os.makedirs(other_path)
+        config.sections["server"]["userlist"] = [["laia_m", "", False, False, True], ["pere.k", "", False, False]]
+        config.sections["transfers"]["reveal_buddy_shares"] = True
+        config.sections["transfers"]["trustedshared"] = [("Demos", other_path)]
+
+        core.shares._move_buddy_shares_to_database()  # pylint: disable=protected-access
+
+        self.assertEqual(config.sections["transfers"]["trustedshared"], [])
+        self.assertIn(("Demos", other_path), config.sections["transfers"]["shared"])
+
+        demo = os.path.join(other_path, "demo.flac")
+        self.assertEqual(core.souldigger.db.check_access("laia_m", demo), Access.ALLOWED)
+        self.assertEqual(core.souldigger.db.check_access("pere.k", demo), Access.LOCKED)
 
     def test_unlock_path(self):
 

@@ -42,6 +42,8 @@ class ImportResult:
     skipped: int = 0                                          # Already in the database
     missing_folders: list[str] = field(default_factory=list)  # «Carpeta perduda»
     unknown_ip_addresses: list[str] = field(default_factory=list)  # Banned IPs without a username
+    groups_no_limits: bool = False                            # Turn on D-180 (it was on for buddies)
+    upload_allowed: int | None = None                         # transfers › uploadallowed to set (D-260)
 
 
 def group_names() -> dict[str, str]:
@@ -52,7 +54,7 @@ def group_names() -> dict[str, str]:
     }
 
 
-def _parse_user_rows(rows) -> list[tuple[str, str, bool, bool, bool]]:
+def parse_user_rows(rows) -> list[tuple[str, str, bool, bool, bool]]:
     """(username, note, notify, prioritized, trusted), following Buddies._start()."""
 
     def get(row, index, value_type, default):
@@ -71,7 +73,7 @@ def _parse_user_rows(rows) -> list[tuple[str, str, bool, bool, bool]]:
     return users
 
 
-def _parse_shared_folders(folders) -> list[str]:
+def parse_shared_folders(folders) -> list[str]:
     """Real paths of a list of (virtual name, real path)."""
 
     paths = []
@@ -105,6 +107,45 @@ def load_nicotine_wishlist(file_path: str) -> list[str]:
     return terms
 
 
+def convert_friend_folders(db: SouldiggerDatabase, entries, buddies, result: ImportResult | None = None,
+                           folder_exists=None) -> None:
+    """Folders that were only for buddies or trusted buddies in Nicotine+ (D-225, D-256):
+    a lock rule plus access for the "Friends" or "Trusted" group, with those people in it.
+    entries: (key, real folder path, mode), key "buddies" or "trusted". Call it inside a
+    transaction. Folders that already have a rule are left as they are."""
+
+    names = group_names()
+    group_ids = {}
+    existing_rules = {row["path"] for row in db.get_path_rules()}
+
+    for key, folder_path, mode in entries:
+        if key not in group_ids:
+            group_ids[key] = group_id = db.get_or_create_group(names[key])
+            members = [user[0] for user in buddies if key == "buddies" or user[4]]
+
+            if result is not None:
+                result.groups.setdefault(names[key], 0)
+
+            for username in members:
+                if db.add_group_member(group_id, username) and result is not None:
+                    result.groups[names[key]] += 1
+
+        if db.normalize_path(folder_path) in existing_rules:
+            if result is not None:
+                result.skipped += 1
+            continue
+
+        if folder_exists is not None and not folder_exists(encode_path(folder_path)) and result is not None:
+            result.missing_folders.append(folder_path)
+
+        db.set_path_mode(folder_path, mode)
+        db.grant(folder_path, group_id=group_ids[key])
+        existing_rules.add(db.normalize_path(folder_path))
+
+        if result is not None:
+            result.folders += 1
+
+
 def import_nicotine(db: SouldiggerDatabase, sections: dict, wishlist_terms: list[str] | None = None,
                     folder_exists=os.path.isdir) -> ImportResult:
     """sections: the Nicotine+ config, as config.sections. Everything is written
@@ -117,7 +158,7 @@ def import_nicotine(db: SouldiggerDatabase, sections: dict, wishlist_terms: list
 
     with db.transaction():
         # People you follow, and the trusted and prioritized groups
-        buddies = _parse_user_rows(server.get("userlist"))
+        buddies = parse_user_rows(server.get("userlist"))
         group_ids = {}
 
         def group_id(key):
@@ -178,35 +219,24 @@ def import_nicotine(db: SouldiggerDatabase, sections: dict, wishlist_terms: list
 
         # Folders for buddies and for trusted buddies
         mode = PathMode.LOCKED if transfers.get("reveal_buddy_shares") else PathMode.INVISIBLE
-        existing_rules = {row["path"] for row in db.get_path_rules()}
+        entries = [(key, folder_path, mode)
+                   for key, list_name in (("buddies", "buddyshared"), ("trusted", "trustedshared"))
+                   for folder_path in parse_shared_folders(transfers.get(list_name))]
+        convert_friend_folders(db, entries, buddies, result=result, folder_exists=folder_exists)
 
-        for key, list_name, members in (
-            ("buddies", "buddyshared", [user[0] for user in buddies]),
-            ("trusted", "trustedshared", [user[0] for user in buddies if user[4]])
-        ):
-            folder_paths = _parse_shared_folders(transfers.get(list_name))
+        # "Buddies first in the queue" and "No queue limits for buddies" (D-256): with
+        # Souldigger, groups go first (D-045), so buddies go to the "Friends" group
+        if transfers.get("preferfriends") or transfers.get("friendsnolimits"):
+            for username, *_unused in buddies:
+                if db.add_group_member(group_id("buddies"), username):
+                    result.groups[names["buddies"]] += 1
 
-            if not folder_paths:
-                continue
+        # The caller turns on "No queue limits for your groups" (D-180)
+        result.groups_no_limits = bool(transfers.get("friendsnolimits"))
 
-            current_group_id = group_id(key)
-
-            for username in members:
-                if db.add_group_member(current_group_id, username):
-                    result.groups[names[key]] += 1
-
-            for folder_path in folder_paths:
-                if db.normalize_path(folder_path) in existing_rules:
-                    result.skipped += 1
-                    continue
-
-                if not folder_exists(encode_path(folder_path)):
-                    result.missing_folders.append(folder_path)
-
-                db.set_path_mode(folder_path, mode)
-                db.grant(folder_path, group_id=current_group_id)
-                existing_rules.add(db.normalize_path(folder_path))
-                result.folders += 1
+        # Who can send you files (D-260): "Buddies" or "Trusted buddies" → your groups
+        if "uploadallowed" in transfers:
+            result.upload_allowed = 0 if transfers["uploadallowed"] in {0, 1} else 3
 
         # Wishes
         for term in wishlist_terms or []:

@@ -723,16 +723,10 @@ class Downloads(Transfers):
             # spoof in order to get uploads through.
             return False
 
-        if transfers["uploadallowed"] == 2 and username in core.buddies.users:
-            # Buddies
-            return True
-
-        if transfers["uploadallowed"] == 3:
-            # Trusted buddies
-            user_data = core.buddies.users.get(username)
-
-            if user_data and user_data.is_trusted:
-                return True
+        if transfers["uploadallowed"] in {2, 3}:
+            # Souldigger (D-260): the people in your groups. Following someone doesn't
+            # allow it (the old "Buddies" and "Trusted buddies" options mean this too)
+            return core.uploads.is_in_my_groups(username)
 
         return False
 

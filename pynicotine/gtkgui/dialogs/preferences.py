@@ -343,8 +343,7 @@ class DownloadsPage:
             container=self.sent_files_permission_container,
             items=(
                 (_("No one"), 0),
-                (_("Buddies"), 2),
-                (_("Trusted buddies"), 3)
+                (_("People in Your Groups"), 3)   # Souldigger (D-260)
             )
         )
 
@@ -734,6 +733,12 @@ class SharesPage:
             }
         )
 
+        # Souldigger (D-256): folders are shared without a level; locks and access are set
+        # in My Shares, so the "Accessible To" column and choice are gone
+        for column in self.shares_list_view.widget.get_columns():
+            if column.get_title() == _("Accessible To"):
+                column.set_visible(False)
+
         self.shares_popup_menu = PopupMenu(application, self.shares_list_view.widget)
         self.shares_popup_menu.add_items(
             ("#" + _("_Edit…"), self.on_edit_shared_folder),
@@ -962,8 +967,8 @@ class SharesPage:
     def on_edit_shared_folder_response(self, dialog, _response_id, iterator):
 
         new_virtual_name = dialog.get_entry_value()
-        new_accessible_to = dialog.get_second_entry_value()
-        new_accessible_to_short = new_accessible_to.replace(_("Trusted buddies"), _("Trusted"))
+        new_accessible_to = _("Public")  # Souldigger (D-256): no level per folder
+        new_accessible_to_short = new_accessible_to
 
         virtual_name = self.shares_list_view.get_row_value(iterator, "virtual_name")
         accessible_to = self.shares_list_view.get_row_value(iterator, "accessible_to")
@@ -993,17 +998,12 @@ class SharesPage:
         for iterator in self.shares_list_view.get_selected_rows():
             virtual_name = self.shares_list_view.get_row_value(iterator, "virtual_name")
             folder_path = self.shares_list_view.get_row_value(iterator, "folder")
-            default_item = self.shares_list_view.get_row_value(iterator, "accessible_to")
 
             EntryDialog(
                 application=self.application,
                 title=_("Edit Shared Folder"),
                 message=_("Enter new virtual name for '%(dir)s':") % {"dir": folder_path},
                 default=virtual_name,
-                second_default=default_item.replace(_("Trusted"), _("Trusted buddies")),
-                second_droplist=list(self.PERMISSION_LEVELS),
-                use_second_entry=True,
-                second_entry_editable=False,
                 action_button_label=_("_Edit"),
                 callback=self.on_edit_shared_folder_response,
                 callback_data=iterator

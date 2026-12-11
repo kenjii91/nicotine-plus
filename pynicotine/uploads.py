@@ -181,7 +181,7 @@ class Uploads(Transfers):
 
         if config.sections["souldigger"]["queue_order"] == "levels":
             is_in_my_groups = (username in group_members) if group_members is not None else \
-                self._is_in_my_groups(username)
+                self.is_in_my_groups(username)
 
             if is_in_my_groups:
                 return self.LEVEL_GROUPS
@@ -199,7 +199,7 @@ class Uploads(Transfers):
         return database.get_all_group_members()
 
     @staticmethod
-    def _is_in_my_groups(username: str) -> bool:
+    def is_in_my_groups(username: str) -> bool:
 
         database = core.souldigger.db if core.souldigger is not None else None
 
@@ -258,7 +258,7 @@ class Uploads(Transfers):
 
     def queue_limits_apply(self, username: str) -> bool:
         """Souldigger (D-180): optionally, no queue limits for your groups."""
-        return not (config.sections["souldigger"]["groups_no_limits"] and self._is_in_my_groups(username))
+        return not (config.sections["souldigger"]["groups_no_limits"] and self.is_in_my_groups(username))
 
     def is_queue_limit_reached(self, username: str):
 

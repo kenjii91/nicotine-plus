@@ -972,6 +972,7 @@ class Shares:
 
         self.convert_shares()
         self._move_locked_paths_to_database()
+        self._move_buddy_shares_to_database()
         self.rescan_shares(init=True, rescan=rescan_startup)
 
     def _quit(self) -> None:
@@ -1164,14 +1165,61 @@ class Shares:
         if not locked_paths or database is None:
             return
 
+        from pynicotine.sdimport import convert_friend_folders, parse_user_rows
+
+        # D-256: "Only Buddies" / "Only Trusted" locks give access to the "Friends" /
+        # "Trusted" group, as when the data comes from Nicotine+ (D-225)
+        group_keys = {PermissionLevel.BUDDY: "buddies", PermissionLevel.TRUSTED: "trusted"}
+        buddies = parse_user_rows(config.sections["server"]["userlist"])
+
         with database.transaction():
+            friend_entries = []
+
             for real_path, level in locked_paths.items():
                 mode = PATH_MODES.get(level)
 
-                if mode is not None and database.get_path_mode(real_path) is None:
+                if mode is None or database.get_path_mode(real_path) is not None:
+                    continue
+
+                if level in group_keys:
+                    friend_entries.append((group_keys[level], real_path, mode))
+                else:
                     database.set_path_mode(real_path, mode)
 
+            convert_friend_folders(database, friend_entries, buddies)
+
         config.sections["transfers"]["locked_paths"] = {}
+        config.write_configuration()
+
+    def _move_buddy_shares_to_database(self) -> None:
+        """D-256: shared folders "for buddies" / "for trusted buddies" of Nicotine+ become
+        normal shared folders with a lock rule and access for the "Friends" / "Trusted" group."""
+
+        transfers = config.sections["transfers"]
+        database = self._get_database()
+
+        if database is None or not (transfers["buddyshared"] or transfers["trustedshared"]):
+            return
+
+        from pynicotine.sddb import PathMode
+        from pynicotine.sdimport import convert_friend_folders, parse_user_rows
+
+        mode = PathMode.LOCKED if transfers["reveal_buddy_shares"] else PathMode.INVISIBLE
+        buddies = parse_user_rows(config.sections["server"]["userlist"])
+        entries = []
+
+        for key, list_name in (("buddies", "buddyshared"), ("trusted", "trustedshared")):
+            for share in transfers[list_name]:
+                entries.append((key, share[1], mode))
+
+                if share not in transfers["shared"]:
+                    transfers["shared"].append(share)
+
+            transfers[list_name] = []
+
+        with database.transaction():
+            convert_friend_folders(database, entries, buddies)
+
         config.write_configuration()
 
     def get_granted_paths(self, username: str) -> list[str]:

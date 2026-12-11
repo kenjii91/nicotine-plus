@@ -297,7 +297,7 @@ First In, First Out: Files will be uploaded in the order they were queued.</prop
           <object class="GtkCheckButton" id="prioritize_buddies_toggle">
             <property name="halign">end</property>
             <property name="label" translatable="yes">Prioritize all buddies</property>
-            <property name="visible">True</property>
+            <property name="visible">False</property>
           </object>
         </child>
       </object>
@@ -374,7 +374,7 @@ First In, First Out: Files will be uploaded in the order they were queued.</prop
           <object class="GtkCheckButton" id="no_buddy_limits_toggle">
             <property name="halign">end</property>
             <property name="label" translatable="yes">Limits do not apply to buddies</property>
-            <property name="visible">True</property>
+            <property name="visible">False</property>
           </object>
         </child>
       </object>

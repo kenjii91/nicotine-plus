@@ -283,7 +283,7 @@ class MyShares:
 
         # «Com funcionen els candaus? Mostra-ho»
         help_text = _label(_("Locked: everyone sees it, and asks you for access. Invisible: only people with "
-                             "access see it. Nobody: locked, and nobody has access yet."), wrap=True)
+                             "access see it."), wrap=True)
         help_text.set_max_width_chars(36)
         help_popover = Gtk.Popover(child=help_text)
         help_button = Gtk.MenuButton(label=_("Show"), popover=help_popover, valign=Gtk.Align.CENTER)
@@ -349,8 +349,10 @@ class MyShares:
         self.group_popover.connect("show", self.on_group_popover_show)
         self.group_button.set_popover(self.group_popover)
 
-        self.nobody_button = Gtk.Button(label=_("Nobody"))
-        self.nobody_button.connect("clicked", self.on_lock_nobody)
+        # D-257: no «Nobody» lock (it did the same as «With Permission» without access);
+        # to close something again after giving access, remove all its access
+        self.revoke_all_button = Gtk.Button(label=_("Remove All Access"))
+        self.revoke_all_button.connect("clicked", self.on_revoke_all_access)
 
         invisible_label = _label(_("Invisible"), ellipsize=False)
         self.invisible_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
@@ -373,7 +375,7 @@ class MyShares:
         spacer = Gtk.Box(hexpand=True)
 
         for widget in (self.selection_label, lock_label, self.permission_button, self.group_button,
-                       self.nobody_button, spacer, self.note_button, invisible_label, self.invisible_switch,
+                       spacer, self.revoke_all_button, self.note_button, invisible_label, self.invisible_switch,
                        self.unlock_button):
             self.action_bar.append(widget)
 
@@ -833,7 +835,7 @@ class MyShares:
         self.invisible_switch.set_active(all_invisible)
         self.invisible_switch.handler_unblock(self.invisible_handler)
 
-    def _apply_lock(self, level, revoke_grants=False, group_id=None, keep_invisible=True):
+    def _apply_lock(self, level, group_id=None, keep_invisible=True):
 
         database = _get_database()
         selected_paths = self._get_selected_paths()
@@ -851,11 +853,6 @@ class MyShares:
 
                 core.shares.set_locked_paths([path], path_level, rescan=False)
 
-                if revoke_grants:
-                    for grant in database.get_grants(path):
-                        if database.normalize_path(path) == grant["path"]:
-                            database.revoke_grant(grant["id"])
-
                 if group_id is not None:
                     database.grant(path, group_id=group_id)
 
@@ -867,8 +864,26 @@ class MyShares:
     def on_lock_with_permission(self, *_args):
         self._apply_lock(PermissionLevel.BUDDY)
 
-    def on_lock_nobody(self, *_args):
-        self._apply_lock(PermissionLevel.BUDDY, revoke_grants=True)
+    def on_revoke_all_access(self, *_args):
+        """Removes the access given to the selected things themselves; their lock stays."""
+
+        database = _get_database()
+        selected_paths = self._get_selected_paths()
+
+        if database is None or not selected_paths:
+            return
+
+        with database.transaction():
+            for path in selected_paths:
+                normalized_path = database.normalize_path(path)
+
+                for grant in database.get_grants(path):
+                    if grant["path"] == normalized_path:
+                        database.revoke_grant(grant["id"])
+
+        self.refresh_files()
+        self.refresh_folders()
+        self.refresh_access()
 
     def on_unlock(self, *_args):
         self._apply_lock(None, keep_invisible=False)
