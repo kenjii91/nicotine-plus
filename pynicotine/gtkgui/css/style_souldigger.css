@@ -3,56 +3,134 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-/* PROVA (branca de proves): aspecte «B amb toc Windows 11» del design system de Souldigger.
- * Necessita GTK >= 4.16 (variables CSS) i libadwaita >= 1.6 (variables d'accent).
- * Valors: documentacio/design-system.md (D-123, D-125, D-196, D-200, D-201, D-202, D-204, D-205, D-206, D-208).
+/*
+ * Tema de Souldigger: «B amb toc Windows 11».
+ * Font: documentacio/design-system.md i la fitxa d'estats W-Components del llenç de maquetes.
+ * Necessita GTK 4.20+ (variables CSS i @media) i libadwaita 1.6+.
+ *
+ * L'accent i les mides de lletra els genera el codi (pynicotine/gtkgui/widgets/sdtheme.py)
+ * segons el que triïs a Configuració › Aspecte. Els valors de sota són Turquesa i mida Normal.
+ *
+ * Índex: 1 Fitxes · 2 Lletres · 3 Botons · 4 Pestanyes i categories · 5 Menús · 6 Llistes
+ *        7 Xips, insígnies i tecles · 8 Interruptors · 9 Desplegables i camps
+ *        10 Progrés, lliscadors i desplaçament · 11 Flyouts, diàlegs, avisos i franges
+ *        12 Moviment · 13 Pantalles heretades de Nicotine+
  */
 
-/* ---------- Colors (D-125, D-202, D-203) ---------- */
+/* ===== 1. FITXES (tokens). Clar per defecte, fosc a sota. D-202, D-203, D-205 ===== */
 
 :root {
-    --sd-accent: #228175;          /* Turquesa ajustat a 4,5:1 sobre --card en clar */
+    /* Accent (el codi el reescriu) */
+    --sd-accent: #228175;
+    --sd-onA: #ffffff;
+    --sd-tint: rgba(34, 129, 117, 0.12);
+
+    /* Superfícies */
     --sd-win: #f3f3f3;
     --sd-card: #fbfbfb;
-    --sd-fly: rgba(249, 249, 249, 0.96);
+    --sd-fly: rgba(249, 249, 249, 0.96);   /* l'acrílic no es pot fer a GTK: gairebé opac (D-212) */
+    --sd-row2: #f9f9f9;                    /* capçaleres de llista i d'àlbum */
+    --sd-status: #f0f0f0;                  /* barra d'estat */
+
+    /* Text (D-202) */
     --sd-t00: #1b1b1b;
     --sd-t0: #1b1b1b;
     --sd-t2: #555555;
     --sd-t3: #666666;
+    --sd-td: rgba(0, 0, 0, 0.36);          /* desactivat (D-194) */
+
+    /* Línies */
+    --sd-l1: #ebebeb;
     --sd-l2: #e5e5e5;
     --sd-l3: #d1d1d1;
     --sd-l4: #bdbdbd;
+
+    /* Estats */
+    --sd-ok: #0f7b0f;
+    --sd-away: #b06f00;
     --sd-warn: #9d5d00;
-    --sd-hover: rgba(0, 0, 0, 0.037);
-    --sd-tint: rgba(34, 129, 117, 0.12);
-    --sd-onA: #ffffff;
+    --sd-red: #c42b1c;
+
+    /* Capes d'estat de WinUI */
+    --sd-ctl: rgba(255, 255, 255, 0.70);           /* ControlFillColorDefault */
+    --sd-ctl-hover: rgba(249, 249, 249, 0.50);     /* ControlFillColorSecondary */
+    --sd-ctl-press: rgba(249, 249, 249, 0.30);     /* ControlFillColorTertiary */
+    --sd-ctl-stroke: rgba(0, 0, 0, 0.0578);        /* ControlStrokeColorDefault */
+    --sd-ctl-stroke2: rgba(0, 0, 0, 0.1622);       /* ControlStrokeColorSecondary (vora de baix) */
+    --sd-input-stroke: rgba(0, 0, 0, 0.4458);      /* ControlStrongStrokeColorDefault */
+    --sd-input-active: #ffffff;                    /* ControlFillColorInputActive */
+    --sd-hover: rgba(0, 0, 0, 0.0373);             /* SubtleFillColorSecondary */
+    --sd-press: rgba(0, 0, 0, 0.0241);             /* SubtleFillColorTertiary */
+    --sd-sel: rgba(0, 0, 0, 0.0373);               /* fons d'una fila o categoria seleccionada */
+    --sd-onA-press: rgba(255, 255, 255, 0.70);     /* TextOnAccentFillColorSecondary */
+    --sd-accent-off: rgba(0, 0, 0, 0.2169);        /* AccentFillColorDisabled */
+    --sd-onA-off: #ffffff;                         /* TextOnAccentFillColorDisabled */
+
+    /* Ombres (D-205) */
     --sd-e1: 0 8px 16px rgba(0, 0, 0, 0.14);
     --sd-e2: 0 32px 64px rgba(0, 0, 0, 0.19), 0 2px 21px rgba(0, 0, 0, 0.15);
+
+    /* Lletres (D-201; el codi les reescriu segons la mida triada, D-199) */
+    --sd-fs-small: 12px;
+    --sd-fs-list: 12px;
+    --sd-fs-body: 14px;
+    --sd-fs-subtitle: 20px;
+    --sd-fs-title: 28px;
+
+    /* Moviment (D-208) */
+    --sd-fast: 83ms;
+    --sd-normal: 167ms;
+    --sd-ease: cubic-bezier(0, 0, 0, 1);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --sd-accent: #35a295;      /* Turquesa ajustat a 4,5:1 sobre --card en fosc */
+        --sd-accent: #35a295;
+        --sd-onA: #111111;
+        --sd-tint: rgba(53, 162, 149, 0.16);
+
         --sd-win: #202020;
         --sd-card: #2b2b2b;
         --sd-fly: rgba(44, 44, 44, 0.96);
+        --sd-row2: #323232;
+        --sd-status: #2e2e2e;
+
         --sd-t00: #ffffff;
         --sd-t0: #ececec;
         --sd-t2: #ababab;
         --sd-t3: #959595;
+        --sd-td: rgba(255, 255, 255, 0.36);
+
+        --sd-l1: #333333;
         --sd-l2: #383838;
         --sd-l3: #404040;
         --sd-l4: #4a4a4a;
+
+        --sd-ok: #6ccb5f;
+        --sd-away: #e5a50a;
         --sd-warn: #fce100;
-        --sd-hover: rgba(255, 255, 255, 0.055);
-        --sd-tint: rgba(53, 162, 149, 0.16);
-        --sd-onA: #111111;
+        --sd-red: #ff8a80;
+
+        --sd-ctl: rgba(255, 255, 255, 0.0605);
+        --sd-ctl-hover: rgba(255, 255, 255, 0.0837);
+        --sd-ctl-press: rgba(255, 255, 255, 0.0326);
+        --sd-ctl-stroke: rgba(255, 255, 255, 0.0698);
+        --sd-ctl-stroke2: rgba(255, 255, 255, 0.093);
+        --sd-input-stroke: rgba(255, 255, 255, 0.5442);
+        --sd-input-active: rgba(30, 30, 30, 0.70);
+        --sd-hover: rgba(255, 255, 255, 0.0605);
+        --sd-press: rgba(255, 255, 255, 0.0419);
+        --sd-sel: rgba(255, 255, 255, 0.0605);
+        --sd-onA-press: rgba(0, 0, 0, 0.50);
+        --sd-accent-off: rgba(255, 255, 255, 0.1581);
+        --sd-onA-off: rgba(255, 255, 255, 0.5302);
+
         --sd-e1: 0 8px 16px rgba(0, 0, 0, 0.26);
         --sd-e2: 0 32px 64px rgba(0, 0, 0, 0.37), 0 2px 21px rgba(0, 0, 0, 0.32);
     }
 }
 
-/* libadwaita fa servir aquestes variables a tots els seus estils */
+/* libadwaita pinta tots els seus estils amb aquestes variables */
 :root {
     --accent-bg-color: var(--sd-accent);
     --accent-fg-color: var(--sd-onA);
@@ -66,29 +144,178 @@
     --popover-bg-color: var(--sd-fly);
     --popover-fg-color: var(--sd-t0);
     --dialog-bg-color: var(--sd-card);
+    --dialog-fg-color: var(--sd-t0);
     --card-bg-color: var(--sd-card);
+    --sidebar-bg-color: var(--sd-win);
     --border-color: var(--sd-l2);
+    --warning-color: var(--sd-warn);
+    --error-color: var(--sd-red);
+    --success-color: var(--sd-ok);
 }
 
-/* ---------- Lletres (D-201): Cos 14/20, Llista 12/16 ---------- */
+/* ===== 2. LLETRES (D-132, D-201) ===== */
 
 window {
     font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: var(--sd-fs-body);
+    color: var(--sd-t0);
 }
 
-.heading,
-.title-2 {
+.sd-small    { font-size: var(--sd-fs-small); }
+.sd-list     { font-size: var(--sd-fs-list); }
+.sd-body     { font-size: var(--sd-fs-body); }
+.sd-subtitle { font-size: var(--sd-fs-subtitle); font-weight: 600; color: var(--sd-t00); }
+.sd-title    { font-size: var(--sd-fs-title); font-weight: 600; color: var(--sd-t00); }
+.sd-strong   { font-weight: 600; }
+
+.sd-t00 { color: var(--sd-t00); }
+.sd-t0  { color: var(--sd-t0); }
+.sd-t2  { color: var(--sd-t2); }
+.sd-t3  { color: var(--sd-t3); }
+.sd-accent { color: var(--sd-accent); }
+.sd-ok   { color: var(--sd-ok); }
+.sd-away { color: var(--sd-away); }
+.sd-warn { color: var(--sd-warn); }
+.sd-red  { color: var(--sd-red); }
+
+/* Els títols de libadwaita entren a l'escala (res de 700) */
+.title-1, .title-2, .title-3, .title-4, .heading { font-weight: 600; }
+
+/* ===== 3. BOTONS (D-123, D-188, D-194, D-200, fitxa W-Components) ===== */
+
+/* Focus de teclat: 2 px blanc (fosc) o negre (clar), només amb el tabulador */
+*:focus-visible {
+    outline: 2px solid var(--sd-t00);
+    outline-offset: 1px;
+}
+
+button {
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    font-weight: normal;
+    color: var(--sd-t0);
+    background-color: var(--sd-ctl);
+    background-image: none;
+    border: none;
+    box-shadow: inset 0 0 0 1px var(--sd-ctl-stroke), inset 0 -1px var(--sd-ctl-stroke2);
+    transition: background-color var(--sd-fast) linear, color var(--sd-fast) linear;
+}
+button:hover    { background-color: var(--sd-ctl-hover); }
+button:active   { background-color: var(--sd-ctl-press); color: color-mix(in srgb, currentColor 78.6%, transparent); }
+button:disabled { color: var(--sd-td); box-shadow: inset 0 0 0 1px var(--sd-ctl-stroke); }
+
+/* Botó principal: un per pantalla (D-005) */
+button.suggested-action,
+button.sd-primary {
+    background-color: var(--sd-accent);
+    color: var(--sd-onA);
+    box-shadow: inset 0 -1px rgba(0, 0, 0, 0.14);
+}
+button.suggested-action:hover,  button.sd-primary:hover  { background-color: color-mix(in srgb, var(--sd-accent) 90%, transparent); }
+button.suggested-action:active, button.sd-primary:active { background-color: color-mix(in srgb, var(--sd-accent) 80%, transparent); color: var(--sd-onA-press); }
+button.suggested-action:disabled, button.sd-primary:disabled {
+    background-color: var(--sd-accent-off);
+    color: var(--sd-onA-off);
+    box-shadow: none;
+}
+
+button.destructive-action { background-color: var(--sd-red); color: #ffffff; box-shadow: none; }
+
+/* Botons subtils: barra d'ordres (icona + text, sense vora), botons d'icona i de fila */
+button.flat, button.sd-cmd, button.sd-icon, button.sd-rowbtn, .action-area button {
+    background-color: transparent;
+    box-shadow: none;
+}
+button.flat:hover, button.sd-cmd:hover, button.sd-icon:hover, button.sd-rowbtn:hover,
+.action-area button:hover { background-color: var(--sd-hover); }
+button.flat:active, button.sd-cmd:active, button.sd-icon:active, button.sd-rowbtn:active,
+.action-area button:active { background-color: var(--sd-press); }
+
+button.sd-cmd { padding: 0 8px; }
+button.sd-cmd:checked { background-color: var(--sd-hover); }
+button.sd-cmd:checked image { color: var(--sd-accent); }
+
+button.sd-icon { min-width: 32px; padding: 0; }
+button.sd-icon:checked { background-color: var(--sd-tint); color: var(--sd-accent); }
+
+button.sd-rowbtn { min-height: 24px; min-width: 24px; padding: 0 6px; font-size: var(--sd-fs-list); }
+
+/* Enllaç dins d'un text o d'una franja */
+button.sd-link, button.link {
+    min-height: 0;
+    padding: 0 2px;
+    color: var(--sd-accent);
+    background: transparent;
+    box-shadow: none;
+}
+button.sd-link:hover    { background-color: var(--sd-hover); text-decoration: underline; }
+button.sd-link:active   { color: color-mix(in srgb, var(--sd-accent) 80%, transparent); }
+button.sd-link:disabled { color: var(--sd-td); }
+
+/* Pastilla d'acció d'àlbum («Per escoltar») */
+button.sd-pill {
+    min-height: 22px;
+    padding: 0 10px;
+    border-radius: 11px;
+    font-size: var(--sd-fs-list);
+    background: transparent;
+    color: var(--sd-accent);
+    box-shadow: inset 0 0 0 1px var(--sd-accent);
+}
+button.sd-pill:hover   { background-color: var(--sd-tint); }
+button.sd-pill:active  { color: color-mix(in srgb, var(--sd-accent) 80%, transparent); }
+
+/* Botons de la finestra (minimitza, maximitza, tanca), com Windows */
+button.sd-winbtn {
+    min-width: 46px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+button.sd-winbtn image { -gtk-icon-size: 10px; }
+button.sd-winbtn:hover { background-color: var(--sd-hover); }
+button.sd-winbtn.sd-close:hover { background-color: #c42b1c; color: #ffffff; }
+
+/* Reproductor */
+button.sd-play {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 16px;
+    background-color: var(--sd-accent);
+    color: var(--sd-onA);
+    box-shadow: none;
+}
+button.sd-play:hover { background-color: color-mix(in srgb, var(--sd-accent) 90%, transparent); }
+
+/* ===== 4. PESTANYES, SUBPESTANYES I CATEGORIES (D-129) ===== */
+
+.sd-tabbar { min-height: 38px; padding: 0 8px; box-shadow: inset 0 -1px var(--sd-l2); }
+.sd-tabsep { min-width: 1px; min-height: 16px; margin: 11px 0; background-color: var(--sd-l3); }
+
+button.sd-tab, button.sd-subtab { background-color: transparent; box-shadow: none; color: var(--sd-t2); }
+button.sd-tab    { min-height: 38px; padding: 0 12px; }
+button.sd-subtab { min-height: 32px; padding: 0 8px; }
+button.sd-tab:hover,  button.sd-subtab:hover  { background-color: var(--sd-hover); color: var(--sd-t0); }
+button.sd-tab:active, button.sd-subtab:active { background-color: var(--sd-press); color: color-mix(in srgb, var(--sd-t0) 78.6%, transparent); }
+button.sd-tab:disabled, button.sd-subtab:disabled { color: var(--sd-td); }
+
+/* Activa: sense caixa, text fort i semibold, ratlleta d'accent de 16×3 px a sota */
+button.sd-tab:checked, button.sd-subtab:checked {
+    color: var(--sd-t00);
     font-weight: 600;
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 16px 3px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
 }
+button.sd-tab:checked:hover, button.sd-subtab:checked:hover { background-color: var(--sd-hover); }
 
-/* ---------- Pestanyes principals: sense caixa, ratlleta d'accent (D-129) ---------- */
-
-notebook > header {
-    background: var(--sd-win);
-    box-shadow: inset 0 -1px var(--sd-l2);
-}
-
+/* Pestanyes de GtkNotebook (pantalles heretades) */
+notebook > header { background: var(--sd-win); box-shadow: inset 0 -1px var(--sd-l2); }
 notebook > header > tabs > tab {
     min-height: 32px;
     padding: 4px 12px;
@@ -96,234 +323,326 @@ notebook > header > tabs > tab {
     border-radius: 4px;
     color: var(--sd-t2);
     box-shadow: none;
-    transition: background-color 83ms linear, color 83ms linear;
 }
-
-notebook > header > tabs > tab:hover {
-    background-color: var(--sd-hover);
-    color: var(--sd-t0);
-}
-
+notebook > header > tabs > tab:hover { background-color: var(--sd-hover); color: var(--sd-t0); }
 notebook > header > tabs > tab:checked {
     color: var(--sd-t00);
     font-weight: 600;
-    /* La ratlleta de 3 px i 16 px d'ample, centrada a sota, com WinUI */
+    box-shadow: none;
     background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
     background-size: 16px 3px;
     background-position: center bottom;
     background-repeat: no-repeat;
 }
 
-notebook > header > tabs > tab:checked:hover {
-    background-color: var(--sd-hover);
+/* Categories (barra lateral de Configuració i Ajuda): píndola d'accent a l'esquerra */
+list.sd-nav { background: transparent; padding: 4px; }
+list.sd-nav > row {
+    min-height: 36px;
+    padding: 0 12px;
+    margin: 1px 0;
+    border-radius: 4px;
+    color: var(--sd-t0);
+    background-color: transparent;
+}
+list.sd-nav > row:hover     { background-color: var(--sd-hover); }
+list.sd-nav > row:active    { background-color: var(--sd-press); color: color-mix(in srgb, var(--sd-t0) 78.6%, transparent); }
+list.sd-nav > row:disabled  { color: var(--sd-td); }
+list.sd-nav > row:selected {
+    background-color: var(--sd-sel);
+    color: var(--sd-t00);
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 3px 16px;
+    background-position: left center;
+    background-repeat: no-repeat;
 }
 
-/* Separadors verticals curts entre pestanyes (D-129) */
-notebook > header > tabs > tab + tab {
-    margin-left: 1px;
-}
+/* ===== 5. MENÚS (clic dret, «…», flyouts) ===== */
 
-notebook > header.top > tabs > tab:not(:first-child) {
-    border-left: none;
-}
+popover.menu > contents { padding: 4px; }
 
-/* libadwaita dibuixa una línia sota la pestanya activa; la traiem */
-notebook > header.top > tabs > tab:checked {
-    box-shadow: none;
-}
-
-/* ---------- Botons (D-123, D-200): 32 px, cantonades de 4 px ---------- */
-
-button {
-    font-weight: normal;
+popover.menu modelbutton,
+button.sd-menuitem {
     min-height: 32px;
     padding: 0 12px;
     border-radius: 4px;
-    transition: background-color 83ms linear, opacity 83ms linear;
+    font-size: var(--sd-fs-body);
+    background-color: transparent;
+    box-shadow: none;
+}
+popover.menu modelbutton:hover,  button.sd-menuitem:hover  { background-color: var(--sd-hover); }
+popover.menu modelbutton:active, button.sd-menuitem:active { background-color: var(--sd-press); color: color-mix(in srgb, var(--sd-t0) 78.6%, transparent); }
+popover.menu modelbutton:disabled, button.sd-menuitem:disabled { color: var(--sd-td); }
+popover.menu modelbutton accelerator, button.sd-menuitem .sd-accel { color: var(--sd-t2); font-size: var(--sd-fs-small); }
+button.sd-menuitem:checked {
+    background-color: var(--sd-sel);
+    font-weight: 600;
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 3px 16px;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+popover.menu separator { margin: 4px 0; background-color: var(--sd-l2); }
+
+/* ===== 6. LLISTES (D-196, D-198, D-200, D-211) ===== */
+
+.sd-card, .sd-list-card {
+    background-color: var(--sd-card);
+    border: 1px solid var(--sd-l2);
+    border-radius: 8px;
+}
+.sd-list-card { margin: 0 12px 12px 12px; }
+
+columnview, columnview > listview { background-color: var(--sd-card); font-size: var(--sd-fs-list); }
+
+columnview > header {
+    background-color: var(--sd-row2);
+    box-shadow: inset 0 -1px var(--sd-l2), inset 0 1px var(--sd-l2);
+}
+columnview > header > button {
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: 0;
+    background: transparent;
+    font-size: var(--sd-fs-list);
+    color: var(--sd-t2);
+    box-shadow: inset -1px 0 var(--sd-l2);
+}
+columnview > header > button:last-child { box-shadow: none; }
+columnview > header > button:hover { background-color: var(--sd-hover); color: var(--sd-t0); }
+
+/* Files de 24 px (D-200) */
+columnview > listview > row { min-height: 24px; padding: 0; border-radius: 0; color: var(--sd-t0); }
+columnview > listview > row > cell { padding: 0 8px; }
+columnview > listview > row:hover    { background-color: var(--sd-hover); }
+columnview > listview > row:active   { background-color: var(--sd-press); }
+columnview > listview > row:disabled { color: var(--sd-td); }
+
+/* Seleccionada: fons suau i píndola d'accent de 3×14 px a l'esquerra (D-130) */
+columnview > listview > row:selected {
+    background-color: var(--sd-sel);
+    color: var(--sd-t00);
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 3px 14px;
+    background-position: 2px center;
+    background-repeat: no-repeat;
 }
 
-button:active {
-    opacity: 0.8;
-}
-
-button.image-button {
-    min-width: 32px;
-    padding: 0;
-}
-
-/* Barra d'ordres com Windows 11: icona + text, sense vora */
-.action-area button,
-button.flat {
-    background: none;
+/* Capçaleres d'àlbum (seccions de la llista): 28 px */
+columnview > listview > header {
+    min-height: 28px;
+    padding: 0 8px 0 12px;
+    font-size: var(--sd-fs-list);
     font-weight: normal;
+    background-color: var(--sd-row2);
+    box-shadow: inset 0 1px var(--sd-l2), inset 0 -1px var(--sd-l2);
 }
 
-.action-area button:hover,
-button.flat:hover {
-    background-color: var(--sd-hover);
+/* Llistes simples (ListView o ListBox amb la classe sd-rows): les mateixes files */
+listview.sd-rows > row, list.sd-rows > row {
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-size: var(--sd-fs-list);
+    color: var(--sd-t0);
+    background-color: transparent;
 }
+listview.sd-rows > row:hover,  list.sd-rows > row:hover  { background-color: var(--sd-hover); }
+listview.sd-rows > row:active, list.sd-rows > row:active { background-color: var(--sd-press); }
+listview.sd-rows > row:disabled, list.sd-rows > row:disabled { color: var(--sd-td); }
+listview.sd-rows > row:selected, list.sd-rows > row:selected {
+    background-color: var(--sd-sel);
+    color: var(--sd-t00);
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 3px 14px;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+list.sd-rows { background: transparent; }
 
-button.suggested-action {
+/* ===== 7. XIPS, INSÍGNIES, TECLES I PUNTS D'ESTAT ===== */
+
+/* Xip de filtre (GtkToggleButton), 24 px. Encès = s'omple d'accent (fitxa W-Components) */
+button.sd-chip {
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: var(--sd-fs-list);
+    background-color: transparent;
+    color: var(--sd-t0);
+    box-shadow: inset 0 0 0 1px var(--sd-l3);
+}
+button.sd-chip:hover    { background-color: var(--sd-hover); }
+button.sd-chip:active   { background-color: var(--sd-press); color: color-mix(in srgb, var(--sd-t0) 78.6%, transparent); }
+button.sd-chip:disabled { color: var(--sd-td); }
+button.sd-chip:checked  { background-color: var(--sd-accent); color: var(--sd-onA); box-shadow: none; }
+button.sd-chip:checked .sd-t2  { color: color-mix(in srgb, var(--sd-onA) 75%, transparent); }
+button.sd-chip:checked:hover   { background-color: color-mix(in srgb, var(--sd-accent) 90%, transparent); }
+button.sd-chip:checked:active  { background-color: color-mix(in srgb, var(--sd-accent) 80%, transparent); }
+
+/* Insígnies sobre l'accent: BETA, comptadors */
+.sd-badge {
+    min-width: 16px;
+    min-height: 16px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: var(--sd-fs-small);
+    font-weight: 600;
     background-color: var(--sd-accent);
     color: var(--sd-onA);
 }
 
-/* Focus: vora de 2 px només amb el tabulador (:focus-visible) */
-button:focus-visible,
-entry:focus-visible,
-switch:focus-visible,
-notebook > header > tabs > tab:focus-visible {
-    outline: 2px solid var(--sd-t00);
-    outline-offset: 1px;
+/* Tecla («Ctrl+F») */
+.sd-kbd {
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--sd-t2);
+    box-shadow: inset 0 0 0 1px var(--sd-l3);
 }
 
-/* Desactivat (D-194): només el text i la icona al 36 %, el fons no canvia */
-button:disabled {
-    opacity: 1;
-    color: alpha(currentColor, 0.36);
-}
+/* Punts d'estat (3:1 sobre el fons) */
+.sd-dot { min-width: 7px; min-height: 7px; border-radius: 4px; }
+.sd-dot.sd-online  { background-color: var(--sd-ok); }
+.sd-dot.sd-absent  { background-color: var(--sd-away); }
+.sd-dot.sd-offline { background-color: var(--sd-t3); }
+.sd-dot.sd-new     { min-width: 6px; min-height: 6px; background-color: var(--sd-accent); }
 
-/* ---------- Camps ---------- */
+separator { background-color: var(--sd-l2); }
 
-entry {
-    min-height: 32px;
-    border-radius: 4px;
-    box-shadow: inset 0 -1px var(--sd-l3);
-}
-
-entry:focus-within {
-    box-shadow: inset 0 -2px var(--sd-accent);
-    outline: none;
-}
-
-/* ---------- Interruptors WinUI: 40×20, bola que creix ---------- */
+/* ===== 8. INTERRUPTORS WinUI: 40×20, dens 32×16 (D-130) ===== */
 
 switch {
     min-width: 40px;
     min-height: 20px;
-    border-radius: 10px;
     padding: 0;
-    background: transparent;
+    border-radius: 10px;
     border: 1px solid var(--sd-t2);
+    background-color: var(--sd-ctl);
+    box-shadow: none;
+    transition: background-color var(--sd-fast) linear, border-color var(--sd-fast) linear;
 }
-
 switch > slider {
     min-width: 12px;
     min-height: 12px;
     margin: 3px;
-    border-radius: 6px;
-    background: var(--sd-t2);
+    border-radius: 7px;
+    border: none;
+    background-color: var(--sd-t2);
     box-shadow: none;
-    transition: all 167ms cubic-bezier(0, 0, 0, 1);
+    transition: all var(--sd-normal) var(--sd-ease);
+}
+switch:hover { background-color: var(--sd-ctl-hover); }
+switch:hover > slider  { min-width: 14px; min-height: 14px; margin: 2px; }
+switch:active > slider { min-width: 17px; min-height: 14px; margin: 2px; }
+
+switch:checked { background-color: var(--sd-accent); border-color: var(--sd-accent); }
+switch:checked > slider { background-color: var(--sd-onA); }
+switch:checked:hover { background-color: color-mix(in srgb, var(--sd-accent) 90%, transparent); }
+
+switch:disabled { border-color: var(--sd-td); }
+switch:disabled > slider { background-color: var(--sd-td); }
+switch:checked:disabled { background-color: var(--sd-accent-off); border-color: transparent; }
+switch:checked:disabled > slider { background-color: var(--sd-onA-off); }
+
+switch.sd-dense { min-width: 32px; min-height: 16px; border-radius: 8px; }
+switch.sd-dense > slider { min-width: 10px; min-height: 10px; margin: 2px; }
+switch.sd-dense:hover > slider  { min-width: 12px; min-height: 12px; margin: 1px; }
+switch.sd-dense:active > slider { min-width: 14px; min-height: 12px; margin: 1px; }
+
+/* Les caselles no es fan servir (D-130); si n'apareix alguna, que no desentoni */
+checkbutton check { border-radius: 4px; }
+
+/* ===== 9. DESPLEGABLES I CAMPS DE TEXT ===== */
+
+dropdown > button { min-height: 32px; padding: 0 12px; }
+dropdown > button arrow { color: var(--sd-t2); }
+dropdown > button:checked arrow { color: var(--sd-accent); }
+dropdown popover listview > row { min-height: 32px; border-radius: 4px; padding: 0 12px; }
+dropdown popover listview > row:selected {
+    background-color: var(--sd-sel);
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 3px 16px;
+    background-position: left center;
+    background-repeat: no-repeat;
 }
 
-switch:hover > slider {
-    min-width: 14px;
-    min-height: 14px;
-    margin: 2px;
-}
-
-switch:active > slider {
-    min-width: 17px;
-}
-
-switch:checked {
-    background: var(--sd-accent);
-    border-color: var(--sd-accent);
-}
-
-switch:checked > slider {
-    background: var(--sd-onA);
-}
-
-/* ---------- Llistes (D-196, D-198, D-200) ---------- */
-
-/* La llista va dins d'una targeta amb vora i cantonades de 8 px.
- * GTK no admet :has(), per això el codi posa la classe sd-list-card al contenidor. */
-.sd-list-card {
-    margin: 0 12px 12px 12px;
-    border: 1px solid var(--sd-l2);
-    border-radius: 8px;
-    background: var(--sd-card);
-}
-
-treeview.view {
-    font-size: 12px;
-    background-color: var(--sd-card);
-    color: var(--sd-t2);
-}
-
-treeview.view > header > button {
-    min-height: 24px;
+/* Camp: fons de control i ratlla a baix; amb focus, ratlla d'accent de 2 px */
+entry, spinbutton {
+    min-height: 32px;
     padding: 0 10px;
-    border-radius: 0;
-    font-size: 12px;
-    font-weight: normal;
-    color: var(--sd-t3);
-    background: var(--sd-card);
-    box-shadow: inset 0 -1px var(--sd-l2), inset -1px 0 var(--sd-l2);
-}
-
-treeview.view:hover {
-    background-color: var(--sd-hover);
-}
-
-treeview.view:selected {
-    background-color: var(--sd-tint);
-    color: var(--sd-t00);
     border-radius: 4px;
+    color: var(--sd-t0);
+    background-color: var(--sd-ctl);
+    box-shadow: inset 0 0 0 1px var(--sd-ctl-stroke), inset 0 -1px var(--sd-input-stroke);
+    outline: none;
 }
+entry:hover { background-color: var(--sd-ctl-hover); }
+entry:focus-within {
+    background-color: var(--sd-input-active);
+    box-shadow: inset 0 0 0 1px var(--sd-ctl-stroke), inset 0 -2px var(--sd-accent);
+    outline: none;
+}
+entry:disabled { color: var(--sd-td); }
+entry > text > placeholder { color: var(--sd-t2); }
+entry > image { color: var(--sd-t2); }
 
-/* Barra de progrés WinUI: fil d'1 px i indicador de 3 px */
-treeview.view progressbar,
-treeview.view .progressbar {
-    margin: 9px 0;
-    color: transparent;
-    background-color: var(--sd-accent);
-    border-radius: 2px;
+/* Cercador dins d'una llista: 26 px (D-206) */
+entry.sd-listsearch { min-height: 26px; font-size: var(--sd-fs-list); }
+
+/* ===== 10. PROGRÉS, LLISCADORS I BARRES DE DESPLAÇAMENT ===== */
+
+/* Progrés WinUI: fil d'1 px i indicador de 3 px amb 2 px de radi */
+progressbar > trough {
+    min-height: 3px;
+    min-width: 40px;
     border: none;
+    border-radius: 2px;
     box-shadow: none;
-    background-image: none;
+    background-color: transparent;
+    background-image: linear-gradient(var(--sd-l4), var(--sd-l4));
+    background-size: 100% 1px;
+    background-position: center;
+    background-repeat: no-repeat;
 }
-
-treeview.view trough,
-treeview.view .trough {
-    margin: 9px 0;
-    background-color: var(--sd-l3);
-    border-radius: 2px;
+progressbar > trough > progress {
+    min-height: 3px;
     border: none;
-}
-
-/* ---------- Barra de desplaçament fina com Windows 11 ---------- */
-
-scrollbar slider {
-    min-width: 2px;
-    min-height: 2px;
     border-radius: 2px;
-    background-color: var(--sd-t3);
+    background-color: var(--sd-accent);
 }
+progressbar.sd-paused > trough > progress { background-color: var(--sd-away); }
+progressbar.sd-error  > trough > progress { background-color: var(--sd-red); }
 
-scrollbar:hover slider {
-    min-width: 6px;
-    min-height: 6px;
-    border-radius: 3px;
+/* Lliscador (reproductor, volum) */
+scale { padding: 8px 0; }
+scale > trough { min-height: 4px; border-radius: 2px; background-color: var(--sd-l4); }
+scale > trough > highlight { border-radius: 2px; background-color: var(--sd-accent); }
+scale > trough > slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: -6px;
+    border-radius: 10px;
+    background-color: var(--sd-accent);
+    border: 4px solid var(--sd-card);
+    box-shadow: 0 0 0 1px var(--sd-l3);
+    transition: border-width var(--sd-fast) linear;
 }
+scale:hover > trough > slider  { border-width: 3px; }
+scale:active > trough > slider { border-width: 5px; }
 
-/* ---------- Menús i flyouts (D-123, D-205): 8 px, ombra --e1 ---------- */
+/* Barra de desplaçament fina, com Windows 11 */
+scrollbar { background: transparent; }
+scrollbar slider { min-width: 2px; min-height: 2px; border-radius: 2px; background-color: var(--sd-t3); }
+scrollbar:hover slider { min-width: 6px; min-height: 6px; border-radius: 3px; }
 
-popover > contents,
-popover > arrow {
+/* ===== 11. FLYOUTS, DIÀLEGS, AVISOS I FRANGES (D-087, D-188, D-205, D-212) ===== */
+
+popover > contents, popover > arrow {
     border-radius: 8px;
     background-color: var(--sd-fly);
     border: 1px solid var(--sd-l2);
     box-shadow: var(--sd-e1);
-}
-
-popover.menu modelbutton,
-popover.menu row {
-    min-height: 32px;
-    border-radius: 4px;
-    font-size: 14px;
 }
 
 tooltip {
@@ -332,28 +651,93 @@ tooltip {
     color: var(--sd-t0);
     border: 1px solid var(--sd-l2);
     box-shadow: var(--sd-e1);
-    font-size: 12px;
+    font-size: var(--sd-fs-small);
 }
 
-/* ---------- Diàlegs (D-205): opacs, 8 px, ombra --e2 ---------- */
-
-window.dialog.csd,
-window.messagedialog.csd {
+/* Diàlegs modals: opacs (D-188), 8 px, ombra --e2; botons a un peu de fons --win */
+window.dialog.csd, window.messagedialog.csd, .sd-dialog {
     border-radius: 8px;
+    background-color: var(--sd-card);
     box-shadow: var(--sd-e2);
 }
-
-/* ---------- Barra d'estat ---------- */
-
-.border-top {
+.sd-dialog { border: 1px solid var(--sd-l2); }
+.sd-dialog-footer {
+    padding: 24px;
+    background-color: var(--sd-win);
     box-shadow: inset 0 1px var(--sd-l2);
+    border-radius: 0 0 8px 8px;
 }
 
-/* ---------- Moviment (D-208): «reduir el moviment» ho para tot ---------- */
+/* Avís temporal amb «Desfés» (AdwToast): a baix, uns 6 s (D-087) */
+toast {
+    border-radius: 8px;
+    background-color: var(--sd-fly);
+    color: var(--sd-t0);
+    border: 1px solid var(--sd-l2);
+    box-shadow: var(--sd-e1);
+}
+toast button { color: var(--sd-accent); background: transparent; box-shadow: none; }
+.sd-toast {
+    min-height: 40px;
+    padding: 0 8px 0 16px;
+    border-radius: 8px;
+    background-color: var(--sd-fly);
+    border: 1px solid var(--sd-l2);
+    box-shadow: var(--sd-e1);
+}
+.sd-toast progressbar > trough { min-width: 0; }
+
+/* Franges d'estat: gris si és informatiu (sense connexió), groc si és un avís */
+.sd-banner {
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 4px;
+    font-size: var(--sd-fs-list);
+    background-color: var(--sd-row2);
+    color: var(--sd-t0);
+    box-shadow: inset 0 0 0 1px var(--sd-l2);
+}
+.sd-banner.sd-warning {
+    background-color: color-mix(in srgb, var(--sd-warn) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sd-warn) 35%, transparent);
+}
+.sd-banner.sd-warning image { color: var(--sd-warn); }
+
+/* Barres fixes de la finestra */
+.sd-titlebar  { min-height: 38px; padding-left: 16px; }
+.sd-player    { min-height: 44px; padding: 0 12px; background-color: var(--sd-card); box-shadow: inset 0 1px var(--sd-l2); }
+.sd-statusbar { min-height: 24px; padding: 0 16px; font-size: var(--sd-fs-list); background-color: var(--sd-status); box-shadow: inset 0 1px var(--sd-l2); }
+
+/* ===== 12. MOVIMENT (D-208): «reduir el moviment» ho para tot ===== */
 
 @media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none;
-        animation: none;
-    }
+    * { transition: none; animation: none; }
 }
+
+/* ===== 13. PANTALLES HERETADES DE NICOTINE+ (GtkTreeView) =====
+ * Mentre no passin a GtkColumnView (D-211), s'hi acosten tant com es pot. */
+
+.sd-list-card treeview.view { background-color: var(--sd-card); }
+treeview.view { font-size: var(--sd-fs-list); color: var(--sd-t0); }
+treeview.view > header > button {
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: 0;
+    font-size: var(--sd-fs-list);
+    color: var(--sd-t2);
+    background: var(--sd-row2);
+    box-shadow: inset 0 -1px var(--sd-l2), inset -1px 0 var(--sd-l2);
+}
+treeview.view:hover    { background-color: var(--sd-hover); }
+treeview.view:selected { background-color: var(--sd-sel); color: var(--sd-t00); }
+treeview.view progressbar, treeview.view .progressbar {
+    color: transparent;
+    background-color: var(--sd-accent);
+    background-image: none;
+    border: none;
+    border-radius: 2px;
+    box-shadow: none;
+}
+treeview.view trough, treeview.view .trough { background-color: var(--sd-l3); border: none; border-radius: 2px; }
+
+.border-top { box-shadow: inset 0 1px var(--sd-l2); }

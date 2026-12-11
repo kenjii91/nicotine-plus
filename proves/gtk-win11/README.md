@@ -22,3 +22,12 @@ GTK 4 i libadwaita de MSYS2 (4.24.x el desembre de 2026).
 barra de títol, pestanyes, barra d'ordres, filtres, llista amb capçaleres d'àlbum (Gtk.ColumnView amb
 seccions), fila d'explicació, reproductor i barra d'estat. Dades inventades. `--clar` per al mode clar.
 Icones: Fluent UI System Icons (MIT, Microsoft), a `icons/`.
+
+## Tema complet
+
+- `pynicotine/gtkgui/css/style_souldigger.css`: tot el design system en CSS de GTK (fitxes de color en clar
+  i fosc, lletres, botons, pestanyes, categories, menús, llistes, xips, interruptors, desplegables, camps,
+  progrés, lliscadors, flyouts, diàlegs, avisos, franges i moviment), amb els 6 estats de la fitxa W-Components.
+- `pynicotine/gtkgui/widgets/sdtheme.py`: genera l'accent (12 colors ajustats sols a 4,5:1) i la mida de lletra.
+  Per provar-ho: `SOULDIGGER_ACCENT=cirera SOULDIGGER_FONT_SIZE=gran`.
+- `mostrari.py`: la fitxa d'estats (15 peces × 6 estats) i la resta de peces, pintades pel tema.

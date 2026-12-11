@@ -22,92 +22,20 @@ from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 
 ACCENT = ["#35a295"]
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+
+from pynicotine.gtkgui.widgets import sdtheme  # noqa: E402
 CSS_THEME = os.path.join(HERE, "..", "..", "pynicotine", "gtkgui", "css", "style_souldigger.css")
 
 # Amplades de columna de la maqueta (px)
 COLUMNS = (("Fitxer", 450), ("Mida", 70), ("Qualitat", 168), ("Estat", 169), ("Progrés", 120), ("Velocitat", 95))
 
+# Només el que és propi d'aquesta pantalla: la resta ve del tema (style_souldigger.css)
 CSS = """
-:root { --sd-row2: #f9f9f9; --sd-sel: #ececec; --sd-status: #f0f0f0; --sd-ok: #0f7b0f; }
-@media (prefers-color-scheme: dark) {
-    :root { --sd-row2: #323232; --sd-sel: #393939; --sd-status: #2e2e2e; --sd-ok: #6ccb5f; }
-}
-window.sd { background: var(--sd-win); color: var(--sd-t0); font-size: 14px; }
-.t00 { color: var(--sd-t00); } .t0 { color: var(--sd-t0); } .t2 { color: var(--sd-t2); } .t3 { color: var(--sd-t3); }
-.acc { color: var(--sd-accent); } .warn { color: var(--sd-warn); } .okc { color: var(--sd-ok); }
-.small { font-size: 12px; } .semi { font-weight: 600; }
-
-/* Barra de títol */
-.titlebar { min-height: 38px; padding-left: 16px; }
-.beta { background: var(--sd-accent); color: var(--sd-onA); font-size: 12px; font-weight: 600; border-radius: 4px; padding: 0 6px; min-height: 18px; }
-.winbtn { min-width: 46px; min-height: 38px; border-radius: 0; padding: 0; background: none; }
-.winbtn:hover { background-color: var(--sd-hover); }
-.winbtn image { -gtk-icon-size: 10px; }
-
-/* Pestanyes principals */
-.tabs { min-height: 38px; padding: 0 8px; box-shadow: inset 0 -1px var(--sd-l2); }
-.tab { min-height: 38px; padding: 0 12px; border-radius: 4px; background: none; color: var(--sd-t2); font-size: 13px; }
-.tab:hover { background-color: var(--sd-hover); color: var(--sd-t0); }
-.tab.on { color: var(--sd-t00); font-weight: 600;
-    background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 16px 3px;
-    background-position: center bottom; background-repeat: no-repeat; }
-.tabsep { min-width: 1px; min-height: 16px; background: var(--sd-l3); margin: 11px 0; }
-.badge { background: var(--sd-accent); color: var(--sd-onA); font-size: 12px; font-weight: 600; border-radius: 4px; min-width: 16px; min-height: 16px; padding: 0 3px; }
-.iconbtn { min-width: 32px; min-height: 32px; padding: 0; background: none; border-radius: 4px; }
-.iconbtn:hover { background-color: var(--sd-hover); }
-.dot { min-width: 6px; min-height: 6px; border-radius: 3px; background: var(--sd-accent); }
-
-/* Subpestanyes i barra d'ordres */
-.subtab { padding: 0 2px; min-height: 32px; font-size: 13px; color: var(--sd-t2); background: none; }
-.subtab.on { color: var(--sd-t00); font-weight: 600;
-    background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 16px 3px;
-    background-position: left bottom; background-repeat: no-repeat; }
-.cmd { min-height: 32px; padding: 0 6px; background: none; font-size: 13px; font-weight: normal; color: var(--sd-t0); }
-.cmd:hover { background-color: var(--sd-hover); }
-
-/* Targeta de la llista */
-.card { background: var(--sd-card); border: 1px solid var(--sd-l2); border-radius: 8px; }
 .filters { min-height: 40px; padding: 0 12px; }
-.chip { min-height: 24px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--sd-l3); background: none; font-size: 12px; font-weight: normal; color: var(--sd-t0); }
-.chip.on { border-color: var(--sd-accent); background-color: var(--sd-tint); color: var(--sd-t00); }
-.listsearch { min-height: 26px; min-width: 240px; border-radius: 4px; border: 1px solid var(--sd-l2); background: var(--sd-win); padding: 0 4px 0 8px; font-size: 12px; box-shadow: none; }
-.kbd { font-size: 11px; color: var(--sd-t2); border: 1px solid var(--sd-l3); border-radius: 3px; padding: 0 4px; }
-
-columnview.sdlist { background: var(--sd-card); font-size: 12px; }
-columnview.sdlist > header { background: var(--sd-row2); box-shadow: inset 0 -1px var(--sd-l2), inset 0 1px var(--sd-l2); }
-columnview.sdlist > header > button { min-height: 24px; padding: 0 8px; background: none; border-radius: 0; font-size: 13px; font-weight: normal; color: var(--sd-t2); box-shadow: inset -1px 0 var(--sd-l2); }
-columnview.sdlist > header > button:last-child { box-shadow: none; }
-columnview.sdlist > listview { background: var(--sd-card); }
-columnview.sdlist > listview > row { min-height: 25px; padding: 0; border-radius: 0; }
-columnview.sdlist > listview > row > cell { padding: 0 8px; }
-columnview.sdlist > listview > row:hover { background-color: var(--sd-hover); }
-columnview.sdlist > listview > row:selected { background-color: var(--sd-sel);
-    background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 14px;
-    background-position: 2px center; background-repeat: no-repeat; color: inherit; }
-columnview.sdlist > listview > header { min-height: 28px; font-weight: normal; font-size: 12px; background: var(--sd-row2); padding: 0 8px 0 12px;
-    box-shadow: inset 0 1px var(--sd-l2), inset 0 -1px var(--sd-l2); }
-.mark { min-width: 11px; min-height: 11px; }
-.pill { min-height: 22px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--sd-accent); color: var(--sd-accent); background: none; font-size: 12px; font-weight: normal; }
-.hbtn { min-height: 24px; padding: 0 8px; border-radius: 4px; background: none; font-size: 12px; font-weight: normal; color: var(--sd-t0); }
-.hbtn:hover { background-color: var(--sd-hover); }
-.rowbtn { min-height: 24px; min-width: 24px; padding: 0; border-radius: 4px; background: none; }
-.explain { font-size: 12px; color: var(--sd-t2); }
-
-/* Progrés WinUI: fil d'1 px i indicador de 3 px */
-progressbar.wp > trough { min-height: 3px; min-width: 60px; border: none; box-shadow: none; background-color: transparent;
-    background-image: linear-gradient(var(--sd-l4), var(--sd-l4)); background-size: 100% 1px; background-position: center; background-repeat: no-repeat; }
-progressbar.wp > trough > progress { min-height: 3px; background-color: var(--sd-accent); border-radius: 2px; border: none; }
-
-/* Reproductor i barra d'estat */
-.player { min-height: 44px; background: var(--sd-card); box-shadow: inset 0 1px var(--sd-l2); padding: 0 12px; }
-.playbtn { min-width: 32px; min-height: 32px; border-radius: 16px; padding: 0; background: var(--sd-accent); color: var(--sd-onA); }
-scale.sd { padding: 0; }
-scale.sd > trough { min-height: 4px; border-radius: 2px; background: var(--sd-l4); }
-scale.sd > trough > highlight { background: var(--sd-accent); border-radius: 2px; }
-scale.sd > trough > slider { min-width: 12px; min-height: 12px; margin: -6px; border-radius: 10px; background: var(--sd-accent);
-    border: 4px solid var(--sd-card); box-shadow: 0 0 0 1px var(--sd-l3); }
-.statusbar { min-height: 24px; background: var(--sd-status); box-shadow: inset 0 1px var(--sd-l2); padding: 0 16px; font-size: 12px; }
-.okdot { min-width: 7px; min-height: 7px; border-radius: 4px; background: var(--sd-ok); }
+.listsearch { min-height: 26px; min-width: 240px; border-radius: 4px; padding: 0 4px 0 8px;
+    background-color: var(--sd-win); box-shadow: inset 0 0 0 1px var(--sd-l2); font-size: var(--sd-fs-list); }
+.explain { font-size: var(--sd-fs-list); color: var(--sd-t2); }
 """
 
 
@@ -133,24 +61,24 @@ ALBUMS = {
 
 FILES = [
     Item("1", name="01 - Wildlife Analysis.flac", size="4,1 MB", q=("FLAC", " 24 bits · 96 kHz", True),
-         st=("Fet · FLAC comprovat", "t2"), p=1.0, sp="—", icon="play"),
+         st=("Fet · FLAC comprovat", "sd-t2"), p=1.0, sp="—", icon="play"),
     Item("1", name="02 - An Eagle in Your Mind.flac", size="41,8 MB", q=("FLAC", " 24 bits · 96 kHz", True),
-         st=("Baixant", "t00"), p=0.66, sp="1,2 MB/s", sel=True),
+         st=("Baixant", "sd-t00"), p=0.66, sp="1,2 MB/s", sel=True),
     Item("1", name="03 - The Color of the Fire.flac", size="12,0 MB", q=("FLAC", " 24 bits · 96 kHz", True),
-         st=("A la cua · posició 2", "t0"), p=0.0, sp="—"),
+         st=("A la cua · posició 2", "sd-t0"), p=0.0, sp="—"),
     Item("2", name="01 - I Found the F.mp3", size="6,2 MB", q=("MP3", " 320 kbps", False),
-         st=("Fa 6 h que esperes", "warn"), p=0.0, sp="—"),
+         st=("Fa 6 h que esperes", "sd-warn"), p=0.0, sp="—"),
     Item("2", kind="explain"),
     Item("3", name="02 - Sour Times.mp3", size="9,8 MB", q=("MP3", " ~245 kbps · VBR", False),
-         st=("Fet", "t2"), p=1.0, sp="—", icon="play"),
-    Item("3", name="03 - Strangers.mp3", size="—", q=("—", "", False), st=("Falta · no era a la carpeta", "t3"),
+         st=("Fet", "sd-t2"), p=1.0, sp="—", icon="play"),
+    Item("3", name="03 - Strangers.mp3", size="—", q=("—", "", False), st=("Falta · no era a la carpeta", "sd-t3"),
          p=0.0, sp="—", dim=True),
-    Item("3", name="10 - Biscuit.mp3", size="—", q=("—", "", False), st=("Falta · no era a la carpeta", "t3"),
+    Item("3", name="10 - Biscuit.mp3", size="—", q=("—", "", False), st=("Falta · no era a la carpeta", "sd-t3"),
          p=0.0, sp="—", dim=True),
     Item("4", name="04 - Metronomic Underground.flac", size="58,2 MB", q=("FLAC", " 16 bits · 44,1 kHz", False),
-         st=("Fet · FLAC comprovat", "t2"), p=1.0, sp="—", icon="speaker-2"),
+         st=("Fet · FLAC comprovat", "sd-t2"), p=1.0, sp="—", icon="speaker-2"),
     Item("4", name="05 - Cybele's Reverie.flac", size="27,9 MB", q=("FLAC", " 16 bits · 44,1 kHz", False),
-         st=("FLAC sospitós", "warn"), p=1.0, sp="—", icon="play", warn=True),
+         st=("FLAC sospitós", "sd-warn"), p=1.0, sp="—", icon="play", warn=True),
 ]
 
 
@@ -168,7 +96,7 @@ def label(text, *css, xalign=0, **kwargs):
     return widget
 
 
-def button(text=None, icon_name=None, css="cmd", spacing=8):
+def button(text=None, icon_name=None, css="sd-cmd", spacing=8):
     box = Gtk.Box(spacing=spacing)
     if icon_name:
         box.append(icon(icon_name))
@@ -181,16 +109,16 @@ def button(text=None, icon_name=None, css="cmd", spacing=8):
 
 def titlebar():
     bar = Gtk.Box(spacing=8)
-    bar.add_css_class("titlebar")
+    bar.add_css_class("sd-titlebar")
     logo = Gtk.Image.new_from_paintable(souldigger_mark(16))
     bar.append(logo)
-    bar.append(label("Souldigger", "t00", "semi", margin_start=4))
-    beta = label("BETA", "beta", valign=Gtk.Align.CENTER)
+    bar.append(label("Souldigger", "sd-t00", "sd-strong", margin_start=4))
+    beta = label("BETA", "sd-badge", valign=Gtk.Align.CENTER)
     bar.append(beta)
     bar.append(Gtk.Box(hexpand=True))
     for name in ("subtract", "maximize", "dismiss"):
         widget = Gtk.Button(child=icon(name, 10))
-        widget.add_css_class("winbtn")
+        widget.add_css_class("sd-winbtn")
         bar.append(widget)
     return bar
 
@@ -204,32 +132,31 @@ def souldigger_mark(size):
 
 def tabs():
     bar = Gtk.Box(spacing=0)
-    bar.add_css_class("tabs")
+    bar.add_css_class("sd-tabbar")
     entries = (("search", "Cerca", None), ("arrow-swap", "Transferències", None), ("chat", "Xat", "3"),
                ("folder", "Navega", None), ("people", "Usuaris", None), ("lock-closed", "Les meves comparticions", None))
     for index, (icon_name, text, count) in enumerate(entries):
         if index:
             sep = Gtk.Box()
-            sep.add_css_class("tabsep")
+            sep.add_css_class("sd-tabsep")
             bar.append(sep)
         box = Gtk.Box(spacing=8)
         box.append(icon(icon_name))
         box.append(Gtk.Label(label=text))
         if count:
-            box.append(label(count, "badge", xalign=0.5, valign=Gtk.Align.CENTER))
-        widget = Gtk.Button(child=box)
-        widget.add_css_class("tab")
-        if text == "Transferències":
-            widget.add_css_class("on")
+            box.append(label(count, "sd-badge", xalign=0.5, valign=Gtk.Align.CENTER))
+        widget = Gtk.ToggleButton(child=box, active=text == "Transferències")
+        widget.add_css_class("sd-tab")
         bar.append(widget)
     bar.append(Gtk.Box(hexpand=True))
     bell = Gtk.Overlay(child=icon("alert"))
     dot = Gtk.Box(halign=Gtk.Align.END, valign=Gtk.Align.START)
-    dot.add_css_class("dot")
+    dot.add_css_class("sd-dot")
+    dot.add_css_class("sd-new")
     bell.add_overlay(dot)
     for child in (bell, icon("weather-sunny"), icon("settings"), icon("more-horizontal")):
         widget = Gtk.Button(child=child, valign=Gtk.Align.CENTER)
-        widget.add_css_class("iconbtn")
+        widget.add_css_class("sd-icon")
         bar.append(widget)
     return bar
 
@@ -239,13 +166,11 @@ def subheader():
     for text, count, on in (("Baixades", "7", True), ("Pujades", "6", False)):
         box = Gtk.Box(spacing=4)
         box.append(Gtk.Label(label=text))
-        box.append(label(count, "t2", "small" if not on else "t2"))
-        widget = Gtk.Button(child=box)
-        widget.add_css_class("subtab")
-        if on:
-            widget.add_css_class("on")
+        box.append(label(count, "sd-t2", "sd-small" if not on else "sd-t2"))
+        widget = Gtk.ToggleButton(child=box, active=on)
+        widget.add_css_class("sd-subtab")
         bar.append(widget)
-    bar.append(label("3 àlbums · 1,2 MB/s", "t2", valign=Gtk.Align.CENTER))
+    bar.append(label("3 àlbums · 1,2 MB/s", "sd-t2", valign=Gtk.Align.CENTER))
     bar.append(Gtk.Box(hexpand=True))
     commands = Gtk.Box(spacing=2)
     for icon_name, text in (("play", "Reprèn"), ("pause", "Pausa"), ("arrow-clockwise", "Torna a provar"),
@@ -258,22 +183,20 @@ def subheader():
 def filters():
     bar = Gtk.Box(spacing=8)
     bar.add_css_class("filters")
-    bar.append(label("Mostra", "t2", "small", margin_end=4))
+    bar.append(label("Mostra", "sd-t2", "sd-small", margin_end=4))
     for text, count, on in (("Tot", "4", True), ("Per escoltar", "2", False), ("Àlbums incomplets", "1", False)):
         box = Gtk.Box(spacing=4)
         box.append(Gtk.Label(label=text))
-        box.append(label(count, "t2"))
-        chip = Gtk.Button(child=box, valign=Gtk.Align.CENTER)
-        chip.add_css_class("chip")
-        if on:
-            chip.add_css_class("on")
+        box.append(label(count, "sd-t2"))
+        chip = Gtk.ToggleButton(child=box, valign=Gtk.Align.CENTER, active=on)
+        chip.add_css_class("sd-chip")
         bar.append(chip)
     bar.append(Gtk.Box(hexpand=True))
     search = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
     search.add_css_class("listsearch")
-    search.append(icon("search", 16, "t2"))
-    search.append(label("Cerca a les baixades", "t2", hexpand=True))
-    search.append(label("Ctrl+F", "kbd", valign=Gtk.Align.CENTER))
+    search.append(icon("search", 16, "sd-t2"))
+    search.append(label("Cerca a les baixades", "sd-t2", hexpand=True))
+    search.append(label("Ctrl+F", "sd-kbd", valign=Gtk.Align.CENTER))
     bar.append(search)
     return bar
 
@@ -281,35 +204,34 @@ def filters():
 def album_header(album_id):
     album = ALBUMS[album_id]
     box = Gtk.Box(spacing=6)
-    box.append(icon("chevron-down", 12, "t2"))
-    box.append(label(album["title"], "t00", margin_start=4, ellipsize=Pango.EllipsizeMode.END))
-    box.append(label(album["user"], "t2", margin_start=4))
-    box.append(label("ES", "t3"))
+    box.append(icon("chevron-down", 12, "sd-t2"))
+    box.append(label(album["title"], "sd-t00", margin_start=4, ellipsize=Pango.EllipsizeMode.END))
+    box.append(label(album["user"], "sd-t2", margin_start=4))
+    box.append(label("ES", "sd-t3"))
     if album.get("mark"):
         box.append(Gtk.Image.new_from_paintable(souldigger_mark(11)))
-    fmt = label("· " + album["fmt"] if not album.get("mark") else album["fmt"], "t2")
+    fmt = label("· " + album["fmt"] if not album.get("mark") else album["fmt"], "sd-t2")
     box.append(fmt)
-    box.append(icon("info", 12, "t2"))
+    box.append(icon("info", 12, "sd-t2"))
     if album.get("warn"):
         warn = Gtk.Box(spacing=4, margin_start=8)
-        warn.append(icon("warning", 12, "warn"))
-        warn.append(label(album["warn"], "warn"))
+        warn.append(icon("warning", 12, "sd-warn"))
+        warn.append(label(album["warn"], "sd-warn"))
         box.append(warn)
     box.append(Gtk.Box(hexpand=True))
-    status = label(album["status"], "t0")
+    status = label(album["status"], "sd-t0")
     box.append(status)
     if album.get("extra"):
-        box.append(label(album["extra"], "t2"))
+        box.append(label(album["extra"], "sd-t2"))
     if album.get("button"):
-        box.append(button(album["button"], "search", "hbtn", spacing=6))
+        box.append(button(album["button"], "search", "sd-rowbtn", spacing=6))
     if album.get("listen"):
-        box.append(button("Per escoltar", "headphones", "pill", spacing=6))
+        box.append(button("Per escoltar", "headphones", "sd-pill", spacing=6))
     bar = Gtk.ProgressBar(fraction=album["progress"], valign=Gtk.Align.CENTER, margin_start=8)
     bar.set_size_request(90, -1)
-    bar.add_css_class("wp")
     box.append(bar)
-    more = Gtk.Button(child=icon("more-horizontal", 16, "t0"), margin_start=8)
-    more.add_css_class("rowbtn")
+    more = Gtk.Button(child=icon("more-horizontal", 16, "sd-t0"), margin_start=8)
+    more.add_css_class("sd-rowbtn")
     box.append(more)
     return box
 
@@ -323,7 +245,6 @@ def build_list():
     model = Gtk.SortListModel(model=store, section_sorter=section_sorter)
     selection = Gtk.SingleSelection(model=model, selected=1, can_unselect=True)
     view = Gtk.ColumnView(model=selection, reorderable=False)
-    view.add_css_class("sdlist")
 
 
     def make_cell(column_index):
@@ -349,8 +270,8 @@ def build_list():
                     allow_overflow(box)
                 elif column_index == 3:
                     buttons = Gtk.Box(spacing=8, margin_start=0)
-                    buttons.append(button("Busca una altra font", "arrow-clockwise", "hbtn", spacing=6))
-                    buttons.append(button("Continua esperant", None, "hbtn"))
+                    buttons.append(button("Busca una altra font", "arrow-clockwise", "sd-rowbtn", spacing=6))
+                    buttons.append(button("Continua esperant", None, "sd-rowbtn"))
                     buttons.set_size_request(370, -1)
                     buttons.set_margin_start(-4)
                     buttons.set_halign(Gtk.Align.END)
@@ -358,34 +279,33 @@ def build_list():
                     allow_overflow(box)
                 return
 
-            muted = "t3" if data.get("dim") else None
+            muted = "sd-t3" if data.get("dim") else None
             if column_index == 0:
                 icon_name = data.get("icon")
-                box.append(icon(icon_name, 12, "t2") if icon_name else Gtk.Box(width_request=12))
-                box.append(label(data["name"], muted or "t0", ellipsize=Pango.EllipsizeMode.END, margin_start=2))
+                box.append(icon(icon_name, 12, "sd-t2") if icon_name else Gtk.Box(width_request=12))
+                box.append(label(data["name"], muted or "sd-t0", ellipsize=Pango.EllipsizeMode.END, margin_start=2))
             elif column_index == 1:
-                box.append(label(data["size"], muted or "t0"))
+                box.append(label(data["size"], muted or "sd-t0"))
             elif column_index == 2:
                 fmt, rest, high = data["q"]
                 if muted:
-                    box.append(label(fmt, "t3"))
+                    box.append(label(fmt, "sd-t3"))
                 else:
                     widget = Gtk.Label(xalign=0)
-                    fmt_class = "acc" if high else "t0"
+                    fmt_class = "sd-accent" if high else "sd-t0"
                     widget.add_css_class(fmt_class)
                     widget.set_markup(f"{fmt}<span>{GLib.markup_escape_text(rest)}</span>")
                     box.append(widget)
             elif column_index == 3:
                 text, css = data["st"]
                 if data.get("warn"):
-                    box.append(icon("warning", 12, "warn"))
+                    box.append(icon("warning", 12, "sd-warn"))
                 box.append(label(text, css))
             elif column_index == 4:
                 bar = Gtk.ProgressBar(fraction=data["p"], valign=Gtk.Align.CENTER, hexpand=True)
-                bar.add_css_class("wp")
                 box.append(bar)
             elif column_index == 5:
-                box.append(label(data["sp"], "t0" if data["sp"] != "—" else "t2"))
+                box.append(label(data["sp"], "sd-t0" if data["sp"] != "—" else "sd-t2"))
 
         factory = Gtk.SignalListItemFactory()
         factory.connect("setup", setup)
@@ -434,54 +354,53 @@ def allow_overflow(widget):
 
 def player():
     bar = Gtk.Box(spacing=12)
-    bar.add_css_class("player")
+    bar.add_css_class("sd-player")
     pause = Gtk.Button(child=icon("pause"), valign=Gtk.Align.CENTER)
-    pause.add_css_class("playbtn")
+    pause.add_css_class("sd-play")
     bar.append(pause)
     texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER, margin_start=4)
     texts.set_size_request(220, -1)
-    texts.append(label("Metronomic Underground", "t00", "small", "semi"))
-    texts.append(label("Stereolab · Emperor Tomato Ketchup · FLAC", "t2", "small",
+    texts.append(label("Metronomic Underground", "sd-t00", "sd-small", "sd-strong"))
+    texts.append(label("Stereolab · Emperor Tomato Ketchup · FLAC", "sd-t2", "sd-small",
                        ellipsize=Pango.EllipsizeMode.END, max_width_chars=30))
     bar.append(texts)
-    bar.append(label("2:58", "t2", "small"))
+    bar.append(label("2:58", "sd-t2", "sd-small"))
     position = Gtk.Scale(adjustment=Gtk.Adjustment(value=38, upper=100), hexpand=True, valign=Gtk.Align.CENTER)
-    position.add_css_class("sd")
     bar.append(position)
-    bar.append(label("7:41", "t2", "small"))
-    bar.append(icon("speaker-2", 16, "t0"))
+    bar.append(label("7:41", "sd-t2", "sd-small"))
+    bar.append(icon("speaker-2", 16, "sd-t0"))
     volume = Gtk.Scale(adjustment=Gtk.Adjustment(value=70, upper=100), valign=Gtk.Align.CENTER)
     volume.set_size_request(76, -1)
-    volume.add_css_class("sd")
     bar.append(volume)
     for name in ("open", "dismiss"):
-        widget = Gtk.Button(child=icon(name, 16, "t0"), valign=Gtk.Align.CENTER)
-        widget.add_css_class("iconbtn")
+        widget = Gtk.Button(child=icon(name, 16, "sd-t0"), valign=Gtk.Align.CENTER)
+        widget.add_css_class("sd-icon")
         bar.append(widget)
     return bar
 
 
 def statusbar():
     bar = Gtk.Box(spacing=6)
-    bar.add_css_class("statusbar")
+    bar.add_css_class("sd-statusbar")
     dot = Gtk.Box(valign=Gtk.Align.CENTER)
-    dot.add_css_class("okdot")
+    dot.add_css_class("sd-dot")
+    dot.add_css_class("sd-online")
     bar.append(dot)
-    bar.append(label("Connectat", "t0"))
-    bar.append(label("Comparteixes 4.212 fitxers (38 amb candau) · mínim per baixar-te: 10 fitxers", "t2",
+    bar.append(label("Connectat", "sd-t0"))
+    bar.append(label("Comparteixes 4.212 fitxers (38 amb candau) · mínim per baixar-te: 10 fitxers", "sd-t2",
                      margin_start=10))
     bar.append(Gtk.Box(hexpand=True))
-    bar.append(icon("arrow-download", 12, "t2"))
-    bar.append(label("1,2 MB/s", "t2", margin_end=16))
-    bar.append(icon("arrow-upload", 12, "t2"))
-    bar.append(label("310 kB/s", "t2"))
+    bar.append(icon("arrow-download", 12, "sd-t2"))
+    bar.append(label("1,2 MB/s", "sd-t2", margin_end=16))
+    bar.append(icon("arrow-upload", 12, "sd-t2"))
+    bar.append(label("310 kB/s", "sd-t2"))
     return bar
 
 
 def main():
     light = "--clar" in sys.argv
-    if light:
-        ACCENT[0] = "#228175"
+    ACCENT[0] = sdtheme.adjust_accent(
+        sdtheme.ACCENTS.get(os.environ.get("SOULDIGGER_ACCENT", "turquesa"), "#2a9d8f"), dark=not light)
     Adw.init()
     Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_LIGHT if light else Adw.ColorScheme.FORCE_DARK)
 
@@ -490,12 +409,13 @@ def main():
 
     provider = Gtk.CssProvider()
     with open(CSS_THEME, encoding="utf-8") as file_handle:
-        provider.load_from_string(file_handle.read() + CSS)
+        provider.load_from_string(file_handle.read() + sdtheme.get_css(
+            os.environ.get("SOULDIGGER_ACCENT", sdtheme.DEFAULT_ACCENT),
+            os.environ.get("SOULDIGGER_FONT_SIZE", sdtheme.DEFAULT_FONT_SIZE)) + CSS)
     provider.props.prefers_color_scheme = Gtk.InterfaceColorScheme.LIGHT if light else Gtk.InterfaceColorScheme.DARK
     Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
     window = Gtk.Window(title="Souldigger", default_width=1100, default_height=660, decorated=False)
-    window.add_css_class("sd")
     root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     root.append(titlebar())
     root.append(tabs())
@@ -503,7 +423,7 @@ def main():
 
     card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=13, margin_end=13, margin_bottom=12,
                    overflow=Gtk.Overflow.HIDDEN)
-    card.add_css_class("card")
+    card.add_css_class("sd-card")
     card.append(filters())
     card.append(build_list())
     root.append(card)

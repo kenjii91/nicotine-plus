@@ -247,10 +247,19 @@ def set_global_css():
             with open(encode_path(os.path.join(css_folder_path, "style_libadwaita.css")), "rb") as file_handle:
                 css += file_handle.read()
 
-        if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 16) and os.environ.get("SOULDIGGER_THEME", "1") == "1":
-            # PROVA: aspecte Windows 11 de Souldigger (necessita variables CSS, GTK 4.16+)
+        if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20) and os.environ.get("SOULDIGGER_THEME", "1") == "1":
+            # Tema de Souldigger (necessita variables CSS i @media, GTK 4.20+).
+            # PROVA: l'accent i la mida de lletra encara es llegeixen de variables d'entorn,
+            # fins que existeixin les opcions de Configuració › Aspecte.
+            from pynicotine.gtkgui.widgets import sdtheme
+
             with open(encode_path(os.path.join(css_folder_path, "style_souldigger.css")), "rb") as file_handle:
                 css += file_handle.read()
+
+            css += sdtheme.get_css(
+                accent=os.environ.get("SOULDIGGER_ACCENT", sdtheme.DEFAULT_ACCENT),
+                font_size=os.environ.get("SOULDIGGER_FONT_SIZE", sdtheme.DEFAULT_FONT_SIZE)
+            ).encode()
 
         load_css(global_css_provider, css)
 
