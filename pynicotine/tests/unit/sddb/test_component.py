@@ -46,6 +46,14 @@ class SouldiggerComponentTest(TestCase):
         self.assertFalse(core.souldigger.is_backup_due())
         self.assertTrue(core.souldigger.is_backup_due(now=time.time() + 7 * DAY))
 
+    def test_people_i_follow_search(self):
+        """«People I Follow» (D-064) searches Souldigger's follows."""
+
+        from pynicotine.search import Search  # pylint: disable=import-outside-toplevel
+
+        core.souldigger.db.follow("laia_m")
+        self.assertEqual(Search.get_followed_users(), ["laia_m"])
+
     def test_backup_now(self):
 
         file_path = core.souldigger.backup_now()

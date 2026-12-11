@@ -83,11 +83,12 @@ class Searches(IconNotebook):
         self.toolbar_end_content = window.search_end
         self.toolbar_default_widget = window.search_entry
 
+        # Search scope, as in the mockup (D-064)
         self.modes = {
-            SearchMode.GLOBAL: _("_Global"),
-            SearchMode.BUDDIES: _("_Buddies"),
-            SearchMode.ROOMS: _("_Rooms"),
-            SearchMode.USER: _("_User")
+            SearchMode.GLOBAL: _("_Everyone"),
+            SearchMode.BUDDIES: _("_People I Follow"),
+            SearchMode.ROOMS: _("In a _Room"),
+            SearchMode.USER: _("A _User")
         }
 
         mode_menu = PopupMenu(window.application)

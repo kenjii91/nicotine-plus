@@ -734,8 +734,20 @@ class Search:
             search_term=search.term_transmitted
         ))
 
+    @staticmethod
+    def get_followed_users() -> list[str]:
+        """«People I Follow» (D-064): Souldigger's follows, and Nicotine+ buddies."""
+
+        usernames = dict.fromkeys(core.buddies.users if core.buddies is not None else ())
+        souldigger = getattr(core, "souldigger", None)
+
+        if souldigger is not None and souldigger.db is not None and souldigger.db.is_open:
+            usernames.update(dict.fromkeys(souldigger.db.get_following()))
+
+        return list(usernames)
+
     def _send_buddies_search_request(self, search: SearchRequest) -> None:
-        for username in core.buddies.users:
+        for username in self.get_followed_users():
             core.send_message_to_server(UserSearch(
                 username=username,
                 token=search.token,
