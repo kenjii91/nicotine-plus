@@ -1082,3 +1082,16 @@ button.sd-undo-button { color: var(--sd-accent); font-weight: 600; }
 /* Stuck queue notice (D-082) */
 .sd-own-minimum.sd-stuck > image { color: var(--sd-warn); }
 .sd-own-minimum.sd-stuck { box-shadow: inset 3px 0 0 var(--sd-warn); }
+
+/* Search: «↑ Show 23 new results» (D-063) */
+button.sd-new-results {
+    min-height: 24px;
+    padding: 0 12px;
+    margin: 0 0 4px 0;
+    border-radius: 12px;
+    background-color: var(--sd-accent);
+    color: var(--sd-onA);
+    font-size: var(--sd-fs-list);
+    box-shadow: none;
+}
+button.sd-new-results:hover { background-color: color-mix(in srgb, var(--sd-accent) 90%, transparent); }

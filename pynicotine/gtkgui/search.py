@@ -656,6 +656,11 @@ class Search:
         self.sd_quick_chips = []
         self.sd_updating_chips = False
         self.sd_extra_filters = {"sd_hires": False, "sd_hide_owned": False}
+        self.sd_held_rows = []
+        self.sd_holding = False
+        self.sd_hold_timer_id = None
+        self.sd_new_results_revealer = None
+        self.sd_new_results_button = None
 
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
@@ -668,6 +673,7 @@ class Search:
             self.add_wish_button.get_parent().insert_child_after(
                 self.sd_summary_label, self.results_button.get_parent())
             self._create_filter_chips()
+            self._create_new_results_pill()
 
         # Popup menus
         self.popup_menu_users = UserPopupMenu(self.window.application, tab_name="search")
@@ -862,7 +868,7 @@ class Search:
         for chip_id, active in states.items():
             self.sd_chips[chip_id].set_active(active)
 
-        current = self.get_quick_filter_values()
+        current = self._get_quick_filter_values()
 
         for chip, values in self.sd_quick_chips:
             chip.set_active(values == current)
@@ -871,14 +877,14 @@ class Search:
 
     # «Save as Quick Filter» (D-060) #
 
-    def get_quick_filter_values(self):
+    def _get_quick_filter_values(self):
         """The filters as they are now, in a form that can be saved."""
 
         values = {filter_id: h_value for filter_id, (_value, h_value) in self.filters.items() if h_value}
         return values
 
     @staticmethod
-    def get_quick_filter_name(values):
+    def _get_quick_filter_name(values):
         """A short name for the chip: "MP3 320 · Free Slot", "FLAC 24 bits · -live"."""
 
         parts = []
@@ -929,7 +935,7 @@ class Search:
         self.sd_quick_chips.clear()
 
         for values in config.sections["searches"]["sd_quick_filters"]:
-            chip = Gtk.ToggleButton(label=self.get_quick_filter_name(values), tooltip_text=_("Right-click to remove"))
+            chip = Gtk.ToggleButton(label=self._get_quick_filter_name(values), tooltip_text=_("Right-click to remove"))
             add_css_class(chip, "sd-chip")
             chip.connect("toggled", self.on_quick_filter_toggled, values)
 
@@ -966,7 +972,7 @@ class Search:
 
     def on_save_quick_filter(self, *_args):
 
-        values = self.get_quick_filter_values()
+        values = self._get_quick_filter_values()
         quick_filters = config.sections["searches"]["sd_quick_filters"]
 
         if not values or values in quick_filters:
@@ -1082,6 +1088,10 @@ class Search:
         return " · ".join(part for part in (queue_text, speed) if part)
 
     def destroy(self):
+
+        if self.sd_hold_timer_id is not None:
+            GLib.source_remove(self.sd_hold_timer_id)
+            self.sd_hold_timer_id = None
 
         for menu in self.popup_menus:
             menu.destroy()
@@ -1353,8 +1363,82 @@ class Search:
         if not self.check_filter(row):
             return False
 
+        if self.sd_holding:
+            # Late results wait, so that the list doesn't move under you (D-063)
+            self.sd_held_rows.append(row)
+            self._update_new_results_pill()
+            return True
+
         self.add_row_to_model(row)
+        self._start_holding_soon()
         return True
+
+    # Late results: «Show N new results» (D-063) #
+
+    HOLD_AFTER_SECONDS = 3
+
+    def _create_new_results_pill(self):
+
+        self.sd_new_results_button = Gtk.Button(halign=Gtk.Align.CENTER)
+        add_css_class(self.sd_new_results_button, "sd-new-results")
+        self.sd_new_results_button.connect("clicked", self.on_show_new_results)
+
+        self.sd_new_results_revealer = Gtk.Revealer(
+            child=self.sd_new_results_button, reveal_child=False,
+            transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN)
+        list_box = self.tree_container.get_parent()
+        list_box.get_parent().insert_child_after(self.sd_new_results_revealer, list_box.get_prev_sibling())
+
+        # Once you scroll the results, new ones wait
+        self.tree_container.get_vadjustment().connect("value-changed", self.on_results_scrolled)
+
+    def _start_holding_soon(self):
+        """The first results go in straight away; a few seconds later, new ones wait."""
+
+        if self.sd_new_results_revealer is None or self.sd_hold_timer_id is not None or self.sd_holding:
+            return
+
+        self.sd_hold_timer_id = GLib.timeout_add_seconds(self.HOLD_AFTER_SECONDS, self._on_start_holding)
+
+    def _on_start_holding(self):
+
+        self.sd_hold_timer_id = None
+        self.sd_holding = True
+        return False
+
+    def on_results_scrolled(self, adjustment):
+
+        if adjustment.get_value() > 0 and self.num_results_visible:
+            self.sd_holding = True
+
+    def _update_new_results_pill(self):
+
+        if self.sd_new_results_revealer is None:
+            return
+
+        num_held = len(self.sd_held_rows)
+
+        if num_held:
+            self.sd_new_results_button.set_label(
+                "↑  " + (_("Show 1 new result") if num_held == 1
+                         else _("Show %(num)s new results") % {"num": humanize(num_held)}))
+
+        self.sd_new_results_revealer.set_reveal_child(bool(num_held))
+
+    def on_show_new_results(self, *_args):
+
+        held_rows = self.sd_held_rows
+        self.sd_held_rows = []
+        self.tree_view.freeze()
+
+        for row in held_rows:
+            if self.check_filter(row):
+                self.add_row_to_model(row)
+
+        self.tree_view.unfreeze()
+        self.update_result_counter()
+        self._update_new_results_pill()
+        self.tree_container.get_vadjustment().set_value(0)
 
     def add_row_to_model(self, row):
 
@@ -1762,6 +1846,9 @@ class Search:
         # any), so set the end row id to the maximum possible number of new rows.
         end_row_id = self.row_id = self.row_id + len(self.all_data) * 3
 
+        # Everything is shown again, the late results too
+        self.sd_held_rows = []
+        self._update_new_results_pill()
         self.tree_view.freeze()
 
         for row in self.all_data:
