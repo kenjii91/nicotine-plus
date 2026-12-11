@@ -199,6 +199,13 @@ class ColumnTreeView:
         parent.set_child(self.widget)
         add_css_class(parent, "sd-list-card")
 
+        # GTK keeps the view anchored to a row, so rows sorted in above it push the
+        # list down. When the list was at the top, keep it there while rows arrive.
+        self._keep_top_timer_id = None
+        self._vadjustment = parent.get_vadjustment()
+        self._vadjustment.connect("value-changed", self.on_vadjustment_changed)
+        self.sort_model.connect("items-changed", self.on_items_changed)
+
         self.widget.connect("activate", self.on_activate)
 
         if select_row_callback:
@@ -229,6 +236,10 @@ class ColumnTreeView:
         if self._resort_timer_id is not None:
             GLib.source_remove(self._resort_timer_id)
             self._resort_timer_id = None
+
+        if self._keep_top_timer_id is not None:
+            GLib.source_remove(self._keep_top_timer_id)
+            self._keep_top_timer_id = None
 
         self.widget.set_model(None)
         if self._column_popover is not None:
@@ -848,6 +859,25 @@ class ColumnTreeView:
         self.widget.grab_focus()
 
     # Events #
+
+    def on_items_changed(self, *_args):
+
+        if self._keep_top_timer_id is None and self._vadjustment.get_value() > 0:
+            return
+
+        if self._keep_top_timer_id is not None:
+            GLib.source_remove(self._keep_top_timer_id)
+
+        self._keep_top_timer_id = GLib.timeout_add(500, self._stop_keeping_top)
+
+    def _stop_keeping_top(self):
+        self._keep_top_timer_id = None
+        return False
+
+    def on_vadjustment_changed(self, adjustment):
+
+        if self._keep_top_timer_id is not None and adjustment.get_value() > 0:
+            adjustment.set_value(0)
 
     def on_focus_in(self, _controller, callback):
         # The callback can rebuild the rows. Doing that while GTK is still moving
