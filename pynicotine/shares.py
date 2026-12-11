@@ -94,6 +94,13 @@ class FileTypes:
     }
 
 
+# Souldigger: locked files that live in a folder that also has unlocked files are
+# sent to strangers in a sibling folder with this suffix. Other clients
+# (e.g. Nicotine+) only show one copy of a folder path, and would otherwise hide
+# the locked files of mixed folders.
+LOCKED_FOLDER_SUFFIX = " [locked]"
+
+
 class PermissionLevel(StrEnum):
     PUBLIC = "public"
     BUDDY = "buddy"
@@ -958,6 +965,22 @@ class Shares:
 
     def virtual2real(self, virtual_path: str, revert_backslash: bool = False, is_lowercase_path: bool = False) -> str:
 
+        real_path = self._virtual2real(virtual_path, revert_backslash, is_lowercase_path)
+
+        if LOCKED_FOLDER_SUFFIX not in virtual_path or os.path.exists(real_path):
+            return real_path
+
+        # Path inside a virtual "[locked]" sibling folder (see LOCKED_FOLDER_SUFFIX)
+        folder_path, separator, basename = virtual_path.rpartition("\\")
+
+        if not folder_path.endswith(LOCKED_FOLDER_SUFFIX):
+            return real_path
+
+        unlocked_virtual_path = folder_path[:-len(LOCKED_FOLDER_SUFFIX)] + separator + basename
+        return self._virtual2real(unlocked_virtual_path, revert_backslash, is_lowercase_path)
+
+    def _virtual2real(self, virtual_path: str, revert_backslash: bool = False, is_lowercase_path: bool = False) -> str:
+
         if is_lowercase_path:
             real_path_index = self.get_lowercase_path_index(virtual_path)
 
@@ -1180,6 +1203,23 @@ class Shares:
 
         shares.append((virtual_name, os.path.normpath(folder_path)))
         return virtual_name
+
+    def file_is_locked(self, username: str, real_path: str) -> bool:
+        """Return True if a file is shared, but locked for this user: it is
+        only shared with buddies or trusted buddies, and the user is not one."""
+
+        is_file_shared, _size = self.file_is_shared(username, real_path, real_path)
+
+        if is_file_shared:
+            return False
+
+        for destination in ("buddy_files", "trusted_files"):
+            shared_files = self.share_dbs.get(destination)
+
+            if shared_files is not None and real_path in shared_files:
+                return True
+
+        return False
 
     def get_locked_path_level(self, real_path: str):
         """Return the permission level a file or folder is locked to, or None if
@@ -1536,6 +1576,10 @@ class Shares:
         if permission_level != PermissionLevel.BANNED:
             stream = self.share_dbs.get("public_streams", {}).get(folder_path)
 
+            if stream is None and folder_path.endswith(LOCKED_FOLDER_SUFFIX):
+                # Virtual "[locked]" sibling folder (see LOCKED_FOLDER_SUFFIX)
+                folder_path = folder_path[:-len(LOCKED_FOLDER_SUFFIX)]
+
             if (stream is None
                     and (config.sections["transfers"]["reveal_buddy_shares"]
                          or permission_level in {PermissionLevel.BUDDY, PermissionLevel.TRUSTED})):
@@ -1547,4 +1591,4 @@ class Shares:
                 stream = self.share_dbs.get("trusted_streams", {}).get(folder_path)
 
         core.send_message_to_peer(
-            username, FolderContentsResponse(folder_path=folder_path, token=msg.token, stream=stream))
+            username, FolderContentsResponse(folder_path=msg.folder_path, token=msg.token, stream=stream))
