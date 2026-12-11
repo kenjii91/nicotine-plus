@@ -30,7 +30,7 @@ from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
-from pynicotine.gtkgui.widgets.treeview import TreeView
+from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.slskmessages import TransferRejectReason
 from pynicotine.transfers import Transfer
@@ -136,7 +136,7 @@ class Transfers:
         self.selected_users = {}
         self.selected_transfers = {}
 
-        self.tree_view = TreeView(
+        self.tree_view = get_list_view_class()(
             window, parent=self.tree_container, name=transfer_type,
             multi_select=True, persistent_sort=True, activate_row_callback=self.on_row_activated,
             delete_accelerator_callback=self.on_remove_transfers_accelerator,

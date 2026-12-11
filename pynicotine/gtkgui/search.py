@@ -38,7 +38,7 @@ from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import get_flag_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
-from pynicotine.gtkgui.widgets.treeview import TreeView
+from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.logfacility import log
 from pynicotine.search import SearchMode
@@ -513,7 +513,7 @@ class Search:
             container=self.filter_country_container, has_entry=True, has_entry_completion=False,
             entry=self.filter_country_entry, item_selected_callback=self.on_refilter)
 
-        self.tree_view = TreeView(
+        self.tree_view = get_list_view_class()(
             self.window, parent=self.tree_container, name="file_search", persistent_sort=True,
             multi_select=True, activate_row_callback=self.on_row_activated, focus_in_callback=self.on_refilter,
             columns={
