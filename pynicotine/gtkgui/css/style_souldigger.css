@@ -479,6 +479,16 @@ columnview > listview > header {
     box-shadow: inset 0 1px var(--sd-l2);
 }
 
+/* Files d'àlbum de Transferències (ColumnView, D-240): 28 px, com les capçaleres.
+   L'estil va a les cel·les: la fila no es pot marcar des del codi sense que GTK peti. */
+columnview > listview > row > cell.sd-group-row {
+    min-height: 28px;
+    background-color: var(--sd-row2);
+    box-shadow: inset 0 1px var(--sd-l2);
+}
+columnview > listview > row:hover > cell.sd-group-row { background-color: var(--sd-hover); }
+columnview > listview > row:selected > cell.sd-group-row { background-color: transparent; }
+
 /* Llistes simples (ListView o ListBox amb la classe sd-rows): les mateixes files */
 listview.sd-rows > row, list.sd-rows > row {
     min-height: 24px;

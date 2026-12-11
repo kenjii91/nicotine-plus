@@ -10,6 +10,8 @@
 import os
 import time
 
+from html import escape as escape_markup
+
 from dataclasses import dataclass
 from itertools import islice
 
@@ -30,6 +32,7 @@ from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
+from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.slskmessages import TransferRejectReason
@@ -136,10 +139,16 @@ class Transfers:
         self.selected_users = {}
         self.selected_transfers = {}
 
-        self.tree_view = get_list_view_class()(
-            window, parent=self.tree_container, name=transfer_type,
+        list_view_class = get_list_view_class()
+
+        # Souldigger: one row per album (folder), with the user in it, as in the mockup
+        self.sd_albums = list_view_class is ColumnTreeView
+
+        self.tree_view = list_view_class(
+            window, parent=self.tree_container, name=f"sd_{transfer_type}" if self.sd_albums else transfer_type,
             multi_select=True, persistent_sort=True, activate_row_callback=self.on_row_activated,
             delete_accelerator_callback=self.on_remove_transfers_accelerator,
+            **({"column_overrides": self.get_album_column_overrides()} if self.sd_albums else {}),
             columns={
                 # Visible columns
                 "user": {
@@ -171,6 +180,12 @@ class Transfers:
                     "width": 200,
                     "expand_column": True,
                     "tooltip_callback": self.on_file_path_tooltip,
+                    "sensitive_column": "is_sensitive_data"
+                },
+                "quality": {
+                    "column_type": "text",
+                    "title": _("Quality"),
+                    "width": 150,
                     "sensitive_column": "is_sensitive_data"
                 },
                 "status": {
@@ -238,6 +253,9 @@ class Transfers:
             }
         )
 
+        if self.sd_albums:
+            self.tree_view.group_row_class = "sd-group-row"
+
         Accelerator("<Primary>t", self.tree_view.widget, self.on_abort_transfers_accelerator)
         Accelerator("<Primary>s", self.tree_view.widget, self.on_retry_transfers_accelerator)
         Accelerator("<Alt>Return", self.tree_view.widget, self.on_file_properties_accelerator)
@@ -297,6 +315,26 @@ class Transfers:
             (">" + _("Clear All"), self.popup_menu_clear),
             (">" + _("User Actions"), self.popup_menu_users)
         )
+
+    @staticmethod
+    def get_album_column_overrides():
+        """Columns of the mockup, in order: File, Size, Quality, Status, Progress, Speed."""
+
+        hidden = {"default_visible": False}
+        return {
+            "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0},
+            "size": {"position": 1, "width": 90},
+            "quality": {"position": 2},
+            "status": {"position": 3, "width": 220},
+            "percent": {"title": _("Progress"), "position": 4, "width": 110},
+            "speed": {"position": 5, "width": 90},
+            "user": hidden,
+            "path": hidden,
+            "file_type": hidden,
+            "queue_position": hidden,
+            "time_elapsed": hidden,
+            "time_left": hidden
+        }
 
     def destroy(self):
 
@@ -501,6 +539,13 @@ class Transfers:
                 continue
 
             user_iter, user_child_transfers = self.users[username]
+
+            if user_iter is None:
+                # Album rows: there is no user row to update
+                if not user_child_transfers and self.sd_albums:
+                    del self.users[username]
+                continue
+
             self.update_parent_row(user_iter, user_child_transfers, username=username)
 
         self.pending_folder_rows.clear()
@@ -526,7 +571,73 @@ class Transfers:
                 self.update_parent_row(user_folder_path_iter, child_transfers, user_folder_path=user_folder_path)
 
         for username, (user_iter, child_transfers) in self.users.copy().items():
+            if user_iter is None:
+                # Album rows: there is no user row to update
+                if not child_transfers and self.sd_albums:
+                    del self.users[username]
+                continue
+
             self.update_parent_row(user_iter, child_transfers, username=username)
+
+    @staticmethod
+    def get_quality_text(transfer):
+        """Format and quality, as in the mockup: "FLAC 24 bits · 96 kHz", "MP3 320 kbps"."""
+
+        if not isinstance(transfer, Transfer):
+            return ""
+
+        _folder_path, _separator, basename = transfer.virtual_path.rpartition("\\")
+        _name, dot, extension = basename.rpartition(".")
+        file_format = extension.upper() if dot and len(extension) <= 5 else ""
+        attributes = transfer.file_attributes
+        parts = []
+
+        if attributes is not None:
+            if attributes.bit_depth and attributes.sample_rate:
+                parts.append(_("%(bits)s bits · %(rate)s kHz") % {
+                    "bits": attributes.bit_depth, "rate": f"{attributes.sample_rate / 1000:g}"})
+
+            elif attributes.bitrate:
+                if attributes.vbr:
+                    parts.append(_("~%(bitrate)s kbps · VBR") % {"bitrate": attributes.bitrate})
+                else:
+                    parts.append(_("%(bitrate)s kbps") % {"bitrate": attributes.bitrate})
+
+        if not parts:
+            return file_format
+
+        return f"{file_format} {parts[0]}".strip()
+
+    @staticmethod
+    def get_album_markup(username, folder_path, quality):
+        """Album row: "Artist — Album" in bold, then the user and the quality in grey."""
+
+        parts = [part for part in folder_path.split("\\") if part]
+        title = parts[-1] if parts else folder_path
+
+        if len(parts) >= 2 and not parts[-2].startswith("@@"):
+            title = f"{parts[-2]} — {title}"
+
+        details = "   ·   ".join(part for part in (username, quality) if part)
+        return (f"<span weight='600'>{escape_markup(title, quote=False)}</span>"
+                f"    <span alpha='60%'>{escape_markup(details, quote=False)}</span>")
+
+    def get_album_status(self, child_transfers, speed, total_size, current_byte_offset):
+        """Album row status, as in the mockup: "2 of 18 · 19 % · about 9 min left"."""
+
+        num_files = len(child_transfers)
+        num_finished = sum(1 for transfer in child_transfers if transfer.status == TransferStatus.FINISHED)
+        text = _("%(finished)s of %(total)s · %(percent)s %%") % {
+            "finished": num_finished,
+            "total": num_files,
+            "percent": self.get_percent(current_byte_offset, total_size)
+        }
+
+        if speed > 0 and total_size > current_byte_offset:
+            left = (total_size - current_byte_offset) / speed
+            text += " · " + _("about %s left") % human_length(left)
+
+        return text
 
     @staticmethod
     def get_hqueue_position(queue_position):
@@ -539,6 +650,10 @@ class Transfers:
             return human_size(size)
 
         return f"{human_size(current_byte_offset)} / {human_size(size)}"
+
+    def get_size_text(self, current_byte_offset, size):
+        # The mockup shows only the size of the file; the progress is in its own column
+        return human_size(size) if self.sd_albums else self.get_hsize(current_byte_offset, size)
 
     @staticmethod
     def get_hspeed(speed):
@@ -622,6 +737,23 @@ class Transfers:
         column_ids = []
         column_values = []
 
+        if self.sd_albums:
+            album_status = self.get_album_status(child_transfers, speed, total_size, current_byte_offset)
+
+            if self.tree_view.get_row_value(iterator, "status") != album_status:
+                column_ids.append("status")
+                column_values.append(album_status)
+
+        if self.sd_albums:
+            # An album row is greyed out only when everyone in it is offline
+            is_sensitive = any(child.status != TransferStatus.USER_LOGGED_OFF for child in child_transfers)
+
+            if self.tree_view.get_row_value(iterator, "is_sensitive_data") != is_sensitive:
+                column_ids.append("is_sensitive_data")
+                column_values.append(is_sensitive)
+
+            transfer.status = parent_status
+
         if transfer.status != parent_status:
             column_ids.append("status")
             column_values.append(self.translate_status(parent_status))
@@ -667,7 +799,7 @@ class Transfers:
             column_ids.extend(("percent", "size"))
             column_values.extend((
                 self.get_percent(current_byte_offset, total_size),
-                self.get_hsize(current_byte_offset, total_size)
+                "" if self.sd_albums else self.get_hsize(current_byte_offset, total_size)
             ))
 
         if column_ids:
@@ -730,7 +862,7 @@ class Transfers:
                 column_ids.extend(("percent", "size"))
                 column_values.extend((
                     self.get_percent(current_byte_offset, size),
-                    self.get_hsize(current_byte_offset, size)
+                    self.get_size_text(current_byte_offset, size)
                 ))
 
             if column_ids:
@@ -767,11 +899,16 @@ class Transfers:
             empty_int = 0
             empty_str = ""
 
-            if username not in self.users:
+            if username not in self.users and self.sd_albums:
+                # Album rows: no user row, the user is shown in the album row
+                self.users[username] = (None, [])
+
+            elif username not in self.users:
                 # Create parent if it doesn't exist
                 iterator = self.tree_view.add_row(
                     [
                         username,
+                        empty_str,
                         empty_str,
                         empty_str,
                         empty_str,
@@ -817,11 +954,18 @@ class Transfers:
                     path_transfer = TransferParent(
                         username, folder_path=original_folder_path, status=status
                     )
+                    album_title = album_quality = empty_str
+
+                    if self.sd_albums:
+                        album_quality = self.get_quality_text(transfer)
+                        album_title = self.get_album_markup(username, original_folder_path, album_quality)
+
                     iterator = self.tree_view.add_row(
                         [
                             username,
                             folder_path,
                             empty_str,
+                            album_title,
                             empty_str,
                             translated_status,
                             empty_str,
@@ -843,7 +987,11 @@ class Transfers:
                         ], select_row=False, parent_iterator=user_iterator
                     )
                     user_child_transfers.append(path_transfer)
-                    expand_folder = expand_allowed and self.expand_mode == "all"
+
+                    if self.sd_albums:
+                        expand_folder = expand_allowed and self.expand_mode != "none"
+                    else:
+                        expand_folder = expand_allowed and self.expand_mode == "all"
                     self.row_id += 1
                     self.paths[user_folder_path] = (iterator, [])
 
@@ -851,7 +999,8 @@ class Transfers:
                 parent_iterator = user_folder_path_iterator
                 user_folder_path_child_transfers.append(transfer)
 
-                if select_parent and (expand_user or self.tree_view.is_row_expanded(user_iterator)):
+                if select_parent and (user_iterator is None or expand_user
+                                      or self.tree_view.is_row_expanded(user_iterator)):
                     select_iterator = parent_iterator
 
                 # Group by folder, path not visible in file rows
@@ -871,11 +1020,12 @@ class Transfers:
             username,
             folder_path,
             get_file_type_icon_name(basename),
-            basename,
+            escape_markup(basename, quote=False) if self.sd_albums else basename,
+            self.get_quality_text(transfer),
             translated_status,
             self.get_hqueue_position(queue_position),
             self.get_percent(current_byte_offset, size),
-            self.get_hsize(current_byte_offset, size),
+            self.get_size_text(current_byte_offset, size),
             self.get_hspeed(speed),
             self.get_helapsed(elapsed),
             self.get_hleft(left),
@@ -1100,6 +1250,12 @@ class Transfers:
     def on_toggle_grouping(self, action, state):
 
         mode = state.get_string()
+
+        if self.sd_albums:
+            # Souldigger always groups by album; the grouping menu is hidden
+            mode = "folder_grouping"
+            self.grouping_button.set_visible(False)
+
         active = mode != "ungrouped"
         popover = self.grouping_button.get_popover()
 
@@ -1111,7 +1267,9 @@ class Transfers:
             css_class_function = add_css_class if active else remove_css_class
             css_class_function(widget=self.grouping_button.get_parent(), css_class="linked")
 
-        config.sections["transfers"][f"group{self.type}s"] = mode
+        if not self.sd_albums:
+            config.sections["transfers"][f"group{self.type}s"] = mode
+
         self.tree_view.set_show_expanders(active)
         self.expand_button.set_visible(active)
 

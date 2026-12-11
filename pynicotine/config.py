@@ -338,6 +338,8 @@ class Config:
                 "file_search": {},
                 "download": {},
                 "upload": {},
+                "sd_download": {},
+                "sd_upload": {},
                 "user_browse": {},
                 "buddy_list": {},
                 "chat_room": {}

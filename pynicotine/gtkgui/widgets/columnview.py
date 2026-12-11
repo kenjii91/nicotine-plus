@@ -80,7 +80,11 @@ class _Cell:
         if column_type in {"text", "number"}:
             text = "" if value is None else str(value)
 
-            if target.get_text() != text:
+            if column_data.get("use_markup"):
+                if target.get_label() != text:
+                    target.set_markup(text)
+
+            elif target.get_text() != text:
                 target.set_text(text)
 
             underline_column = column_data.get("text_underline_column")
@@ -122,9 +126,28 @@ class _Cell:
             sensitive = row.values[view.column_index[sensitive_column]]
             self.widget.set_sensitive(True if sensitive is None else bool(sensitive))
 
+        children = row.children
+        is_group = view.has_tree and children is not None and children.get_n_items() > 0
+
         if self.expander is not None:
-            children = row.children
-            self.expander.set_hide_expander(children is None or children.get_n_items() <= 0)
+            self.expander.set_hide_expander(not is_group)
+
+        if view.group_row_class:
+            self._set_row_class(view.group_row_class, is_group)
+
+    def _set_row_class(self, css_class, active):
+        """Mark the cells of a whole row (e.g. an album row). Changing the row widget
+        itself from a cell makes GTK crash, so the cells carry the style."""
+
+        cell_widget = (self.expander or self.widget).get_parent()
+
+        if cell_widget is None:
+            return
+
+        if active:
+            cell_widget.add_css_class(css_class)
+        else:
+            cell_widget.remove_css_class(css_class)
 
 
 class ColumnTreeView:
@@ -134,7 +157,11 @@ class ColumnTreeView:
     def __init__(self, window, parent, columns, has_tree=False, multi_select=False,
                  persistent_sort=False, persistent_widths=True, name=None, secondary_name=None,
                  activate_row_callback=None, focus_in_callback=None, select_row_callback=None,
-                 delete_accelerator_callback=None, search_entry=None):
+                 delete_accelerator_callback=None, search_entry=None, column_overrides=None):
+
+        if column_overrides:
+            columns = {column_id: {**column_data, **column_overrides.get(column_id, {})}
+                       for column_id, column_data in columns.items()}
 
         self.window = window
         self.multi_select = multi_select
@@ -156,6 +183,7 @@ class ColumnTreeView:
         self._last_resort_time = 0
         self._activate_row_callback = activate_row_callback
         self._select_row_callback = select_row_callback
+        self.group_row_class = None
         self._search_entry = search_entry  # type-to-search is not supported yet
         self._column_menu = None
         self._column_popover = None
@@ -270,7 +298,10 @@ class ColumnTreeView:
 
             column_type = column_data["column_type"]
 
-            if self._expander_column_id is None and column_type != "icon":
+            if column_data.get("expander_column"):
+                self._expander_column_id = column_id
+
+            elif self._expander_column_id is None and column_type != "icon":
                 self._expander_column_id = column_id
 
             factory = Gtk.SignalListItemFactory()
@@ -290,7 +321,7 @@ class ColumnTreeView:
 
             column.set_resizable(column_type != "icon")
             column.set_expand(bool(column_data.get("expand_column")))
-            column.set_visible(bool(properties.get("visible", True)))
+            column.set_visible(bool(properties.get("visible", column_data.get("default_visible", True))))
             column.set_id(column_id)
 
             sort_index = self.column_index[column_data.get("sort_column", column_id)]
@@ -299,7 +330,9 @@ class ColumnTreeView:
             columns[column_id] = column
 
         # Restore the column order of the last session
-        for column_id in list(column_config) + list(columns):
+        default_order = sorted(columns, key=lambda column_id: self._columns[column_id].get("position", 1000))
+
+        for column_id in list(column_config) + default_order:
             column = columns.pop(column_id, None)
 
             if column is not None:
@@ -812,7 +845,7 @@ class ColumnTreeView:
                 row = store.get_item(index)
                 tree_row = tree_rows(index)
 
-                if tree_row is None or row.children is None:
+                if tree_row is None or row.children is None or row.children.get_n_items() <= 0:
                     continue
 
                 if max_depth is None or depth < max_depth:

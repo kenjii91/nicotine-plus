@@ -329,7 +329,7 @@ class SouldiggerChrome:
         unread_main_pages = window.notebook.unread_pages
 
         # Chat: number of private conversations with new messages, as in the mockup
-        num_unread_chats = len(window.privatechat.unread_pages)
+        num_unread_chats = len(getattr(window.privatechat, "unread_pages", ()))
 
         for group_id, _label, _icon, page_ids, _sub_labels in self.GROUPS:
             badge = self.group_badges[group_id]
