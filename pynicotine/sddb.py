@@ -592,6 +592,45 @@ class SouldiggerDatabase:
 
         return best["path"], PathMode(best["mode"]), best["public_note"]
 
+    def get_paths_with_rules(self) -> set[str]:
+        """Every path that has a rule, an access or a request: what has to follow a
+        folder that is moved or renamed (D-030)."""
+
+        paths = set()
+
+        for table in ("path_rules", "grants", "access_request_items"):
+            paths.update(row["path"] for row in self._query(f"SELECT DISTINCT path FROM {table}"))
+
+        return paths
+
+    def move_path(self, old_path: str, new_path: str) -> int:
+        """A folder or file was moved or renamed: its rules, accesses and requests go
+        with it, and so do those of everything inside it (D-030). Returns how many
+        rows changed."""
+
+        old_path = self.normalize_path(old_path)
+        new_path = self.normalize_path(new_path)
+        num_changed = 0
+
+        with self.transaction() as connection:
+            for table, key in (("path_rules", "path"), ("grants", "id"), ("access_request_items", "rowid")):
+                for row in connection.execute(f"SELECT {key} AS key, path FROM {table}").fetchall():
+                    if not self.is_inside(row["path"], old_path):
+                        continue
+
+                    moved_path = new_path + row["path"][len(old_path):]
+
+                    if table == "path_rules":
+                        # A rule already at the new place wins
+                        connection.execute("DELETE FROM path_rules WHERE path = ? AND EXISTS "
+                                           "(SELECT 1 FROM path_rules WHERE path = ?)", (row["path"], moved_path))
+
+                    connection.execute(f"UPDATE OR IGNORE {table} SET path = ? WHERE {key} = ?",
+                                       (moved_path, row["key"]))
+                    num_changed += 1
+
+        return num_changed
+
     # Access grants (D-016, D-018, D-027, D-030) #
 
     def grant(self, path: str, username: str | None = None, group_id: int | None = None,
@@ -1082,7 +1121,7 @@ class Souldigger:
     """Core component: opens the database at start, closes it at quit, and
     does the hourly maintenance and the weekly backup."""
 
-    __slots__ = ("db", "_maintenance_timer_id", "_notified_locked_downloads")
+    __slots__ = ("db", "watcher", "_maintenance_timer_id", "_notified_locked_downloads")
 
     def __init__(self):
 
@@ -1090,6 +1129,12 @@ class Souldigger:
         self._maintenance_timer_id = None
 
         self._notified_locked_downloads = set()
+        self.watcher = None
+
+        if "shares" in core.enabled_components:
+            # Watcher of the shared folders (D-151)
+            from pynicotine.sdwatcher import FolderWatcher
+            self.watcher = FolderWatcher()
 
         for event_name, callback in (
             ("quit", self._quit),

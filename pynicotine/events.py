@@ -194,6 +194,7 @@ EVENT_NAMES = {
     "access-request-added",
     "access-request-removed",
     "souldigger-download-finished",
+    "souldigger-folders-changed",
     "souldigger-upload-finished",
     "upload-failed",
     "upload-file-error",

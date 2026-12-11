@@ -259,7 +259,8 @@ class Config:
                 "requests_accept_groups": True,
                 "requests_accept_downloaded": False,
                 "requests_ignore_repeats": True,
-                "last_grant_duration": "week"
+                "last_grant_duration": "week",
+                "watch_interval": 120
             },
             "words": {
                 "censored": [],
