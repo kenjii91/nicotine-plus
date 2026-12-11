@@ -32,7 +32,12 @@ COLUMNS = (("Fitxer", 450), ("Mida", 70), ("Qualitat", 168), ("Estat", 169), ("P
 
 # Només el que és propi d'aquesta pantalla: la resta ve del tema (style_souldigger.css)
 CSS = """
-.filters { min-height: 40px; padding: 0 12px; }
+.filters { min-height: 36px; padding: 0 12px; box-shadow: inset 0 -1px var(--sd-l1); }
+.cmdsep { min-width: 1px; min-height: 16px; margin: 8px 4px; background-color: var(--sd-l4); }
+.vsep { min-width: 1px; min-height: 18px; margin: 0 2px 0 8px; background-color: var(--sd-l2); }
+/* "Fitxer" alineat amb els noms (la maqueta té la columna de la icona a part) */
+columnview > header > button:first-child { padding-left: 35px; }
+.sd-statusbar .sd-dot { min-width: 7px; min-height: 7px; }
 .listsearch { min-height: 26px; min-width: 240px; border-radius: 4px; padding: 0 4px 0 8px;
     background-color: var(--sd-win); box-shadow: inset 0 0 0 1px var(--sd-l2); font-size: var(--sd-fs-list); }
 .explain { font-size: var(--sd-fs-list); color: var(--sd-t2); }
@@ -82,8 +87,8 @@ FILES = [
 ]
 
 
-def icon(name, size=16, css=None):
-    image = Gtk.Image(icon_name=f"sd-{name}-symbolic", pixel_size=size)
+def icon(name, size=16, css=None, margin=0):
+    image = Gtk.Image(icon_name=f"sd-{name}-symbolic", pixel_size=size, margin_start=margin)
     if css:
         image.add_css_class(css)
     return image
@@ -108,16 +113,16 @@ def button(text=None, icon_name=None, css="sd-cmd", spacing=8):
 
 
 def titlebar():
-    bar = Gtk.Box(spacing=8)
+    bar = Gtk.Box(spacing=12)
     bar.add_css_class("sd-titlebar")
     logo = Gtk.Image.new_from_paintable(souldigger_mark(16))
     bar.append(logo)
-    bar.append(label("Souldigger", "sd-t00", "sd-strong", margin_start=4))
+    bar.append(label("Souldigger", "sd-strong"))
     beta = label("BETA", "sd-badge", valign=Gtk.Align.CENTER)
     bar.append(beta)
     bar.append(Gtk.Box(hexpand=True))
     for name in ("subtract", "maximize", "dismiss"):
-        widget = Gtk.Button(child=icon(name, 10))
+        widget = Gtk.Button(child=icon(name, 16))
         widget.add_css_class("sd-winbtn")
         bar.append(widget)
     return bar
@@ -149,8 +154,8 @@ def tabs():
         widget.add_css_class("sd-tab")
         bar.append(widget)
     bar.append(Gtk.Box(hexpand=True))
-    bell = Gtk.Overlay(child=icon("alert"))
-    dot = Gtk.Box(halign=Gtk.Align.END, valign=Gtk.Align.START)
+    bell = Gtk.Overlay(child=icon("alert"), halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+    dot = Gtk.Box(halign=Gtk.Align.END, valign=Gtk.Align.START, margin_end=0, margin_top=0)
     dot.add_css_class("sd-dot")
     dot.add_css_class("sd-new")
     bell.add_overlay(dot)
@@ -162,20 +167,28 @@ def tabs():
 
 
 def subheader():
-    bar = Gtk.Box(spacing=20, margin_start=24, margin_end=8, margin_top=8, margin_bottom=8)
+    bar = Gtk.Box(spacing=12, margin_start=13, margin_end=8, margin_top=14, margin_bottom=8)
+    subtabs = Gtk.Box(spacing=4)
+    bar.append(subtabs)
     for text, count, on in (("Baixades", "7", True), ("Pujades", "6", False)):
         box = Gtk.Box(spacing=4)
         box.append(Gtk.Label(label=text))
         box.append(label(count, "sd-t2", "sd-small" if not on else "sd-t2"))
         widget = Gtk.ToggleButton(child=box, active=on)
         widget.add_css_class("sd-subtab")
-        bar.append(widget)
+        subtabs.append(widget)
     bar.append(label("3 àlbums · 1,2 MB/s", "sd-t2", valign=Gtk.Align.CENTER))
     bar.append(Gtk.Box(hexpand=True))
     commands = Gtk.Box(spacing=2)
-    for icon_name, text in (("play", "Reprèn"), ("pause", "Pausa"), ("arrow-clockwise", "Torna a provar"),
-                            ("folder-open", "Obre la carpeta"), ("delete", "Treu"), ("broom", "Neteja les acabades")):
-        commands.append(button(text, icon_name, spacing=6))
+    for entry in (("play", "Reprèn"), ("pause", "Pausa"), ("arrow-clockwise", "Torna a provar"),
+                            ("folder-open", "Obre la carpeta"), None, ("delete", "Treu"), ("broom", "Neteja les acabades")):
+        if entry is None:
+            sep = Gtk.Box(valign=Gtk.Align.CENTER)
+            sep.add_css_class("cmdsep")
+            commands.append(sep)
+            continue
+        icon_name, text = entry
+        commands.append(button(text, icon_name))
     bar.append(commands)
     return bar
 
@@ -192,10 +205,11 @@ def filters():
         chip.add_css_class("sd-chip")
         bar.append(chip)
     bar.append(Gtk.Box(hexpand=True))
-    search = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+    search = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER, hexpand=False)
+    search.set_size_request(240, 26)
     search.add_css_class("listsearch")
-    search.append(icon("search", 16, "sd-t2"))
-    search.append(label("Cerca a les baixades", "sd-t2", hexpand=True))
+    search.append(icon("search", 12, "sd-t2"))
+    search.append(label("Cerca a les baixades", "sd-t2", hexpand=True, ellipsize=Pango.EllipsizeMode.END))
     search.append(label("Ctrl+F", "sd-kbd", valign=Gtk.Align.CENTER))
     bar.append(search)
     return bar
@@ -210,7 +224,7 @@ def album_header(album_id):
     box.append(label("ES", "sd-t3"))
     if album.get("mark"):
         box.append(Gtk.Image.new_from_paintable(souldigger_mark(11)))
-    fmt = label("· " + album["fmt"] if not album.get("mark") else album["fmt"], "sd-t2")
+    fmt = label("· " + album["fmt"], "sd-t2")
     box.append(fmt)
     box.append(icon("info", 12, "sd-t2"))
     if album.get("warn"):
@@ -264,24 +278,24 @@ def build_list():
                 if column_index == 0:
                     text = ("Ets el 7è a la cua de pere.k i fa 6 h que no avança. Podem buscar el mateix àlbum, "
                             "amb la mateixa qualitat, en algú que tingui lloc lliure.")
-                    widget = label(text, "explain", wrap=True, margin_top=4, margin_bottom=8, margin_start=14)
-                    widget.set_size_request(660, -1)
+                    widget = label(text, "explain", wrap=True, margin_top=4, margin_bottom=8, margin_start=35)
+                    widget.set_size_request(690, -1)
                     box.append(widget)
                     allow_overflow(box)
                 elif column_index == 3:
                     buttons = Gtk.Box(spacing=8, margin_start=0)
                     buttons.append(button("Busca una altra font", "arrow-clockwise", "sd-rowbtn", spacing=6))
                     buttons.append(button("Continua esperant", None, "sd-rowbtn"))
-                    buttons.set_size_request(370, -1)
-                    buttons.set_margin_start(-4)
-                    buttons.set_halign(Gtk.Align.END)
+                    buttons.set_margin_start(74)
+                    buttons.set_halign(Gtk.Align.START)
                     box.append(buttons)
                     allow_overflow(box)
                 return
 
-            muted = "sd-t3" if data.get("dim") else None
+            muted = None   # la maqueta no apaga les files que falten: només l'estat va en gris
             if column_index == 0:
                 icon_name = data.get("icon")
+                box.set_margin_start(6)
                 box.append(icon(icon_name, 12, "sd-t2") if icon_name else Gtk.Box(width_request=12))
                 box.append(label(data["name"], muted or "sd-t0", ellipsize=Pango.EllipsizeMode.END, margin_start=2))
             elif column_index == 1:
@@ -289,7 +303,7 @@ def build_list():
             elif column_index == 2:
                 fmt, rest, high = data["q"]
                 if muted:
-                    box.append(label(fmt, "sd-t3"))
+                    box.append(label(fmt, "sd-t0"))
                 else:
                     widget = Gtk.Label(xalign=0)
                     fmt_class = "sd-accent" if high else "sd-t0"
@@ -355,23 +369,26 @@ def allow_overflow(widget):
 def player():
     bar = Gtk.Box(spacing=12)
     bar.add_css_class("sd-player")
-    pause = Gtk.Button(child=icon("pause"), valign=Gtk.Align.CENTER)
+    pause = Gtk.Button(child=icon("pause-filled"), valign=Gtk.Align.CENTER)
     pause.add_css_class("sd-play")
     bar.append(pause)
     texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER, margin_start=4)
-    texts.set_size_request(220, -1)
+    texts.set_size_request(230, -1)
     texts.append(label("Metronomic Underground", "sd-t00", "sd-small", "sd-strong"))
     texts.append(label("Stereolab · Emperor Tomato Ketchup · FLAC", "sd-t2", "sd-small",
                        ellipsize=Pango.EllipsizeMode.END, max_width_chars=30))
     bar.append(texts)
-    bar.append(label("2:58", "sd-t2", "sd-small"))
+    bar.append(label("2:58", "sd-t2", "sd-small", xalign=1, width_request=30))
     position = Gtk.Scale(adjustment=Gtk.Adjustment(value=38, upper=100), hexpand=True, valign=Gtk.Align.CENTER)
     bar.append(position)
-    bar.append(label("7:41", "sd-t2", "sd-small"))
-    bar.append(icon("speaker-2", 16, "sd-t0"))
+    bar.append(label("7:41", "sd-t2", "sd-small", width_request=30))
+    bar.append(icon("speaker-2", 16, "sd-t0", margin=8))
     volume = Gtk.Scale(adjustment=Gtk.Adjustment(value=70, upper=100), valign=Gtk.Align.CENTER)
     volume.set_size_request(76, -1)
     bar.append(volume)
+    sep = Gtk.Box(valign=Gtk.Align.CENTER)
+    sep.add_css_class("vsep")
+    bar.append(sep)
     for name in ("open", "dismiss"):
         widget = Gtk.Button(child=icon(name, 16, "sd-t0"), valign=Gtk.Align.CENTER)
         widget.add_css_class("sd-icon")
@@ -380,20 +397,22 @@ def player():
 
 
 def statusbar():
-    bar = Gtk.Box(spacing=6)
+    bar = Gtk.Box(spacing=16)
     bar.add_css_class("sd-statusbar")
     dot = Gtk.Box(valign=Gtk.Align.CENTER)
     dot.add_css_class("sd-dot")
     dot.add_css_class("sd-online")
-    bar.append(dot)
-    bar.append(label("Connectat", "sd-t0"))
-    bar.append(label("Comparteixes 4.212 fitxers (38 amb candau) · mínim per baixar-te: 10 fitxers", "sd-t2",
-                     margin_start=10))
+    me = Gtk.Box(spacing=4)
+    me.append(dot)
+    me.append(label("Connectat"))
+    bar.append(me)
+    bar.append(label("Comparteixes 4.212 fitxers (38 amb candau) · mínim per baixar-te: 10 fitxers"))
     bar.append(Gtk.Box(hexpand=True))
-    bar.append(icon("arrow-download", 12, "sd-t2"))
-    bar.append(label("1,2 MB/s", "sd-t2", margin_end=16))
-    bar.append(icon("arrow-upload", 12, "sd-t2"))
-    bar.append(label("310 kB/s", "sd-t2"))
+    for name, text in (("arrow-download", "1,2 MB/s"), ("arrow-upload", "310 kB/s")):
+        speed = Gtk.Box(spacing=4)
+        speed.append(icon(name, 12))
+        speed.append(label(text))
+        bar.append(speed)
     return bar
 
 
@@ -417,11 +436,12 @@ def main():
 
     window = Gtk.Window(title="Souldigger", default_width=1100, default_height=660, decorated=False)
     root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    root.add_css_class("sd-main")
     root.append(titlebar())
     root.append(tabs())
     root.append(subheader())
 
-    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=13, margin_end=13, margin_bottom=12,
+    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=12, margin_end=12, margin_bottom=12,
                    overflow=Gtk.Overflow.HIDDEN)
     card.add_css_class("sd-card")
     card.append(filters())

@@ -28,9 +28,10 @@
     /* Superfícies */
     --sd-win: #f3f3f3;
     --sd-card: #fbfbfb;
+    --sd-card-stroke: #ececec;             /* vora de les targetes (maqueta: --hov) */
     --sd-fly: rgba(249, 249, 249, 0.96);   /* l'acrílic no es pot fer a GTK: gairebé opac (D-212) */
-    --sd-row2: #f9f9f9;                    /* capçaleres de llista i d'àlbum */
-    --sd-status: #f0f0f0;                  /* barra d'estat */
+    --sd-row2: #fdfdfd;                    /* capçaleres d'àlbum (maqueta: --btn) */
+    --sd-status: #ebebeb;                  /* ratlla de dalt de la barra d'estat (maqueta: --sel2) */
 
     /* Text (D-202) */
     --sd-t00: #1b1b1b;
@@ -40,10 +41,10 @@
     --sd-td: rgba(0, 0, 0, 0.36);          /* desactivat (D-194) */
 
     /* Línies */
-    --sd-l1: #ebebeb;
-    --sd-l2: #e5e5e5;
-    --sd-l3: #d1d1d1;
-    --sd-l4: #bdbdbd;
+    --sd-l1: #e5e5e5;
+    --sd-l2: #d9d9d9;
+    --sd-l3: #cfcfcf;
+    --sd-l4: #c4c4c4;
 
     /* Estats */
     --sd-ok: #0f7b0f;
@@ -91,6 +92,7 @@
 
         --sd-win: #202020;
         --sd-card: #2b2b2b;
+        --sd-card-stroke: #363636;
         --sd-fly: rgba(44, 44, 44, 0.96);
         --sd-row2: #323232;
         --sd-status: #2e2e2e;
@@ -102,8 +104,8 @@
         --sd-td: rgba(255, 255, 255, 0.36);
 
         --sd-l1: #333333;
-        --sd-l2: #383838;
-        --sd-l3: #404040;
+        --sd-l2: #3a3a3a;
+        --sd-l3: #444444;
         --sd-l4: #4a4a4a;
 
         --sd-ok: #6ccb5f;
@@ -293,12 +295,12 @@ button.sd-play:hover { background-color: color-mix(in srgb, var(--sd-accent) 90%
 
 /* ===== 4. PESTANYES, SUBPESTANYES I CATEGORIES (D-129) ===== */
 
-.sd-tabbar { min-height: 38px; padding: 0 8px; box-shadow: inset 0 -1px var(--sd-l2); }
-.sd-tabsep { min-width: 1px; min-height: 16px; margin: 11px 0; background-color: var(--sd-l3); }
+.sd-tabbar { min-height: 38px; padding: 0 12px; box-shadow: inset 0 1px var(--sd-l2), inset 0 -1px var(--sd-l2); }
+.sd-tabsep { min-width: 1px; min-height: 16px; margin: 11px 0; background-color: var(--sd-l4); }
 
 button.sd-tab, button.sd-subtab { background-color: transparent; box-shadow: none; color: var(--sd-t2); }
-button.sd-tab    { min-height: 38px; padding: 0 12px; }
-button.sd-subtab { min-height: 32px; padding: 0 8px; }
+button.sd-tab    { min-height: 38px; padding: 0 16px; }
+button.sd-subtab { min-height: 32px; padding: 0 12px; }
 button.sd-tab:hover,  button.sd-subtab:hover  { background-color: var(--sd-hover); color: var(--sd-t0); }
 button.sd-tab:active, button.sd-subtab:active { background-color: var(--sd-press); color: color-mix(in srgb, var(--sd-t0) 78.6%, transparent); }
 button.sd-tab:disabled, button.sd-subtab:disabled { color: var(--sd-td); }
@@ -312,6 +314,7 @@ button.sd-tab:checked, button.sd-subtab:checked {
     background-position: center bottom;
     background-repeat: no-repeat;
 }
+button.sd-subtab:checked { background-size: 20px 3px; }   /* com la maqueta: la de les subpestanyes és de 20 px */
 button.sd-tab:checked:hover, button.sd-subtab:checked:hover { background-color: var(--sd-hover); }
 
 /* Pestanyes de GtkNotebook (pantalles heretades) */
@@ -388,31 +391,46 @@ popover.menu separator { margin: 4px 0; background-color: var(--sd-l2); }
 
 .sd-card, .sd-list-card {
     background-color: var(--sd-card);
-    border: 1px solid var(--sd-l2);
-    border-radius: 8px;
+    border: 1px solid var(--sd-card-stroke);
+    border-radius: 4px;
 }
 .sd-list-card { margin: 0 12px 12px 12px; }
 
 columnview, columnview > listview { background-color: var(--sd-card); font-size: var(--sd-fs-list); }
 
 columnview > header {
-    background-color: var(--sd-row2);
-    box-shadow: inset 0 -1px var(--sd-l2), inset 0 1px var(--sd-l2);
+    background-color: color-mix(in srgb, var(--sd-t00) 3.5%, transparent);
+    box-shadow: inset 0 -1px var(--sd-l2);
+}
+/* Capçalera de columna com la maqueta: 12 px, gris, sense negreta, lletres una mica separades,
+   i un separador d'1×16 px a l'esquerra de cada columna (no de la primera) */
+columnview > header > button,
+columnview > header > button label {
+    font-size: var(--sd-fs-list);
+    font-weight: normal;
+    letter-spacing: 0.03em;
+    color: var(--sd-t2);
+    opacity: 1;
 }
 columnview > header > button {
     min-height: 24px;
     padding: 0 8px;
     border-radius: 0;
-    background: transparent;
-    font-size: var(--sd-fs-list);
-    color: var(--sd-t2);
-    box-shadow: inset -1px 0 var(--sd-l2);
+    background-color: transparent;
+    box-shadow: none;
 }
-columnview > header > button:last-child { box-shadow: none; }
-columnview > header > button:hover { background-color: var(--sd-hover); color: var(--sd-t0); }
+columnview > header > button:not(:first-child) {
+    background-image: linear-gradient(color-mix(in srgb, var(--sd-t00) 24%, transparent),
+                                      color-mix(in srgb, var(--sd-t00) 24%, transparent));
+    background-size: 1px 16px;
+    background-position: 0 center;
+    background-repeat: no-repeat;
+}
+columnview > header > button:hover { background-color: var(--sd-hover); }
+columnview > header > button:hover label { color: var(--sd-t0); }
 
 /* Files de 24 px (D-200) */
-columnview > listview > row { min-height: 24px; padding: 0; border-radius: 0; color: var(--sd-t0); }
+columnview > listview > row { min-height: 24px; padding: 0; border-radius: 0; color: var(--sd-t0); border-top: 1px solid var(--sd-l1); }
 columnview > listview > row > cell { padding: 0 8px; }
 columnview > listview > row:hover    { background-color: var(--sd-hover); }
 columnview > listview > row:active   { background-color: var(--sd-press); }
@@ -423,7 +441,7 @@ columnview > listview > row:selected {
     background-color: var(--sd-sel);
     color: var(--sd-t00);
     background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
-    background-size: 3px 14px;
+    background-size: 3px 12px;
     background-position: 2px center;
     background-repeat: no-repeat;
 }
@@ -435,7 +453,7 @@ columnview > listview > header {
     font-size: var(--sd-fs-list);
     font-weight: normal;
     background-color: var(--sd-row2);
-    box-shadow: inset 0 1px var(--sd-l2), inset 0 -1px var(--sd-l2);
+    box-shadow: inset 0 1px var(--sd-l2);
 }
 
 /* Llistes simples (ListView o ListBox amb la classe sd-rows): les mateixes files */
@@ -482,7 +500,7 @@ button.sd-chip:checked:active  { background-color: color-mix(in srgb, var(--sd-a
 
 /* Insígnies sobre l'accent: BETA, comptadors */
 .sd-badge {
-    min-width: 16px;
+    min-width: 8px;    /* + 4 px a cada costat = 16 px com a mínim, com la maqueta */
     min-height: 16px;
     padding: 0 4px;
     border-radius: 4px;
@@ -614,22 +632,23 @@ progressbar > trough > progress {
 progressbar.sd-paused > trough > progress { background-color: var(--sd-away); }
 progressbar.sd-error  > trough > progress { background-color: var(--sd-red); }
 
-/* Lliscador (reproductor, volum) */
-scale { padding: 8px 0; }
-scale > trough { min-height: 4px; border-radius: 2px; background-color: var(--sd-l4); }
-scale > trough > highlight { border-radius: 2px; background-color: var(--sd-accent); }
+/* Lliscador (reproductor, volum), com la maqueta: carril de 4 px i bola de 16 px
+   (vora del color dels menús + punt d'accent de 8 px; el punt creix en passar i s'encongeix en prémer, com WinUI) */
+scale { padding: 6px 0; }
+scale > trough { min-height: 4px; padding: 0; border-radius: 2px; background-color: var(--sd-l3); }
+scale > trough > highlight { min-height: 4px; border-radius: 2px; background-color: var(--sd-accent); }
 scale > trough > slider {
-    min-width: 12px;
-    min-height: 12px;
+    min-width: 8px;
+    min-height: 8px;
     margin: -6px;
-    border-radius: 10px;
+    border-radius: 8px;
     background-color: var(--sd-accent);
-    border: 4px solid var(--sd-card);
+    border: 4px solid var(--sd-fly);
     box-shadow: 0 0 0 1px var(--sd-l3);
-    transition: border-width var(--sd-fast) linear;
+    transition: border-width var(--sd-fast) linear, min-width var(--sd-fast) linear, min-height var(--sd-fast) linear;
 }
-scale:hover > trough > slider  { border-width: 3px; }
-scale:active > trough > slider { border-width: 5px; }
+scale:hover > trough > slider  { border-width: 3px; min-width: 10px; min-height: 10px; margin: -6px; }
+scale:active > trough > slider { border-width: 5px; min-width: 6px; min-height: 6px; margin: -6px; }
 
 /* Barra de desplaçament fina, com Windows 11 */
 scrollbar { background: transparent; }
@@ -704,9 +723,10 @@ toast button { color: var(--sd-accent); background: transparent; box-shadow: non
 .sd-banner.sd-warning image { color: var(--sd-warn); }
 
 /* Barres fixes de la finestra */
-.sd-titlebar  { min-height: 38px; padding-left: 16px; }
-.sd-player    { min-height: 44px; padding: 0 12px; background-color: var(--sd-card); box-shadow: inset 0 1px var(--sd-l2); }
-.sd-statusbar { min-height: 24px; padding: 0 16px; font-size: var(--sd-fs-list); background-color: var(--sd-status); box-shadow: inset 0 1px var(--sd-l2); }
+.sd-titlebar  { min-height: 40px; padding-left: 16px; font-size: var(--sd-fs-list); }
+.sd-main      { font-size: var(--sd-fs-list); }   /* finestra principal: 12 px, com la maqueta */
+.sd-player    { min-height: 46px; padding: 0 12px; background-color: var(--sd-card); box-shadow: inset 0 1px var(--sd-l1); }
+.sd-statusbar { min-height: 26px; padding: 0 16px; font-size: var(--sd-fs-list); color: var(--sd-t3); background-color: transparent; box-shadow: inset 0 1px var(--sd-status); }
 
 /* ===== 12. MOVIMENT (D-208): «reduir el moviment» ho para tot ===== */
 
