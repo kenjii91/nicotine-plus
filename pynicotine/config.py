@@ -252,6 +252,11 @@ class Config:
                 "pic": "",
                 "picture_visible": True
             },
+            "souldigger": {
+                "backup_weekly": True,
+                "backup_folder": "",
+                "backup_keep": 4
+            },
             "words": {
                 "censored": [],
                 "autoreplaced": {
