@@ -403,7 +403,8 @@ class DownloadsTest(TestCase):
             core.downloads.enqueue_download("albumuser", f"music\\Partial\\0{number}.mp3", folder_path=destination,
                                             size=1)
 
-        finished, missing = list(core.downloads.transfers.values())
+        transfers = list(core.downloads.transfers.values())
+        finished, missing = transfers[0], transfers[1]
         self._finish_with_file(finished)
         self.assertFalse(os.path.isdir(destination))
 
