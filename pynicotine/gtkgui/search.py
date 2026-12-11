@@ -16,6 +16,7 @@ from collections import deque
 from dataclasses import dataclass
 from itertools import islice
 
+from gi.repository import Gdk
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
@@ -42,6 +43,9 @@ from pynicotine.gtkgui.widgets.theme import get_flag_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
 from pynicotine.gtkgui.widgets.columnview import format_quality
+from pynicotine.gtkgui.widgets.theme import get_souldigger_accent_text_color
+from pynicotine.sdowned import BETTER
+from pynicotine.sdowned import OWNED
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.logfacility import log
@@ -428,7 +432,10 @@ class Search:
         "filtertype": (None, ""),
         "filterlength": (None, ""),
         "filterpublic": (False, False),
+        "sd_hires": (False, False),
+        "sd_hide_owned": (False, False),
     }
+    SOULDIGGER_FILTERS = ("sd_hires", "sd_hide_owned")
 
     def __init__(self, searches, text, token, mode, mode_label, room_name, users, show_page):
 
@@ -645,7 +652,10 @@ class Search:
 
         self.sd_summary_label = None
         self.sd_chips = {}
+        self.sd_chips_box = None
+        self.sd_quick_chips = []
         self.sd_updating_chips = False
+        self.sd_extra_filters = {"sd_hires": False, "sd_hide_owned": False}
 
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
@@ -766,15 +776,18 @@ class Search:
         self.clear_model(stored_results=True)
 
     def _create_filter_chips(self):
-        """Quick filters of the mockup. They only fill in the result filters of Nicotine+."""
+        """One-click filters of the mockup (D-060). Most fill in the result filters
+        of Nicotine+; «FLAC 24 bits» and «Hide What I Have» are Souldigger's own."""
 
-        chips_box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+        self.sd_chips_box = chips_box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
         add_css_class(chips_box, "sd-filter-chips")
 
         for chip_id, label in (
             ("flac", _("FLAC")),
             ("mp3_320", _("MP3 320")),
-            ("free_slot", _("Free Slot"))
+            ("free_slot", _("Free Slot")),
+            ("hide_owned", _("Hide What I Have")),
+            ("flac_24", _("FLAC 24 bits"))
         ):
             chip = Gtk.ToggleButton(label=label)
             add_css_class(chip, "sd-chip")
@@ -783,6 +796,14 @@ class Search:
             self.sd_chips[chip_id] = chip
 
         self.add_wish_button.get_parent().prepend(chips_box)
+        self.update_quick_filter_chips()
+
+        # In the filters panel: keep these filters as a chip
+        save_button = Gtk.Button(
+            label=_("Save as Quick Filter"), valign=Gtk.Align.START, tooltip_text=_("Add a chip with these filters"))
+        add_css_class(save_button, "flat")
+        save_button.connect("clicked", self.on_save_quick_filter)
+        self.clear_undo_filters_button.get_parent().append(save_button)
 
     def on_filter_chip_toggled(self, chip, chip_id):
 
@@ -794,26 +815,170 @@ class Search:
 
         if chip_id == "free_slot":
             self.filter_slot_available_button.set_active(active)
-        else:
-            other_chip = self.sd_chips["mp3_320" if chip_id == "flac" else "flac"]
 
-            if active:
-                other_chip.set_active(False)
+        elif chip_id == "hide_owned":
+            self.sd_extra_filters["sd_hide_owned"] = active
+
+        else:
+            # FLAC, MP3 320 and FLAC 24 bits go one at a time
+            for other_id in ("flac", "mp3_320", "flac_24"):
+                if other_id != chip_id and active:
+                    self.sd_chips[other_id].set_active(False)
 
             file_type = bitrate = ""
 
-            if active and chip_id == "flac":
+            if active and chip_id in {"flac", "flac_24"}:
                 file_type = "flac"
 
             elif active:
                 file_type = "mp3"
                 bitrate = ">=320"
 
+            self.sd_extra_filters["sd_hires"] = active and chip_id == "flac_24"
             self.filter_file_type_combobox.set_text(file_type)
             self.filter_bitrate_combobox.set_text(bitrate)
 
         self.sd_updating_chips = False
         self.on_refilter()
+
+    def sync_filter_chips(self):
+        """The chips show what the filters do, also when they're changed by hand."""
+
+        if not self.sd_chips:
+            return
+
+        file_type = self.filters.get("filtertype", (None, ""))[1]
+        bitrate = self.filters.get("filterbr", (None, ""))[1]
+        hires = self.sd_extra_filters["sd_hires"]
+        states = {
+            "flac": file_type == "flac" and not bitrate and not hires,
+            "flac_24": file_type == "flac" and hires,
+            "mp3_320": file_type == "mp3" and bitrate == ">=320",
+            "free_slot": bool(self.filters.get("filterslot", (False, False))[1]),
+            "hide_owned": self.sd_extra_filters["sd_hide_owned"]
+        }
+        self.sd_updating_chips = True
+
+        for chip_id, active in states.items():
+            self.sd_chips[chip_id].set_active(active)
+
+        current = self.get_quick_filter_values()
+
+        for chip, values in self.sd_quick_chips:
+            chip.set_active(values == current)
+
+        self.sd_updating_chips = False
+
+    # «Save as Quick Filter» (D-060) #
+
+    def get_quick_filter_values(self):
+        """The filters as they are now, in a form that can be saved."""
+
+        values = {filter_id: h_value for filter_id, (_value, h_value) in self.filters.items() if h_value}
+        return values
+
+    @staticmethod
+    def get_quick_filter_name(values):
+        """A short name for the chip: "MP3 320 · Free Slot", "FLAC 24 bits · -live"."""
+
+        parts = []
+        file_type = str(values.get("filtertype", ""))
+        bitrate = str(values.get("filterbr", ""))
+
+        if file_type.lower() == "mp3" and bitrate == ">=320":
+            parts.append(_("MP3 320"))
+            bitrate = ""
+
+        elif file_type:
+            parts.append(file_type.upper())
+
+        if values.get("sd_hires"):
+            parts.append(_("24 bits"))
+
+        if bitrate:
+            parts.append(_("%s kbps") % bitrate)
+
+        for filter_id in ("filtersize", "filterlength", "filtercc"):
+            if values.get(filter_id):
+                parts.append(str(values[filter_id]))
+
+        if values.get("filterin"):
+            parts.append("+" + str(values["filterin"]))
+
+        if values.get("filterout"):
+            parts.append("-" + str(values["filterout"]))
+
+        for filter_id, label in (
+            ("filterslot", _("Free Slot")),
+            ("filterpublic", _("Public")),
+            ("sd_hide_owned", _("Not Mine"))
+        ):
+            if values.get(filter_id):
+                parts.append(label)
+
+        return " · ".join(parts)
+
+    def update_quick_filter_chips(self):
+
+        if self.sd_chips_box is None:
+            return
+
+        for chip, _values in self.sd_quick_chips:
+            self.sd_chips_box.remove(chip)
+
+        self.sd_quick_chips.clear()
+
+        for values in config.sections["searches"]["sd_quick_filters"]:
+            chip = Gtk.ToggleButton(label=self.get_quick_filter_name(values), tooltip_text=_("Right-click to remove"))
+            add_css_class(chip, "sd-chip")
+            chip.connect("toggled", self.on_quick_filter_toggled, values)
+
+            remove_gesture = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+            remove_gesture.connect("pressed", self.on_remove_quick_filter, values)
+            chip.add_controller(remove_gesture)
+
+            self.sd_chips_box.append(chip)
+            self.sd_quick_chips.append((chip, values))
+
+    def on_quick_filter_toggled(self, chip, values):
+
+        if self.sd_updating_chips:
+            return
+
+        filters = dict(self.FILTERS_EMPTY)
+
+        if chip.get_active():
+            for filter_id, h_value in values.items():
+                filters[filter_id] = (None, h_value)
+
+        self.set_filters(filters)
+
+    def on_remove_quick_filter(self, _gesture, _num_pressed, _pos_x, _pos_y, values):
+
+        quick_filters = config.sections["searches"]["sd_quick_filters"]
+
+        if values in quick_filters:
+            quick_filters.remove(values)
+            config.write_configuration()
+
+        for page in self.searches.pages.values():
+            page.update_quick_filter_chips()
+
+    def on_save_quick_filter(self, *_args):
+
+        values = self.get_quick_filter_values()
+        quick_filters = config.sections["searches"]["sd_quick_filters"]
+
+        if not values or values in quick_filters:
+            return
+
+        quick_filters.append(values)
+        config.write_configuration()
+
+        for page in self.searches.pages.values():
+            page.update_quick_filter_chips()
+
+        self.sync_filter_chips()
 
     def get_album_column_overrides(self):
         """Columns of the mockup, in order: File, Size, Quality, Queue · speed."""
@@ -849,7 +1014,19 @@ class Search:
         filename = tree_view.get_row_value(row, "filename")
 
         if filename:
-            return escape_markup(filename, quote=False)
+            text = escape_markup(filename, quote=False)
+            owned_state = Search.get_owned_state(
+                tree_view.get_row_value(row, "file_data"), tree_view.get_row_value(row, "size_data"))
+
+            # «you already have it» / «↑ better quality» next to the name (D-061)
+            if owned_state == OWNED:
+                text += "   <span size='small' alpha='60%'>" + escape_markup(_("you have it"), quote=False) + "</span>"
+
+            elif owned_state == BETTER:
+                text += (f"   <span size='small' foreground='{get_souldigger_accent_text_color()}'>"
+                         + escape_markup(_("↑ better quality"), quote=False) + "</span>")
+
+            return text
 
         username = tree_view.get_row_value(row, "user")
         file_data = tree_view.get_row_value(row, "file_data")
@@ -1004,6 +1181,9 @@ class Search:
         for filter_id, combobox in self.filter_comboboxes.items():
             _value, h_value = stored_filters.get(filter_id, (None, ""))
             combobox.set_text(h_value)
+
+        for filter_id in self.SOULDIGGER_FILTERS:
+            self.sd_extra_filters[filter_id] = bool(stored_filters.get(filter_id, (False, False))[1])
 
         self.populating_filters = False
 
@@ -1518,7 +1698,26 @@ class Search:
             if filter_id == "filterpublic" and not row[17]:
                 return False
 
+            if filter_id in self.SOULDIGGER_FILTERS and not self.check_souldigger_filter(filter_id, row[18], row[14]):
+                return False
+
         return True
+
+    def check_souldigger_filter(self, filter_id, file_data, size):
+
+        if filter_id == "sd_hires":
+            return file_data.attributes is not None and (file_data.attributes.bit_depth or 0) >= 24
+
+        return self.get_owned_state(file_data, size) != OWNED
+
+    @staticmethod
+    def get_owned_state(file_data, size):
+        """«You already have it» or «better quality» (D-061)."""
+
+        if core.ownedfiles is None or file_data is None:
+            return None
+
+        return core.ownedfiles.check(file_data.path.rpartition("\\")[2], size, file_data.attributes)
 
     def update_result_filters_label(self):
 
@@ -2276,6 +2475,8 @@ class Search:
             "filtertype": (filter_file_type, filter_file_type_str),
             "filterlength": (filter_length, filter_length_str),
             "filterpublic": (filter_public, filter_public),
+            "sd_hires": (self.sd_extra_filters["sd_hires"], self.sd_extra_filters["sd_hires"]),
+            "sd_hide_owned": (self.sd_extra_filters["sd_hide_owned"], self.sd_extra_filters["sd_hide_owned"]),
         }
 
         if self.filters == filters:
@@ -2300,12 +2501,15 @@ class Search:
             if filter_id == "filterpublic" and not config.sections["searches"]["private_search_results"]:
                 continue
 
-            self.push_history(filter_id, h_value)
+            if filter_id not in self.SOULDIGGER_FILTERS:
+                self.push_history(filter_id, h_value)
+
             self.num_enabled_filters += 1
 
         # Apply the new filters
         self.filters = filters
         self.update_filter_widgets()
+        self.sync_filter_chips()
         self.clear_model()
         self.update_model()
 

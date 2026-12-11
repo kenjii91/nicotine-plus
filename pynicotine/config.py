@@ -359,6 +359,7 @@ class Config:
                 "enablefilters": False,
                 "filters_visible": False,
                 "defilter": [],
+                "sd_quick_filters": [],  # Souldigger (D-060): «Save as Quick Filter»
                 "filtercc": [],
                 "filterin": [],
                 "filterout": [],

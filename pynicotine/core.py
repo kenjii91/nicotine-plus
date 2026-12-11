@@ -47,6 +47,7 @@ if TYPE_CHECKING:
     from pynicotine.sdleech import LeechRules
     from pynicotine.sdslowdown import UploadSlowdown
     from pynicotine.sdcheck import FileChecker
+    from pynicotine.sdowned import OwnedFiles
     from pynicotine.uploads import Uploads
     from pynicotine.userbrowse import UserBrowse
     from pynicotine.userinfo import UserInfo
@@ -62,7 +63,7 @@ class Core:
                  "uploads", "interests", "userbrowse", "userinfo", "buddies", "privatechat",
                  "chatrooms", "pluginhandler", "now_playing", "portmapper", "notifications",
                  "port_checker", "update_checker", "accessrequests", "souldigger", "leechrules", "slowdown",
-                 "filechecker", "_network_thread",
+                 "filechecker", "ownedfiles", "_network_thread",
                  "cli_interface_address", "cli_listen_port", "cli_rescanning", "enabled_components")
 
     def __init__(self):
@@ -90,6 +91,7 @@ class Core:
         self.leechrules: LeechRules | None = None
         self.slowdown: UploadSlowdown | None = None
         self.filechecker: FileChecker | None = None
+        self.ownedfiles: OwnedFiles | None = None
 
         self.cli_interface_address: str | None = None
         self.cli_listen_port: int | None = None
@@ -107,7 +109,7 @@ class Core:
                 "notifications", "network_filter", "now_playing", "statistics", "port_checker", "update_checker",
                 "search", "downloads", "uploads", "interests", "userbrowse", "userinfo", "buddies",
                 "chatrooms", "privatechat", "pluginhandler", "accessrequests", "souldigger", "leechrules",
-                "slowdown", "filechecker"
+                "slowdown", "filechecker", "ownedfiles"
             }
 
         self.enabled_components = enabled_components
@@ -161,6 +163,11 @@ class Core:
             # Souldigger: check the files when they finish (D-083, D-084, D-187)
             from pynicotine.sdcheck import FileChecker
             self.filechecker = FileChecker()
+
+        if "ownedfiles" in enabled_components:
+            # Souldigger: «you already have it» in search results (D-061)
+            from pynicotine.sdowned import OwnedFiles
+            self.ownedfiles = OwnedFiles()
 
         if "shares" in enabled_components:
             # Initialized before "users" component in order to send share stats to server
