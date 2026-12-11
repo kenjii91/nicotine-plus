@@ -1095,3 +1095,13 @@ button.sd-new-results {
     box-shadow: none;
 }
 button.sd-new-results:hover { background-color: color-mix(in srgb, var(--sd-accent) 90%, transparent); }
+
+/* Wishes inside Search (D-068, W-Desitjos) */
+.sd-wishes-header { min-height: 24px; border-bottom: 1px solid var(--sd-l1); }
+list.sd-wishes-list { background-color: transparent; }
+list.sd-wishes-list > row { min-height: 32px; }
+list.sd-wishes-list > row:selected { background-color: var(--sd-sel); box-shadow: inset 3px 0 var(--sd-accent); color: inherit; }
+list.sd-wish-sources { background-color: transparent; }
+.sd-wish-state { border-radius: 10px; padding: 0 8px; min-height: 20px; font-size: var(--sd-fs-small); box-shadow: inset 0 0 0 1px var(--sd-l3); color: var(--sd-t3); }
+.sd-wish-found { color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); }
+.sd-wish-downloaded { color: var(--sd-t2); }

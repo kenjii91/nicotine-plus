@@ -223,6 +223,9 @@ class MyShares:
         ):
             events.connect(event_name, callback)
 
+    def destroy(self):
+        """The window calls it when the program closes. Without it, closing stopped halfway."""
+
     def on_view_toggled(self, button, page_id):
 
         if not button.get_active():

@@ -778,6 +778,15 @@ class Search:
         self.add_allowed_token(search.token)
         core.send_message_to_server(WishlistSearch(token=search.token, search_term=search_term))
 
+    def search_wish_now(self, search: WishSearchRequest) -> None:
+        """Souldigger: «Search Now» for one wish (D-068)."""
+
+        search.is_ignored = False
+        self._do_wishlist_search(search)
+
+        if core.wishes is not None:
+            core.wishes.searched(search.term)
+
     def _do_next_wishlist_search(self) -> None:
 
         search = None
@@ -786,16 +795,17 @@ class Search:
         # Search for a maximum of 1 item at each search interval
         while nth_search < len(self.wishlist):
             term = next(iter(self.wishlist))
-            search = self.wishlist.pop(term)
-            self.wishlist[term] = search
+            candidate = self.wishlist.pop(term)
+            self.wishlist[term] = candidate
             nth_search += 1
 
-            if search.auto_search:
+            # Souldigger: wishes we haven't found in 3 months, once a day (D-068)
+            if candidate.auto_search and (core.wishes is None or core.wishes.should_search(term)):
+                search = candidate
                 break
 
         if search is not None:
-            search.is_ignored = False
-            self._do_wishlist_search(search)
+            self.search_wish_now(search)
 
     def _save_wishlist_callback(self, file_handle) -> None:
 

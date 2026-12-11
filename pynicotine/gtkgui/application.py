@@ -769,6 +769,10 @@ class Application:
 
     def on_wishlist(self, *_args):
 
+        if self.window.search.show_wishes():
+            # Souldigger: wishes are inside Search (D-068)
+            return
+
         if self.wishlist is None:
             from pynicotine.gtkgui.dialogs.wishlist import WishList
             self.wishlist = WishList(self)

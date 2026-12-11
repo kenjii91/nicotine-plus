@@ -135,6 +135,21 @@ class Searches(IconNotebook):
             search_button.connect("clicked", lambda *_args: self.on_search())
             self.window.search_title.append(search_button)
 
+        self.wishes_page = None
+
+        if get_list_view_class() is ColumnTreeView:
+            # Souldigger: «Wishes», a fixed tab before the searches (D-068)
+            from pynicotine.gtkgui.wishes import WishesPage
+
+            self.wishes_page = WishesPage(self)
+            self.insert_page(self.wishes_page.container, _("Wishes"), position=0)
+            self.set_tab_reorderable(self.wishes_page.container, False)
+            self.tab_labels[self.wishes_page.container].set_close_button_visibility(False)
+            self.wishes_page.content.set_visible(True)
+
+            # The old «Wishlist» button: the «Wishes» tab replaces it
+            self.window.search_end.get_first_child().set_visible(False)
+
         for event_name, callback in (
             ("add-search", self.add_search),
             ("add-wish", self.add_wish),
@@ -182,6 +197,15 @@ class Searches(IconNotebook):
 
     def on_remove_all_pages(self, *_args):
         core.search.remove_all_searches()
+
+    def show_wishes(self):
+
+        if self.wishes_page is None:
+            return False
+
+        self.set_current_page(self.wishes_page.container)
+        self.window.change_main_page(self.window.search_page)
+        return True
 
     def on_switch_search_page(self, _notebook, page, _page_num):
 
@@ -366,6 +390,10 @@ class Searches(IconNotebook):
             search_item = core.search.searches.get(msg.token)
 
             if search_item is None:
+                return
+
+            if self.wishes_page is not None:
+                # Souldigger: wish results go to «Wishes», not to a tab of their own (D-068)
                 return
 
             search_term = search_item.term

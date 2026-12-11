@@ -233,6 +233,14 @@ SCHEMA_MIGRATIONS = (
         SELECT path, public_note, updated_at FROM path_rules WHERE public_note IS NOT NULL AND public_note != '';
     UPDATE path_rules SET public_note = NULL;
     """,
+
+    # Version 4: wishes (D-068) get a minimum quality, and remember where the
+    # automatic download came from, to know when it's whole
+    """
+    ALTER TABLE wishes ADD COLUMN min_quality TEXT NOT NULL DEFAULT 'any';
+    ALTER TABLE wishes ADD COLUMN source_user TEXT;
+    ALTER TABLE wishes ADD COLUMN source_folder TEXT;
+    """,
 )
 
 SCHEMA_VERSION = len(SCHEMA_MIGRATIONS)
@@ -1041,6 +1049,25 @@ class SouldiggerDatabase:
     def set_wish_auto_download(self, query: str, auto_download: bool) -> None:
         with self.transaction() as connection:
             connection.execute("UPDATE wishes SET auto_download = ? WHERE query = ?", (int(auto_download), query))
+
+    def set_wish_min_quality(self, query: str, min_quality: str) -> None:
+        with self.transaction() as connection:
+            connection.execute("UPDATE wishes SET min_quality = ? WHERE query = ?", (min_quality, query))
+
+    def set_wish_source(self, query: str, username: str | None, folder_path: str | None) -> None:
+        """Where the automatic download of a wish comes from."""
+
+        with self.transaction() as connection:
+            connection.execute("UPDATE wishes SET source_user = ?, source_folder = ? WHERE query = ?",
+                               (username, folder_path, query))
+
+    def set_wish_searched(self, query: str, searched_at: int | None = None) -> None:
+        with self.transaction() as connection:
+            connection.execute("UPDATE wishes SET last_search_at = ? WHERE query = ?",
+                               (searched_at if searched_at is not None else _now(), query))
+
+    def get_wish(self, query: str) -> sqlite3.Row | None:
+        return self._query_one("SELECT * FROM wishes WHERE query = ?", (query,))
 
     def get_wishes(self, state: str | None = None) -> list[sqlite3.Row]:
 
