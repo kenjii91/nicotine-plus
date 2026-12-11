@@ -119,6 +119,14 @@ class Searches(IconNotebook):
         self.download_dialog = None
         self.file_properties = None
 
+        if get_list_view_class() is ColumnTreeView:
+            # Souldigger: "Search" button next to the search field, as in the mockup
+            search_button = Gtk.Button(label=_("Search"), valign=Gtk.Align.CENTER)
+            add_css_class(search_button, "suggested-action")
+            add_css_class(search_button, "sd-search-button")
+            search_button.connect("clicked", lambda *_args: self.on_search())
+            self.window.search_title.append(search_button)
+
         for event_name, callback in (
             ("add-search", self.add_search),
             ("add-wish", self.add_wish),
@@ -632,8 +640,18 @@ class Search:
             }
         )
 
+        self.sd_summary_label = None
+
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
+
+            # "214 results · 38 users" on the right, instead of the counter on the left
+            self.results_button.get_parent().set_visible(False)
+            self.expand_button.set_visible(False)
+            self.sd_summary_label = Gtk.Label(hexpand=True, xalign=1)
+            add_css_class(self.sd_summary_label, "sd-toolbar-summary")
+            self.add_wish_button.get_parent().insert_child_after(
+                self.sd_summary_label, self.results_button.get_parent())
 
         # Popup menus
         self.popup_menu_users = UserPopupMenu(self.window.application, tab_name="search")
@@ -1665,6 +1683,15 @@ class Search:
 
         self.results_label.set_text(humanize(self.num_results_visible) + str_plus)
 
+        if self.sd_summary_label is not None:
+            num_users = len(self.users)
+            self.sd_summary_label.set_text(
+                (ngettext("%(num)s result", "%(num)s results", self.num_results_visible)
+                 % {"num": humanize(self.num_results_visible) + str_plus})
+                + " · "
+                + ngettext("%(num)s user", "%(num)s users", num_users) % {"num": humanize(num_users)}
+            )
+
     def on_folder_path_tooltip(self, treeview, iterator):
 
         file_data = treeview.get_row_value(iterator, "file_data")
@@ -1978,7 +2005,7 @@ class Search:
             config.sections["searches"]["group_searches"] = mode
 
         self.tree_view.set_show_expanders(active)
-        self.expand_button.set_visible(active)
+        self.expand_button.set_visible(active and not self.sd_albums)
 
         self.grouping_mode = mode
 
@@ -1991,7 +2018,7 @@ class Search:
 
     def update_expand_state(self):
 
-        if not self.expand_button.get_visible():
+        if not self.expand_button.get_visible() and not self.sd_albums:
             return
 
         self.expanding = True

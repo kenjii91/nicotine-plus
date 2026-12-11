@@ -1026,3 +1026,4 @@ menubutton.sd-icon-button > button:hover { background-color: var(--sd-hover); }
 }
 .sd-toolbar-actions button.sd-toolbar-button image { -gtk-icon-size: 16px; }
 .sd-toolbar-actions .sd-tab-sep { margin: 0 6px; }
+button.sd-search-button { min-height: 32px; padding: 0 16px; margin-start: 8px; }
