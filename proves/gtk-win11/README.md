@@ -15,3 +15,10 @@ Branca de proves. No és per fusionar tal com està.
 
 Provat amb GTK 4.24.1 i libadwaita 1.10 (Linux, Xvfb). La compilació de Windows del fork fa servir
 GTK 4 i libadwaita de MSYS2 (4.24.x el desembre de 2026).
+
+## Transferències copiada de la maqueta
+
+`transferencies.py` reprodueix la pantalla de Transferències del tauler B-Win11 amb GTK de veritat:
+barra de títol, pestanyes, barra d'ordres, filtres, llista amb capçaleres d'àlbum (Gtk.ColumnView amb
+seccions), fila d'explicació, reproductor i barra d'estat. Dades inventades. `--clar` per al mode clar.
+Icones: Fluent UI System Icons (MIT, Microsoft), a `icons/`.
