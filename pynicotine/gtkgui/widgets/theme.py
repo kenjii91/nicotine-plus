@@ -98,6 +98,47 @@ else:
         return None
 
 SOULDIGGER_CSS_PROVIDERS = []
+SOULDIGGER_THEME_ENABLED = (
+    (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20) and os.environ.get("SOULDIGGER_THEME", "1") == "1")
+SOULDIGGER_ACCENT_PROVIDER = Gtk.CssProvider()
+SOULDIGGER_CSS_PROVIDERS.append(SOULDIGGER_ACCENT_PROVIDER)
+_windows_accent_state = {"color": None, "timer_id": None}
+
+
+def update_souldigger_css():
+    """Accent (D-125, D-133) i mida de lletra (D-199). Les variables d'entorn manen, per a les proves."""
+
+    from pynicotine.gtkgui.widgets import sdtheme
+
+    accent = os.environ.get("SOULDIGGER_ACCENT", config.sections["ui"]["sd_accent"] or sdtheme.DEFAULT_ACCENT)
+    font_size = os.environ.get(
+        "SOULDIGGER_FONT_SIZE", config.sections["ui"]["sd_font_size"] or sdtheme.DEFAULT_FONT_SIZE)
+
+    load_css(SOULDIGGER_ACCENT_PROVIDER, sdtheme.get_css(accent=accent, font_size=font_size).encode())
+
+    # «El de Windows»: canvia quan el canvies a Windows (es mira cada 5 segons)
+    timer_id = _windows_accent_state["timer_id"]
+
+    if accent == sdtheme.WINDOWS_ACCENT and sys.platform == "win32":
+        _windows_accent_state["color"] = sdtheme.get_windows_accent()
+
+        if timer_id is None:
+            _windows_accent_state["timer_id"] = GLib.timeout_add_seconds(5, _check_windows_accent)
+
+    elif timer_id is not None:
+        GLib.source_remove(timer_id)
+        _windows_accent_state["timer_id"] = None
+
+
+def _check_windows_accent():
+
+    from pynicotine.gtkgui.widgets import sdtheme
+
+    if sdtheme.get_windows_accent() != _windows_accent_state["color"]:
+        update_souldigger_css()
+
+    return True
+
 
 if LIBADWAITA_API_VERSION:
     from gi.repository import Adw  # pylint: disable=no-name-in-module,ungrouped-imports
@@ -247,19 +288,11 @@ def set_global_css():
             with open(encode_path(os.path.join(css_folder_path, "style_libadwaita.css")), "rb") as file_handle:
                 css += file_handle.read()
 
-        if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20) and os.environ.get("SOULDIGGER_THEME", "1") == "1":
+        if SOULDIGGER_THEME_ENABLED:
             # Tema de Souldigger (necessita variables CSS i @media, GTK 4.20+).
-            # PROVA: l'accent i la mida de lletra encara es llegeixen de variables d'entorn,
-            # fins que existeixin les opcions de Configuració › Aspecte.
-            from pynicotine.gtkgui.widgets import sdtheme
-
+            # L'accent i la mida de lletra van en un proveïdor a part (update_souldigger_css)
             with open(encode_path(os.path.join(css_folder_path, "style_souldigger.css")), "rb") as file_handle:
                 css += file_handle.read()
-
-            css += sdtheme.get_css(
-                accent=os.environ.get("SOULDIGGER_ACCENT", sdtheme.DEFAULT_ACCENT),
-                font_size=os.environ.get("SOULDIGGER_FONT_SIZE", sdtheme.DEFAULT_FONT_SIZE)
-            ).encode()
 
         load_css(global_css_provider, css)
 
@@ -273,6 +306,10 @@ def set_global_css():
         load_css(global_css_provider, css)
 
     add_provider_func(display, global_css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+    if SOULDIGGER_THEME_ENABLED and GTK_API_VERSION >= 4:
+        add_provider_func(display, SOULDIGGER_ACCENT_PROVIDER, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        update_souldigger_css()
 
     if LIBADWAITA_API_VERSION and (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20):
         # El proveïdor es crea després de triar el mode fosc: li apliquem ara
@@ -604,10 +641,22 @@ def _get_custom_color_css():
     # Text colors
     treeview_text_color = config.sections["ui"]["search"]
 
+    # Souldigger: tabs with news use the accent (S-020). The old blue default of
+    # Nicotine+ is still saved in existing configs, so it counts as no color.
+    old_tab_color = "#497EC2"
+    tab_changed_color = config.sections["ui"]["tab_changed"]
+    tab_highlight_color = config.sections["ui"]["tab_hilite"]
+
+    if str(tab_changed_color).upper() == old_tab_color:
+        tab_changed_color = ""
+
+    if str(tab_highlight_color).upper() == old_tab_color:
+        tab_highlight_color = ""
+
     for css_selector, color in (
         (".notebook-tab", config.sections["ui"]["tab_default"]),
-        (".notebook-tab-changed", config.sections["ui"]["tab_changed"]),
-        (".notebook-tab-highlight", config.sections["ui"]["tab_hilite"]),
+        (".notebook-tab-changed", tab_changed_color),
+        (".notebook-tab-highlight", tab_highlight_color),
         ("entry", config.sections["ui"]["inputcolor"]),
         ("treeview .cell:not(:disabled):not(:selected):not(.progressbar)", treeview_text_color)
     ):

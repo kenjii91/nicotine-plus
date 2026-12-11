@@ -25,6 +25,7 @@ ACCENTS = {
     "pissarra": "#7d8b99",
 }
 DEFAULT_ACCENT = "turquesa"
+WINDOWS_ACCENT = "windows"  # «El de Windows» (D-133): segueix el color d'èmfasi del sistema
 
 # Mides en px: (petit, llista, cos, subtítol, títol). Normal = escala de D-201.
 # Petita i Gran: la llista fa 11 i 14 px (D-199); la resta es mou en proporció. ⚠️ Proposta.
@@ -87,10 +88,44 @@ def adjust_accent(color_hex, dark):
     return target
 
 
+def get_windows_accent():
+    """El color d'èmfasi de Windows (#rrggbb), o None si no n'hi ha o no és Windows.
+
+    Windows el desa al registre com a DWORD 0xAABBGGRR (DWM › AccentColor)."""
+
+    import sys
+
+    if sys.platform != "win32":
+        return None
+
+    try:
+        import winreg  # pylint: disable=import-error
+
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\DWM") as key:
+            value, _value_type = winreg.QueryValueEx(key, "AccentColor")
+
+    except OSError:
+        return None
+
+    red = value & 0xFF
+    green = (value >> 8) & 0xFF
+    blue = (value >> 16) & 0xFF
+    return _to_hex((red, green, blue))
+
+
+def resolve_accent(accent):
+    """Nom d'accent, «windows» o #rrggbb → color #rrggbb."""
+
+    if accent == WINDOWS_ACCENT:
+        return get_windows_accent() or ACCENTS[DEFAULT_ACCENT]
+
+    return ACCENTS.get(accent, accent if str(accent).startswith("#") else ACCENTS[DEFAULT_ACCENT])
+
+
 def get_css(accent=DEFAULT_ACCENT, font_size=DEFAULT_FONT_SIZE):
     """Retorna el CSS de l'accent i de la mida de lletra. «accent» és un nom de ACCENTS o un color #rrggbb."""
 
-    color_hex = ACCENTS.get(accent, accent if str(accent).startswith("#") else ACCENTS[DEFAULT_ACCENT])
+    color_hex = resolve_accent(accent)
     light_accent = adjust_accent(color_hex, dark=False)
     dark_accent = adjust_accent(color_hex, dark=True)
     sizes = FONT_SIZES.get(font_size, FONT_SIZES[DEFAULT_FONT_SIZE])

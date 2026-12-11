@@ -187,11 +187,32 @@ window {
 
 /* ===== 3. BOTONS (D-123, D-188, D-194, D-200, fitxa W-Components) ===== */
 
-/* Focus de teclat: 2 px blanc (fosc) o negre (clar), només amb el tabulador */
-*:focus-visible {
+/* Focus de teclat (com WinUI): 2 px blanc (fosc) o negre (clar), només amb el teclat
+ * i només als controls. Abans era a tots els widgets (*), i en prémer Esc sortia un
+ * marc gruixut al voltant de menús, llistes i panells sencers (prova al PC, S-020). */
+*:focus-visible { outline: none; }
+
+button:focus-visible,
+menubutton > button:focus-visible,
+dropdown > button:focus-visible,
+switch:focus-visible,
+checkbutton:focus-visible > check,
+checkbutton:focus-visible > radio,
+scale:focus-visible > trough > slider,
+tabbar tab:focus-visible,
+notebook > header > tabs > tab:focus-visible,
+stackswitcher > button:focus-visible,
+listview > row:focus-visible,
+columnview > listview > row:focus-visible,
+listbox > row:focus-visible,
+gridview > child:focus-visible {
     outline: 2px solid var(--sd-t00);
-    outline-offset: 1px;
+    outline-offset: -2px;
 }
+
+/* Als menús, el focus és el fons de pas per sobre, com a Windows */
+popover.menu modelbutton:focus-visible,
+popover.menu row:focus-visible { outline: none; background-color: var(--sd-hover); }
 
 button {
     min-height: 32px;
@@ -854,3 +875,46 @@ menubutton.suggested-action > button {
     box-shadow: inset 0 0 0 1px var(--sd-red);
 }
 .sd-own-minimum.sd-blocked > image { color: var(--sd-red); }
+
+/* Botons de la finestra com els de Windows 11 (prova al PC, S-020): rectangles de
+ * 46 × 32 sense cercle, glifs prims; tancar es posa vermell en passar-hi per sobre. */
+windowcontrols { border-spacing: 0; margin: 0; }
+windowcontrols > button {
+    min-width: 46px;
+    min-height: 32px;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--sd-t0);
+}
+windowcontrols > button > image {
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -gtk-icon-size: 16px;
+}
+windowcontrols > button:hover { background-color: var(--sd-hover); }
+windowcontrols > button:active { background-color: var(--sd-hover); color: var(--sd-t2); }
+windowcontrols > button.close:hover { background-color: #c42b1c; color: #ffffff; }
+windowcontrols > button.close:active { background-color: #c84031; color: rgba(255, 255, 255, 0.7); }
+/* GtkImage no deixa canviar la icona amb CSS: s'amaga i el glif va de fons del botó */
+windowcontrols > button > image { opacity: 0; }
+windowcontrols > button {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+}
+windowcontrols > button.minimize { background-image: -gtk-icontheme("sd-caption-minimize-symbolic"); }
+windowcontrols > button.maximize { background-image: -gtk-icontheme("sd-caption-maximize-symbolic"); }
+window.maximized windowcontrols > button.maximize { background-image: -gtk-icontheme("sd-caption-restore-symbolic"); }
+windowcontrols > button.close { background-image: -gtk-icontheme("sd-caption-close-symbolic"); }
+windowcontrols > button:backdrop { color: var(--sd-t3); }
+
+/* Pestanyes amb novetats (resultats nous, missatges): amb l'accent, no en blau (S-020) */
+.notebook-tab-changed,
+.notebook-tab-highlight { color: var(--sd-accent); }
+.notebook-tab-highlight { font-weight: 600; }
