@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import time
 
@@ -368,6 +369,16 @@ class NetworkFilter:
         for username in ignored_users - self._ignored_users:
             self._set_ignored_copy(username, True)
 
+        # IP bans of the ban dialog end with their ban
+        ip_bans = self._get_ip_bans_from_dialog(database)
+        active_ip_bans = set(database.get_banned_ip_addresses().values())
+
+        for username in ip_bans - active_ip_bans:
+            self.unban_user_ip(username)
+
+        if ip_bans - active_ip_bans:
+            self._set_ip_bans_from_dialog(database, ip_bans & active_ip_bans)
+
     def _set_banned_copy(self, username: str, is_banned: bool) -> None:
 
         banlist = config.sections["server"]["banlist"]
@@ -409,16 +420,28 @@ class NetworkFilter:
             events.emit("unignore-user", username)
 
     def ban(self, username: str, duration: int | None = None, note: str | None = None,
-            hide_messages: bool = False, block_downloads: bool = True) -> None:
+            hide_messages: bool = False, block_downloads: bool = True, ban_ip: bool = False) -> None:
         """The ban dialog (W-Dialegs): for a while or forever, with a private note,
-        and with «No vull veure els seus missatges» and «No em pot baixar res»."""
+        and with «No vull veure els seus missatges», «No em pot baixar res» and
+        «Veta també la seva IP» (D-175)."""
 
         database = self._get_database()
         expires_at = int(time.time()) + duration if duration else None
+        ip_address = None
+        ip_bans = self._get_ip_bans_from_dialog(database)
+
+        if ban_ip:
+            ip_address = self.ban_user_ip(username)
+            ip_bans.add(username)
+
+        elif username in ip_bans:
+            self.unban_user_ip(username)
+            ip_bans.discard(username)
 
         if database is not None:
             database.ban(username, expires_at=expires_at, note=note, hide_messages=hide_messages,
-                         block_downloads=block_downloads)
+                         block_downloads=block_downloads, ip_address=ip_address)
+            self._set_ip_bans_from_dialog(database, ip_bans)
 
         self._set_banned_copy(username, block_downloads)
         self._set_ignored_copy(username, hide_messages)
@@ -430,10 +453,31 @@ class NetworkFilter:
 
         if database is not None:
             database.unban(username)
+            ip_bans = self._get_ip_bans_from_dialog(database)
+
+            if username in ip_bans:
+                self.unban_user_ip(username)
+                ip_bans.discard(username)
+                self._set_ip_bans_from_dialog(database, ip_bans)
 
         self._set_banned_copy(username, False)
         self._set_ignored_copy(username, False)
         config.write_configuration()
+
+    @staticmethod
+    def _get_ip_bans_from_dialog(database) -> set[str]:
+        """Users whose IP address was banned by the ban dialog, so that the IP ban
+        ends with the ban (when it expires or is removed). IP bans made elsewhere
+        aren't touched."""
+
+        if database is None:
+            return set()
+
+        return set(json.loads(database.get_meta("ip_bans_from_dialog") or "[]"))
+
+    @staticmethod
+    def _set_ip_bans_from_dialog(database, usernames: set[str]) -> None:
+        database.set_meta("ip_bans_from_dialog", json.dumps(sorted(usernames)))
 
     def _set_database_switch(self, username: str, block_downloads: bool | None = None,
                              hide_messages: bool | None = None) -> None:

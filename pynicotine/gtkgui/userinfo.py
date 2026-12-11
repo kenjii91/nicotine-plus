@@ -787,6 +787,11 @@ class UserInfo:
             core.network_filter.unban_user(self.username)
             return
 
+        if GTK_API_VERSION >= 4:
+            from pynicotine.gtkgui.dialogs.ban import show_ban_dialog  # pylint: disable=import-outside-toplevel
+            show_ban_dialog(self.window.application, self.username)
+            return
+
         core.network_filter.ban_user(self.username)
 
     def on_ignore_unignore_user(self, *_args):

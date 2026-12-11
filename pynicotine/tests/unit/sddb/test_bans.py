@@ -25,7 +25,7 @@ class BansTest(TestCase):
         config.set_data_folder(self.temp_path)
         config.set_config_file(os.path.join(self.temp_path, "temp_config"))
 
-        core.init_components(enabled_components={"network_filter", "souldigger"})
+        core.init_components(enabled_components={"network_filter", "souldigger", "users"})
         config.sections["server"]["banlist"] = ["old_leech"]
         config.sections["server"]["ignorelist"] = ["old_spammer", "old_leech"]
 
@@ -87,3 +87,31 @@ class BansTest(TestCase):
 
         self.assertFalse(core.network_filter.is_user_banned("dj_ghost77"))
         self.assertNotIn("dj_ghost77", config.sections["server"]["banlist"])
+
+    def test_ip_ban_ends_with_the_ban(self):
+        """«Veta també la seva IP» (D-175): the IP ban goes away with the ban, but IP
+        bans made elsewhere stay."""
+
+        db = core.souldigger.db
+        ipblocklist = config.sections["server"]["ipblocklist"]
+        ipblocklist["10.0.0.9"] = "someone_else"
+
+        core.network_filter.ban("dj_ghost77", duration=DAY, block_downloads=True, ban_ip=True)
+        self.assertIn("dj_ghost77", ipblocklist.values())
+        self.assertIsNotNone(db.get_ban("dj_ghost77")["ip_address"])
+
+        # The ban expires
+        with db.transaction() as connection:
+            connection.execute("UPDATE bans SET expires_at = ? WHERE username = ?",
+                               (int(time.time()) - 1, "dj_ghost77"))
+
+        db.clean_up()
+        core.network_filter.sync_bans_with_database()
+
+        self.assertNotIn("dj_ghost77", ipblocklist.values())
+        self.assertEqual(ipblocklist.get("10.0.0.9"), "someone_else")
+
+        # Removing a ban by hand also removes its IP ban
+        core.network_filter.ban("noise_kid88", ban_ip=True)
+        core.network_filter.remove_ban("noise_kid88")
+        self.assertNotIn("noise_kid88", ipblocklist.values())

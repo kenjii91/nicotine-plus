@@ -636,6 +636,13 @@ class UserPopupMenu(PopupMenu):
             return
 
         if state.get_boolean():
+            if GTK_API_VERSION >= 4:
+                # Souldigger: the ban dialog asks for how long and what to block. The
+                # menu item shows the real state next time it opens.
+                from pynicotine.gtkgui.dialogs.ban import show_ban_dialog  # pylint: disable=import-outside-toplevel
+                show_ban_dialog(self.application, self.username)
+                return
+
             core.network_filter.ban_user(self.username)
         else:
             core.network_filter.unban_user(self.username)
