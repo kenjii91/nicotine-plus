@@ -10,6 +10,8 @@ import operator
 import os
 import re
 
+from html import escape as escape_markup
+
 from collections import deque
 from dataclasses import dataclass
 from itertools import islice
@@ -38,6 +40,8 @@ from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import get_flag_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
+from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
+from pynicotine.gtkgui.widgets.columnview import format_quality
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.logfacility import log
@@ -513,9 +517,16 @@ class Search:
             container=self.filter_country_container, has_entry=True, has_entry_completion=False,
             entry=self.filter_country_entry, item_selected_callback=self.on_refilter)
 
-        self.tree_view = get_list_view_class()(
-            self.window, parent=self.tree_container, name="file_search", persistent_sort=True,
-            multi_select=True, activate_row_callback=self.on_row_activated, focus_in_callback=self.on_refilter,
+        list_view_class = get_list_view_class()
+
+        # Souldigger: one row per user and folder, as in the mockup
+        self.sd_albums = list_view_class is ColumnTreeView
+
+        self.tree_view = list_view_class(
+            self.window, parent=self.tree_container, name="sd_file_search" if self.sd_albums else "file_search",
+            persistent_sort=True, multi_select=True, activate_row_callback=self.on_row_activated,
+            focus_in_callback=self.on_refilter,
+            **({"column_overrides": self.get_album_column_overrides()} if self.sd_albums else {}),
             columns={
                 # Visible columns
                 "user": {
@@ -620,6 +631,9 @@ class Search:
                 }
             }
         )
+
+        if self.sd_albums:
+            self.tree_view.group_row_class = "sd-group-row"
 
         # Popup menus
         self.popup_menu_users = UserPopupMenu(self.window.application, tab_name="search")
@@ -726,6 +740,70 @@ class Search:
 
     def clear(self):
         self.clear_model(stored_results=True)
+
+    def get_album_column_overrides(self):
+        """Columns of the mockup, in order: File, Size, Quality, Queue · speed."""
+
+        hidden = {"default_visible": False}
+        return {
+            "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0,
+                         "text_callback": self.get_album_title_text},
+            "size": {"position": 1, "width": 90},
+            "quality": {"column_type": "text", "position": 2, "width": 170,
+                        "text_callback": self.get_quality_text},
+            "speed": {"column_type": "text", "title": _("Queue · Speed"), "position": 3, "width": 170,
+                      "text_callback": self.get_queue_speed_text},
+            "user": hidden,
+            "country": hidden,
+            "in_queue": hidden,
+            "private": hidden,
+            "folder": hidden,
+            "file_type": hidden,
+            "downloading": hidden,
+            "length": hidden
+        }
+
+    @staticmethod
+    def get_album_title_text(tree_view, row):
+        """File rows: the file name. Folder rows: user, country and folder, as in the mockup."""
+
+        filename = tree_view.get_row_value(row, "filename")
+
+        if filename:
+            return escape_markup(filename, quote=False)
+
+        username = tree_view.get_row_value(row, "user")
+        file_data = tree_view.get_row_value(row, "file_data")
+        folder_path = file_data.path if file_data is not None else ""
+        country_code = (tree_view.get_row_value(row, "country") or "").rpartition("-")[2].upper()
+        details = "   ".join(part for part in (country_code if country_code != "XX" else "", folder_path) if part)
+
+        return (f"<span weight='600'>{escape_markup(username, quote=False)}</span>"
+                f"    <span alpha='60%'>{escape_markup(details, quote=False)}</span>")
+
+    @staticmethod
+    def get_quality_text(tree_view, row):
+
+        filename = tree_view.get_row_value(row, "filename")
+        file_data = tree_view.get_row_value(row, "file_data")
+
+        if not filename or file_data is None:
+            return ""
+
+        return format_quality(filename, file_data.attributes)
+
+    @staticmethod
+    def get_queue_speed_text(tree_view, row):
+        """"Free · 1.4 MiB/s" or "2 queued · 600 KiB/s", only on file rows."""
+
+        if not tree_view.get_row_value(row, "filename"):
+            return ""
+
+        num_queued = tree_view.get_row_value(row, "in_queue_data")
+        speed = tree_view.get_row_value(row, "speed")
+        queue_text = _("Free") if not num_queued else _("%s queued") % humanize(num_queued)
+
+        return " · ".join(part for part in (queue_text, speed) if part)
 
     def destroy(self):
 
@@ -1018,7 +1096,11 @@ class Search:
             empty_int = 0
             empty_str = ""
 
-            if username not in self.users:
+            if username not in self.users and self.sd_albums:
+                # Folder rows carry the user, there is no user row
+                self.users[username] = (None, deque())
+
+            elif username not in self.users:
                 iterator = self.tree_view.add_row(
                     [
                         username,
@@ -1084,7 +1166,11 @@ class Search:
                         ], select_row=False, parent_iterator=user_iterator
                     )
                     user_child_iterators.append(iterator)
-                    expand_folder = expand_allowed and self.expand_mode == "all"
+
+                    if self.sd_albums:
+                        expand_folder = expand_allowed and self.expand_mode != "none"
+                    else:
+                        expand_folder = expand_allowed and self.expand_mode == "all"
                     self.row_id -= 1
                     self.folders[user_folder_path] = (iterator, deque())
 
@@ -1112,7 +1198,7 @@ class Search:
         else:
             user_child_iterators.appendleft(iterator)
 
-        if expand_user:
+        if expand_user and user_iterator is not None:
             self.tree_view.expand_row(user_iterator)
 
         if expand_folder:
@@ -1869,6 +1955,12 @@ class Search:
     def on_toggle_grouping(self, action, state):
 
         mode = state.get_string()
+
+        if self.sd_albums:
+            # Souldigger always groups by user and folder; the grouping menu is hidden
+            mode = "folder_grouping"
+            self.grouping_button.set_visible(False)
+
         active = mode != "ungrouped"
         popover = self.grouping_button.get_popover()
 
@@ -1882,7 +1974,9 @@ class Search:
                 Gtk.ReliefStyle.NORMAL if active else Gtk.ReliefStyle.NONE
             )
 
-        config.sections["searches"]["group_searches"] = mode
+        if not self.sd_albums:
+            config.sections["searches"]["group_searches"] = mode
+
         self.tree_view.set_show_expanders(active)
         self.expand_button.set_visible(active)
 

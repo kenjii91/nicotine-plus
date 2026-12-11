@@ -33,6 +33,7 @@ from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
+from pynicotine.gtkgui.widgets.columnview import format_quality
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.slskmessages import TransferRejectReason
@@ -581,32 +582,11 @@ class Transfers:
 
     @staticmethod
     def get_quality_text(transfer):
-        """Format and quality, as in the mockup: "FLAC 24 bits · 96 kHz", "MP3 320 kbps"."""
 
         if not isinstance(transfer, Transfer):
             return ""
 
-        _folder_path, _separator, basename = transfer.virtual_path.rpartition("\\")
-        _name, dot, extension = basename.rpartition(".")
-        file_format = extension.upper() if dot and len(extension) <= 5 else ""
-        attributes = transfer.file_attributes
-        parts = []
-
-        if attributes is not None:
-            if attributes.bit_depth and attributes.sample_rate:
-                parts.append(_("%(bits)s bits · %(rate)s kHz") % {
-                    "bits": attributes.bit_depth, "rate": f"{attributes.sample_rate / 1000:g}"})
-
-            elif attributes.bitrate:
-                if attributes.vbr:
-                    parts.append(_("~%(bitrate)s kbps · VBR") % {"bitrate": attributes.bitrate})
-                else:
-                    parts.append(_("%(bitrate)s kbps") % {"bitrate": attributes.bitrate})
-
-        if not parts:
-            return file_format
-
-        return f"{file_format} {parts[0]}".strip()
+        return format_quality(transfer.virtual_path.rpartition("\\")[2], transfer.file_attributes)
 
     @staticmethod
     def get_album_markup(username, folder_path, quality):

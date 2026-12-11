@@ -78,6 +78,12 @@ class _Cell:
         target = self.label
 
         if column_type in {"text", "number"}:
+            text_callback = column_data.get("text_callback")
+
+            if text_callback is not None:
+                # Text made from several values of the row (the stored value stays as it is)
+                value = text_callback(view, row)
+
             text = "" if value is None else str(value)
 
             if column_data.get("use_markup"):
@@ -1003,6 +1009,27 @@ class _ColumnInfo:
 
     def __init__(self, column_id):
         self.id = column_id
+
+
+def format_quality(basename, attributes):
+    """Format and quality, as in the mockup: "FLAC 24 bits · 96 kHz", "MP3 320 kbps"."""
+
+    _name, dot, extension = basename.rpartition(".")
+    file_format = extension.upper() if dot and len(extension) <= 5 else ""
+    quality = ""
+
+    if attributes is not None:
+        if attributes.bit_depth and attributes.sample_rate:
+            quality = _("%(bits)s bits · %(rate)s kHz") % {
+                "bits": attributes.bit_depth, "rate": f"{attributes.sample_rate / 1000:g}"}
+
+        elif attributes.bitrate:
+            if attributes.vbr:
+                quality = _("~%(bitrate)s kbps · VBR") % {"bitrate": attributes.bitrate}
+            else:
+                quality = _("%(bitrate)s kbps") % {"bitrate": attributes.bitrate}
+
+    return f"{file_format} {quality}".strip()
 
 
 def get_list_view_class():

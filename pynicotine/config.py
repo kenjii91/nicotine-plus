@@ -340,6 +340,7 @@ class Config:
                 "upload": {},
                 "sd_download": {},
                 "sd_upload": {},
+                "sd_file_search": {},
                 "user_browse": {},
                 "buddy_list": {},
                 "chat_room": {}
