@@ -15,6 +15,7 @@ from html import escape as escape_markup
 from dataclasses import dataclass
 from itertools import islice
 
+from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
 from gi.repository import Pango
@@ -254,6 +255,9 @@ class Transfers:
             }
         )
 
+        self.sd_summary_label = None
+        self.sd_summary_timer_id = None
+
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
 
@@ -337,7 +341,91 @@ class Transfers:
             "time_left": hidden
         }
 
+    def create_album_toolbar(self):
+        """Toolbar of the mockup: "3 albums · 1.2 MB/s" and the actions at the top,
+        instead of the counters at the top and the actions at the bottom."""
+
+        if not self.sd_albums:
+            return
+
+        # Users / Files counters → summary
+        for counter in (self.user_counter, self.file_counter):
+            counter.get_parent().get_parent().set_visible(False)
+
+        self.sd_summary_label = Gtk.Label(valign=Gtk.Align.CENTER)
+        add_css_class(self.sd_summary_label, "sd-toolbar-summary")
+        self.toolbar_start_content.append(self.sd_summary_label)
+
+        # Expand and grouping buttons: albums are opened and closed one by one
+        self.expand_button.get_parent().set_visible(False)
+
+        actions = Gtk.Box(spacing=2, valign=Gtk.Align.CENTER)
+        add_css_class(actions, "sd-toolbar-actions")
+        buttons = [
+            ("media-playback-start-symbolic", self.retry_label, self.on_retry_transfer),
+            ("media-playback-pause-symbolic", self.abort_label, self.on_abort_transfer)
+        ]
+
+        if not self.window.application.isolated_mode:
+            buttons.append(("folder-open-symbolic", _("_Open Folder"), self.on_open_file_manager))
+
+        buttons += [
+            None,
+            ("user-trash-symbolic", _("_Remove"), self.on_remove_transfer),
+            ("edit-clear-all-symbolic", _("Clear _Finished"), self.on_clear_finished)
+        ]
+
+        for button_data in buttons:
+            if button_data is None:
+                separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
+                add_css_class(separator, "sd-tab-sep")
+                actions.append(separator)
+                continue
+
+            icon_name, label, callback = button_data
+            content = Gtk.Box(spacing=6)
+            content.append(Gtk.Image(icon_name=icon_name))
+            content.append(Gtk.Label(label=label, use_underline=True))
+            button = Gtk.Button(child=content)
+            add_css_class(button, "flat")
+            add_css_class(button, "sd-toolbar-button")
+            button.connect("clicked", callback)
+            actions.append(button)
+
+        self.toolbar_end_content.append(actions)
+
+        # The old action bar at the bottom of the list
+        self.container.get_last_child().set_visible(False)
+
+        self.update_album_summary()
+        self.sd_summary_timer_id = GLib.timeout_add_seconds(1, self.update_album_summary)
+
+    def update_album_summary(self):
+
+        if self.sd_summary_label is None:
+            return False
+
+        if self.window.current_page_id != self.transfer_page.id:
+            return True
+
+        num_albums = len(self.paths)
+        speed = sum(transfer.speed for transfer in self.transfer_list
+                    if transfer.status == TransferStatus.TRANSFERRING)
+        text = _("%(num)s albums") % {"num": humanize(num_albums)} if num_albums != 1 else _("1 album")
+
+        if speed > 0:
+            text += " · " + human_speed(speed)
+
+        if self.sd_summary_label.get_text() != text:
+            self.sd_summary_label.set_text(text)
+
+        return True
+
     def destroy(self):
+
+        if self.sd_summary_timer_id is not None:
+            GLib.source_remove(self.sd_summary_timer_id)
+            self.sd_summary_timer_id = None
 
         self.clear_model()
         self.tree_view.destroy()

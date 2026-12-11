@@ -1015,3 +1015,14 @@ menubutton.sd-icon-button > button:hover { background-color: var(--sd-hover); }
 .sd-statusbar button, .sd-statusbar menubutton > button { min-height: 24px; padding: 0 8px; font-size: var(--sd-fs-list); }
 .sd-shares-summary { color: var(--sd-t2); }
 .sd-subtabs button.sd-view-tab { font-size: var(--sd-fs-list); min-height: 28px; padding: 0 12px; }
+
+/* Barra de Transferències com B-Win11 (D-249): resum i accions a dalt */
+.sd-toolbar-summary { font-size: var(--sd-fs-list); color: var(--sd-t2); margin-start: 12px; }
+.sd-toolbar-actions button.sd-toolbar-button {
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: var(--sd-fs-list);
+    font-weight: normal;
+}
+.sd-toolbar-actions button.sd-toolbar-button image { -gtk-icon-size: 16px; }
+.sd-toolbar-actions .sd-tab-sep { margin: 0 6px; }

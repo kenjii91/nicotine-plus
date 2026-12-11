@@ -49,6 +49,7 @@ class Downloads(Transfers):
         self.status_label = window.download_status_label
 
         super().__init__(window, transfer_type="download")
+        self.create_album_toolbar()
 
         if GTK_API_VERSION >= 4:
             window.downloads_content.append(self.container)

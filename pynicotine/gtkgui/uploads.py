@@ -47,6 +47,7 @@ class Uploads(Transfers):
         self.status_label = window.upload_status_label
 
         super().__init__(window, transfer_type="upload")
+        self.create_album_toolbar()
 
         if GTK_API_VERSION >= 4:
             window.uploads_content.append(self.container)
