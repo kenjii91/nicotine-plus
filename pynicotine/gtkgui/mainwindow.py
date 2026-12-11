@@ -41,6 +41,7 @@ from pynicotine.gtkgui.widgets.popupmenu import PopupMenu
 from pynicotine.gtkgui.widgets.textentry import MessageEntry
 from pynicotine.gtkgui.widgets.textentry import TextSearchBar
 from pynicotine.gtkgui.widgets.textview import TextView
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import USER_STATUS_ICON_NAMES
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
@@ -70,6 +71,7 @@ class MainWindow(Window):
         # Load UI
 
         self.myshares_ui = SimpleNamespace()
+        self.sd_chrome = None
         (
             self.add_buddy_entry,
             self.buddy_list_container,
@@ -307,6 +309,23 @@ class MainWindow(Window):
         self.set_main_tabs_visibility()
         self.set_last_session_tab()
         self.connect_tab_signals()
+
+        if GTK_API_VERSION >= 4 and SOULDIGGER_THEME_ENABLED and os.environ.get("SOULDIGGER_CHROME", "1") == "1":
+            # Souldigger: title bar, top tabs and toolbars as in the mockup (fase 4)
+            from pynicotine.gtkgui.sdchrome import SouldiggerChrome
+
+            if self.current_page_id:
+                self.hide_current_header_bar()
+
+            self.content.set_orientation(Gtk.Orientation.VERTICAL)
+            self.notebook.widget.set_vexpand(True)
+            self.sd_chrome = SouldiggerChrome(self)
+            self.sd_chrome.show_header_bar()
+
+            current_page = self.notebook.get_current_page()
+
+            if current_page is not None:
+                self.set_active_header_bar(current_page.id)
 
         # Apply UI customizations
         set_global_style(self.application.isolated_mode)
@@ -696,7 +715,10 @@ class MainWindow(Window):
         This is used when changing the active notebook tab.
         """
 
-        if config.sections["ui"]["header_bar"] and not self.is_fullscreen():
+        if self.sd_chrome is not None:
+            self.sd_chrome.set_active_page(page_id)
+
+        elif config.sections["ui"]["header_bar"] and not self.is_fullscreen():
             self.hide_current_header_bar()
             self.show_header_bar(page_id)
         else:
@@ -710,6 +732,10 @@ class MainWindow(Window):
             dialog.present()
 
     def set_use_header_bar(self, enabled):
+
+        if self.sd_chrome is not None:
+            # Souldigger always has its own title bar
+            return
 
         if enabled == (not self.widget.get_show_menubar()):
             return
@@ -736,6 +762,9 @@ class MainWindow(Window):
             GLib.idle_add(self._show_dialogs, active_dialogs, priority=GLib.PRIORITY_HIGH_IDLE)
 
     def toggle_fullscreen_toolbar(self):
+
+        if self.sd_chrome is not None:
+            return
 
         if not config.sections["ui"]["header_bar"]:
             return

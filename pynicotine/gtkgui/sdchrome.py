@@ -1,0 +1,368 @@
+# SPDX-FileCopyrightText: 2026 Nicotine+ Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""Souldigger: the frame of the main window, as in the mockup (B-Win11, fase 4).
+
+- Title bar: logo, «Souldigger», «BETA» and the window buttons.
+- A row of top tabs that group Nicotine+'s pages (D-154):
+  Search · Transfers (Downloads + Uploads) · Chat (Private + Rooms) · Browse ·
+  Users (Following + Profiles) · My Shares. Interests is Discover, which is for v2.
+- At the end of the row: light/dark, Settings and ··· (Help, About, Quit) (D-131, D-156).
+- Each page keeps its own toolbar under the row; pages that share a tab get a
+  switcher at the start of it («Downloads 7 | Uploads 6»).
+
+Nicotine+'s notebook stays underneath, without its own tabs, so that everything that
+changes pages (notifications, shortcuts, links) keeps working.
+"""
+
+from gi.repository import Gio
+from gi.repository import GLib
+from gi.repository import Gtk
+
+from pynicotine.config import config
+from pynicotine.core import core
+from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.gtkgui.widgets.theme import remove_css_class
+from pynicotine.gtkgui.widgets.theme import set_dark_mode
+from pynicotine.utils import humanize
+
+
+class SouldiggerChrome:
+
+    GROUPS = (
+        # group id, label, icon, page ids, sub-labels
+        ("search", _("Search"), "sd-search-symbolic", ("search",), ()),
+        ("transfers", _("Transfers"), "sd-transfers-symbolic", ("downloads", "uploads"),
+         (_("Downloads"), _("Uploads"))),
+        ("chat", _("Chat"), "sd-chat-symbolic", ("private", "chatrooms"), (_("Private Messages"), _("Rooms"))),
+        ("browse", _("Browse"), "sd-browse-symbolic", ("userbrowse",), ()),
+        ("users", _("Users"), "sd-users-symbolic", ("userlist", "userinfo"), (_("Following"), _("Profiles"))),
+        ("myshares", _("My Shares"), "sd-myshares-symbolic", ("myshares",), ())
+    )
+    HIDDEN_PAGES = ("interests",)  # Discover: v2 (D-218)
+
+    def __init__(self, window):
+
+        self.window = window
+        self.group_buttons = {}
+        self.group_badges = {}
+        self.group_of_page = {}
+        self.last_page_of_group = {}
+        self.sub_buttons = {}   # page_id: {page_id: (button, count label)}
+        self.current_page_id = None
+        self._updating = False
+
+        for group_id, _label, _icon, page_ids, _sub_labels in self.GROUPS:
+            self.last_page_of_group[group_id] = page_ids[0]
+
+            for page_id in page_ids:
+                self.group_of_page[page_id] = group_id
+
+        self._create_header_bar()
+        self._create_tab_row()
+        self._create_sub_switchers()
+        self._arrange_status_bar()
+
+        window.notebook.widget.set_show_tabs(False)
+
+        for page_id in self.HIDDEN_PAGES:
+            tab = window.tabs.get(page_id)
+
+            if tab is not None:
+                tab.page.set_visible(False)
+
+        # Followed people are a page of their own here (Users › Following)
+        config.sections["ui"]["buddylistinchatrooms"] = "tab"
+
+        self._timer_id = GLib.timeout_add_seconds(1, self.update_counts)
+
+    def destroy(self):
+
+        if self._timer_id is not None:
+            GLib.source_remove(self._timer_id)
+            self._timer_id = None
+
+    # Title bar #
+
+    def _create_header_bar(self):
+
+        self.header_bar = Gtk.HeaderBar(show_title_buttons=True)
+        self.header_bar.set_title_widget(Gtk.Box())
+        add_css_class(self.header_bar, "sd-titlebar")
+
+        brand = Gtk.Box(spacing=12, valign=Gtk.Align.CENTER)
+        logo = Gtk.Image(icon_name="sd-logo-symbolic")
+        add_css_class(logo, "sd-logo")
+        name_label = Gtk.Label(label="Souldigger")
+        add_css_class(name_label, "sd-brand")
+        beta_label = Gtk.Label(label="BETA", valign=Gtk.Align.CENTER)
+        add_css_class(beta_label, "sd-beta")
+
+        for widget in (logo, name_label, beta_label):
+            brand.append(widget)
+
+        self.header_bar.pack_start(brand)
+
+    def show_header_bar(self):
+
+        window = self.window.widget
+
+        if window.get_titlebar() is not self.header_bar:
+            window.set_titlebar(self.header_bar)
+
+        window.set_show_menubar(False)
+
+    # Top tabs #
+
+    def _create_tab_row(self):
+
+        self.tab_row = Gtk.Box()
+        add_css_class(self.tab_row, "sd-tabrow")
+
+        for index, (group_id, label, icon_name, _page_ids, _sub_labels) in enumerate(self.GROUPS):
+            if index:
+                separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
+                add_css_class(separator, "sd-tab-sep")
+                self.tab_row.append(separator)
+
+            content = Gtk.Box(spacing=8)
+            content.append(Gtk.Image(icon_name=icon_name))
+            content.append(Gtk.Label(label=label))
+
+            badge = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
+            add_css_class(badge, "sd-badge")
+            content.append(badge)
+
+            button = Gtk.ToggleButton(child=content)
+            add_css_class(button, "sd-maintab")
+            button.connect("toggled", self.on_group_toggled, group_id)
+
+            self.tab_row.append(button)
+            self.group_buttons[group_id] = button
+            self.group_badges[group_id] = badge
+
+        end_box = Gtk.Box(spacing=2, hexpand=True, halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+        add_css_class(end_box, "sd-tabrow-end")
+
+        self.theme_button = Gtk.Button(icon_name="sd-theme-dark-symbolic")
+        self.theme_button.connect("clicked", self.on_toggle_theme)
+
+        settings_button = Gtk.Button(icon_name="sd-settings-symbolic", tooltip_text=_("Settings"))
+        settings_button.set_action_name("app.preferences")
+
+        menu = Gio.Menu()
+        menu.append(_("Help and Shortcuts"), "app.keyboard-shortcuts")
+        menu.append(_("About Souldigger"), "app.about")
+        menu.append(_("Quit Souldigger"), "app.quit")
+        more_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("More"), menu_model=menu)
+
+        for button in (self.theme_button, settings_button, more_button):
+            add_css_class(button, "sd-icon-button")
+            end_box.append(button)
+
+        self.tab_row.append(end_box)
+        self.window.content.prepend(self.tab_row)
+        self.update_theme_button()
+
+    def on_group_toggled(self, button, group_id):
+
+        if self._updating:
+            return
+
+        if not button.get_active():
+            # A tab can't be unselected by clicking it again
+            self._set_active_group(self.group_of_page.get(self.current_page_id))
+            return
+
+        page_id = self.last_page_of_group[group_id]
+        tab = self.window.tabs.get(page_id)
+
+        if tab is not None:
+            self.window.change_main_page(tab.page)
+
+    def _set_active_group(self, active_group_id):
+
+        self._updating = True
+
+        for group_id, button in self.group_buttons.items():
+            button.set_active(group_id == active_group_id)
+
+        self._updating = False
+
+    def on_toggle_theme(self, *_args):
+
+        from pynicotine.gtkgui.application import LIBADWAITA_API_VERSION
+
+        if LIBADWAITA_API_VERSION:
+            from gi.repository import Adw  # pylint: disable=no-name-in-module
+            is_dark = Adw.StyleManager.get_default().get_dark()
+        else:
+            is_dark = config.sections["ui"]["dark_mode"]
+
+        config.sections["ui"]["dark_mode"] = not is_dark
+        set_dark_mode(not is_dark)
+        self.update_theme_button()
+
+    def update_theme_button(self):
+
+        is_dark = config.sections["ui"]["dark_mode"]
+        self.theme_button.set_icon_name("sd-theme-dark-symbolic" if is_dark else "sd-theme-light-symbolic")
+        self.theme_button.set_tooltip_text(_("Light Mode") if is_dark else _("Dark Mode"))
+
+    # Pages that share a tab #
+
+    def _create_sub_switchers(self):
+
+        for _group_id, _label, _icon, page_ids, sub_labels in self.GROUPS:
+            if len(page_ids) < 2:
+                continue
+
+            for page_id in page_ids:
+                tab = self.window.tabs.get(page_id)
+
+                if tab is None:
+                    continue
+
+                switcher = Gtk.Box(valign=Gtk.Align.CENTER)
+                add_css_class(switcher, "sd-subtabs")
+                buttons = {}
+
+                for sub_page_id, sub_label in zip(page_ids, sub_labels):
+                    content = Gtk.Box(spacing=4)
+                    content.append(Gtk.Label(label=sub_label))
+                    count_label = Gtk.Label(visible=False)
+                    add_css_class(count_label, "sd-subtab-count")
+                    content.append(count_label)
+
+                    button = Gtk.ToggleButton(child=content, active=(sub_page_id == page_id))
+                    add_css_class(button, "sd-view-tab")
+                    button.connect("clicked", self.on_sub_tab_clicked, sub_page_id, page_id)
+                    switcher.append(button)
+                    buttons[sub_page_id] = (button, count_label)
+
+                toolbar_content = next(iter(tab.toolbar))
+                toolbar_content.prepend(switcher)
+                self.sub_buttons[page_id] = buttons
+
+    def on_sub_tab_clicked(self, button, sub_page_id, page_id):
+
+        # Each page has its own switcher: the button of the page itself stays on
+        button.set_active(sub_page_id == page_id)
+
+        if sub_page_id != page_id:
+            self.window.change_main_page(self.window.tabs[sub_page_id].page)
+
+    # Status bar: «● Connected · You share 4,212 files (38 locked) · minimum…» … ↓ ↑ #
+
+    def _arrange_status_bar(self):
+
+        window = self.window
+        status_button = window.user_status_button
+        self.status_bar = window.status_label.get_parent().get_parent()
+        add_css_class(self.status_bar, "sd-statusbar")
+
+        status_button.get_parent().remove(status_button)
+        self.status_bar.prepend(status_button)
+        add_css_class(status_button, "sd-status-button")
+
+        self.shares_summary_label = Gtk.Label(xalign=0, ellipsize=3)  # Pango.EllipsizeMode.END
+        add_css_class(self.shares_summary_label, "sd-shares-summary")
+        self.status_bar.insert_child_after(self.shares_summary_label, status_button)
+
+        connections_button = window.download_status_button.get_parent().get_first_child()
+
+        if connections_button is not window.download_status_button:
+            # Not in the mockup; still in the transfer statistics
+            connections_button.set_visible(False)
+
+    def update_shares_summary(self):
+
+        shares = core.shares
+
+        if shares is None:
+            return
+
+        num_locked = len(shares.share_dbs.get("buddy_files", {}))
+        text = _("You share %(num)s files") % {"num": humanize(shares.get_num_shared_files())}
+
+        if num_locked:
+            text = _("You share %(num)s files (%(locked)s locked)") % {
+                "num": humanize(shares.get_num_shared_files()), "locked": humanize(num_locked)}
+
+        minimum = core.leechrules.get_minimum() if core.leechrules is not None else 0
+
+        if minimum > 0:
+            text += " · " + _("minimum to download from you: %s files") % humanize(minimum)
+
+        if self.shares_summary_label.get_text() != text:
+            self.shares_summary_label.set_text(text)
+
+    # State #
+
+    def set_active_page(self, page_id):
+        """Called when the main notebook changes page: shows its toolbar under the tabs."""
+
+        window = self.window
+        previous_page_id = self.current_page_id
+
+        if previous_page_id and previous_page_id != page_id:
+            window.tabs[previous_page_id].toolbar.set_visible(False)
+
+        for widget in window.tabs[page_id].toolbar_end_content:
+            if isinstance(widget, Gtk.Button):
+                add_css_class(widget, "flat")
+
+        window.tabs[page_id].toolbar.set_visible(True)
+        self.current_page_id = page_id
+
+        group_id = self.group_of_page.get(page_id)
+
+        if group_id is not None:
+            self.last_page_of_group[group_id] = page_id
+
+        self._set_active_group(group_id)
+        self.update_counts()
+
+    def update_counts(self):
+
+        window = self.window
+        unread_main_pages = window.notebook.unread_pages
+
+        # Chat: number of private conversations with new messages, as in the mockup
+        num_unread_chats = len(window.privatechat.unread_pages)
+
+        for group_id, _label, _icon, page_ids, _sub_labels in self.GROUPS:
+            badge = self.group_badges[group_id]
+            button = self.group_buttons[group_id]
+            has_news = any(window.tabs[page_id].page in unread_main_pages for page_id in page_ids)
+
+            if group_id == "chat" and num_unread_chats:
+                badge.set_text(str(num_unread_chats))
+                badge.set_visible(True)
+            else:
+                badge.set_visible(False)
+
+            if has_news:
+                add_css_class(button, "sd-has-news")
+            else:
+                remove_css_class(button, "sd-has-news")
+
+        self.update_shares_summary()
+
+        # Downloads 7 | Uploads 6
+        counts = {
+            "downloads": len(window.downloads.transfer_list),
+            "uploads": len(window.uploads.transfer_list)
+        }
+
+        for buttons in self.sub_buttons.values():
+            for sub_page_id, (_button, count_label) in buttons.items():
+                count = counts.get(sub_page_id)
+
+                if count:
+                    count_label.set_text(str(count))
+                    count_label.set_visible(True)
+                else:
+                    count_label.set_visible(False)
+
+        return True

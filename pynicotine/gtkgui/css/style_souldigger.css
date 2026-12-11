@@ -918,3 +918,89 @@ windowcontrols > button:backdrop { color: var(--sd-t3); }
 .notebook-tab-changed,
 .notebook-tab-highlight { color: var(--sd-accent); }
 .notebook-tab-highlight { font-weight: 600; }
+
+/* ===== MARC DE LA FINESTRA (B-Win11, fase 4) ===== */
+
+/* Barra de títol: logo, nom i BETA; 40 px */
+headerbar.sd-titlebar {
+    min-height: 40px;
+    padding: 0 0 0 16px;
+    background-color: var(--sd-win);
+    box-shadow: none;
+    border: none;
+}
+headerbar.sd-titlebar windowcontrols > button { min-height: 40px; }
+.sd-logo { color: var(--sd-accent); -gtk-icon-size: 16px; }
+.sd-brand { font-weight: 600; font-size: var(--sd-fs-list); }
+.sd-beta {
+    font-size: var(--sd-fs-list);
+    font-weight: 600;
+    color: var(--sd-onA);
+    background-color: var(--sd-accent);
+    border-radius: 4px;
+    padding: 0 4px;
+}
+
+/* Fila de pestanyes de dalt, amb ratlles a dalt i a baix */
+.sd-tabrow {
+    padding: 2px 12px 0 12px;
+    margin-bottom: 12px;
+    background-color: var(--sd-win);
+    box-shadow: inset 0 1px var(--sd-l2), inset 0 -1px var(--sd-l2);
+}
+button.sd-maintab {
+    padding: 8px 16px 12px 16px;
+    min-height: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--sd-t2);
+    font-size: var(--sd-fs-list);
+    font-weight: normal;
+}
+button.sd-maintab:hover { color: var(--sd-t0); background: none; }
+button.sd-maintab:checked {
+    color: var(--sd-t00);
+    font-weight: 600;
+    background-color: transparent;
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 24px 3px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+button.sd-maintab.sd-has-news:not(:checked) { color: var(--sd-accent); }
+.sd-tab-sep {
+    min-width: 1px;
+    margin: 9px 0 13px 0;
+    background-color: var(--sd-l4);
+}
+.sd-badge {
+    background-color: var(--sd-accent);
+    color: var(--sd-onA);
+    border-radius: 4px;
+    padding: 0 4px;
+    font-weight: 600;
+    font-size: var(--sd-fs-list);
+}
+.sd-tabrow-end { padding-bottom: 4px; }
+button.sd-icon-button,
+menubutton.sd-icon-button > button {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 4px;
+    background: none;
+    box-shadow: none;
+    color: var(--sd-t0);
+}
+button.sd-icon-button:hover,
+menubutton.sd-icon-button > button:hover { background-color: var(--sd-hover); }
+
+/* Baixades 7 | Pujades 6 */
+.sd-subtabs { margin-right: 12px; }
+.sd-subtab-count { color: var(--sd-t2); font-weight: normal; }
+
+/* Barra d'estat (B-Win11): estat a l'esquerra, què comparteixes, velocitats a la dreta */
+.sd-statusbar { min-height: 26px; padding: 0 8px; font-size: var(--sd-fs-list); box-shadow: inset 0 1px var(--sd-l2); }
+.sd-statusbar button, .sd-statusbar menubutton > button { min-height: 24px; padding: 0 8px; font-size: var(--sd-fs-list); }
+.sd-shares-summary { color: var(--sd-t2); }
