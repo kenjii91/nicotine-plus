@@ -86,7 +86,10 @@ class RequestedFolder:
 class Downloads(Transfers):
     __slots__ = ("_download_filter_regex", "_requested_folders", "_requested_folder_token",
                  "_folder_basename_byte_limits", "_pending_queue_messages", "_download_queue_timer_id",
-                 "_retry_connection_downloads_timer_id", "_retry_io_downloads_timer_id")
+                 "_retry_connection_downloads_timer_id", "_retry_io_downloads_timer_id",
+                 "_queue_full_retry_times", "_holding_limited_user", "_queue_full_timer_id")
+
+    QUEUE_FULL_RETRY_DELAY = 15 * 60
 
     def __init__(self):
 
@@ -101,6 +104,9 @@ class Downloads(Transfers):
         self._download_queue_timer_id = None
         self._retry_connection_downloads_timer_id = None
         self._retry_io_downloads_timer_id = None
+        self._queue_full_retry_times = {}  # username: when we try again (D-178)
+        self._holding_limited_user = None
+        self._queue_full_timer_id = None
 
         for event_name, callback in (
             ("download-file-error", self._download_file_error),
@@ -151,6 +157,10 @@ class Downloads(Transfers):
         self._retry_io_downloads_timer_id = events.schedule(
             delay=900, callback=self._retry_failed_io_downloads, repeat=True)
 
+        # Downloads rejected because the queue was full go back to the queue by themselves (D-178)
+        self._queue_full_timer_id = events.schedule(
+            delay=60, callback=self._retry_queue_full_downloads, repeat=True)
+
     def _server_disconnect(self, msg: ServerDisconnect) -> None:
 
         super()._server_disconnect(msg)
@@ -158,9 +168,12 @@ class Downloads(Transfers):
         for timer_id in (
             self._download_queue_timer_id,
             self._retry_connection_downloads_timer_id,
-            self._retry_io_downloads_timer_id
+            self._retry_io_downloads_timer_id,
+            self._queue_full_timer_id
         ):
             events.cancel_scheduled(timer_id)
+
+        self._queue_full_retry_times.clear()
 
         for user_requested_folders in self._requested_folders.values():
             for requested_folder in user_requested_folders.values():
@@ -414,8 +427,36 @@ class Downloads(Transfers):
 
         return True
 
+    def get_queue_full_retry_time(self, username: str) -> float | None:
+        """When downloads rejected by a full queue go back to the queue (D-178)."""
+        return self._queue_full_retry_times.get(username)
+
+    def _retry_queue_full_downloads(self) -> None:
+
+        current_time = time.time()
+
+        for username, retry_time in self._queue_full_retry_times.copy().items():
+            if retry_time > current_time:
+                continue
+
+            del self._queue_full_retry_times[username]
+
+            if username in self.queued_users:
+                # Still waiting in their queue: these go back when that's done
+                continue
+
+            if username not in self._user_queue_limits:
+                self._user_queue_limits[username] = 5
+
+            self._enqueue_limited_transfers(username)
+
     def _enqueue_limited_transfers(self, username: str) -> None:
 
+        if username == self._holding_limited_user:
+            # Their queue is full right now: don't ask again straight away (D-178)
+            return
+
+        self._queue_full_retry_times.pop(username, None)
         num_limited_transfers = 0
         queue_size_limit = self._user_queue_limits.get(username)
 
@@ -1305,8 +1346,14 @@ class Downloads(Transfers):
             # Make limited downloads appear as queued, and automatically resume them later
             reason = TransferRejectReason.QUEUED
             self._user_queue_limits[username] = max(5, len(queued_downloads) - 1)
+            self._queue_full_retry_times[username] = time.time() + self.QUEUE_FULL_RETRY_DELAY
+            self._holding_limited_user = username
 
-        self._abort_transfer(download, status=reason)
+        try:
+            self._abort_transfer(download, status=reason)
+        finally:
+            self._holding_limited_user = None
+
         self._update_transfer(download)
 
         log.add_transfer("Download request denied by user %s for file %s. Reason: %s",

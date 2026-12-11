@@ -35,6 +35,10 @@ class GetUploadCandidateTest(TestCase):
         core.users.privileged = {"puser1", "puser2"}
         core.uploads.transfers.clear()
 
+        # These cases are about one file per person at a time, as in Nicotine+.
+        # Souldigger's default of 2 (D-050) is tested in test_queue_levels.
+        config.sections["souldigger"]["upload_slots_per_user"] = 1
+
     def tearDown(self):
         core.quit()
 

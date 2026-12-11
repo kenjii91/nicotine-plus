@@ -8,6 +8,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import os
+import time
 
 from dataclasses import dataclass
 from itertools import islice
@@ -397,6 +398,20 @@ class Transfers:
         self.window.search_entry.set_text(folder_name)
         self.window.change_main_page(self.window.search_page)
 
+    def get_status_text(self, transfer, status):
+
+        if self.type == "download" and status == TransferStatus.QUEUED:
+            # Rejected because their queue is full: back to the queue by itself (D-178)
+            username = transfer.username
+
+            if transfer.virtual_path in core.downloads.failed_users.get(username, {}):
+                retry_time = core.downloads.get_queue_full_retry_time(username)
+
+                if retry_time is not None:
+                    return _("Queue full · back at %s") % time.strftime("%H:%M", time.localtime(retry_time))
+
+        return self.translate_status(status)
+
     def translate_status(self, status):
 
         translated_status = self.STATUSES.get(status)
@@ -663,7 +678,7 @@ class Transfers:
         current_byte_offset = transfer.current_byte_offset or 0
         queue_position = transfer.queue_position
         status = transfer.status or ""
-        translated_status = self.translate_status(status)
+        translated_status = self.get_status_text(transfer, status)
         size = transfer.size
         speed = transfer.speed
         elapsed = transfer.time_elapsed

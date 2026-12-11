@@ -296,6 +296,10 @@ class Uploads(Transfers):
         if core.shares is None or core.shares.rescanning:
             return False
 
+        if core.slowdown is not None and core.slowdown.is_paused():
+            # «Pausa les pujades» (D-179)
+            return False
+
         if not enforce_limits:
             return True
 
@@ -350,6 +354,16 @@ class Uploads(Transfers):
         else:
             speed_limit = 0
 
+        slowdown_limit = core.slowdown.get_limit() if core.slowdown is not None else None
+
+        if slowdown_limit is not None:
+            # «Frena les pujades» (D-179): the lowest limit wins, for all uploads together
+            slowdown_limit = slowdown_limit or core.slowdown.PAUSED_SPEED
+
+            if speed_limit <= 0 or not limit_by_total or slowdown_limit < speed_limit:
+                speed_limit = slowdown_limit
+                limit_by_total = True
+
         core.send_message_to_network_thread(SetUploadLimit(speed_limit, limit_by_total))
         self._check_upload_queue()
 
@@ -393,8 +407,25 @@ class Uploads(Transfers):
         return True
 
     def _activate_transfer(self, transfer: Transfer, token: int) -> None:
+
+        username = transfer.username
+
         super()._activate_transfer(transfer, token)
-        self._user_update_counters.pop(transfer.username, None)
+        self._user_update_counters.pop(username, None)
+
+        # With more than one place per person (D-050), they go to the back
+        # of the line for their next file
+        self._update_user_counter(username)
+
+    @staticmethod
+    def get_upload_slots_per_user() -> int:
+        """How many files one person can download from you at the same time (D-050)."""
+        return max(int(config.sections["souldigger"]["upload_slots_per_user"] or 1), 1)
+
+    @staticmethod
+    def is_small_file(size: int) -> bool:
+        """Files under 100 kB (covers, .cue, .log) don't wait in the queue (D-050)."""
+        return config.sections["souldigger"]["small_files_now"] and 0 <= size < 100 * 1024
 
     def _update_transfer(self, transfer: Transfer, update_parent: bool = True) -> None:
 
@@ -473,7 +504,8 @@ class Uploads(Transfers):
 
         for failed_uploads in self.failed_users.copy().values():
             for upload in failed_uploads.copy().values():
-                if upload.status != TransferStatus.CONNECTION_TIMEOUT:
+                # Stuck uploads go to the end of the queue and are tried again (D-049)
+                if upload.status not in {TransferStatus.CONNECTION_TIMEOUT, TransferStatus.CONNECTION_CLOSED}:
                     continue
 
                 self._unfail_transfer(upload)
@@ -635,7 +667,8 @@ class Uploads(Transfers):
         download.
         """
 
-        if username in self.queued_users and username not in self.active_users:
+        if (username in self.queued_users
+                and len(self.active_users.get(username, ())) < self.get_upload_slots_per_user()):
             self._user_update_counter += 1
             self._user_update_counters[username] = self._user_update_counter
 
@@ -1080,6 +1113,10 @@ class Uploads(Transfers):
 
         if core.leechrules is not None:
             core.leechrules.upload_queued(username)
+
+        if self.is_small_file(size):
+            # Doesn't wait in the queue (D-050)
+            self._check_upload_queue(upload_candidate=transfer)
 
         self._check_upload_queue()
 

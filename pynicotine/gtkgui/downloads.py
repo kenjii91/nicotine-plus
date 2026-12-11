@@ -9,6 +9,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import os
+import time
+
+from gi.repository import Gtk
 
 from pynicotine.core import core
 from pynicotine.events import events
@@ -52,6 +55,8 @@ class Downloads(Transfers):
         else:
             window.downloads_content.add(self.container)
 
+        self._create_own_minimum_banner()
+
         self.popup_menu_clear.add_items(
             ("#" + _("Finished / Filtered"), self.on_clear_finished_filtered),
             ("", None),
@@ -75,6 +80,7 @@ class Downloads(Transfers):
             ("folder-download-finished", self.folder_download_finished),
             ("remove-buddy", self.update_buddy),
             ("set-connection-stats", self.set_connection_stats),
+            ("shares-ready", self.update_own_minimum_banner),
             ("start", self.start),
             ("update-download", self.update_model),
             ("update-download-limits", self.update_limits)
@@ -85,6 +91,84 @@ class Downloads(Transfers):
 
     def start(self):
         self.init_transfers(core.downloads.transfers.values())
+        self.update_own_minimum_banner()
+
+    # Souldigger: the minimum of shared files also applies to you (W-Leecher, D-176, D-177) #
+
+    def _create_own_minimum_banner(self):
+
+        self.own_minimum_banner = None
+
+        if GTK_API_VERSION < 4:
+            return
+
+        self.own_minimum_banner = Gtk.Box(spacing=12, visible=False)
+        self.own_minimum_banner.add_css_class("sd-own-minimum")
+
+        self.own_minimum_icon = Gtk.Image(icon_name="dialog-information-symbolic", valign=Gtk.Align.CENTER)
+        text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+        self.own_minimum_title = Gtk.Label(xalign=0, wrap=True)
+        self.own_minimum_title.add_css_class("sd-banner-title")
+        self.own_minimum_text = Gtk.Label(xalign=0, wrap=True)
+        share_button = Gtk.Button(label=_("Share a Folder"), valign=Gtk.Align.CENTER)
+        share_button.add_css_class("suggested-action")
+        share_button.connect("clicked", self.on_share_folder)
+
+        text_box.append(self.own_minimum_title)
+        text_box.append(self.own_minimum_text)
+
+        for widget in (self.own_minimum_icon, text_box, share_button):
+            self.own_minimum_banner.append(widget)
+
+        # Under the toolbar, so that it's also seen when the list is empty
+        self.toolbar.get_parent().insert_child_after(self.own_minimum_banner, self.toolbar)
+
+    def update_own_minimum_banner(self, *_args):
+
+        leechrules = core.leechrules
+
+        if self.own_minimum_banner is None:
+            return
+
+        if leechrules is None or leechrules.is_disabled():
+            self.own_minimum_banner.set_visible(False)
+            return
+
+        minimum = leechrules.get_minimum()
+        num_files = leechrules.get_own_num_files()
+
+        if num_files is None or num_files >= minimum:
+            self.own_minimum_banner.set_visible(False)
+            return
+
+        days_left = leechrules.get_own_grace_days_left()
+
+        if days_left > 0:
+            end_time = time.localtime(time.time() + days_left * 24 * 60 * 60)
+            end_date = f"{end_time.tm_mday} {time.strftime('%B', end_time)}"
+
+            self.own_minimum_banner.remove_css_class("sd-blocked")
+            self.own_minimum_icon.set_from_icon_name("dialog-information-symbolic")
+            self.own_minimum_title.set_text(
+                _("You have %(days)s days left to share at least %(minimum)s files") % {
+                    "days": days_left, "minimum": minimum})
+            self.own_minimum_text.set_text(
+                _("You share %(num)s now. Until %(date)s you can download anyway; after that, Souldigger asks "
+                  "you for the same minimum you ask of others.") % {"num": num_files, "date": end_date})
+        else:
+            self.own_minimum_banner.add_css_class("sd-blocked")
+            self.own_minimum_icon.set_from_icon_name("dialog-warning-symbolic")
+            self.own_minimum_title.set_text(
+                _("You can't download anything until you share at least %s files") % minimum)
+            self.own_minimum_text.set_text(
+                _("You share %(num)s now and the month of grace is over. You ask others for %(minimum)s files, "
+                  "and you have to meet that minimum too. You can change it in Settings › Shares and Locks "
+                  "(0 = like the Soulseek of always).") % {"num": num_files, "minimum": minimum})
+
+        self.own_minimum_banner.set_visible(True)
+
+    def on_share_folder(self, *_args):
+        self.window.application.on_preferences(page_id="shares")
 
     def destroy(self):
         self.download_speeds.destroy()

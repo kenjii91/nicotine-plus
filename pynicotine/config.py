@@ -215,7 +215,7 @@ class Config:
                 "customban": "Banned, don't bother retrying",
                 "usecustomgeoblock": False,
                 "customgeoblock": "Sorry, your country is blocked",
-                "queuelimit": 10000,
+                "queuelimit": 1024,
                 "filelimit": 100,
                 "reveal_buddy_shares": False,
                 "reveal_trusted_shares": False,
@@ -272,7 +272,17 @@ class Config:
                 "heavy_downloaders_action": "slow",
                 "slow_upload_speed": 20,
                 "queue_order": "levels",
-                "groups_no_limits": False
+                "groups_no_limits": False,
+                "upload_slots_per_user": 2,
+                "small_files_now": True,
+                "slowdown_schedule": False,
+                "slowdown_schedule_from": "09:00",
+                "slowdown_schedule_to": "18:00",
+                "slowdown_schedule_speed": 50,
+                "slowdown_fullscreen": False,
+                "slowdown_fullscreen_speed": 50,
+                "slowdown_battery": False,
+                "slowdown_battery_speed": 20
             },
             "words": {
                 "censored": [],
