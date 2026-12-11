@@ -767,13 +767,18 @@ class Search:
 
         hidden = {"default_visible": False}
         return {
+            # Locked files are not greyed out: they have their "Request Access" button
             "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0,
-                         "text_callback": self.get_album_title_text},
-            "size": {"position": 1, "width": 90},
+                         "text_callback": self.get_album_title_text, "sensitive_column": None},
+            "size": {"position": 1, "width": 90, "sensitive_column": None},
             "quality": {"column_type": "text", "position": 2, "width": 170,
-                        "text_callback": self.get_quality_text},
+                        "text_callback": self.get_quality_text, "sensitive_column": None},
             "speed": {"column_type": "text", "title": _("Queue · Speed"), "position": 3, "width": 170,
-                      "text_callback": self.get_queue_speed_text},
+                      "text_callback": self.get_queue_speed_text, "sensitive_column": None},
+            "row_action": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
+                           "position": 4, "width": 130, "label_callback": self.get_row_action,
+                           "click_callback": self.on_row_action,
+                           "css_classes": ("sd-row-download", "sd-row-request")},
             "user": hidden,
             "country": hidden,
             "in_queue": hidden,
@@ -801,6 +806,26 @@ class Search:
 
         return (f"<span weight='600'>{escape_markup(username, quote=False)}</span>"
                 f"    <span alpha='60%'>{escape_markup(details, quote=False)}</span>")
+
+    @staticmethod
+    def get_row_action(tree_view, row):
+        """Button inside a file row, as in the mockup: Download (on hover), or Request
+        Access for locked files (downloading one is what sends the request)."""
+
+        if not tree_view.get_row_value(row, "filename"):
+            return "", None
+
+        if not tree_view.get_row_value(row, "public_data"):
+            return _("Request Access"), "sd-row-request"
+
+        return _("Download"), "sd-row-download"
+
+    def on_row_action(self, _tree_view, row):
+
+        self.selected_results.clear()
+        self.selected_users.clear()
+        self.select_result(row)
+        self.on_download_files()
 
     @staticmethod
     def get_quality_text(tree_view, row):

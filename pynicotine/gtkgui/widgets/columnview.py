@@ -74,8 +74,26 @@ class _Cell:
         view = self.view
         column_data = self.column_data
         column_type = column_data["column_type"]
-        value = row.values[view.column_index[self.column_id]]
         target = self.label
+
+        if column_type == "button":
+            # Virtual column: the callback says what the button of this row is ("" = none)
+            label, css_class = column_data["label_callback"](view, row)
+            target.set_visible(bool(label))
+
+            if label and target.get_label() != label:
+                target.set_label(label)
+
+            for other_class in column_data.get("css_classes", ()):
+                if other_class != css_class:
+                    target.remove_css_class(other_class)
+
+            if css_class:
+                target.add_css_class(css_class)
+
+            value = None
+        else:
+            value = row.values[view.column_index[self.column_id]]
 
         if column_type in {"text", "number"}:
             text_callback = column_data.get("text_callback")
@@ -169,6 +187,11 @@ class ColumnTreeView:
             columns = {column_id: {**column_data, **column_overrides.get(column_id, {})}
                        for column_id, column_data in columns.items()}
 
+            # Extra columns that only show something (e.g. a button) and store no value
+            for column_id, column_data in column_overrides.items():
+                if column_data.get("virtual"):
+                    columns[column_id] = column_data
+
         self.window = window
         self.multi_select = multi_select
         self.iterators = {}
@@ -195,6 +218,9 @@ class ColumnTreeView:
         self._column_popover = None
 
         for index, (column_id, column_data) in enumerate(columns.items()):
+            if column_data.get("virtual"):
+                continue
+
             self.column_index[column_id] = index
 
             if column_data.get("iterator_key"):
@@ -330,8 +356,9 @@ class ColumnTreeView:
             column.set_visible(bool(properties.get("visible", column_data.get("default_visible", True))))
             column.set_id(column_id)
 
-            sort_index = self.column_index[column_data.get("sort_column", column_id)]
-            column.set_sorter(Gtk.CustomSorter.new(self._compare_rows, sort_index))
+            if not column_data.get("virtual"):
+                sort_index = self.column_index[column_data.get("sort_column", column_id)]
+                column.set_sorter(Gtk.CustomSorter.new(self._compare_rows, sort_index))
 
             columns[column_id] = column
 
@@ -430,6 +457,16 @@ class ColumnTreeView:
         elif column_type == "icon":
             cell.label = cell.widget = Gtk.Image()
 
+        elif column_type == "button":
+            button = Gtk.Button(halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+            add_css_class(button, "sd-row-button")
+
+            for css_class in column_data.get("css_classes", ()):
+                add_css_class(button, css_class)
+
+            button.connect("clicked", self.on_cell_button_clicked, cell, column_data["click_callback"])
+            cell.label = cell.widget = button
+
         elif column_type == "toggle":
             check_button = Gtk.CheckButton(halign=Gtk.Align.CENTER)
             check_button.connect("toggled", self.on_toggle_cell, cell, column_data["toggle_callback"])
@@ -477,6 +514,11 @@ class ColumnTreeView:
 
         if cell.expander is not None:
             cell.expander.set_list_row(None)
+
+    def on_cell_button_clicked(self, _button, cell, callback):
+
+        if cell.row is not None:
+            callback(self, cell.row)
 
     def on_toggle_cell(self, _check_button, cell, callback):
 
@@ -982,6 +1024,9 @@ class ColumnTreeView:
         column_id = self.get_focused_column()
 
         if row is None or column_id is None:
+            return False
+
+        if column_id not in self.column_index:
             return False
 
         value = row.values[self.column_index[column_id]]

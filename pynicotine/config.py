@@ -364,7 +364,7 @@ class Config:
                 "search_results": True,
                 "max_displayed_results": 2500,
                 "min_search_chars": 3,
-                "private_search_results": False
+                "private_search_results": True  # Souldigger: W-Cerca shows locked results with "Request Access"
             },
             "ui": {
                 "language": "",

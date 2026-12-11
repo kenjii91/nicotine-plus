@@ -1048,3 +1048,17 @@ notebook.sd-search-tabs > header > tabs > tab:checked {
 }
 notebook.sd-search-tabs > header > tabs > tab:hover:not(:checked) { background-color: var(--sd-hover); }
 notebook.sd-search-tabs > header > tabs > tab button { min-height: 20px; min-width: 20px; padding: 0; }
+
+/* Botons dins de les files de Cerca (D-255): «Baixa» en passar-hi per sobre, «Demana accés» sempre */
+button.sd-row-button {
+    min-height: 20px;
+    padding: 0 8px;
+    font-size: var(--sd-fs-list);
+    font-weight: normal;
+    border-radius: 4px;
+}
+button.sd-row-download { background-color: transparent; box-shadow: inset 0 0 0 1px var(--sd-l3); color: var(--sd-t0); }
+button.sd-row-download:hover { background-color: var(--sd-hover); }
+columnview > listview > row:not(:hover):not(:selected) button.sd-row-download { opacity: 0; }
+button.sd-row-request { background-color: transparent; color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); }
+button.sd-row-request:hover { background-color: color-mix(in srgb, var(--sd-accent) 12%, transparent); }
