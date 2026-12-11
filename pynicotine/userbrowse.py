@@ -273,7 +273,9 @@ class UserBrowse:
         ):
             num_files += len(files)
 
-        if check_num_files and num_files > 1000:
+        large_folder_files = config.sections["transfers"]["sd_large_folder_files"]
+
+        if check_num_files and large_folder_files and num_files >= large_folder_files:
             # Large folder, ask user for confirmation before downloading
             check_num_files = False
             events.emit(

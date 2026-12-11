@@ -188,6 +188,7 @@ class Config:
                 "buddyshared": [],
                 "trustedshared": [],
                 "locked_paths": {},
+                "sd_large_folder_files": 1000,  # Souldigger (D-088): ask before downloading more; 0 = never ask
                 "share_filters": [
                     ".*",
                     ".*\\",

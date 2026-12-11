@@ -7,6 +7,7 @@ import shutil
 from unittest import TestCase
 
 from pynicotine.config import config
+from pynicotine.events import events
 from pynicotine.core import core
 from pynicotine.slskmessages import FileAttributes
 from pynicotine.slskmessages import SharedFile
@@ -320,6 +321,42 @@ class DownloadsTest(TestCase):
         self.assertEqual(transfers[2].folder_path, os.path.join(base, "test2", "Soulseek", "folder1"))
         self.assertEqual(transfers[1].folder_path, os.path.join(base, "test2", "Soulseek"))
         self.assertEqual(transfers[0].folder_path, os.path.join(base, "test2", "Soulseek"))
+
+    def test_large_folder_asks_first(self):
+        """Souldigger (D-088): from the configured number of files on, ask before
+        downloading a folder. 0 never asks."""
+
+        username = "large"
+        browsed_user = core.userbrowse.users[username] = BrowsedUser(username)
+        browsed_user.public_folders = {
+            "share": [SharedFile(code=1, path=f"{number}.mp3", size=1000, extension=None,
+                                 attributes=FileAttributes()) for number in range(5)]
+        }
+        asked = []
+
+        def on_large_folder(*args):
+            asked.append(args)
+
+        events.connect("download-large-folder", on_large_folder)
+
+        try:
+            config.sections["transfers"]["sd_large_folder_files"] = 5
+            core.downloads.transfers.clear()
+            core.userbrowse.download_folder(username, "share", download_folder_path="test3")
+
+            self.assertEqual(len(asked), 1)
+            self.assertEqual(asked[0][2], 5)
+            self.assertEqual(len(core.downloads.transfers), 0)
+
+            config.sections["transfers"]["sd_large_folder_files"] = 0
+            core.userbrowse.download_folder(username, "share", download_folder_path="test3")
+
+            self.assertEqual(len(asked), 1)
+            self.assertEqual(len(core.downloads.transfers), 5)
+
+        finally:
+            events.disconnect("download-large-folder", on_large_folder)
+            config.sections["transfers"]["sd_large_folder_files"] = 1000
 
     def test_delete_stale_incomplete_downloads(self):
         """Verify that only files matching the pattern for incomplete downloads are deleted."""
