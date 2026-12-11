@@ -24,6 +24,7 @@ from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
 from pynicotine.gtkgui.application import GTK_API_VERSION
+from pynicotine.sddb import Access
 from pynicotine.sddb import PathMode
 from pynicotine.sddb import path_is_inside
 from pynicotine.shares import PermissionLevel
@@ -146,6 +147,8 @@ class MyShares:
         self.toolbar_default_widget = None
 
         self.current_folder = None
+        self.preview_as = None        # None: your own view; "": anyone; or a username
+        self.preview_people = []
         self.current_request_id = None
         self.request_item_switches = {}
         self.reply_view = None
@@ -183,6 +186,11 @@ class MyShares:
             top_bar.append(button)
             self.view_buttons[page_id] = button
             group_button = group_button or button
+
+        top_bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_top=6, margin_bottom=6))
+        preview_button = Gtk.Button(child=self._icon_and_label("view-reveal-symbolic", _("See It As…")))
+        preview_button.connect("clicked", self.on_preview_clicked)
+        top_bar.append(preview_button)
 
         self.watch_label = _label(_("Automatic rescan"), css_classes=("dim-label",))
         self.watch_label.set_hexpand(True)
@@ -311,7 +319,8 @@ class MyShares:
         check_factory.connect("setup", self._setup_check_cell)
         check_factory.connect("bind", self._bind_check_cell)
         check_factory.connect("unbind", self._unbind_check_cell)
-        self.file_view.append_column(Gtk.ColumnViewColumn(factory=check_factory))
+        self.check_column = Gtk.ColumnViewColumn(factory=check_factory)
+        self.file_view.append_column(self.check_column)
 
         for title, key, expand in (
             (_("Name"), "name", True),
@@ -347,6 +356,15 @@ class MyShares:
         self.invisible_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
         self.invisible_handler = self.invisible_switch.connect("notify::active", self.on_invisible_toggled)
 
+        note_box = Gtk.Box(spacing=6)
+        note_box.append(Gtk.Image(icon_name="document-edit-symbolic"))
+        note_box.append(Gtk.Label(label=_("Public Note…")))
+        self.note_button = Gtk.Button(child=note_box)
+        self.note_button.set_tooltip_text(_("Only people who use Souldigger see it"))
+        self.note_button.connect("clicked", self.on_note_clicked)
+        self.note_popover = Gtk.Popover(position=Gtk.PositionType.TOP)
+        self.note_popover.set_parent(self.note_button)
+
         self.unlock_button = Gtk.Button(label=_("Remove Lock"))
         self.unlock_button.connect("clicked", self.on_unlock)
 
@@ -355,11 +373,35 @@ class MyShares:
         spacer = Gtk.Box(hexpand=True)
 
         for widget in (self.selection_label, lock_label, self.permission_button, self.group_button,
-                       self.nobody_button, spacer, invisible_label, self.invisible_switch, self.unlock_button):
+                       self.nobody_button, spacer, self.note_button, invisible_label, self.invisible_switch,
+                       self.unlock_button):
             self.action_bar.append(widget)
 
+        # «Mira-ho com…» (D-028): how someone else sees this folder. Only for looking.
+        self.preview_bar = Gtk.Box(spacing=12, visible=False)
+        self.preview_bar.add_css_class("sd-preview-bar")
+        self.preview_bar.append(Gtk.Image(icon_name="view-reveal-symbolic"))
+        self.preview_bar.append(_label(_("You see it as"), ellipsize=False))
+        self.preview_dropdown = Gtk.DropDown(model=Gtk.StringList())
+        self.preview_dropdown.connect("notify::selected", self.on_preview_person_changed)
+        self.preview_bar.append(self.preview_dropdown)
+        self.preview_hint = _label(css_classes=("dim-label",))
+        self.preview_hint.set_hexpand(True)
+        self.preview_bar.append(self.preview_hint)
+        back_button = Gtk.Button(label=_("Back to Your View"))
+        back_button.connect("clicked", self.on_preview_back)
+        self.preview_bar.append(back_button)
+
+        path_box = Gtk.Box(spacing=12)
+        self.path_label.set_hexpand(True)
+        path_box.append(self.path_label)
+        self.path_hint = _label(_("Tick the boxes to choose more than one"), css_classes=("dim-label",))
+        self.path_hint.set_xalign(1)
+        path_box.append(self.path_hint)
+
         right_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        right_box.append(self.path_label)
+        right_box.append(path_box)
+        right_box.append(self.preview_bar)
         right_box.append(file_scroll)
         right_box.append(self.action_bar)
         paned.set_end_child(right_box)
@@ -439,6 +481,10 @@ class MyShares:
         box.append(Gtk.Image())
         box.append(_label())
 
+        note_icon = Gtk.Image(icon_name="document-edit-symbolic", visible=False)
+        note_icon.add_css_class("accent")
+        box.append(note_icon)
+
         chip = Gtk.Box(spacing=4, visible=False, valign=Gtk.Align.CENTER)
         chip.add_css_class("sd-chip")
         chip.append(Gtk.Image(icon_name="view-conceal-symbolic"))
@@ -449,15 +495,18 @@ class MyShares:
     def _bind_file_cell(self, _factory, list_item, key):
 
         row = self.file_rows[list_item.get_position()]
-        icon, label, chip = list(list_item.get_child())
+        icon, label, note_icon, chip = list(list_item.get_child())
         icon.set_visible(False)
         chip.set_visible(False)
+        note_icon.set_visible(False)
         label.remove_css_class("accent")
 
         if key == "name":
             icon.set_from_icon_name("folder-symbolic" if row["is_folder"] else "text-x-generic-symbolic")
             icon.set_visible(True)
             label.set_text(row["name"])
+            note_icon.set_visible(bool(row["note"]))
+            note_icon.set_tooltip_text(row["note"])
 
         elif key == "size":
             label.set_text("—" if row["is_folder"] else human_size(row["size"]))
@@ -465,11 +514,11 @@ class MyShares:
         elif key == "who":
             label.set_text(row["who"])
 
-            if row["mode"] != PathMode.PUBLIC:
+            if row["locked_look"]:
                 icon.set_from_icon_name("changes-prevent-symbolic")
                 icon.set_visible(True)
                 label.add_css_class("accent")
-                chip.set_visible(row["mode"] == PathMode.INVISIBLE)
+                chip.set_visible(row["mode"] == PathMode.INVISIBLE and self.preview_as is None)
 
     def refresh_folders(self):
 
@@ -569,14 +618,26 @@ class MyShares:
                             continue
 
                         path = os.path.join(self.current_folder, entry.name.decode("utf-8", "replace"))
-                        mode, who = self._describe_who(path, database)
+
+                        if self.preview_as is None:
+                            mode, who = self._describe_who(path, database)
+                            locked_look = (mode != PathMode.PUBLIC)
+                        else:
+                            mode, who, locked_look = self._describe_preview(path, database)
+
+                            if who is None:
+                                # Invisible for this person
+                                continue
+
                         self.file_rows.append({
                             "path": path,
                             "name": os.path.basename(path),
                             "is_folder": entry.is_dir(),
                             "size": 0 if entry.is_dir() else entry.stat().st_size,
                             "mode": mode,
-                            "who": who
+                            "who": who,
+                            "locked_look": locked_look,
+                            "note": database.get_public_note(path) if database is not None else None
                         })
 
             except OSError:
@@ -586,6 +647,135 @@ class MyShares:
 
         self.file_store.splice(0, self.file_store.get_n_items(), [row["path"] for row in self.file_rows])
         self._update_action_bar()
+
+    def _describe_preview(self, path, database):
+        """What someone else sees: (mode, text, shown with a lock). Text None: they
+        don't see it."""
+
+        if database is None:
+            return PathMode.PUBLIC, _("Can download it"), False
+
+        mode = database.get_effective_rule(path)[1]
+
+        if self.preview_as:
+            access = database.check_access(self.preview_as, path)
+
+            if access == Access.ALLOWED:
+                return mode, _("Can download it"), False
+
+            if access == Access.BANNED:
+                return mode, None, False
+
+        if mode == PathMode.PUBLIC:
+            return mode, _("Can download it"), False
+
+        if mode == PathMode.INVISIBLE:
+            return mode, None, False
+
+        return mode, _("Locked"), True
+
+    def on_preview_clicked(self, *_args):
+
+        database = _get_database()
+        people = set()
+
+        if database is not None:
+            for grant in database.get_grants():
+                if grant["group_id"] is not None:
+                    people.update(database.get_group_members(grant["group_id"]))
+                elif grant["username"]:
+                    people.add(grant["username"])
+
+        self.preview_people = [""] + sorted(people, key=str.lower)
+        self.preview_dropdown.set_model(Gtk.StringList(
+            strings=[_("Anyone")] + self.preview_people[1:]))
+        self.preview_dropdown.set_selected(0)
+        self.preview_as = ""
+        self.view_buttons["files"].set_active(True)
+        self._set_preview_mode(True)
+
+    def on_preview_person_changed(self, dropdown, _param):
+
+        if self.preview_as is None:
+            return
+
+        position = dropdown.get_selected()
+        self.preview_as = self.preview_people[position] if position < len(self.preview_people) else ""
+        self._set_preview_mode(True)
+
+    def on_preview_back(self, *_args):
+        self.preview_as = None
+        self._set_preview_mode(False)
+
+    def _set_preview_mode(self, active):
+
+        self.preview_bar.set_visible(active)
+        self.action_bar.set_visible(not active)
+        self.check_column.set_visible(not active)
+        self.file_selection.unselect_all()
+        self.path_hint.set_text(_("Only for looking: nothing can be changed here") if active
+                                else _("Tick the boxes to choose more than one"))
+
+        database = _get_database()
+        ban = database.get_ban(self.preview_as) if active and self.preview_as and database is not None else None
+
+        if ban is not None and ban["block_downloads"]:
+            self.preview_hint.set_text(_("Banned: they can't see or download anything"))
+        elif active and self.preview_as:
+            self.preview_hint.set_text(_("With the access you gave them"))
+        else:
+            self.preview_hint.set_text(_("Locked things can be seen; invisible ones, no"))
+
+        self.refresh_files()
+
+    def on_note_clicked(self, *_args):
+
+        paths = self._get_selected_paths()
+
+        if len(paths) != 1:
+            return
+
+        path = paths[0]
+        database = _get_database()
+        note = database.get_public_note(path) if database is not None else None
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=8, margin_end=8,
+                      margin_top=8, margin_bottom=8)
+        box.set_size_request(380, -1)
+        box.append(_label(_("Public note of «%(item)s»") % {"item": os.path.basename(path)},
+                          css_classes=("heading",)))
+        entry = Gtk.Entry(text=note or "", max_length=80, activates_default=True)
+        box.append(entry)
+        note_help = _label(_("Shown next to the name to people who browse your folders. Only people who use "
+                             "Souldigger see it. Up to 80 characters."), css_classes=("dim-label",), wrap=True)
+        note_help.set_max_width_chars(48)
+        box.append(note_help)
+
+        buttons = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        remove_button = Gtk.Button(label=_("Remove Note"), sensitive=bool(note))
+        remove_button.add_css_class("flat")
+        remove_button.connect("clicked", self.on_note_saved, path, None)
+        save_button = Gtk.Button(label=_("Save"))
+        save_button.add_css_class("suggested-action")
+        save_button.connect("clicked", lambda *_a: self.on_note_saved(None, path, entry.get_text()))
+        entry.connect("activate", lambda *_a: self.on_note_saved(None, path, entry.get_text()))
+        buttons.append(remove_button)
+        buttons.append(save_button)
+        box.append(buttons)
+
+        self.note_popover.set_child(box)
+        self.note_popover.popup()
+        entry.grab_focus()
+
+    def on_note_saved(self, _button, path, note):
+
+        database = _get_database()
+
+        if database is not None:
+            database.set_public_note(path, note)
+
+        self.note_popover.popdown()
+        self.refresh_files()
 
     def _breadcrumb(self, folder_path):
         """«D:\\Música › Stereolab»: the shared folder, then the subfolders."""
@@ -631,6 +821,7 @@ class MyShares:
         selected_paths = self._get_selected_paths()
         num_selected = len(selected_paths)
         self.action_bar.set_sensitive(num_selected > 0 and _get_database() is not None)
+        self.note_button.set_sensitive(num_selected == 1)
         self.selection_label.set_text(
             _("%(num)s selected") % {"num": num_selected} if num_selected else _("Select files or folders"))
 

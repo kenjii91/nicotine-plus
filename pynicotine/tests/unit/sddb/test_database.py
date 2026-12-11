@@ -63,6 +63,8 @@ class SchemaTest(DatabaseTestCase):
             connection.executescript(SCHEMA_MIGRATIONS[0])
             connection.execute("INSERT INTO access_requests (username, created_at) VALUES ('anna', 1)")
             connection.execute("INSERT INTO access_request_items (request_id, path) VALUES (1, '/a')")
+            connection.execute("INSERT INTO path_rules (path, mode, public_note, updated_at) "
+                               "VALUES ('/b', 'locked', 'Demana-m''ho', 1)")
             connection.execute("PRAGMA user_version = 1")
             connection.commit()
 
@@ -70,6 +72,8 @@ class SchemaTest(DatabaseTestCase):
 
         self.assertEqual(self.db.schema_version, SCHEMA_VERSION)
         self.assertIsNone(self.db.get_access_request_items(1)[0]["name"])
+        self.assertEqual(self.db.get_public_note("/b"), "Demana-m'ho")
+        self.assertEqual(self.db.get_path_mode("/b"), PathMode.LOCKED)
 
     def test_newer_schema_is_refused(self):
 
@@ -251,6 +255,26 @@ class AccessTest(DatabaseTestCase):
     def test_public_note_is_short(self):
         with self.assertRaises(ValueError):
             self.db.set_path_mode(self.stereolab, PathMode.PUBLIC, public_note="x" * 81)
+
+    def test_public_note_keeps_inheriting(self):
+        """A note doesn't need a lock rule, and changing the lock keeps the note (D-032)."""
+
+        inside = os.path.join(self.stereolab, "Sessions")
+        self.db.set_public_note(inside, "Demana-m'ho amb un intercanvi")
+        self.assertIsNone(self.db.get_path_mode(inside))
+
+        self.db.set_path_mode(self.stereolab, PathMode.INVISIBLE)
+        self.assertEqual(self.db.get_effective_rule(inside)[1], PathMode.INVISIBLE)
+
+        self.db.set_path_mode(inside, PathMode.LOCKED)
+        self.assertEqual(self.db.get_public_note(inside), "Demana-m'ho amb un intercanvi")
+
+        self.db.move_path(self.stereolab, self.stereolab + " (1997)")
+        self.assertEqual(self.db.get_public_note(os.path.join(self.stereolab + " (1997)", "Sessions")),
+                         "Demana-m'ho amb un intercanvi")
+
+        self.db.set_public_note(os.path.join(self.stereolab + " (1997)", "Sessions"), "  ")
+        self.assertEqual(list(self.db.get_public_notes()), [self.db.normalize_path(self.stereolab + " (1997)")])
 
 
 class WindowsPathsTest(DatabaseTestCase):

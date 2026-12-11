@@ -215,6 +215,20 @@ SCHEMA_MIGRATIONS = (
     """
     ALTER TABLE access_request_items ADD COLUMN name TEXT;
     """,
+
+    # Version 3: public notes (D-032) get their own table, so that a thing can have a
+    # note without having its own lock rule (it keeps inheriting the lock of the
+    # folder above it). path_rules.public_note is no longer used.
+    """
+    CREATE TABLE public_notes (
+        path       TEXT PRIMARY KEY,
+        note       TEXT NOT NULL CHECK (length(note) BETWEEN 1 AND 80),
+        updated_at INTEGER NOT NULL
+    );
+    INSERT INTO public_notes (path, note, updated_at)
+        SELECT path, public_note, updated_at FROM path_rules WHERE public_note IS NOT NULL AND public_note != '';
+    UPDATE path_rules SET public_note = NULL;
+    """,
 )
 
 SCHEMA_VERSION = len(SCHEMA_MIGRATIONS)
@@ -542,18 +556,48 @@ class SouldiggerDatabase:
     # Locks per path (D-010, D-015, D-020, D-032, D-171) #
 
     def set_path_mode(self, path: str, mode: PathMode | str, public_note: str | None = None) -> None:
+        """Changing the lock never removes the public note. public_note: set a note
+        at the same time (see set_public_note)."""
 
         mode = PathMode(mode)
 
-        if public_note is not None and len(public_note) > PUBLIC_NOTE_MAX_LENGTH:
+        with self.transaction() as connection:
+            connection.execute(
+                """INSERT INTO path_rules (path, mode, updated_at) VALUES (?, ?, ?)
+                   ON CONFLICT(path) DO UPDATE SET mode = excluded.mode, updated_at = excluded.updated_at""",
+                (self.normalize_path(path), mode.value, _now()))
+
+            if public_note is not None:
+                self.set_public_note(path, public_note)
+
+    # Public notes (D-032) #
+
+    def set_public_note(self, path: str, note: str | None) -> None:
+        """Up to 80 characters. An empty note removes it."""
+
+        note = (note or "").strip()
+
+        if len(note) > PUBLIC_NOTE_MAX_LENGTH:
             raise ValueError(f"The public note can have up to {PUBLIC_NOTE_MAX_LENGTH} characters")
 
         with self.transaction() as connection:
+            if not note:
+                connection.execute("DELETE FROM public_notes WHERE path = ?", (self.normalize_path(path),))
+                return
+
             connection.execute(
-                """INSERT INTO path_rules (path, mode, public_note, updated_at) VALUES (?, ?, ?, ?)
-                   ON CONFLICT(path) DO UPDATE SET mode = excluded.mode, public_note = excluded.public_note,
-                   updated_at = excluded.updated_at""",
-                (self.normalize_path(path), mode.value, public_note or None, _now()))
+                """INSERT INTO public_notes (path, note, updated_at) VALUES (?, ?, ?)
+                   ON CONFLICT(path) DO UPDATE SET note = excluded.note, updated_at = excluded.updated_at""",
+                (self.normalize_path(path), note, _now()))
+
+    def get_public_note(self, path: str) -> str | None:
+
+        row = self._query_one("SELECT note FROM public_notes WHERE path = ?", (self.normalize_path(path),))
+        return row["note"] if row is not None else None
+
+    def get_public_notes(self) -> dict[str, str]:
+        """{normalized path: note}"""
+        return {row["path"]: row["note"] for row in self._query("SELECT path, note FROM public_notes")}
 
     def remove_path_rule(self, path: str) -> None:
         """The path inherits again from the closest folder above it."""
@@ -583,14 +627,14 @@ class SouldiggerDatabase:
         path = self.normalize_path(path)
         best = None
 
-        for row in self._query("SELECT path, mode, public_note FROM path_rules"):
+        for row in self._query("SELECT path, mode FROM path_rules"):
             if self.is_inside(path, row["path"]) and (best is None or len(row["path"]) > len(best["path"])):
                 best = row
 
         if best is None:
             return None, PathMode.PUBLIC, None
 
-        return best["path"], PathMode(best["mode"]), best["public_note"]
+        return best["path"], PathMode(best["mode"]), self.get_public_note(best["path"])
 
     def get_paths_with_rules(self) -> set[str]:
         """Every path that has a rule, an access or a request: what has to follow a
@@ -598,7 +642,7 @@ class SouldiggerDatabase:
 
         paths = set()
 
-        for table in ("path_rules", "grants", "access_request_items"):
+        for table in ("path_rules", "public_notes", "grants", "access_request_items"):
             paths.update(row["path"] for row in self._query(f"SELECT DISTINCT path FROM {table}"))
 
         return paths
@@ -613,17 +657,18 @@ class SouldiggerDatabase:
         num_changed = 0
 
         with self.transaction() as connection:
-            for table, key in (("path_rules", "path"), ("grants", "id"), ("access_request_items", "rowid")):
+            for table, key in (("path_rules", "path"), ("public_notes", "path"), ("grants", "id"),
+                               ("access_request_items", "rowid")):
                 for row in connection.execute(f"SELECT {key} AS key, path FROM {table}").fetchall():
                     if not self.is_inside(row["path"], old_path):
                         continue
 
                     moved_path = new_path + row["path"][len(old_path):]
 
-                    if table == "path_rules":
-                        # A rule already at the new place wins
-                        connection.execute("DELETE FROM path_rules WHERE path = ? AND EXISTS "
-                                           "(SELECT 1 FROM path_rules WHERE path = ?)", (row["path"], moved_path))
+                    if table in {"path_rules", "public_notes"}:
+                        # A rule or note already at the new place wins
+                        connection.execute(f"DELETE FROM {table} WHERE path = ? AND EXISTS "
+                                           f"(SELECT 1 FROM {table} WHERE path = ?)", (row["path"], moved_path))
 
                     connection.execute(f"UPDATE OR IGNORE {table} SET path = ? WHERE {key} = ?",
                                        (moved_path, row["key"]))
