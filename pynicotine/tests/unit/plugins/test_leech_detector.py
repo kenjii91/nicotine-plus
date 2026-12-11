@@ -118,3 +118,41 @@ class LeechDetectorTest(TestCase):
             ("smallsharer", "Hey, Soulseek works because we all share. Share at least 10 files "
                             "and my music is yours. Cheers!")
         ])
+
+    def test_minimum_is_configurable(self):
+
+        self.plugin.settings["num_files"] = 3
+
+        self.queue("smallsharer")
+        self.stats("smallsharer", files=5, dirs=2)
+
+        self.assertEqual(self.uploads.cleared, [])
+        self.assertEqual(self.sent_messages, [])
+
+    def test_zero_minimum_works_like_original_soulseek(self):
+        """With a minimum of 0 files, nobody is checked, denied or messaged,
+        not even users who share nothing or were detected as leechers before."""
+
+        self.plugin.settings["num_files"] = 0
+        self.plugin.settings["detected_leechers"].append("oldleecher")
+        self.plugin.loaded_notification()
+
+        for user in ("nothing", "oldleecher"):
+            self.queue(user)
+            self.stats(user, files=0, dirs=0)
+            self.stats(user, files=0, dirs=0, source="peer")
+
+        self.assertEqual(self.uploads.cleared, [])
+        self.assertEqual(self.sent_messages, [])
+        self.assertEqual(self.plugin.settings["num_files"], 0)
+
+    def test_lowering_minimum_unblocks_previous_leecher(self):
+
+        self.plugin.settings["detected_leechers"].append("smallsharer")
+        self.plugin.settings["num_files"] = 3
+
+        self.queue("smallsharer")
+        self.stats("smallsharer", files=5, dirs=2)
+
+        self.assertEqual(self.uploads.cleared, [])
+        self.assertNotIn("smallsharer", self.plugin.settings["detected_leechers"])

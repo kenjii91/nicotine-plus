@@ -45,7 +45,8 @@ class Plugin(BasePlugin):
                 "type": "bool"
             },
             "num_files": {
-                "description": "Require users to have a minimum number of shared files:",
+                "description": ("Require users to have a minimum number of shared files "
+                                "(0 = no minimum, like the original Soulseek):"),
                 "group": "Limits",
                 "type": "int", "minimum": 0
             },
@@ -74,10 +75,18 @@ class Plugin(BasePlugin):
         if self.settings["num_folders"] < min_num_folders:
             self.settings["num_folders"] = min_num_folders
 
+        if self.is_disabled():
+            self.log("No minimum number of shared files. Everyone can download, like the original Soulseek.")
+            return
+
         self.log(
             "Require users have a minimum of %d files in %d shared public folders.",
             (self.settings["num_files"], self.settings["num_folders"])
         )
+
+    def is_disabled(self):
+        """A minimum of 0 files turns the leech check off, like the original Soulseek."""
+        return self.settings["num_files"] <= 0
 
     def check_user(self, user, num_files, num_folders, source="server"):
 
@@ -87,6 +96,10 @@ class Plugin(BasePlugin):
 
         if self.probed_users[user] == "okay":
             # User was already accepted previously, nothing to do
+            return
+
+        if self.is_disabled():
+            self.probed_users[user] = "okay"
             return
 
         if self.probed_users[user] == "requesting_shares" and source != "peer":
@@ -186,6 +199,9 @@ class Plugin(BasePlugin):
         self.log("Leecher %s doesn't share enough files. Message sent.", user)
 
     def upload_queued_notification(self, user, virtual_path, real_path):
+
+        if self.is_disabled():
+            return
 
         if user in self.probed_users:
             if self.probed_users[user] == "processed_leecher" and self.settings["deny_leechers"]:
