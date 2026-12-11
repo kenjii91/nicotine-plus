@@ -262,6 +262,12 @@ class Transfers:
         self.sd_show_chips = {}
         self.sd_search_entry = None
         self.sd_to_listen = None
+        self.sd_pending_clear = None
+        self.sd_undo_revealer = None
+        self.sd_undo_label = None
+        self.sd_undo_progress = None
+        self.sd_undo_timer_id = None
+        self.sd_undo_start = 0
         self.sd_incomplete = frozenset()
         self.sd_num_albums = 0
 
@@ -422,8 +428,151 @@ class Transfers:
         if self.type == "download":
             self.create_show_bar()
 
+        self.create_undo_bar()
+
         self.update_album_summary()
         self.sd_summary_timer_id = GLib.timeout_add_seconds(1, self.update_album_summary)
+
+    # Clear and remove with «Undo» for about 6 seconds, and Ctrl+Z (D-087) #
+
+    UNDO_SECONDS = 6
+
+    def create_undo_bar(self):
+
+        undo_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        add_css_class(undo_box, "sd-undo-bar")
+
+        content = Gtk.Box(spacing=12, margin_start=12, margin_end=6)
+        self.sd_undo_label = Gtk.Label(hexpand=True, xalign=0, valign=Gtk.Align.CENTER)
+        content.append(self.sd_undo_label)
+
+        undo_button = Gtk.Button(label=_("_Undo"), use_underline=True, valign=Gtk.Align.CENTER)
+        add_css_class(undo_button, "flat")
+        add_css_class(undo_button, "sd-undo-button")
+        undo_button.connect("clicked", self.on_undo_clear)
+        content.append(undo_button)
+        undo_box.append(content)
+
+        # A bar that empties while «Undo» is possible
+        self.sd_undo_progress = Gtk.ProgressBar(fraction=1)
+        add_css_class(self.sd_undo_progress, "sd-undo-progress")
+        undo_box.append(self.sd_undo_progress)
+
+        self.sd_undo_revealer = Gtk.Revealer(
+            child=undo_box, reveal_child=False, margin_start=12, margin_end=12, margin_bottom=12,
+            transition_type=Gtk.RevealerTransitionType.SLIDE_UP)
+        self.container.append(self.sd_undo_revealer)
+
+        Accelerator("<Primary>z", self.container, self.on_undo_clear_accelerator)
+
+    def _get_core_transfers(self):
+        return core.downloads.transfers if self.type == "download" else core.uploads.transfers
+
+    def _commit_clear(self, transfers):
+        """Really clear them, once «Undo» is no longer possible."""
+
+        core_transfers = self._get_core_transfers()
+        transfers = [transfer for transfer in transfers
+                     if core_transfers.get(transfer.username + transfer.virtual_path) is transfer]
+
+        if not transfers:
+            return
+
+        if self.type == "download":
+            core.downloads.clear_downloads(downloads=transfers)
+        else:
+            core.uploads.clear_uploads(uploads=transfers)
+
+    def clear_with_undo(self, transfers=None, statuses=None):
+        """Clear transfers (all, of some statuses, or the given ones). They disappear
+        from the list at once, and stay in Souldigger for a few seconds, for «Undo»."""
+
+        bulk_clear = transfers is None
+
+        if transfers is None:
+            transfers = self._get_core_transfers().values()
+
+        transfers = [transfer for transfer in transfers
+                     if isinstance(transfer, Transfer) and (not statuses or transfer.status in statuses)]
+
+        if bulk_clear and self.sd_to_listen:
+            # «Clear Finished» and the like leave albums marked «To Listen» in the list.
+            # Only «Remove» (with the album selected) takes them away.
+            transfers = [transfer for transfer in transfers
+                         if self.get_album_local_path([transfer]) not in self.sd_to_listen]
+
+        if not self.sd_albums or self.sd_undo_revealer is None:
+            self._commit_clear(transfers)
+            return
+
+        # Only one «Undo» at a time: what was waiting is cleared now
+        self.finish_pending_clear()
+
+        if not transfers:
+            return
+
+        pending = set(transfers)
+        hidden_rows = {transfer.iterator for transfer in transfers if transfer.iterator is not None}
+
+        for album_iterator, album_transfers in self.paths.values():
+            if album_transfers and all(transfer in pending for transfer in album_transfers):
+                hidden_rows.add(album_iterator)
+
+        self.sd_pending_clear = transfers
+        self.sd_undo_start = time.monotonic()
+        self.tree_view.set_hidden_rows(hidden_rows)
+
+        num_files = len(transfers)
+        self.sd_undo_label.set_text(
+            _("1 file removed") if num_files == 1 else _("%(num)s files removed") % {"num": humanize(num_files)})
+        self.sd_undo_progress.set_fraction(1)
+        self.sd_undo_revealer.set_reveal_child(True)
+        self.sd_undo_timer_id = GLib.timeout_add(100, self._on_undo_tick)
+
+    def _on_undo_tick(self):
+
+        remaining = 1 - ((time.monotonic() - self.sd_undo_start) / self.UNDO_SECONDS)
+
+        if remaining <= 0:
+            self.sd_undo_timer_id = None
+            self.finish_pending_clear()
+            return False
+
+        self.sd_undo_progress.set_fraction(remaining)
+        return True
+
+    def _stop_undo_timer(self):
+
+        if self.sd_undo_timer_id is not None:
+            GLib.source_remove(self.sd_undo_timer_id)
+            self.sd_undo_timer_id = None
+
+        if self.sd_undo_revealer is not None:
+            self.sd_undo_revealer.set_reveal_child(False)
+
+    def finish_pending_clear(self):
+
+        self._stop_undo_timer()
+        transfers = self.sd_pending_clear
+        self.sd_pending_clear = None
+
+        if transfers:
+            self._commit_clear(transfers)
+            self.tree_view.set_hidden_rows(())
+
+    def on_undo_clear(self, *_args):
+
+        if self.sd_pending_clear is None:
+            return False
+
+        self._stop_undo_timer()
+        self.sd_pending_clear = None
+        self.tree_view.set_hidden_rows(())
+        return True
+
+    def on_undo_clear_accelerator(self, *_args):
+        """Ctrl+Z: bring back what was just cleared."""
+        return self.on_undo_clear()
 
     # «Show: All / To Listen / Incomplete Albums» and the search field (D-090) #
 
@@ -502,7 +651,7 @@ class Transfers:
         return core.downloads.get_folder_destination(transfer.username, transfer.virtual_path.rpartition("\\")[0])
 
     @staticmethod
-    def is_album_finished(transfers):
+    def _is_album_finished(transfers):
         return bool(transfers) and all(transfer.status == TransferStatus.FINISHED for transfer in transfers)
 
     @staticmethod
@@ -618,7 +767,7 @@ class Transfers:
         if self.get_album_local_path(transfers) in (self.sd_to_listen or ()):
             return _("To Listen"), "sd-row-tag-on"
 
-        if self.is_album_finished(transfers):
+        if self._is_album_finished(transfers):
             return _("To Listen"), "sd-row-tag-off"
 
         return "", None
@@ -673,6 +822,9 @@ class Transfers:
         return True
 
     def destroy(self):
+
+        # What «Undo» was still keeping is cleared for real
+        self.finish_pending_clear()
 
         if self.sd_summary_timer_id is not None:
             GLib.source_remove(self.sd_summary_timer_id)

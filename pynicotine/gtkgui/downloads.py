@@ -182,7 +182,7 @@ class Downloads(Transfers):
         core.downloads.abort_downloads(self.selected_transfers)
 
     def remove_selected_transfers(self):
-        core.downloads.clear_downloads(downloads=self.selected_transfers)
+        self.clear_with_undo(transfers=list(self.selected_transfers))
 
     def set_connection_stats(self, download_bandwidth=0, **_kwargs):
 
@@ -219,7 +219,7 @@ class Downloads(Transfers):
         ).present()
 
     def on_clear_all_response(self, *_args):
-        core.downloads.clear_downloads()
+        self.clear_with_undo()
 
     def on_try_clear_all(self, *_args):
 
@@ -316,19 +316,19 @@ class Downloads(Transfers):
         core.userbrowse.browse_user(username, path=path)
 
     def on_clear_queued(self, *_args):
-        core.downloads.clear_downloads(statuses={TransferStatus.QUEUED})
+        self.clear_with_undo(statuses={TransferStatus.QUEUED})
 
     def on_clear_finished(self, *_args):
-        core.downloads.clear_downloads(statuses={TransferStatus.FINISHED})
+        self.clear_with_undo(statuses={TransferStatus.FINISHED})
 
     def on_clear_paused(self, *_args):
-        core.downloads.clear_downloads(statuses={TransferStatus.PAUSED})
+        self.clear_with_undo(statuses={TransferStatus.PAUSED})
 
     def on_clear_finished_filtered(self, *_args):
-        core.downloads.clear_downloads(statuses={TransferStatus.FINISHED, TransferStatus.FILTERED})
+        self.clear_with_undo(statuses={TransferStatus.FINISHED, TransferStatus.FILTERED})
 
     def on_clear_filtered(self, *_args):
-        core.downloads.clear_downloads(statuses={TransferStatus.FILTERED})
+        self.clear_with_undo(statuses={TransferStatus.FILTERED})
 
     def on_clear_deleted(self, *_args):
         core.downloads.clear_downloads(clear_deleted=True)

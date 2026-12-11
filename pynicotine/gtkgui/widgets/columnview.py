@@ -252,6 +252,7 @@ class ColumnTreeView:
 
         # Optional filter on root rows (e.g. «Show: To Listen»); children follow their root row
         self._root_filter_callback = None
+        self.hidden_rows = set()
         self._filter = Gtk.CustomFilter.new(self._filter_tree_row)
         self.view_model = Gtk.FilterListModel(model=self.sort_model, filter=self._filter)
 
@@ -682,12 +683,27 @@ class ColumnTreeView:
     def refilter(self):
         self._filter.changed(Gtk.FilterChange.DIFFERENT)
 
+    def set_hidden_rows(self, rows):
+        """Hide these rows and their children (e.g. while «Undo» can still bring them back)."""
+
+        self.hidden_rows = set(rows)
+        self.refilter()
+
     def _filter_tree_row(self, tree_row):
+
+        row = tree_row.get_item()
+
+        if self.hidden_rows:
+            ancestor = row
+
+            while ancestor is not None:
+                if ancestor in self.hidden_rows:
+                    return False
+
+                ancestor = ancestor.parent
 
         if self._root_filter_callback is None:
             return True
-
-        row = tree_row.get_item()
 
         while row.parent is not None:
             row = row.parent
@@ -805,6 +821,7 @@ class ColumnTreeView:
 
         def forget(row):
             self.iterators.pop(row.values[self._iterator_key_column], None)
+            self.hidden_rows.discard(row)
 
             if row.children is not None:
                 for index in range(row.children.get_n_items()):
@@ -829,6 +846,7 @@ class ColumnTreeView:
     def clear(self):
         self.root_store.remove_all()
         self.iterators.clear()
+        self.hidden_rows.clear()
 
     # Selection #
 

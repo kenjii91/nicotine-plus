@@ -1071,3 +1071,10 @@ button.sd-row-tag-on:hover { background-color: color-mix(in srgb, var(--sd-accen
 button.sd-row-tag-off { background-color: transparent; color: var(--sd-t2); box-shadow: inset 0 0 0 1px var(--sd-l3); border-radius: 10px; }
 button.sd-row-tag-off:hover { background-color: var(--sd-hover); }
 columnview > listview > row:not(:hover):not(:selected) button.sd-row-tag-off { opacity: 0; }
+
+/* Temporary notice with «Undo», about 6 s, with a bar that empties (D-087) */
+.sd-undo-bar { background-color: var(--sd-card); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sd-card-stroke); min-height: 40px; }
+.sd-undo-bar > box { min-height: 38px; }
+progressbar.sd-undo-progress > trough { min-height: 2px; background: transparent; }
+progressbar.sd-undo-progress > trough > progress { min-height: 2px; border-radius: 0 0 0 4px; background-color: var(--sd-accent); }
+button.sd-undo-button { color: var(--sd-accent); font-weight: 600; }

@@ -100,7 +100,7 @@ class Uploads(Transfers):
         core.uploads.abort_uploads(self.selected_transfers, denied_message="Cancelled")
 
     def remove_selected_transfers(self):
-        core.uploads.clear_uploads(uploads=self.selected_transfers)
+        self.clear_with_undo(transfers=list(self.selected_transfers))
 
     def set_connection_stats(self, upload_bandwidth=0, **_kwargs):
 
@@ -153,7 +153,7 @@ class Uploads(Transfers):
         ).present()
 
     def on_clear_all_response(self, *_args):
-        core.uploads.clear_uploads()
+        self.clear_with_undo()
 
     def on_try_clear_all(self, *_args):
 
@@ -226,24 +226,24 @@ class Uploads(Transfers):
         self.abort_selected_transfers()
 
     def on_clear_queued(self, *_args):
-        core.uploads.clear_uploads(statuses={TransferStatus.QUEUED})
+        self.clear_with_undo(statuses={TransferStatus.QUEUED})
 
     def on_clear_finished(self, *_args):
-        core.uploads.clear_uploads(statuses={TransferStatus.FINISHED})
+        self.clear_with_undo(statuses={TransferStatus.FINISHED})
 
     def on_clear_cancelled(self, *_args):
-        core.uploads.clear_uploads(statuses={TransferStatus.CANCELLED})
+        self.clear_with_undo(statuses={TransferStatus.CANCELLED})
 
     def on_clear_failed(self, *_args):
-        core.uploads.clear_uploads(statuses={TransferStatus.CONNECTION_TIMEOUT, TransferStatus.LOCAL_FILE_ERROR})
+        self.clear_with_undo(statuses={TransferStatus.CONNECTION_TIMEOUT, TransferStatus.LOCAL_FILE_ERROR})
 
     def on_clear_logged_off(self, *_args):
-        core.uploads.clear_uploads(statuses={TransferStatus.USER_LOGGED_OFF})
+        self.clear_with_undo(statuses={TransferStatus.USER_LOGGED_OFF})
 
     def on_clear_finished_cancelled(self, *_args):
-        core.uploads.clear_uploads(statuses={TransferStatus.CANCELLED, TransferStatus.FINISHED})
+        self.clear_with_undo(statuses={TransferStatus.CANCELLED, TransferStatus.FINISHED})
 
     def on_clear_finished_failed(self, *_args):
-        core.uploads.clear_uploads(
+        self.clear_with_undo(
             statuses={TransferStatus.CANCELLED, TransferStatus.FINISHED, TransferStatus.CONNECTION_TIMEOUT,
                       TransferStatus.LOCAL_FILE_ERROR})
