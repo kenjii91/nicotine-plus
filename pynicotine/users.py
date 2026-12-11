@@ -64,7 +64,10 @@ class Users:
             return
 
         self.souldigger_users.add(username)
-        log.add("%s uses Souldigger", username)
+        log.add_debug("%s uses Souldigger", username)
+
+        if core.souldigger is not None:
+            core.souldigger.user_seen_with_marker(username)
 
     def __init__(self):
 

@@ -1317,7 +1317,7 @@ class MyShares:
         is_following = person is not None and bool(person["following"])
         relation = [_("You follow them") if is_following else _("You don't follow them")]
 
-        if person is not None and person["souldigger"]:
+        if core.souldigger.uses_souldigger(username):
             relation.append(_("uses Souldigger"))
 
         # Who: avatar, name, Profile / Follow / Message

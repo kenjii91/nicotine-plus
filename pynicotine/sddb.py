@@ -32,6 +32,9 @@ from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
 from pynicotine.logfacility import log
+from pynicotine.slskmessages import AddThingILike
+from pynicotine.slskmessages import RemoveThingILike
+from pynicotine.slskmessages import UserStatus
 from pynicotine.utils import encode_path
 
 DATABASE_FILE_NAME = "souldigger.db"
@@ -1191,11 +1194,59 @@ class Souldigger:
 
         for event_name, callback in (
             ("quit", self._quit),
+            ("server-login", self._server_login),
             ("souldigger-download-finished", self._download_finished),
             ("souldigger-upload-finished", self._upload_finished),
             ("start", self._start)
         ):
             events.connect(event_name, callback)
+
+    # Being found by other Souldigger users (D-172, D-173) #
+
+    PUBLIC_INTEREST = "souldigger"
+
+    def _server_login(self, msg) -> None:
+
+        if msg.success and config.sections["souldigger"]["public_interest"]:
+            core.send_message_to_server(AddThingILike(self.PUBLIC_INTEREST))
+
+    def set_public_interest(self, enabled: bool) -> None:
+        """The public interest «souldigger», to find other users of Souldigger. Off by
+        default (D-173): by default there is only the hidden marker."""
+
+        config.sections["souldigger"]["public_interest"] = enabled
+        config.write_configuration()
+
+        if core.users is None or core.users.login_status == UserStatus.OFFLINE:
+            return
+
+        if enabled:
+            core.send_message_to_server(AddThingILike(self.PUBLIC_INTEREST))
+
+        elif self.PUBLIC_INTEREST not in config.sections["interests"]["likes"]:
+            # Unless the person also likes it on their own
+            core.send_message_to_server(RemoveThingILike(self.PUBLIC_INTEREST))
+
+    def user_seen_with_marker(self, username: str) -> None:
+        """Remember who uses Souldigger. The marker can be faked: it never gives
+        access to anything (D-172)."""
+
+        if self.db is not None and self.db.is_open:
+            person = self.db.get_person(username)
+
+            if person is None or not person["souldigger"]:
+                self.db.mark_souldigger(username)
+
+    def uses_souldigger(self, username: str) -> bool:
+
+        if core.users is not None and username in core.users.souldigger_users:
+            return True
+
+        if self.db is None or not self.db.is_open:
+            return False
+
+        person = self.db.get_person(username)
+        return person is not None and bool(person["souldigger"])
 
     @staticmethod
     def get_default_backup_folder() -> str:

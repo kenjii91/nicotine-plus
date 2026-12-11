@@ -50,3 +50,31 @@ class SouldiggerComponentTest(TestCase):
 
         file_path = core.souldigger.backup_now()
         self.assertTrue(os.path.isfile(file_path))
+
+    def test_public_interest_and_marker(self):
+        """D-172, D-173: the public interest is off by default; who uses Souldigger is
+        remembered."""
+
+        from types import SimpleNamespace
+        from pynicotine.slskmessages import AddThingILike
+
+        sent = []
+        events.connect("queue-network-message", sent.append)
+        login = SimpleNamespace(success=True)
+
+        self.assertFalse(config.sections["souldigger"]["public_interest"])
+        events.emit("server-login", login)
+        self.assertEqual(sent, [])
+
+        config.sections["souldigger"]["public_interest"] = True
+        events.emit("server-login", login)
+        self.assertIsInstance(sent[0], AddThingILike)
+        self.assertEqual(sent[0].item, "souldigger")
+
+        core.souldigger.set_public_interest(False)  # Offline: nothing to send
+        self.assertEqual(len(sent), 1)
+        self.assertFalse(config.sections["souldigger"]["public_interest"])
+
+        core.souldigger.user_seen_with_marker("laia_m")
+        self.assertTrue(core.souldigger.uses_souldigger("laia_m"))
+        self.assertFalse(core.souldigger.uses_souldigger("anna"))
