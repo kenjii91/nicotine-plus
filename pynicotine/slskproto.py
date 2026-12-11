@@ -89,6 +89,7 @@ from pynicotine.slskmessages import (
     ServerDisconnect,
     ServerReconnect,
     SetDownloadLimit,
+    SetSlowedUsers,
     SetUploadLimit,
     SetWaitPort,
     SharedFileListResponse,
@@ -459,6 +460,8 @@ class NetworkThread(Thread):
         self._download_limit = 0
         self._upload_limit_split = 0
         self._download_limit_split = 0
+        self._slowed_users = frozenset()
+        self._slowed_user_limit = 0
         self._total_download_bandwidth = 0
         self._total_upload_bandwidth = 0
 
@@ -2050,6 +2053,20 @@ class NetworkThread(Thread):
 
         self._upload_limit_split = int(limit)
 
+    def _get_upload_limit(self, conn) -> int:
+        """Bytes per second for this upload connection, 0 = no limit. Souldigger:
+        slowed users get their own lower limit."""
+
+        limit = self._upload_limit_split
+
+        if self._slowed_users and self._slowed_user_limit:
+            init = getattr(conn, "init", None)
+
+            if init is not None and init.target_username in self._slowed_users:
+                limit = min(limit, self._slowed_user_limit) if limit else self._slowed_user_limit
+
+        return limit
+
     def _calc_upload_limit_by_transfer(self) -> None:
         return self._calc_upload_limit(limit_per_transfer=True)
 
@@ -2688,6 +2705,10 @@ class NetworkThread(Thread):
             self._download_limit = msg.speed_limit * 1024
             self._calc_download_limit()
 
+        elif isinstance(msg, SetSlowedUsers):
+            self._slowed_users = frozenset(msg.usernames)
+            self._slowed_user_limit = max(msg.speed_limit, 1) * 1024
+
         elif isinstance(msg, SetUploadLimit):
             if msg.speed_limit > 0:
                 if msg.limit_by_total:
@@ -2764,9 +2785,11 @@ class NetworkThread(Thread):
                 # Connection was closed while being established
                 return
 
-        if (self._upload_limit_split
+        upload_limit = self._get_upload_limit(conn)
+
+        if (upload_limit
                 and conn in self._conns_uploaded
-                and self._conns_uploaded[conn] >= self._upload_limit_split):
+                and self._conns_uploaded[conn] >= upload_limit):
             return
 
         try:
@@ -2942,8 +2965,10 @@ class NetworkThread(Thread):
         out_buffer = conn.out_buffer
         is_file_upload = (conn in self._file_upload_msgs)
 
-        if is_file_upload and self._upload_limit_split:
-            limit = (self._upload_limit_split - self._conns_uploaded[conn])
+        upload_limit = self._get_upload_limit(conn) if is_file_upload else 0
+
+        if upload_limit:
+            limit = max(upload_limit - self._conns_uploaded[conn], 0)
 
             if len(out_buffer) > limit:
                 num_bytes_sent = sock.send(memoryview(out_buffer)[:limit])

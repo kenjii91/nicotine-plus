@@ -1417,6 +1417,12 @@ class Shares:
             if database is not None:
                 database.close()
 
+    def get_num_shared_files(self) -> int:
+        """The number of files others see in your shares: public and locked ones
+        (locked things are always visible, D-228). Invisible ones don't count."""
+
+        return len(self.share_dbs.get("public_files", {})) + len(self.share_dbs.get("buddy_files", {}))
+
     def send_num_shared_folders_files(self) -> None:
         """Send number of publicly shared files to the server."""
 

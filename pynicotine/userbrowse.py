@@ -588,6 +588,9 @@ class UserBrowse:
 
         core.send_message_to_network_thread(RemoveAllowedResponse(SharedFileListResponse, username))
 
+        if core.leechrules is not None:
+            core.leechrules.user_stats(username, num_files or 0, source="peer")
+
         core.pluginhandler.user_stats_notification(username, stats={
             "avgspeed": None,
             "files": num_files,

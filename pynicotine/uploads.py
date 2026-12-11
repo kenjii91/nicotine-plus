@@ -403,6 +403,10 @@ class Uploads(Transfers):
             core.pluginhandler.upload_finished_notification(username, virtual_path, real_path)
             events.emit("souldigger-upload-finished", username, virtual_path, real_path, transfer.size)
 
+            if core.leechrules is not None:
+                # After the history is saved, so that this upload counts
+                core.leechrules.upload_finished(username)
+
             log.add_upload(
                 _("Upload finished: user %(user)s, IP address %(ip)s, file %(file)s"), {
                     "user": username,
@@ -1020,6 +1024,9 @@ class Uploads(Transfers):
         # Must be emitted after the final update to prevent inconsistent state
         core.pluginhandler.upload_queued_notification(username, virtual_path, real_path)
 
+        if core.leechrules is not None:
+            core.leechrules.upload_queued(username)
+
         self._check_upload_queue()
 
     def _transfer_request(self, msg: TransferRequest) -> None:
@@ -1108,6 +1115,9 @@ class Uploads(Transfers):
 
         # Must be emitted after the final update to prevent inconsistent state
         core.pluginhandler.upload_queued_notification(username, virtual_path, real_path)
+
+        if core.leechrules is not None:
+            core.leechrules.upload_queued(username)
 
         return TransferResponse(allowed=False, reason=TransferRejectReason.QUEUED, token=token)
 

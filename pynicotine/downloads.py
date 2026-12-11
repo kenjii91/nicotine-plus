@@ -393,6 +393,12 @@ class Downloads(Transfers):
             self._abort_transfer(transfer, status=TransferStatus.USER_LOGGED_OFF)
             return False
 
+        if core.leechrules is not None and core.leechrules.own_downloads_blocked():
+            # Souldigger (D-176): you share less than your own minimum. It starts by
+            # itself when you reach it.
+            self._abort_transfer(transfer, status=TransferStatus.NOT_ENOUGH_SHARED_FILES)
+            return False
+
         log.add_transfer("Adding file %s from user %s to download queue", (virtual_path, username))
 
         super()._enqueue_transfer(transfer)

@@ -460,6 +460,9 @@ class Users:
 
             watched_user.stats = stats
 
+        if core.leechrules is not None:
+            core.leechrules.user_stats(username, stats.num_files or 0, source="server")
+
         core.pluginhandler.user_stats_notification(username, stats={
             "avgspeed": stats.upload_speed,
             "files": stats.num_files,

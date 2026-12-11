@@ -400,6 +400,15 @@ class SetUploadLimit(InternalMessage):
 
 
 @dataclass(slots=True, eq=False, repr=False)
+class SetSlowedUsers(InternalMessage):
+    """Souldigger: upload speed limit for some users only, in KB/s (D-041, «Frena
+    qui baixa molt»). An empty set removes it."""
+
+    usernames: frozenset
+    speed_limit: int
+
+
+@dataclass(slots=True, eq=False, repr=False)
 class SetDownloadLimit(InternalMessage):
     """Sent to the networking thread to indicate changes in bandwidth shaping rules."""
 

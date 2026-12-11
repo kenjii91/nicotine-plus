@@ -261,7 +261,16 @@ class Config:
                 "requests_ignore_repeats": True,
                 "last_grant_duration": "week",
                 "watch_interval": 120,
-                "public_interest": False
+                "public_interest": False,
+                "min_shared_files": 10,
+                "own_minimum_grace_days": 30,
+                "leecher_message": ("Hey, Soulseek works because we all share. Share at least %files% files "
+                                    "and my music is yours. Cheers!"),
+                "messaged_leechers": [],
+                "heavy_downloaders": True,
+                "heavy_downloaders_files": 50,
+                "heavy_downloaders_action": "slow",
+                "slow_upload_speed": 20
             },
             "words": {
                 "censored": [],
