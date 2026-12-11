@@ -51,6 +51,7 @@
     --sd-away: #b06f00;
     --sd-warn: #9d5d00;
     --sd-red: #c42b1c;
+    --sd-redtint: #f6dcdc;
 
     /* Capes d'estat de WinUI */
     --sd-ctl: rgba(255, 255, 255, 0.70);           /* ControlFillColorDefault */
@@ -112,6 +113,7 @@
         --sd-away: #e5a50a;
         --sd-warn: #fce100;
         --sd-red: #ff8a80;
+        --sd-redtint: #5a3a3a;
 
         --sd-ctl: rgba(255, 255, 255, 0.0605);
         --sd-ctl-hover: rgba(255, 255, 255, 0.0837);
@@ -848,7 +850,7 @@ menubutton.suggested-action > button {
 .sd-own-minimum > image { color: var(--sd-accent); }
 .sd-own-minimum .sd-banner-title { font-weight: 600; }
 .sd-own-minimum.sd-blocked {
-    background-color: color-mix(in srgb, var(--sd-red) 8%, transparent);
+    background-color: var(--sd-redtint);
     box-shadow: inset 0 0 0 1px var(--sd-red);
 }
 .sd-own-minimum.sd-blocked > image { color: var(--sd-red); }

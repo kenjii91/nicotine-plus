@@ -148,7 +148,7 @@ class Downloads(Transfers):
             end_date = f"{end_time.tm_mday} {time.strftime('%B', end_time)}"
 
             self.own_minimum_banner.remove_css_class("sd-blocked")
-            self.own_minimum_icon.set_from_icon_name("dialog-information-symbolic")
+            self.own_minimum_icon.set_from_icon_name("alarm-symbolic")
             self.own_minimum_title.set_text(
                 _("You have %(days)s days left to share at least %(minimum)s files") % {
                     "days": days_left, "minimum": minimum})
@@ -157,7 +157,7 @@ class Downloads(Transfers):
                   "you for the same minimum you ask of others.") % {"num": num_files, "date": end_date})
         else:
             self.own_minimum_banner.add_css_class("sd-blocked")
-            self.own_minimum_icon.set_from_icon_name("dialog-warning-symbolic")
+            self.own_minimum_icon.set_from_icon_name("action-unavailable-symbolic")
             self.own_minimum_title.set_text(
                 _("You can't download anything until you share at least %s files") % minimum)
             self.own_minimum_text.set_text(
