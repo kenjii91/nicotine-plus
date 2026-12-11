@@ -429,12 +429,12 @@ class Transfers:
 
     def create_show_bar(self):
 
-        bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_bottom=8)
-        add_css_class(bar, "sd-show-bar")
+        show_bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_bottom=8)
+        add_css_class(show_bar, "sd-show-bar")
 
         show_label = Gtk.Label(label=_("Show"), valign=Gtk.Align.CENTER)
         add_css_class(show_label, "sd-show-label")
-        bar.append(show_label)
+        show_bar.append(show_label)
 
         group = None
 
@@ -448,7 +448,7 @@ class Transfers:
                 chip.set_group(group)
 
             chip.connect("toggled", self.on_show_chip_toggled, show_id)
-            bar.append(chip)
+            show_bar.append(chip)
             self.sd_show_chips[show_id] = chip
 
         self.sd_search_entry = Gtk.SearchEntry(
@@ -456,12 +456,12 @@ class Transfers:
             valign=Gtk.Align.CENTER)
         add_css_class(self.sd_search_entry, "sd-show-search")
         self.sd_search_entry.connect("search-changed", self.on_show_search_changed)
-        bar.append(self.sd_search_entry)
+        show_bar.append(self.sd_search_entry)
 
         Accelerator("<Primary>f", self.container, self.on_show_search_accelerator)
 
         list_box = self.tree_container.get_parent()
-        list_box.get_parent().insert_child_after(bar, list_box.get_prev_sibling())
+        list_box.get_parent().insert_child_after(show_bar, list_box.get_prev_sibling())
         self.tree_view.set_root_filter(self.is_album_shown)
         self.update_show_chips()
 
