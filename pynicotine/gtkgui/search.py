@@ -120,7 +120,10 @@ class Searches(IconNotebook):
         self.file_properties = None
 
         if get_list_view_class() is ColumnTreeView:
-            # Souldigger: "Search" button next to the search field, as in the mockup
+            # Souldigger: searches as chips, as in the mockup
+            add_css_class(self.widget, "sd-search-tabs")
+
+            # "Search" button next to the search field
             search_button = Gtk.Button(label=_("Search"), valign=Gtk.Align.CENTER)
             add_css_class(search_button, "suggested-action")
             add_css_class(search_button, "sd-search-button")
