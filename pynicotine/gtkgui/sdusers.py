@@ -200,8 +200,9 @@ class UsersView:
     def on_map(self, *_args):
         self.refresh_list()
 
-        if self.selected_username:
-            self.show_person(self.selected_username)
+        # Also with nobody selected: the empty card was built before the people had loaded,
+        # and said «You don't follow anyone yet» next to a full list
+        self.show_person(self.selected_username)
 
     def show_user(self, username, switch_page=True):
         """Someone's profile, opened from anywhere: select them here. Yours is a page of its own."""
@@ -288,7 +289,7 @@ class UsersView:
         self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search the people you follow"), hexpand=True)
         add_css_class(self.search_entry, "sd-panel-search")
         self.search_entry.connect("search-changed", self.on_search_changed)
-        search_box = Gtk.Overlay(child=self.search_entry, margin_start=8, margin_end=8, margin_top=8,
+        search_box = Gtk.Overlay(child=self.search_entry, margin_start=12, margin_end=12, margin_top=12,
                                  margin_bottom=4)
         search_hint = Gtk.Label(label=_("Ctrl+F"), halign=Gtk.Align.END, valign=Gtk.Align.CENTER, margin_end=12,
                                 can_target=False)

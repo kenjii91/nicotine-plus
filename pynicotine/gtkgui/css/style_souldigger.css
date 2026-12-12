@@ -1266,12 +1266,10 @@ list.sd-chat-list > row.sd-current {
 }
 list.sd-chat-list > row image { color: var(--sd-t2); }
 list.sd-chat-list .sd-chat-count { color: var(--sd-t0); font-weight: normal; }
+/* Same button as «Follow Someone» in Users (D-332: one look for the bottom button of a list) */
 button.sd-chat-new-room {
     margin: 8px 12px 0 12px;
     min-height: 32px;
-    font-size: var(--sd-fs-body);
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px var(--sd-l3);
 }
 /* Al mig, la conversa en una targeta amb capçalera; a la dreta, la gent de la sala */
 .sd-chat-card {

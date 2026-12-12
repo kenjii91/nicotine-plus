@@ -374,7 +374,7 @@ class MyShares:
         self.folder_search_entry = Gtk.SearchEntry(placeholder_text=_("Search your shared folders"), hexpand=True)
         self.folder_search_entry.add_css_class("sd-panel-search")
         self.folder_search_entry.connect("search-changed", self.on_folder_search_changed)
-        folder_search = Gtk.Overlay(child=self.folder_search_entry, margin_start=8, margin_end=8, margin_top=8)
+        folder_search = Gtk.Overlay(child=self.folder_search_entry, margin_start=12, margin_end=12, margin_top=12)
         search_hint = Gtk.Label(label=_("Ctrl+F"), halign=Gtk.Align.END, valign=Gtk.Align.CENTER, margin_end=12,
                                 can_target=False)
         search_hint.add_css_class("sd-shortcut-hint")

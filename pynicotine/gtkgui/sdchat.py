@@ -244,6 +244,7 @@ class ChatSidebar:
             parent.remove(container)
 
         container.set_vexpand(True)
+        self._restyle_directory_placeholder(container)
         room_list.sd_embedded = True
         room_list.create_room_button.set_visible(False)       # «New Private Room» is on the left
         room_list.room_invitations_toggle.get_parent().set_visible(False)  # In Settings › Chat
@@ -266,6 +267,37 @@ class ChatSidebar:
 
         self._rows_boxes["chatrooms"].append(self.directory)
         return True
+
+    @staticmethod
+    def _restyle_directory_placeholder(widget):
+        """The empty list had Nicotine+'s 128 px icon and big title; the same empty state as the
+        other sections instead (D-299, D-332)."""
+
+        child = widget.get_first_child()
+
+        while child is not None:
+            if isinstance(child, Gtk.Image) and child.get_pixel_size() == 128:
+                child.set_from_icon_name("sd-chat-symbolic")
+                child.set_pixel_size(-1)
+                child.remove_css_class("dim-label")
+                add_css_class(child, "sd-empty-icon")
+
+                parent = child.get_parent()
+                parent.set_spacing(8)
+                labels = parent.get_last_child()
+                labels.set_spacing(4)
+                title = labels.get_first_child()
+                title.remove_css_class("title-1")
+                add_css_class(title, "sd-empty-title")
+                add_css_class(labels.get_last_child(), "sd-empty-text")
+                return True
+
+            if ChatSidebar._restyle_directory_placeholder(child):
+                return True
+
+            child = child.get_next_sibling()
+
+        return False
 
     def show_directory(self):
 
