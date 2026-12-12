@@ -204,17 +204,38 @@ class SouldiggerChrome:
 
     # Top tabs #
 
+    def get_ordered_groups(self):
+        """D-324: the classic order of SoulseekQt by default, changed in Settings › Appearance."""
+
+        order = config.sections["souldigger"].get("tab_order") or []
+        position = {group_id: index for index, group_id in enumerate(order)}
+        return sorted(self.GROUPS, key=lambda group: position.get(group[0], len(position)))
+
+    def update_tab_order(self):
+
+        child = self.tabs_box.get_first_child()
+
+        while child is not None:
+            next_child = child.get_next_sibling()
+            self.tabs_box.remove(child)
+            child = next_child
+
+        for index, (group_id, *_rest) in enumerate(self.get_ordered_groups()):
+            if index:
+                separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
+                add_css_class(separator, "sd-tab-sep")
+                self.tabs_box.append(separator)
+
+            self.tabs_box.append(self.group_buttons[group_id])
+
     def _create_tab_row(self):
 
         self.tab_row = Gtk.Box()
         add_css_class(self.tab_row, "sd-tabrow")
+        self.tabs_box = Gtk.Box()
+        self.tab_row.append(self.tabs_box)
 
-        for index, (group_id, label, icon_name, _page_ids, _sub_labels) in enumerate(self.GROUPS):
-            if index:
-                separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
-                add_css_class(separator, "sd-tab-sep")
-                self.tab_row.append(separator)
-
+        for group_id, label, icon_name, _page_ids, _sub_labels in self.GROUPS:
             content = Gtk.Box(spacing=8)
             content.append(Gtk.Image(icon_name=icon_name))
             content.append(Gtk.Label(label=label))
@@ -227,9 +248,10 @@ class SouldiggerChrome:
             add_css_class(button, "sd-maintab")
             button.connect("toggled", self.on_group_toggled, group_id)
 
-            self.tab_row.append(button)
             self.group_buttons[group_id] = button
             self.group_badges[group_id] = badge
+
+        self.update_tab_order()
 
         end_box = Gtk.Box(spacing=2, hexpand=True, halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
         add_css_class(end_box, "sd-tabrow-end")
@@ -288,16 +310,19 @@ class SouldiggerChrome:
     def select_group_num(self, num):
         """Ctrl+1…6: the main tabs, in order."""
 
-        if num > len(self.GROUPS):
+        groups = self.get_ordered_groups()
+
+        if num > len(groups):
             return False
 
-        button = self.group_buttons[self.GROUPS[num - 1][0]]
+        group_id = groups[num - 1][0]
+        button = self.group_buttons[group_id]
 
         if not button.get_visible():
             return True
 
         if button.get_active():
-            self.on_group_toggled(button, self.GROUPS[num - 1][0])
+            self.on_group_toggled(button, group_id)
         else:
             button.set_active(True)
 

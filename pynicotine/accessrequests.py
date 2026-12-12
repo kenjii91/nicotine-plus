@@ -143,7 +143,8 @@ class AccessRequests:
         self._last_message_times[username] = current_time
 
         if core.privatechat is not None:
-            core.privatechat.send_automatic_message(username, REQUEST_RECEIVED_MESSAGE)
+            message = config.sections["souldigger"].get("lock_message") or REQUEST_RECEIVED_MESSAGE
+            core.privatechat.send_automatic_message(username, message)
 
     def answer(self, request_id: int, granted_paths: list[str], duration: str = GrantDuration.WEEK,
                reply: str | None = None) -> None:
@@ -181,7 +182,8 @@ class AccessRequests:
 
             if granted_names:
                 item = granted_names[0] if len(granted_names) == 1 else ACCESS_GRANTED_SEVERAL_ITEMS
-                core.privatechat.send_automatic_message(username, ACCESS_GRANTED_MESSAGE.replace("%item%", item))
+                message = config.sections["souldigger"].get("unlock_message") or ACCESS_GRANTED_MESSAGE
+                core.privatechat.send_automatic_message(username, message.replace("%item%", item))
 
         events.emit("access-request-removed", request_id)
 

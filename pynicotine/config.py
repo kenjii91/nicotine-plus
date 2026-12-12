@@ -277,6 +277,7 @@ class Config:
                 "separate_strangers": True,
                 "chat_requests": [],
                 "room_joins": "followed",
+                "tab_order": ["transfers", "chat", "search", "users", "browse", "myshares"],
                 "backup_weekly": True,
                 "backup_folder": "",
                 "backup_keep": 4,
@@ -295,6 +296,10 @@ class Config:
                 "leecher_message": ("Hey, Soulseek works because we all share. Share at least %files% files "
                                     "and my music is yours. Cheers!"),
                 "messaged_leechers": [],
+                # D-325: the automatic messages of the lock, in English by default
+                "lock_message": ("Hey! The files you tried to download are locked. I've received your access "
+                                 "request and I'll tell you here if I unlock them for you. Cheers!"),
+                "unlock_message": "Hey! I've unlocked «%item%» for you. Try downloading it again. Cheers!",
                 "heavy_downloaders": True,
                 "heavy_downloaders_files": 50,
                 "heavy_downloaders_action": "slow",

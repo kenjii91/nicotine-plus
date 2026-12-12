@@ -272,7 +272,8 @@ def _set_notification_kind(kind, value):
 class SouldiggerSettings:
     """Settings inside the main window, as in B-Config (Víctor, 12-12: «in the big window, integrated»)."""
 
-    LONG_TEXT_KEYS = {"leecher_message", "autoreply"}
+    LONG_TEXT_KEYS = {"leecher_message", "autoreply", "lock_message", "unlock_message"}
+    RESTORABLE_TEXT_KEYS = {"leecher_message", "lock_message", "unlock_message"}
 
     def __init__(self, application):
 
@@ -374,6 +375,8 @@ class SouldiggerSettings:
             Row("choice", _("Font size"), _("Makes all the texts of the program bigger or smaller"), "ui",
                 "sd_font_size", options=[("petita", _("Small")), ("normal", _("Normal")), ("gran", _("Large"))],
                 apply=_apply_css),
+            # D-324: with arrows, the usual way on Windows and with the keyboard (no dragging)
+            Row("order", _("Order of the tabs"), _("The first one is on the left"), "souldigger", "tab_order"),
             ADVANCED,
             Row("switch", _("Theme button in the top bar"),
                 _("Shows the sun and moon icon next to the gear to switch between light and dark with one "
@@ -418,6 +421,14 @@ class SouldiggerSettings:
                 # xgettext:no-python-format
                 _("In English, so that everyone understands it. %files% is the minimum"), "souldigger",
                 "leecher_message"),
+            # D-325
+            Row("text", _("Message when someone tries to download something locked"),
+                _("In English, so that everyone understands it. It's sent once a day at most"), "souldigger",
+                "lock_message"),
+            Row("text", _("Message when you give access"),
+                # xgettext:no-python-format
+                _("In English, so that everyone understands it. %item% is what you unlocked"), "souldigger",
+                "unlock_message"),
             Row("switch", _("Let other Souldigger users find me"),
                 _("Adds the public interest «souldigger». Without it, only the hidden mark"), "souldigger",
                 "public_interest", set=core.souldigger.set_public_interest)
@@ -712,7 +723,7 @@ class SouldiggerSettings:
         return [
             ("general", _("General"), "sd-config-general-symbolic", general),
             ("appearance", _("Appearance"), "sd-config-appearance-symbolic", appearance),
-            ("shares", _("Shares and Locks"), "sd-config-shares-symbolic", shares),
+            ("shares", _("Shared Folders"), "sd-config-shares-symbolic", shares),
             ("downloads", _("Downloads"), "sd-config-downloads-symbolic", downloads),
             ("uploads", _("Uploads"), "sd-config-uploads-symbolic", uploads),
             ("search", _("Search"), "sd-config-search-symbolic", search),
@@ -847,7 +858,13 @@ class SouldiggerSettings:
             row.subtitle_label = subtitle
 
         box.append(texts)
-        control = self._create_control(row)
+
+        if row.kind == "order":
+            row.widget = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            add_css_class(row.widget, "sd-order-list")
+            self._fill_order(row)
+
+        control = row.widget if row.kind == "order" else self._create_control(row)
 
         if control is not None:
             control.set_valign(Gtk.Align.CENTER)
@@ -898,7 +915,20 @@ class SouldiggerSettings:
             if row.key not in self.LONG_TEXT_KEYS:
                 return row.widget
 
-            return self._create_long_text(row)
+            long_text = self._create_long_text(row)
+
+            if row.key not in self.RESTORABLE_TEXT_KEYS:
+                return long_text
+
+            # «Restore Text» (D-325): back to the text that comes with the program
+            box = Gtk.Box(spacing=8)
+            box.append(long_text)
+            restore = Gtk.Button(icon_name="sd-retry-symbolic", tooltip_text=_("Restore Text"),
+                                 valign=Gtk.Align.CENTER)
+            add_css_class(restore, "flat")
+            restore.connect("clicked", lambda *_args: row.widget.set_text(row.get_default()))
+            box.append(restore)
+            return box
 
         if row.kind == "folder":
             box = Gtk.Box(spacing=8)
@@ -921,6 +951,60 @@ class SouldiggerSettings:
             return row.widget
 
         return None
+
+    def _fill_order(self, row):
+
+        chrome = getattr(self.application.window, "sd_chrome", None)
+        names = {group_id: label for group_id, label, *_rest in chrome.GROUPS} if chrome is not None else {}
+        order = [group_id for group_id in row.get_value() if group_id in names]
+        order += [group_id for group_id in names if group_id not in order]
+
+        child = row.widget.get_first_child()
+
+        while child is not None:
+            next_child = child.get_next_sibling()
+            row.widget.remove(child)
+            child = next_child
+
+        for index, group_id in enumerate(order):
+            line = Gtk.Box(spacing=4)
+            label = Gtk.Label(label=names[group_id], xalign=0, hexpand=True, width_chars=20)
+            line.append(label)
+
+            for icon_name, tooltip, offset in (("go-up-symbolic", _("Move Up"), -1),
+                                               ("go-down-symbolic", _("Move Down"), 1)):
+                button = Gtk.Button(icon_name=icon_name, tooltip_text=tooltip)
+                add_css_class(button, "flat")
+                button.set_sensitive(0 <= index + offset < len(order))
+                button.connect("clicked", self.on_order_move, row, order, index, offset)
+                line.append(button)
+
+            row.widget.append(line)
+
+    def on_order_move(self, _button, row, order, index, offset):
+
+        order = list(order)
+        order[index], order[index + offset] = order[index + offset], order[index]
+        row.set_value(order)
+        self._fill_order(row)
+
+        chrome = getattr(self.application.window, "sd_chrome", None)
+
+        if chrome is not None:
+            chrome.update_tab_order()
+
+        # Keep the focus on the moved item's arrow, so that it can be moved again with the keyboard
+        line = row.widget.get_first_child()
+
+        for _index in range(index + offset):
+            line = line.get_next_sibling()
+
+        arrow = line.get_last_child() if offset > 0 else line.get_first_child().get_next_sibling()
+
+        if not arrow.get_sensitive():
+            arrow = line.get_first_child().get_next_sibling() if offset > 0 else line.get_last_child()
+
+        arrow.grab_focus()
 
     @staticmethod
     def _create_long_text(row):
@@ -1205,10 +1289,17 @@ class SouldiggerSettings:
             for row in rows:
                 default = row.get_default()
 
-                if default is None or row.kind not in {"switch", "choice", "number", "text", "folder"}:
+                if default is None or row.kind not in {"switch", "choice", "number", "text", "folder", "order"}:
                     continue
 
-                row.set_value(default)
+                row.set_value(list(default) if row.kind == "order" else default)
+
+                if row.kind == "order":
+                    self._fill_order(row)
+                    chrome = getattr(self.application.window, "sd_chrome", None)
+
+                    if chrome is not None:
+                        chrome.update_tab_order()
 
                 if row.kind == "switch":
                     row.widget.set_active(bool(default))

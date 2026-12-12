@@ -851,7 +851,8 @@ class MainWindow(Window):
 
             tab_label = self.notebook.get_tab_label(tab.page)
             tab_label.set_start_icon_name(tab_icon_name)
-            self.notebook.set_tab_reorderable(tab.page, True)
+            # Souldigger (D-324): the order is changed in Settings › Appearance, not by dragging
+            self.notebook.set_tab_reorderable(tab.page, not SOULDIGGER_THEME_ENABLED)
             self.set_tab_expand(tab.page)
 
     def connect_tab_signals(self):

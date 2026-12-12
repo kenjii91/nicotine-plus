@@ -349,7 +349,7 @@ class Downloads(Transfers):
                 _("You can't download anything until you share at least %s files") % minimum)
             self.own_minimum_text.set_text(
                 _("You share %(num)s now and the month of grace is over. You ask others for %(minimum)s files, "
-                  "and you have to meet that minimum too. You can change it in Settings › Shares and Locks "
+                  "and you have to meet that minimum too. You can change it in Settings › Shared Folders "
                   "(0 = like the Soulseek of always).") % {"num": num_files, "minimum": minimum})
 
         self.own_minimum_banner.set_visible(True)
