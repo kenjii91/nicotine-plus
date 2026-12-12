@@ -434,6 +434,10 @@ class ChatView(TextView):
 
         # Wrapped lines start under the message (a negative indent only works on a tag)
         self.sd_paragraph_tag = self.textbuffer.create_tag(indent=-text_start)
+
+        # Hovering or clicking text checks these on every tag (PC crash, AttributeError)
+        self.sd_paragraph_tag.primary_callback = self.sd_paragraph_tag.secondary_callback = None
+        self.sd_paragraph_tag.callback_arg = self.sd_paragraph_tag.url = None
         self.sd_columns = True
 
     def add_line(self, message, prepend=False, timestamp_format=None, message_type=None,
