@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 07:11+0000\n"
+"POT-Creation-Date: 2026-12-12 07:20+0000\n"
 "PO-Revision-Date: 2026-07-18 14:26+0000\n"
 "Last-Translator: Han <han@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -251,12 +251,12 @@ msgstr "Chatbericht van gebruiker '%(user)s' in kamer '%(room)s': %(message)s"
 msgid "Cannot create folder %(path)s: %(error)s"
 msgstr "Kan map %(path)s niet maken: %(error)s"
 
-#: pynicotine/config.py:950
+#: pynicotine/config.py:954
 #, python-format
 msgid "Error backing up config: %s"
 msgstr "Fout bij het back-uppen van de configuratie: %s"
 
-#: pynicotine/config.py:953
+#: pynicotine/config.py:957
 #, python-format
 msgid "Config backed up to: %s"
 msgstr "Configuratie geback-upt naar: %s"
@@ -649,7 +649,7 @@ msgid "Status"
 msgstr "Status"
 
 #: pynicotine/gtkgui/buddies.py:62 pynicotine/gtkgui/chatrooms.py:620
-#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:905
+#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:908
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:347
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:391
 msgid "Country"
@@ -659,14 +659,14 @@ msgstr "Land"
 #: pynicotine/gtkgui/dialogs/chathistory.py:58
 #: pynicotine/gtkgui/dialogs/preferences.py:1358
 #: pynicotine/gtkgui/dialogs/preferences.py:1566
-#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/sdprofile.py:721
-#: pynicotine/gtkgui/search.py:899 pynicotine/gtkgui/transfers.py:160
+#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/sdprofile.py:836
+#: pynicotine/gtkgui/search.py:902 pynicotine/gtkgui/transfers.py:160
 #: pynicotine/gtkgui/wishes.py:225
 msgid "User"
 msgstr "Gebruiker"
 
 #: pynicotine/gtkgui/buddies.py:75 pynicotine/gtkgui/interests.py:135
-#: pynicotine/gtkgui/search.py:911 pynicotine/gtkgui/transfers.py:222
+#: pynicotine/gtkgui/search.py:914 pynicotine/gtkgui/transfers.py:222
 msgid "Speed"
 msgstr "Snelheid"
 
@@ -845,7 +845,7 @@ msgstr "Activiteitenweergave wissen"
 
 #: pynicotine/gtkgui/chatrooms.py:684 pynicotine/gtkgui/chatrooms.py:890
 #: pynicotine/gtkgui/privatechat.py:402 pynicotine/gtkgui/privatechat.py:487
-#: pynicotine/gtkgui/search.py:1057 pynicotine/gtkgui/transfers.py:364
+#: pynicotine/gtkgui/search.py:1060 pynicotine/gtkgui/transfers.py:364
 msgid "Copy Link"
 msgstr "Link kopiëren"
 
@@ -1226,7 +1226,7 @@ msgid "Incomplete"
 msgstr "onvolledig"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:431
-#: pynicotine/gtkgui/sdprofile.py:723 pynicotine/gtkgui/search.py:963
+#: pynicotine/gtkgui/sdprofile.py:838 pynicotine/gtkgui/search.py:966
 #: pynicotine/gtkgui/transfers.py:215 pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
@@ -1253,7 +1253,7 @@ msgstr "Selectie opheffen"
 msgid "_Rename…"
 msgstr "_Hernoemen…"
 
-#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:1069
+#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:1072
 #: pynicotine/gtkgui/transfers.py:391 pynicotine/gtkgui/userbrowse.py:550
 #: pynicotine/gtkgui/userbrowse.py:562 pynicotine/gtkgui/userbrowse.py:637
 #: pynicotine/gtkgui/userbrowse.py:649
@@ -1302,14 +1302,14 @@ msgstr "Voer een nieuwe mapnaam in voor '%s’:"
 msgid "_Rename"
 msgstr "_Hernoemen"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2882
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2885
 #: pynicotine/gtkgui/transfers.py:1800 pynicotine/gtkgui/userbrowse.py:2042
 msgid "Collapse All"
 msgstr "Alles samenvouwen"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2889
-#: pynicotine/gtkgui/search.py:2897 pynicotine/gtkgui/transfers.py:1807
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2892
+#: pynicotine/gtkgui/search.py:2900 pynicotine/gtkgui/transfers.py:1807
 #: pynicotine/gtkgui/transfers.py:1815 pynicotine/gtkgui/userbrowse.py:2046
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
@@ -1328,7 +1328,7 @@ msgid "Virtual Folder"
 msgstr "Virtuele map"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
-#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:933
+#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:936
 #: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:507
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 msgid "Folder"
@@ -1459,7 +1459,7 @@ msgid "_Add…"
 msgstr "_Toevoegen…"
 
 #: pynicotine/gtkgui/dialogs/pluginsettings.py:260
-#: pynicotine/gtkgui/search.py:1080
+#: pynicotine/gtkgui/search.py:1083
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:507
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:95
 #: pynicotine/gtkgui/ui/settings/chats.ui:116
@@ -1682,13 +1682,13 @@ msgstr "Pas het volgende downloadfilter aan:"
 #: pynicotine/gtkgui/dialogs/preferences.py:830
 #: pynicotine/gtkgui/dialogs/preferences.py:944
 #: pynicotine/gtkgui/dialogs/preferences.py:970
-#: pynicotine/gtkgui/search.py:1297
+#: pynicotine/gtkgui/search.py:1300
 msgid "Public"
 msgstr "Openbaar"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:655
 #: pynicotine/gtkgui/dialogs/preferences.py:835
-#: pynicotine/gtkgui/mainwindow.py:844 pynicotine/gtkgui/search.py:626
+#: pynicotine/gtkgui/mainwindow.py:844 pynicotine/gtkgui/search.py:629
 #: pynicotine/gtkgui/ui/buddies.ui:22 pynicotine/gtkgui/ui/mainwindow.ui:1248
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:706
 msgid "Buddies"
@@ -2148,7 +2148,7 @@ msgid "Artist"
 msgstr "Artiest"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:606
+#: pynicotine/gtkgui/search.py:981 pynicotine/gtkgui/userbrowse.py:606
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 msgid "Duration"
@@ -2315,7 +2315,7 @@ msgid "Uploads"
 msgstr "Uploads"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3818
-#: pynicotine/gtkgui/search.py:283 pynicotine/gtkgui/widgets/trayicon.py:81
+#: pynicotine/gtkgui/search.py:286 pynicotine/gtkgui/widgets/trayicon.py:81
 #: pynicotine/gtkgui/ui/settings/search.ui:38
 msgid "Searches"
 msgstr "Zoekopdrachten"
@@ -3106,7 +3106,7 @@ msgstr "Sleutelwoord %(keyword)s genoemd door %(user)s in privé"
 msgid "Private Message from %(user)s"
 msgstr "Privébericht van %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1741
+#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1744
 msgid "Wishlist Results Found"
 msgstr "Verlanglijst resultaten gevonden"
 
@@ -3174,7 +3174,7 @@ msgid "_Find…"
 msgstr "_Vinden…"
 
 #: pynicotine/gtkgui/mainwindow.py:1235 pynicotine/gtkgui/mainwindow.py:1269
-#: pynicotine/gtkgui/search.py:1074
+#: pynicotine/gtkgui/search.py:1077
 msgid "_Copy"
 msgstr "_Kopiëren"
 
@@ -3453,7 +3453,8 @@ msgid "Stop Sharing"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:867 pynicotine/gtkgui/myshares.py:872
-#: pynicotine/gtkgui/sdsettings.py:536 pynicotine/gtkgui/sdsettings.py:640
+#: pynicotine/gtkgui/sdprofile.py:590 pynicotine/gtkgui/sdsettings.py:536
+#: pynicotine/gtkgui/sdsettings.py:640
 msgid "Everyone"
 msgstr "Iedereen"
 
@@ -3702,7 +3703,7 @@ msgid "uses Souldigger"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1801 pynicotine/gtkgui/sdprofile.py:321
-#: pynicotine/gtkgui/sdprofile.py:656 pynicotine/gtkgui/sdusers.py:720
+#: pynicotine/gtkgui/sdprofile.py:771 pynicotine/gtkgui/sdusers.py:720
 #: pynicotine/gtkgui/userbrowse.py:142
 #: pynicotine/gtkgui/widgets/popupmenu.py:556
 msgid "Profile"
@@ -3784,7 +3785,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1964 pynicotine/gtkgui/myshares.py:1986
 #: pynicotine/gtkgui/sdprofile.py:491 pynicotine/gtkgui/sdprofile.py:495
-#: pynicotine/gtkgui/sdprofile.py:674 pynicotine/gtkgui/sdprofile.py:824
+#: pynicotine/gtkgui/sdprofile.py:789 pynicotine/gtkgui/sdprofile.py:939
 #: pynicotine/gtkgui/sdusers.py:823 pynicotine/gtkgui/userbrowse.py:223
 #, python-format
 msgid "%(num)s file"
@@ -3849,13 +3850,13 @@ msgstr ""
 msgid "Remove Message"
 msgstr "Bericht verwijderen"
 
-#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:1084
+#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:1087
 #: pynicotine/gtkgui/userbrowse.py:529 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:768
 msgid "Close All Tabs…"
 msgstr "Alle tabs sluiten…"
 
-#: pynicotine/gtkgui/privatechat.py:394 pynicotine/gtkgui/search.py:1085
+#: pynicotine/gtkgui/privatechat.py:394 pynicotine/gtkgui/search.py:1088
 #: pynicotine/gtkgui/userbrowse.py:530 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "_Tab sluiten"
@@ -5308,8 +5309,8 @@ msgid "Search inside the list you have open"
 msgstr ""
 
 #: pynicotine/gtkgui/sdhelp.py:314 pynicotine/gtkgui/sdhelp.py:328
-#: pynicotine/gtkgui/sdimportdialog.py:280 pynicotine/gtkgui/search.py:163
-#: pynicotine/gtkgui/search.py:283 pynicotine/gtkgui/wishes.py:520
+#: pynicotine/gtkgui/sdimportdialog.py:280 pynicotine/gtkgui/search.py:166
+#: pynicotine/gtkgui/search.py:286 pynicotine/gtkgui/wishes.py:520
 msgid "Wishes"
 msgstr "wensen"
 
@@ -6010,11 +6011,11 @@ msgstr ""
 msgid "Uploaded (total)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:509 pynicotine/gtkgui/sdprofile.py:586
+#: pynicotine/gtkgui/sdprofile.py:509 pynicotine/gtkgui/sdprofile.py:701
 msgid "About Me"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:510
+#: pynicotine/gtkgui/sdprofile.py:510 pynicotine/gtkgui/sdprofile.py:600
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -6024,156 +6025,195 @@ msgid ""
 "any program."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:524
+#: pynicotine/gtkgui/sdprofile.py:527 pynicotine/gtkgui/sdprofile.py:630
+#: pynicotine/sdprofiletext.py:69
+msgid "My Rules"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:533
+msgid "For example: «Ask before downloading a whole discography.»"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:539 pynicotine/gtkgui/sdprofile.py:645
+msgid "More About Me"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:552
+msgid ""
+"Short lines such as «Looking for: Japanese jazz from the 70s» or «Favourite "
+"labels: Warp, Ninja Tune»."
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:559
 msgid "The Artists I Share Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:543
+#: pynicotine/gtkgui/sdprofile.py:578
 msgid "When you share folders, the artists with most files show up here."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:587
-msgid "Others see this text in your profile, in any Soulseek program."
+#: pynicotine/gtkgui/sdprofile.py:590
+msgid "People I Follow"
 msgstr ""
 
 #: pynicotine/gtkgui/sdprofile.py:590
+msgid "Only Me"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:592 pynicotine/gtkgui/sdprofile.py:597
+msgid "Who sees it"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:623 pynicotine/gtkgui/sdprofile.py:705
 msgid "_Save"
 msgstr "_Opslaan"
 
-#: pynicotine/gtkgui/sdprofile.py:610
+#: pynicotine/gtkgui/sdprofile.py:630
+msgid "One rule per line. Others read them in your profile."
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:645
+msgid "One line each, as «Title: text»."
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:702
+msgid "Others see this text in your profile, in any Soulseek program."
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:725
 msgid "Denied Requests"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:610
+#: pynicotine/gtkgui/sdprofile.py:725
 msgid "Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:614
+#: pynicotine/gtkgui/sdprofile.py:729
 msgid "Files Uploaded"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:614
+#: pynicotine/gtkgui/sdprofile.py:729
 msgid "Files Downloaded"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:615
+#: pynicotine/gtkgui/sdprofile.py:730
 msgid "Data Sent"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:615
+#: pynicotine/gtkgui/sdprofile.py:730
 msgid "Data Received"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:616
+#: pynicotine/gtkgui/sdprofile.py:731
 msgid "Different People"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:640
+#: pynicotine/gtkgui/sdprofile.py:755
 msgid "Who Downloads Most From You"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:640
+#: pynicotine/gtkgui/sdprofile.py:755
 msgid "Who You Download Most From"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:645 pynicotine/gtkgui/sdprofile.py:742
-#: pynicotine/gtkgui/sdprofile.py:827 pynicotine/gtkgui/sdprofile.py:891
-#: pynicotine/gtkgui/sdprofile.py:969
+#: pynicotine/gtkgui/sdprofile.py:760 pynicotine/gtkgui/sdprofile.py:857
+#: pynicotine/gtkgui/sdprofile.py:942 pynicotine/gtkgui/sdprofile.py:1006
+#: pynicotine/gtkgui/sdprofile.py:1084
 msgid "Nothing in this period."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:672
+#: pynicotine/gtkgui/sdprofile.py:787
 #, python-format
 msgid "%(num)s denied"
 msgid_plural "%(num)s denied"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/sdprofile.py:681
+#: pynicotine/gtkgui/sdprofile.py:796
 msgid "In red, people who don't share: they count as denied requests."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:695
+#: pynicotine/gtkgui/sdprofile.py:810
 msgid "All Uploads"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:695
+#: pynicotine/gtkgui/sdprofile.py:810
 msgid "All Downloads"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:697
+#: pynicotine/gtkgui/sdprofile.py:812
 msgid "Filter by user or file"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:720
+#: pynicotine/gtkgui/sdprofile.py:835
 msgid "When"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:722 pynicotine/gtkgui/search.py:1373
+#: pynicotine/gtkgui/sdprofile.py:837 pynicotine/gtkgui/search.py:1376
 #: pynicotine/gtkgui/transfers.py:421 pynicotine/gtkgui/userbrowse.py:1603
 msgid "File"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:724
+#: pynicotine/gtkgui/sdprofile.py:839
 msgid "Result"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:817
+#: pynicotine/gtkgui/sdprofile.py:932
 msgid "Most Downloaded Artists"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:817
+#: pynicotine/gtkgui/sdprofile.py:932
 msgid "Artists You Download Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:830
+#: pynicotine/gtkgui/sdprofile.py:945
 msgid "Star Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:837
+#: pynicotine/gtkgui/sdprofile.py:952
 #, python-format
 msgid "%(num)s time"
 msgid_plural "%(num)s times"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/sdprofile.py:843
+#: pynicotine/gtkgui/sdprofile.py:958
 msgid "Formats"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:846
+#: pynicotine/gtkgui/sdprofile.py:961
 msgid "What Time They Download From You"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:846
+#: pynicotine/gtkgui/sdprofile.py:961
 msgid "What Time You Download"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:853
+#: pynicotine/gtkgui/sdprofile.py:968
 msgid "Where They Download From"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:853
+#: pynicotine/gtkgui/sdprofile.py:968
 msgid "Where You Download From"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:887
+#: pynicotine/gtkgui/sdprofile.py:1002
 msgid "Genres They Download Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:887
+#: pynicotine/gtkgui/sdprofile.py:1002
 msgid "Genres You Download Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:898
+#: pynicotine/gtkgui/sdprofile.py:1013
 msgid "Reading the genre tags of the files…"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:909 pynicotine/gtkgui/sdprofile.py:976
+#: pynicotine/gtkgui/sdprofile.py:1024 pynicotine/gtkgui/sdprofile.py:1091
 msgid "Others"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:916
+#: pynicotine/gtkgui/sdprofile.py:1031
 #, python-format
 msgid "From the genre tag of the files. %s %% without a tag."
 msgstr ""
@@ -8164,299 +8204,299 @@ msgstr ""
 msgid "A _User"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:239 pynicotine/gtkgui/search.py:359
+#: pynicotine/gtkgui/search.py:242 pynicotine/gtkgui/search.py:362
 msgid "New Search"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:350
+#: pynicotine/gtkgui/search.py:353
 msgid "Search for an artist, a record or a song"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:354 pynicotine/gtkgui/ui/mainwindow.ui:216
+#: pynicotine/gtkgui/search.py:357 pynicotine/gtkgui/ui/mainwindow.ui:216
 msgid "Enter a search term to search for files shared by other online users"
 msgstr ""
 "Typ een zoekterm in om bestanden te zoeken die door andere online gebruikers "
 "worden gedeeld"
 
-#: pynicotine/gtkgui/search.py:394 pynicotine/gtkgui/ui/mainwindow.ui:65
+#: pynicotine/gtkgui/search.py:397 pynicotine/gtkgui/ui/mainwindow.ui:65
 msgid "Search term…"
 msgstr "Zoekterm…"
 
-#: pynicotine/gtkgui/search.py:397
+#: pynicotine/gtkgui/search.py:400
 msgid ""
 "How to search: \"exact phrase\" for words together, -word to leave a word "
 "out, *ord for part of a word. More in Help (F1)"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:719 pynicotine/gtkgui/wishes.py:173
+#: pynicotine/gtkgui/search.py:722 pynicotine/gtkgui/wishes.py:173
 msgid "Wish"
 msgstr "Wens"
 
-#: pynicotine/gtkgui/search.py:918
+#: pynicotine/gtkgui/search.py:921
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:283
 msgid "In Queue"
 msgstr "In de wachtrij"
 
-#: pynicotine/gtkgui/search.py:925 pynicotine/gtkgui/widgets/theme.py:530
+#: pynicotine/gtkgui/search.py:928 pynicotine/gtkgui/widgets/theme.py:530
 msgid "Private"
 msgstr "Privé"
 
-#: pynicotine/gtkgui/search.py:941 pynicotine/gtkgui/transfers.py:176
+#: pynicotine/gtkgui/search.py:944 pynicotine/gtkgui/transfers.py:176
 #: pynicotine/gtkgui/userbrowse.py:579
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 msgid "File Type"
 msgstr "Bestandstype"
 
-#: pynicotine/gtkgui/search.py:948 pynicotine/gtkgui/transfers.py:183
+#: pynicotine/gtkgui/search.py:951 pynicotine/gtkgui/transfers.py:183
 msgid "Filename"
 msgstr "Bestandsnaam"
 
-#: pynicotine/gtkgui/search.py:956 pynicotine/gtkgui/widgets/theme.py:531
+#: pynicotine/gtkgui/search.py:959 pynicotine/gtkgui/widgets/theme.py:531
 #: pynicotine/gtkgui/wishes.py:353
 msgid "Downloading"
 msgstr "Bezig met downloaden"
 
-#: pynicotine/gtkgui/search.py:970 pynicotine/gtkgui/transfers.py:191
+#: pynicotine/gtkgui/search.py:973 pynicotine/gtkgui/transfers.py:191
 #: pynicotine/gtkgui/userbrowse.py:599
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 msgid "Quality"
 msgstr "Kwaliteit"
 
-#: pynicotine/gtkgui/search.py:1041 pynicotine/gtkgui/transfers.py:309
+#: pynicotine/gtkgui/search.py:1044 pynicotine/gtkgui/transfers.py:309
 msgid "Copy File Path"
 msgstr "Bestandspad kopiëren"
 
-#: pynicotine/gtkgui/search.py:1042 pynicotine/gtkgui/transfers.py:310
+#: pynicotine/gtkgui/search.py:1045 pynicotine/gtkgui/transfers.py:310
 msgid "Copy File URL"
 msgstr "Kopieer Bestands URL"
 
-#: pynicotine/gtkgui/search.py:1043 pynicotine/gtkgui/transfers.py:311
+#: pynicotine/gtkgui/search.py:1046 pynicotine/gtkgui/transfers.py:311
 msgid "Copy Folder URL"
 msgstr "Kopieer map URL"
 
-#: pynicotine/gtkgui/search.py:1056
+#: pynicotine/gtkgui/search.py:1059
 msgid "Browse Their Folders"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1071 pynicotine/gtkgui/transfers.py:397
+#: pynicotine/gtkgui/search.py:1074 pynicotine/gtkgui/transfers.py:397
 #: pynicotine/gtkgui/widgets/popupmenu.py:521
 msgid "View User _Profile"
 msgstr "_Gebruikersprofiel bekijken"
 
-#: pynicotine/gtkgui/search.py:1072 pynicotine/gtkgui/transfers.py:398
+#: pynicotine/gtkgui/search.py:1075 pynicotine/gtkgui/transfers.py:398
 msgid "_Browse Folder"
 msgstr "_Map verkennen"
 
-#: pynicotine/gtkgui/search.py:1075 pynicotine/gtkgui/transfers.py:402
+#: pynicotine/gtkgui/search.py:1078 pynicotine/gtkgui/transfers.py:402
 #: pynicotine/gtkgui/widgets/popupmenu.py:488
 msgid "User Actions"
 msgstr "Gebruikersacties"
 
-#: pynicotine/gtkgui/search.py:1081
+#: pynicotine/gtkgui/search.py:1084
 msgid "Search _Again"
 msgstr "_Opnieuw Zoeken"
 
-#: pynicotine/gtkgui/search.py:1082
+#: pynicotine/gtkgui/search.py:1085
 msgid "Copy Search Term"
 msgstr "Zoekterm kopiëren"
 
-#: pynicotine/gtkgui/search.py:1165 pynicotine/gtkgui/wishes.py:38
+#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/wishes.py:38
 msgid "FLAC"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1166 pynicotine/gtkgui/search.py:1273
+#: pynicotine/gtkgui/search.py:1169 pynicotine/gtkgui/search.py:1276
 msgid "MP3 320"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1167 pynicotine/gtkgui/search.py:1296
+#: pynicotine/gtkgui/search.py:1170 pynicotine/gtkgui/search.py:1299
 msgid "Free Slot"
 msgstr "Vrije slot"
 
-#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/userbrowse.py:764
+#: pynicotine/gtkgui/search.py:1171 pynicotine/gtkgui/userbrowse.py:764
 msgid "Hide What I Have"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1169
+#: pynicotine/gtkgui/search.py:1172
 msgid "FLAC 24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1187
+#: pynicotine/gtkgui/search.py:1190
 msgid "Save as Quick Filter"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1187
+#: pynicotine/gtkgui/search.py:1190
 msgid "Add a chip with these filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1280
+#: pynicotine/gtkgui/search.py:1283
 msgid "24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1283
+#: pynicotine/gtkgui/search.py:1286
 #, python-format
 msgid "%s kbps"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1298
+#: pynicotine/gtkgui/search.py:1301
 msgid "Not Mine"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1316
+#: pynicotine/gtkgui/search.py:1319
 msgid "Right-click to remove"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1379
+#: pynicotine/gtkgui/search.py:1382
 msgid "Queue · Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1435 pynicotine/gtkgui/wishes.py:632
+#: pynicotine/gtkgui/search.py:1438 pynicotine/gtkgui/wishes.py:632
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1437 pynicotine/gtkgui/userbrowse.py:1654
+#: pynicotine/gtkgui/search.py:1440 pynicotine/gtkgui/userbrowse.py:1654
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1469
+#: pynicotine/gtkgui/search.py:1472
 #, python-format
 msgid "shares %(num)s file"
 msgid_plural "shares %(num)s files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:1474
+#: pynicotine/gtkgui/search.py:1477
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1474
+#: pynicotine/gtkgui/search.py:1477
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1504
+#: pynicotine/gtkgui/search.py:1507
 msgid "Clear Filters"
 msgstr "Filters wissen"
 
-#: pynicotine/gtkgui/search.py:1507
+#: pynicotine/gtkgui/search.py:1510
 msgid "Restore Filters"
 msgstr "Filters herstellen"
 
-#: pynicotine/gtkgui/search.py:1596
+#: pynicotine/gtkgui/search.py:1599
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr ""
 "Kan niet zoeken naar bestanden die door andere gebruikers zijn gedeeld, "
 "omdat je offline bent"
 
-#: pynicotine/gtkgui/search.py:1856
+#: pynicotine/gtkgui/search.py:1859
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1857
+#: pynicotine/gtkgui/search.py:1860
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2241 pynicotine/gtkgui/userbrowse.py:1640
+#: pynicotine/gtkgui/search.py:2244 pynicotine/gtkgui/userbrowse.py:1640
 msgid "you have it"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2244
+#: pynicotine/gtkgui/search.py:2247
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2261
+#: pynicotine/gtkgui/search.py:2264
 msgid "_Filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2267
+#: pynicotine/gtkgui/search.py:2270
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "_Resultaatfilters [%d]"
 
-#: pynicotine/gtkgui/search.py:2269 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2272 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "_Resultaatfilters"
 
-#: pynicotine/gtkgui/search.py:2280
+#: pynicotine/gtkgui/search.py:2283
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%(num)s Bestand geselecteerd"
 msgstr[1] "%(num)s Bestanden geselecteerd"
 
-#: pynicotine/gtkgui/search.py:2342
+#: pynicotine/gtkgui/search.py:2345
 msgid "Add Wi_sh"
 msgstr "Wens _toevoegen"
 
-#: pynicotine/gtkgui/search.py:2348
+#: pynicotine/gtkgui/search.py:2351
 msgid "Remove Wi_sh"
 msgstr "Wens _verwijderen"
 
-#: pynicotine/gtkgui/search.py:2356
+#: pynicotine/gtkgui/search.py:2359
 msgid "In Wishes"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2356
+#: pynicotine/gtkgui/search.py:2359
 msgid "Save as Wish"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2398
+#: pynicotine/gtkgui/search.py:2401
 msgid "Select All Their Results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2399
+#: pynicotine/gtkgui/search.py:2402
 msgid "Select User's Results"
 msgstr "Resultaten gebruiker selecteren"
 
-#: pynicotine/gtkgui/search.py:2527
+#: pynicotine/gtkgui/search.py:2530
 #, python-format
 msgid "Total: %s"
 msgstr "Totaal: %s"
 
-#: pynicotine/gtkgui/search.py:2530 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2533 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "Resultaten"
 
-#: pynicotine/gtkgui/search.py:2543
+#: pynicotine/gtkgui/search.py:2546
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2546
+#: pynicotine/gtkgui/search.py:2549
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2611
+#: pynicotine/gtkgui/search.py:2614
 msgid "Download _File"
 msgstr "Download _bestand"
 
-#: pynicotine/gtkgui/search.py:2611
+#: pynicotine/gtkgui/search.py:2614
 msgid "Download _Files"
 msgstr "Download _bestanden"
 
-#: pynicotine/gtkgui/search.py:2615 pynicotine/gtkgui/userbrowse.py:1696
+#: pynicotine/gtkgui/search.py:2618 pynicotine/gtkgui/userbrowse.py:1696
 msgid "Download File _To…"
 msgstr "Bestand _downloaden naar…"
 
-#: pynicotine/gtkgui/search.py:2615 pynicotine/gtkgui/userbrowse.py:1696
+#: pynicotine/gtkgui/search.py:2618 pynicotine/gtkgui/userbrowse.py:1696
 msgid "Download Files _To…"
 msgstr "Bestanden _downloaden naar…"
 
-#: pynicotine/gtkgui/search.py:2627
+#: pynicotine/gtkgui/search.py:2630
 msgid "_Download Folder…"
 msgstr "Map _Downloaden…"
 
-#: pynicotine/gtkgui/search.py:2627
+#: pynicotine/gtkgui/search.py:2630
 msgid "_Download Folders…"
 msgstr "Mappen _Downloaden…"
 
-#: pynicotine/gtkgui/search.py:2719 pynicotine/gtkgui/userbrowse.py:1735
+#: pynicotine/gtkgui/search.py:2722 pynicotine/gtkgui/userbrowse.py:1735
 msgid "Select Destination Folder for Files"
 msgstr "Selecteer doelmap voor bestanden"
 
@@ -11640,17 +11680,17 @@ msgstr ""
 msgid "Cannot save list of shared files to %(filename)s: %(error)s"
 msgstr "Kan afbeelding niet opslaan op %(filename)s: %(error)s"
 
-#: pynicotine/userinfo.py:175
+#: pynicotine/userinfo.py:174
 #, python-format
 msgid "Picture saved to %s"
 msgstr "Foto opgeslagen in %s"
 
-#: pynicotine/userinfo.py:178
+#: pynicotine/userinfo.py:177
 #, python-format
 msgid "Cannot save picture to %(filename)s: %(error)s"
 msgstr "Kan afbeelding niet opslaan op %(filename)s: %(error)s"
 
-#: pynicotine/userinfo.py:211
+#: pynicotine/userinfo.py:210
 #, python-format
 msgid "User %(user)s is viewing your profile"
 msgstr "Gebruiker %(user)s bekijkt je profiel"

@@ -22,10 +22,7 @@ from pynicotine.slskmessages import (
     UserInterests,
     UserStatus
 )
-from pynicotine.utils import (
-    encode_path,
-    unescape
-)
+from pynicotine.utils import encode_path
 
 
 class UserInfo:
@@ -89,7 +86,9 @@ class UserInfo:
             except Exception:
                 picture = None
 
-            description = unescape(config.sections["userinfo"]["descr"])
+            # Souldigger: «About Me», then the rules and sections this person may see (D-341)
+            from pynicotine.sdprofiletext import build_profile_text
+            description = build_profile_text(requesting_username)
 
             num_upload_slots = core.uploads.get_total_uploads_allowed()
             num_queued_uploads = core.uploads.get_upload_queue_size(requesting_username)

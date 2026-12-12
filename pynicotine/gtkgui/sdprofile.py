@@ -520,6 +520,8 @@ class OwnProfileView:
         about.append(self.about_label)
         right.append(about)
 
+        self._build_text_blocks(right)
+
         artists = self._get_own_top_artists()
         artists_card = _card(_("The Artists I Share Most"))
 
@@ -545,6 +547,123 @@ class OwnProfileView:
 
         right.append(artists_card)
         self.profile_box.append(right)
+
+    def _build_text_blocks(self, right):
+
+        # «My Rules» and other sections travel inside the same text, each with who sees it (D-341)
+        from pynicotine.sdprofiletext import get_rules, get_sections
+
+        rules = get_rules()
+        rules_card = self._text_block_card(_("My Rules"), "profile_rules_visible", self.on_edit_rules)
+
+        if rules:
+            for rule in rules:
+                rules_card.append(_label(f"· {rule}", wrap=True))
+        else:
+            rules_card.append(_label(_("For example: «Ask before downloading a whole discography.»"),
+                                     css_classes=("sd-t2",), wrap=True))
+
+        right.append(rules_card)
+
+        sections = get_sections()
+        sections_card = self._text_block_card(_("More About Me"), "profile_sections_visible", self.on_edit_sections)
+
+        if sections:
+            for title, text in sections:
+                line = Gtk.Box(spacing=12)
+                if title:
+                    title_label = _label(title, css_classes=("sd-t2",), ellipsize=False)
+                    title_label.set_width_chars(14)
+                    title_label.set_valign(Gtk.Align.START)
+                    line.append(title_label)
+                line.append(_label(text, wrap=True, hexpand=True))
+                sections_card.append(line)
+        else:
+            sections_card.append(_label(_("Short lines such as «Looking for: Japanese jazz from the 70s» or "
+                                          "«Favourite labels: Warp, Ninja Tune»."),
+                                        css_classes=("sd-t2",), wrap=True))
+
+        right.append(sections_card)
+
+    def _text_block_card(self, title, visibility_key, edit_callback):
+
+        card = _card(spacing=8)
+        header = Gtk.Box(spacing=8)
+        header.append(_label(title, css_classes=("sd-profile-card-title",), hexpand=True))
+
+        choices = (("everyone", _("Everyone")), ("following", _("People I Follow")), ("nobody", _("Only Me")))
+        dropdown = Gtk.DropDown(model=Gtk.StringList(strings=[label for _value, label in choices]),
+                                valign=Gtk.Align.CENTER, tooltip_text=_("Who sees it"))
+        current = config.sections["souldigger"].get(visibility_key, "everyone")
+        values = [value for value, _label_text in choices]
+        dropdown.set_selected(values.index(current) if current in values else 0)
+        dropdown.connect("notify::selected", self.on_visibility_changed, visibility_key, values)
+        header.append(_label(_("Who sees it"), css_classes=("sd-t2",)))
+        header.append(dropdown)
+
+        edit_button = Gtk.Button(child=self._icon_and_label("sd-edit-symbolic", _("Edit")))
+        add_css_class(edit_button, "flat")
+        edit_button.connect("clicked", edit_callback)
+        header.append(edit_button)
+        card.append(header)
+        return card
+
+    @staticmethod
+    def on_visibility_changed(dropdown, _param, visibility_key, values):
+
+        config.sections["souldigger"][visibility_key] = values[dropdown.get_selected()]
+        config.write_configuration()
+
+    def _edit_lines(self, title, message, current, callback):
+
+        from pynicotine.gtkgui.widgets.dialogs import EntryDialog
+
+        EntryDialog(
+            application=self.users_view.window.application,
+            title=title,
+            message=message,
+            default=current,
+            multiline=True,
+            action_button_label=_("_Save"),
+            callback=callback
+        ).present()
+
+    def on_edit_rules(self, *_args):
+
+        from pynicotine.sdprofiletext import get_rules
+        self._edit_lines(_("My Rules"), _("One rule per line. Others read them in your profile."),
+                         "\n".join(get_rules()), self.on_rules_saved)
+
+    def on_rules_saved(self, dialog, *_args):
+
+        lines = [line.strip().lstrip("·-• ").strip() for line in dialog.get_entry_value().splitlines()]
+        config.sections["souldigger"]["profile_rules"] = [line for line in lines if line]
+        config.write_configuration()
+        self.refresh()
+
+    def on_edit_sections(self, *_args):
+
+        from pynicotine.sdprofiletext import get_sections
+        current = "\n".join(f"{title}: {text}" if title and text else (title or text)
+                            for title, text in get_sections())
+        self._edit_lines(_("More About Me"), _("One line each, as «Title: text»."), current, self.on_sections_saved)
+
+    def on_sections_saved(self, dialog, *_args):
+
+        sections = []
+
+        for line in dialog.get_entry_value().splitlines():
+            title, separator, text = line.partition(":")
+
+            if not separator:
+                title, text = "", title
+
+            if title.strip() or text.strip():
+                sections.append([title.strip(), text.strip()])
+
+        config.sections["souldigger"]["profile_sections"] = sections
+        config.write_configuration()
+        self.refresh()
 
     @staticmethod
     def _icon_and_label(icon_name, text):

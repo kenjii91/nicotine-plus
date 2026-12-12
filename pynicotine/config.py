@@ -269,6 +269,10 @@ class Config:
             },
             "souldigger": {
                 "window_size_set": False,
+                "profile_rules": [],
+                "profile_sections": [],
+                "profile_rules_visible": "everyone",
+                "profile_sections_visible": "everyone",
                 "transfers_tab_count": True,
                 "taskbar_flash": "mentions",
                 "muted_rooms": [],
