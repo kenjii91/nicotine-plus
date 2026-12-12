@@ -1173,7 +1173,8 @@ list.sd-settings-sidebar > row:selected { background-color: var(--sd-sel); color
 
 /* First-run assistant (D-153, W-Assistent) */
 .sd-wizard-sidebar { background-color: var(--sd-win); border-right: 1px solid var(--sd-l1); padding: 24px 16px 16px 16px; }
-.sd-wizard-step { padding: 8px; border-radius: 4px; color: var(--sd-t0); }
+.sd-wizard-step { padding: 8px; border-radius: 4px; color: var(--sd-t2); }  /* the other steps in grey, as in W-Assistent */
+button.sd-wizard-inline-link { padding-left: 0; padding-right: 0; }
 .sd-wizard-step.sd-wizard-step-current { background-color: var(--sd-sel); color: var(--sd-t00); font-weight: 600; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 16px; background-position: left center; background-repeat: no-repeat; }
 /* PC review A2: «Step 1 of 4» above the content, grey */
 label.sd-wizard-step-count { padding: 24px 32px 0 32px; font-size: 12px; }

@@ -242,6 +242,7 @@ class SouldiggerWizard(Dialog):
 
         other_button = Gtk.Button(label=_("Coming from SoulseekQt or another folder?"), halign=Gtk.Align.START)
         add_css_class(other_button, "flat")
+        add_css_class(other_button, "sd-wizard-inline-link")  # Its text on the same edge as the fields
         other_button.connect("clicked", self.on_import)
         page.append(other_button)
         return page
