@@ -603,9 +603,8 @@ class SouldiggerChrome:
         actions = {
             "downloads": (_("Search for the First Time"), "sd-search-symbolic",
                           lambda *_args: window.change_main_page(window.search_page)),
-            "uploads": (_("Lock Your Gems"), "sd-lock-symbolic",
-                        lambda *_args: window.change_main_page(window.myshares_ui.page))
-            if getattr(window, "myshares_ui", None) is not None else None,
+            # No button: no need to push people to lock things (Víctor, 12-12)
+            "uploads": None,
             "chatrooms": (_("All Rooms"), "sd-globe-symbolic",
                           lambda *_args: window.application.lookup_action("room-list").activate()),
             "userbrowse": None,

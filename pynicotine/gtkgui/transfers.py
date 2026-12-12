@@ -947,8 +947,9 @@ class Transfers:
         text = _("%(num)s albums") % {"num": humanize(num_albums)} if num_albums != 1 else _("1 album")
 
         if not num_albums:
-            # W-Buides: «nothing in progress», without the toolbar and the chips
-            text = _("nothing in progress")
+            # Nothing next to the tabs: the empty card already says it («nothing in progress» looked like a
+            # stray text, Víctor 12-12)
+            text = ""
 
         for widget in (self.sd_show_bar, self.sd_toolbar_actions):
             if widget is not None:
