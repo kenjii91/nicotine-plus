@@ -62,7 +62,8 @@ def accent_labels():
 class Row:
     """One option: a title, a line that explains it, and its control."""
 
-    def __init__(self, kind, title, subtitle="", section=None, key=None, options=None, minimum=0, maximum=0,
+    def __init__(self, kind, title, subtitle="", section=None,  # pylint: disable=too-many-positional-arguments
+                 key=None, options=None, minimum=0, maximum=0,
                  unit="", get=None, set=None,  # pylint: disable=redefined-builtin
                  apply=None, button=None, callback=None, sensitive=None, link=None):
 
@@ -1702,14 +1703,11 @@ class SouldiggerSettings:
 
     def _apply_theme_and_button(self):
 
+        _apply_theme()
         chrome = getattr(self.application.window, "sd_chrome", None)
 
-        if chrome is None:
-            _apply_theme()
-            return
-
-        chrome.change_theme_with_fade(_apply_theme)
-        chrome.update_theme_button()
+        if chrome is not None:
+            chrome.update_theme_button()
 
     def on_show_my_shares(self):
         self.close()

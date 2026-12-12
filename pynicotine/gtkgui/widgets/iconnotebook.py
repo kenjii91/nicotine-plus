@@ -50,7 +50,8 @@ class TabLabel:
 
         self.box = Gtk.Box(spacing=6, visible=True)
 
-        self.label = Gtk.Label(halign=Gtk.Align.START, hexpand=True, single_line_mode=True, visible=True)
+        self.label = Gtk.Label(halign=Gtk.Align.START, valign=Gtk.Align.CENTER, hexpand=True,
+                               single_line_mode=True, visible=True)
         self.full_text = full_text
         self.set_tooltip_text(full_text)
         self.set_text(label)
@@ -92,7 +93,7 @@ class TabLabel:
             return
 
         if GTK_API_VERSION >= 4:
-            self.close_button = Gtk.Button(icon_name="window-close-symbolic")
+            self.close_button = Gtk.Button(icon_name="window-close-symbolic", valign=Gtk.Align.CENTER)
             self.close_button.is_close_button = True
             self.close_button.get_child().is_close_button = True
             self.container.append(self.close_button)     # pylint: disable=no-member

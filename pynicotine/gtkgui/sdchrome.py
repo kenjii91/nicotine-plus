@@ -47,8 +47,6 @@ class SouldiggerChrome:
 
         self.window = window
         self.snap_layouts = None
-        self.theme_overlay = None
-        self.theme_picture = None
         self.group_buttons = {}
         self.group_badges = {}
         self.group_of_page = {}
@@ -350,76 +348,16 @@ class SouldiggerChrome:
 
         config.sections["ui"]["dark_mode"] = not is_dark
         config.sections["ui"]["sd_theme"] = "light" if is_dark else "dark"
-        self.change_theme_with_fade(lambda: set_dark_mode(not is_dark))
+        set_dark_mode(not is_dark)
         self.update_theme_button()
 
-    # Light and dark: a short fade instead of a sudden change (Víctor, 12-12) #
+    # Light and dark change at once, as in Windows 11 and its apps (D-339: no fade) #
 
     def _get_content(self):
-
-        child = self.window.widget.get_child()
-        return child.get_child() if child is not None and child is self.theme_overlay else child
+        return self.window.widget.get_child()
 
     def _set_content(self, widget):
-
-        if self.theme_overlay is not None:
-            self.theme_overlay.set_child(widget)
-        else:
-            self.window.widget.set_child(widget)
-
-    def change_theme_with_fade(self, apply_change):
-        """A picture of the window as it was fades out over the new colours, in 250 ms. Without
-        animations in Windows (or GTK), the change is immediate."""
-
-        window = self.window.widget
-        settings = Gtk.Settings.get_default()
-        content = self._get_content()
-
-        if (content is None or not window.get_mapped() or settings is None
-                or not settings.get_property("gtk-enable-animations")):
-            apply_change()
-            return
-
-        image = Gtk.WidgetPaintable(widget=content).get_current_image()
-
-        if self.theme_overlay is None:
-            # Once: the content goes into an overlay that can hold the picture on top
-            window.set_child(None)
-            self.theme_overlay = Gtk.Overlay(child=content)
-            window.set_child(self.theme_overlay)
-
-        if self.theme_picture is not None:
-            self.theme_overlay.remove_overlay(self.theme_picture)
-
-        picture = self.theme_picture = Gtk.Picture(paintable=image, can_target=False, can_shrink=True,
-                                                   content_fit=Gtk.ContentFit.FILL)
-        self.theme_overlay.add_overlay(picture)
-        apply_change()
-
-        start_time = None
-        duration = 250000  # µs
-
-        def on_tick(widget, frame_clock):
-            nonlocal start_time
-
-            now = frame_clock.get_frame_time()
-
-            if start_time is None:
-                start_time = now
-
-            progress = min((now - start_time) / duration, 1)
-            widget.set_opacity(1 - (1 - (1 - progress) ** 3))  # ease out
-
-            if progress < 1:
-                return True
-
-            if self.theme_picture is widget:
-                self.theme_overlay.remove_overlay(widget)
-                self.theme_picture = None
-
-            return False
-
-        picture.add_tick_callback(on_tick)
+        self.window.widget.set_child(widget)
 
     def update_theme_button(self):
 

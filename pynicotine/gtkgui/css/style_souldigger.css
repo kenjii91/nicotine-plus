@@ -1546,3 +1546,9 @@ button.sd-settings-link image { -gtk-icon-size: 16px; }
 .sd-settings-nav > entry, .sd-settings-nav > searchentry { min-height: 36px; border-radius: 4px; }
 list.sd-settings-sidebar > row { min-height: 38px; }
 list.sd-settings-sidebar > row image { -gtk-icon-size: 18px; }
+/* Víctor, 12-12: the text and the ✕ of the tabs centred, and the same space on both sides, as in
+   Windows 11 tabs (Terminal, Explorer): 12 px before the text, and 12 px after the ✕ drawing */
+notebook.sd-search-tabs > header > tabs > tab { padding: 0 6px 0 12px; }
+notebook.sd-search-tabs > header > tabs > tab button { min-height: 20px; min-width: 20px; padding: 0; margin: 0 0 0 6px; border-radius: 4px; }
+notebook.sd-search-tabs > header > tabs > tab button image { -gtk-icon-size: 12px; }
+notebook.sd-search-tabs > header > tabs > tab button:hover { background-color: var(--sd-hover); }
