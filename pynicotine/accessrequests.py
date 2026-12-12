@@ -100,8 +100,9 @@ class AccessRequests:
             self.answer(request_id, [rule_path], duration=options["last_grant_duration"])
             return
 
-        database.add_activity("request", f'{{"request_id": {request_id:d}}}')
+        item_id = database.add_activity("request", f'{{"request_id": {request_id:d}}}')
         events.emit("access-request-added", request_id)
+        events.emit("souldigger-activity-added", item_id, "request", {"request_id": request_id})
         self._send_request_received_message(username)
 
     @staticmethod

@@ -1102,6 +1102,16 @@ class SouldiggerDatabase:
         with self.transaction() as connection:
             connection.execute("UPDATE activity SET seen = 1 WHERE seen = 0")
 
+    def update_activity(self, activity_id: int, data: str) -> None:
+        """New again, with what's new (more messages from the same person)."""
+
+        with self.transaction() as connection:
+            connection.execute("UPDATE activity SET data = ?, time = ?, seen = 0 WHERE id = ?",
+                               (data, _now(), activity_id))
+
+    def count_unseen_activity(self) -> int:
+        return self._query_one("SELECT COUNT(*) AS num FROM activity WHERE seen = 0")["num"]
+
     def get_activity(self) -> list[sqlite3.Row]:
         return self._query("SELECT * FROM activity ORDER BY time DESC, id DESC")
 
@@ -1372,8 +1382,9 @@ class Souldigger:
 
         if key not in self._notified_locked_downloads:
             self._notified_locked_downloads.add(key)
-            self.db.add_activity("locked_download", json.dumps(
-                {"user": username, "folder": os.path.basename(folder_path), "path": virtual_path}))
+            data = {"user": username, "folder": os.path.basename(folder_path), "path": virtual_path}
+            item_id = self.db.add_activity("locked_download", json.dumps(data))
+            events.emit("souldigger-activity-added", item_id, "locked_download", data)
 
     def _run_maintenance(self) -> None:
 

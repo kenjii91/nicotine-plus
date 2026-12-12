@@ -477,7 +477,9 @@ class Config:
                 "notification_popup_private_mention": True,
                 "notification_popup_chatroom": False,
                 "notification_popup_chatroom_mention": True,
-                "notification_popup_wish": True
+                "notification_popup_wish": True,
+                "sd_kinds": {},  # Souldigger (W-Avisos): what pops up in Windows; empty = the defaults
+                "sd_dnd": False  # Souldigger: «Do Not Disturb», everything waits in the bell
             },
             "plugins": {
                 "enable": True,

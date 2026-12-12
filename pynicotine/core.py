@@ -49,6 +49,7 @@ if TYPE_CHECKING:
     from pynicotine.sdcheck import FileChecker
     from pynicotine.sdowned import OwnedFiles
     from pynicotine.sdwishes import Wishes
+    from pynicotine.sdactivity import Activity
     from pynicotine.uploads import Uploads
     from pynicotine.userbrowse import UserBrowse
     from pynicotine.userinfo import UserInfo
@@ -64,7 +65,7 @@ class Core:
                  "uploads", "interests", "userbrowse", "userinfo", "buddies", "privatechat",
                  "chatrooms", "pluginhandler", "now_playing", "portmapper", "notifications",
                  "port_checker", "update_checker", "accessrequests", "souldigger", "leechrules", "slowdown",
-                 "filechecker", "ownedfiles", "wishes", "_network_thread",
+                 "filechecker", "ownedfiles", "wishes", "activity", "_network_thread",
                  "cli_interface_address", "cli_listen_port", "cli_rescanning", "enabled_components")
 
     def __init__(self):
@@ -94,6 +95,7 @@ class Core:
         self.filechecker: FileChecker | None = None
         self.ownedfiles: OwnedFiles | None = None
         self.wishes: Wishes | None = None
+        self.activity: Activity | None = None
 
         self.cli_interface_address: str | None = None
         self.cli_listen_port: int | None = None
@@ -111,7 +113,7 @@ class Core:
                 "notifications", "network_filter", "now_playing", "statistics", "port_checker", "update_checker",
                 "search", "downloads", "uploads", "interests", "userbrowse", "userinfo", "buddies",
                 "chatrooms", "privatechat", "pluginhandler", "accessrequests", "souldigger", "leechrules",
-                "slowdown", "filechecker", "ownedfiles", "wishes"
+                "slowdown", "filechecker", "ownedfiles", "wishes", "activity"
             }
 
         self.enabled_components = enabled_components
@@ -253,6 +255,11 @@ class Core:
             # After "search", to only get the results it accepts.
             from pynicotine.sdwishes import Wishes
             self.wishes = Wishes()
+
+        if "activity" in enabled_components:
+            # Souldigger: the activity center, the bell (D-150)
+            from pynicotine.sdactivity import Activity
+            self.activity = Activity()
 
     def _init_signal_handler(self) -> None:
         """Handle Ctrl+C and "kill" exit gracefully."""

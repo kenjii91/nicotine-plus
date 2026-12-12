@@ -156,6 +156,11 @@ class SouldiggerChrome:
         menu.append(_("Quit Souldigger"), "app.quit")
         more_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("More"), menu_model=menu)
 
+        # The bell (D-150)
+        from pynicotine.gtkgui.sdbell import ActivityBell
+        self.bell = ActivityBell(self.window)
+        end_box.append(self.bell.button)
+
         for button in (self.theme_button, settings_button, more_button):
             add_css_class(button, "sd-icon-button")
             end_box.append(button)

@@ -141,6 +141,9 @@ class LeechRules:
         self.deny_uploads(username)
         self.message_leecher(username)
 
+        if core.activity is not None:
+            core.activity.leecher_blocked(username, num_files, minimum)
+
     def upload_finished(self, username):
 
         num_files = self._last_num_files.get(username)

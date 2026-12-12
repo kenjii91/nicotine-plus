@@ -193,6 +193,8 @@ EVENT_NAMES = {
     "locked-file-requested",
     "access-request-added",
     "access-request-removed",
+    "souldigger-activity-added",
+    "souldigger-activity-seen",
     "souldigger-download-finished",
     "souldigger-file-checked",
     "souldigger-wish-downloaded",

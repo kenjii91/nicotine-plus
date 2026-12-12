@@ -1105,3 +1105,11 @@ list.sd-wish-sources { background-color: transparent; }
 .sd-wish-state { border-radius: 10px; padding: 0 8px; min-height: 20px; font-size: var(--sd-fs-small); box-shadow: inset 0 0 0 1px var(--sd-l3); color: var(--sd-t3); }
 .sd-wish-found { color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); }
 .sd-wish-downloaded { color: var(--sd-t2); }
+
+/* The bell, the activity center (D-150) */
+.sd-bell-dot { min-width: 6px; min-height: 6px; border-radius: 3px; background-color: var(--sd-accent); margin-top: 1px; margin-right: 0; }
+popover.sd-activity-popover > contents { padding: 0 0 8px 0; }
+button.sd-activity-item { padding: 6px 8px; border-radius: 4px; }
+button.sd-activity-item:hover { background-color: var(--sd-hover); }
+.sd-unseen-dot { min-width: 6px; min-height: 6px; border-radius: 3px; background-color: var(--sd-accent); }
+.sd-seen-dot { min-width: 6px; min-height: 6px; }

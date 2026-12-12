@@ -452,6 +452,10 @@ class Application:
 
     def _show_notification(self, message, title=None, action=None, action_target=None, high_priority=False):
 
+        if config.sections["notifications"].get("sd_dnd"):
+            # Souldigger: «Do Not Disturb», it waits in the bell (W-Avisos)
+            return
+
         if title is None:
             title = pynicotine.__application_name__
 

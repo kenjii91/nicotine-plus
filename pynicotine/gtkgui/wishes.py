@@ -89,12 +89,7 @@ class WishesPage:
 
         Accelerator("<Primary>f", self.container, self.on_search_accelerator)
 
-        for event_name, callback in (
-            ("souldigger-wishes-changed", self.on_wishes_changed),
-            ("souldigger-wish-found", self.on_wish_found),
-            ("souldigger-wish-downloaded", self.on_wish_downloaded)
-        ):
-            events.connect(event_name, callback)
+        events.connect("souldigger-wishes-changed", self.on_wishes_changed)
 
         # Downloading: the percentage moves
         GLib.timeout_add_seconds(2, self.on_progress_timer)
@@ -381,16 +376,6 @@ class WishesPage:
             self.update_list()
 
         return True
-
-    def on_wish_found(self, query):
-
-        from pynicotine.config import config
-
-        if config.sections["notifications"]["notification_popup_wish"]:
-            core.notifications.show_notification(query, title=_("Wish Found"))
-
-    def on_wish_downloaded(self, query):
-        core.notifications.show_download_notification(query, title=_("Wish Downloaded"))
 
     def update_list(self):
 
