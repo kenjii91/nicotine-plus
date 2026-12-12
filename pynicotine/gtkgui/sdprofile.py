@@ -884,10 +884,8 @@ class OwnProfileView:
     @staticmethod
     def _setup_history_cell(_factory, list_item):
 
-        label = _label()
-        label.set_margin_start(8)
-        label.set_margin_end(8)
-        list_item.set_child(label)
+        # No extra margin: the cell's own padding puts the text under its column title
+        list_item.set_child(_label())
 
     def _bind_history_cell(self, _factory, list_item, key):
 
