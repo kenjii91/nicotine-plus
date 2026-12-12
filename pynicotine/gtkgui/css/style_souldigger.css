@@ -897,7 +897,8 @@ menubutton.suggested-action > button {
 
 /* Avís «Tu» (W-Leecher, D-176/D-177): el mínim de fitxers també per a tu */
 .sd-own-minimum {
-    margin: 8px 8px 0 8px;
+    /* The same edges as the list card under it, and 12 px of air before it (Víctor, 12-12) */
+    margin: 0 12px 12px 12px;
     padding: 12px 16px;
     border-radius: 4px;
     background-color: var(--sd-card);
@@ -1223,7 +1224,7 @@ notebook.sd-search-tabs > header button.sd-search-add { min-height: 28px; min-wi
 .sd-empty-state { margin: 24px; }
 /* W-Buides: the empty page inside a card, 12 px from the edges like the lists */
 .sd-empty-card {
-    margin: 12px;
+    margin: 0 12px 12px 12px;  /* the page already starts 12 px under the tabs, like the chat cards */
     border-radius: 8px;
     background-color: var(--sd-card);
     box-shadow: inset 0 0 0 1px var(--sd-l1);
@@ -1585,3 +1586,5 @@ button.sd-users-me { padding: 6px 8px; border-radius: 4px; }
 button.sd-users-me:hover { background-color: var(--sd-hover); }
 label.sd-users-me-name { font-weight: 600; color: var(--sd-t00); }
 .sd-own-profile-bar .sd-segmented > button { padding: 0 12px; }
+/* Víctor, 12-12: the controls of a bar in a row are all 32 px, top and bottom edges aligned */
+.sd-main menubutton.popup > button, .sd-main button.sd-search-button, .sd-main button.sd-filters-proxy { min-height: 32px; padding-top: 0; padding-bottom: 0; }

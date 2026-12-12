@@ -129,7 +129,7 @@ class Searches(IconNotebook):
             add_css_class(self.widget, "sd-search-tabs")
 
             # "Search" button next to the search field
-            search_button = Gtk.Button(label=_("Search"), valign=Gtk.Align.CENTER, margin_start=8)
+            search_button = Gtk.Button(label=_("Search"), valign=Gtk.Align.CENTER)
             add_css_class(search_button, "suggested-action")
             add_css_class(search_button, "sd-search-button")
             search_button.connect("clicked", lambda *_args: self.on_search())
@@ -144,12 +144,15 @@ class Searches(IconNotebook):
             add_css_class(self.sd_filters_count, "sd-badge")
             filters_content.append(self.sd_filters_count)
             self.sd_filters_button = Gtk.ToggleButton(child=filters_content, valign=Gtk.Align.CENTER,
-                                                      margin_start=8, visible=False)
+                                                      visible=False)
             add_css_class(self.sd_filters_button, "sd-filters-proxy")
             self.sd_filters_button.connect("toggled", self._sd_on_filters_proxy_toggled)
             self.sd_filters_tab = None
             self.window.search_title.append(self.sd_filters_button)
             self.window.search_title.append(search_button)
+
+            # Víctor, 12-12: the scope, the field, «Filters» and «Search» the same height and 8 px apart
+            self.window.search_title.set_spacing(8)
             self._sd_arrange_search_field()
 
         self.wishes_page = None
