@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:37+0000\n"
+"POT-Creation-Date: 2026-12-12 06:38+0000\n"
 "PO-Revision-Date: 2026-09-13 16:12+0000\n"
 "Last-Translator: Oğuz Ersen <oguz@ersen.moe>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -1230,7 +1230,7 @@ msgstr "Tamamlanmadı"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:427
 #: pynicotine/gtkgui/search.py:963 pynicotine/gtkgui/transfers.py:215
-#: pynicotine/gtkgui/userbrowse.py:637
+#: pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
 msgstr "Boyut"
@@ -1257,9 +1257,9 @@ msgid "_Rename…"
 msgstr "_Yeniden Adlandır…"
 
 #: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:1069
-#: pynicotine/gtkgui/transfers.py:391 pynicotine/gtkgui/userbrowse.py:594
-#: pynicotine/gtkgui/userbrowse.py:606 pynicotine/gtkgui/userbrowse.py:681
-#: pynicotine/gtkgui/userbrowse.py:693
+#: pynicotine/gtkgui/transfers.py:391 pynicotine/gtkgui/userbrowse.py:550
+#: pynicotine/gtkgui/userbrowse.py:562 pynicotine/gtkgui/userbrowse.py:637
+#: pynicotine/gtkgui/userbrowse.py:649
 msgid "F_ile Properties"
 msgstr "Do_sya Özellikleri"
 
@@ -1306,14 +1306,14 @@ msgid "_Rename"
 msgstr "_Yeniden Adlandır"
 
 #: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2880
-#: pynicotine/gtkgui/transfers.py:1798 pynicotine/gtkgui/userbrowse.py:2086
+#: pynicotine/gtkgui/transfers.py:1798 pynicotine/gtkgui/userbrowse.py:2042
 msgid "Collapse All"
 msgstr "Tümünü Daralt"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
 #: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2887
 #: pynicotine/gtkgui/search.py:2895 pynicotine/gtkgui/transfers.py:1805
-#: pynicotine/gtkgui/transfers.py:1813 pynicotine/gtkgui/userbrowse.py:2090
+#: pynicotine/gtkgui/transfers.py:1813 pynicotine/gtkgui/userbrowse.py:2046
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -1332,7 +1332,7 @@ msgstr "Sanal Klasör"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
 #: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:933
-#: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:551
+#: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:507
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 msgid "Folder"
 msgstr "Klasör"
@@ -1729,8 +1729,8 @@ msgstr "Erişilebilir"
 #: pynicotine/gtkgui/dialogs/preferences.py:745
 #: pynicotine/gtkgui/dialogs/preferences.py:3509
 #: pynicotine/gtkgui/dialogs/preferences.py:3579
-#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:591
-#: pynicotine/gtkgui/userbrowse.py:678
+#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:547
+#: pynicotine/gtkgui/userbrowse.py:634
 msgid "Open in File _Manager"
 msgstr "Dosya _Yöneticisinde Aç"
 
@@ -2149,7 +2149,7 @@ msgid "Artist"
 msgstr "Sanatçı"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:650
+#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:606
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 msgid "Duration"
@@ -3353,7 +3353,7 @@ msgid "Search your shared folders"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:374 pynicotine/gtkgui/sdusers.py:246
-#: pynicotine/gtkgui/transfers.py:691 pynicotine/gtkgui/userbrowse.py:787
+#: pynicotine/gtkgui/transfers.py:691 pynicotine/gtkgui/userbrowse.py:743
 msgid "Ctrl+F"
 msgstr ""
 
@@ -3777,7 +3777,7 @@ msgid "Your Rating"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1941 pynicotine/gtkgui/sdusers.py:426
-#: pynicotine/gtkgui/sdusers.py:648 pynicotine/gtkgui/userbrowse.py:216
+#: pynicotine/gtkgui/sdusers.py:648 pynicotine/gtkgui/userbrowse.py:215
 msgid "Uses Souldigger"
 msgstr ""
 
@@ -3786,7 +3786,7 @@ msgid "Not rated"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1960 pynicotine/gtkgui/myshares.py:1982
-#: pynicotine/gtkgui/sdusers.py:768 pynicotine/gtkgui/userbrowse.py:224
+#: pynicotine/gtkgui/sdusers.py:768 pynicotine/gtkgui/userbrowse.py:223
 #, python-format
 msgid "%(num)s file"
 msgid_plural "%(num)s files"
@@ -3852,13 +3852,13 @@ msgid "Remove Message"
 msgstr "Mesajı Kaldır"
 
 #: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:1084
-#: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:348
+#: pynicotine/gtkgui/userbrowse.py:529 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "Tüm Sekmeleri Kapat…"
 
 #: pynicotine/gtkgui/privatechat.py:394 pynicotine/gtkgui/search.py:1085
-#: pynicotine/gtkgui/userbrowse.py:574 pynicotine/gtkgui/userinfo.py:349
+#: pynicotine/gtkgui/userbrowse.py:530 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "Sekmeyi _Kapat"
 
@@ -7812,7 +7812,7 @@ msgid ""
 "and spaces."
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1821
+#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1777
 msgid "_Everyone"
 msgstr ""
 
@@ -7866,7 +7866,7 @@ msgid "Private"
 msgstr "Özel"
 
 #: pynicotine/gtkgui/search.py:941 pynicotine/gtkgui/transfers.py:176
-#: pynicotine/gtkgui/userbrowse.py:623
+#: pynicotine/gtkgui/userbrowse.py:579
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 msgid "File Type"
 msgstr "Dosya Türü"
@@ -7881,7 +7881,7 @@ msgid "Downloading"
 msgstr "İndiriliyor"
 
 #: pynicotine/gtkgui/search.py:970 pynicotine/gtkgui/transfers.py:191
-#: pynicotine/gtkgui/userbrowse.py:643
+#: pynicotine/gtkgui/userbrowse.py:599
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 msgid "Quality"
 msgstr "Kalite"
@@ -7936,7 +7936,7 @@ msgstr ""
 msgid "Free Slot"
 msgstr "Boş Yuva"
 
-#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/userbrowse.py:808
+#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/userbrowse.py:764
 msgid "Hide What I Have"
 msgstr ""
 
@@ -7970,7 +7970,7 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1373 pynicotine/gtkgui/transfers.py:421
-#: pynicotine/gtkgui/userbrowse.py:1647
+#: pynicotine/gtkgui/userbrowse.py:1603
 msgid "File"
 msgstr ""
 
@@ -7982,7 +7982,7 @@ msgstr ""
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1437 pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/search.py:1437 pynicotine/gtkgui/userbrowse.py:1654
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr ""
@@ -8026,7 +8026,7 @@ msgstr ""
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2241 pynicotine/gtkgui/userbrowse.py:1684
+#: pynicotine/gtkgui/search.py:2241 pynicotine/gtkgui/userbrowse.py:1640
 msgid "you have it"
 msgstr ""
 
@@ -8105,11 +8105,11 @@ msgstr "_Dosyayı İndir"
 msgid "Download _Files"
 msgstr "_Dosyaları İndir"
 
-#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1740
+#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1696
 msgid "Download File _To…"
 msgstr "Dosyayı _Şuraya İndir…"
 
-#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1740
+#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1696
 msgid "Download Files _To…"
 msgstr "Dosyaları _Şuraya İndir…"
 
@@ -8121,7 +8121,7 @@ msgstr "K_lasörü İndir…"
 msgid "_Download Folders…"
 msgstr "K_lasörleri İndir…"
 
-#: pynicotine/gtkgui/search.py:2717 pynicotine/gtkgui/userbrowse.py:1779
+#: pynicotine/gtkgui/search.py:2717 pynicotine/gtkgui/userbrowse.py:1735
 msgid "Select Destination Folder for Files"
 msgstr "Dosyalar için Hedef Klasörü Seç"
 
@@ -8323,7 +8323,7 @@ msgstr ""
 msgid "Select User's Transfers"
 msgstr "Kullanıcının Aktarımlarını Seç"
 
-#: pynicotine/gtkgui/transfers.py:1888 pynicotine/gtkgui/userbrowse.py:677
+#: pynicotine/gtkgui/transfers.py:1888 pynicotine/gtkgui/userbrowse.py:633
 msgid "_Open File"
 msgstr "Dosya _Aç"
 
@@ -8386,82 +8386,82 @@ msgid "Do you really want to clear all uploads?"
 msgstr "Tüm yüklemeleri gerçekten silmek istiyor musunuz?"
 
 #: pynicotine/gtkgui/userbrowse.py:122
-msgid "Open Lists"
+msgid "Saved Lists"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:228
+#: pynicotine/gtkgui/userbrowse.py:227
 #, python-format
 msgid "%(num)s locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:255
+#: pynicotine/gtkgui/userbrowse.py:254
 #, python-format
 msgid "You downloaded %(num)s album from them"
 msgid_plural "You downloaded %(num)s albums from them"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/userbrowse.py:298 pynicotine/gtkgui/userbrowse.py:572
+#: pynicotine/gtkgui/userbrowse.py:273
+msgid "Save List"
+msgstr ""
+
+#: pynicotine/gtkgui/userbrowse.py:275
+msgid "Open a Saved List…"
+msgstr ""
+
+#: pynicotine/gtkgui/userbrowse.py:528
 msgid "_Save Shares List to Disk"
 msgstr "_Paylaşım Listesini Diske Kaydet"
 
-#: pynicotine/gtkgui/userbrowse.py:299
-msgid "_Close This List"
-msgstr ""
-
-#: pynicotine/gtkgui/userbrowse.py:302 pynicotine/gtkgui/ui/mainwindow.ui:745
-msgid "_Open List"
-msgstr "Listeyi _Aç"
-
-#: pynicotine/gtkgui/userbrowse.py:586 pynicotine/gtkgui/userbrowse.py:672
+#: pynicotine/gtkgui/userbrowse.py:542 pynicotine/gtkgui/userbrowse.py:628
 msgid "_Lock"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:596 pynicotine/gtkgui/userbrowse.py:608
+#: pynicotine/gtkgui/userbrowse.py:552 pynicotine/gtkgui/userbrowse.py:564
 msgid "Copy _Folder Path"
 msgstr "Kla_sör Yolunu Kopyala"
 
-#: pynicotine/gtkgui/userbrowse.py:597 pynicotine/gtkgui/userbrowse.py:609
+#: pynicotine/gtkgui/userbrowse.py:553 pynicotine/gtkgui/userbrowse.py:565
 msgid "Copy Folder _URL"
 msgstr "Klasör _URL'sini Kopyala"
 
-#: pynicotine/gtkgui/userbrowse.py:629
+#: pynicotine/gtkgui/userbrowse.py:585
 msgid "File Name"
 msgstr "Dosya Adı"
 
-#: pynicotine/gtkgui/userbrowse.py:683 pynicotine/gtkgui/userbrowse.py:695
+#: pynicotine/gtkgui/userbrowse.py:639 pynicotine/gtkgui/userbrowse.py:651
 msgid "Copy _File Path"
 msgstr "_Dosya Yolunu Kopyala"
 
-#: pynicotine/gtkgui/userbrowse.py:684 pynicotine/gtkgui/userbrowse.py:696
+#: pynicotine/gtkgui/userbrowse.py:640 pynicotine/gtkgui/userbrowse.py:652
 msgid "Copy File _URL"
 msgstr "Dosya _URL'sini Kopyala"
 
-#: pynicotine/gtkgui/userbrowse.py:779
+#: pynicotine/gtkgui/userbrowse.py:735
 #, python-format
 msgid "Search in %s's list"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:815
+#: pynicotine/gtkgui/userbrowse.py:771
 msgid "Download Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:914
+#: pynicotine/gtkgui/userbrowse.py:870
 #, python-format
 msgid "[PRIVATE]  %s"
 msgstr "[ÖZEL]  %s"
 
-#: pynicotine/gtkgui/userbrowse.py:918
+#: pynicotine/gtkgui/userbrowse.py:874
 #, python-format
 msgid "%s (locked)"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:919
+#: pynicotine/gtkgui/userbrowse.py:875
 #, python-format
 msgid "%s  ·"
 msgstr "%s  ·"
 
-#: pynicotine/gtkgui/userbrowse.py:1022
+#: pynicotine/gtkgui/userbrowse.py:978
 msgid ""
 "User's list of shared files is empty. Either the user is not sharing "
 "anything, or they are sharing files privately."
@@ -8469,16 +8469,16 @@ msgstr ""
 "Kullanıcının paylaşılan dosyalar listesi boş. Ya kullanıcı hiçbir şey "
 "paylaşmıyor ya da dosyaları özel olarak paylaşıyor."
 
-#: pynicotine/gtkgui/userbrowse.py:1036
+#: pynicotine/gtkgui/userbrowse.py:992
 #, fuzzy, python-format
 msgid "Failed to load shares from disk: %(error)s"
 msgstr "Paylaşımlar diskten yüklenemedi: %(error)s"
 
-#: pynicotine/gtkgui/userbrowse.py:1040 pynicotine/gtkgui/userinfo.py:547
+#: pynicotine/gtkgui/userbrowse.py:996 pynicotine/gtkgui/userinfo.py:547
 msgid "Cannot request information from the user, since they are offline"
 msgstr "Kullanıcı çevrim dışı olduğundan bilgi istenemiyor"
 
-#: pynicotine/gtkgui/userbrowse.py:1043 pynicotine/gtkgui/userinfo.py:549
+#: pynicotine/gtkgui/userbrowse.py:999 pynicotine/gtkgui/userinfo.py:549
 msgid ""
 "Cannot request information from the user, possibly due to a closed listening "
 "port or temporary connectivity issue"
@@ -8486,95 +8486,95 @@ msgstr ""
 "Kapalı dinleme bağlantı noktası veya geçici bağlantı sorunu nedeniyle "
 "kullanıcıdan bilgi istenemiyor"
 
-#: pynicotine/gtkgui/userbrowse.py:1184
+#: pynicotine/gtkgui/userbrowse.py:1140
 msgid "Folder Actions"
 msgstr "Klasör Eylemleri"
 
-#: pynicotine/gtkgui/userbrowse.py:1439
+#: pynicotine/gtkgui/userbrowse.py:1395
 msgid "Upload _Folder…"
 msgstr "_Klasörü Yükle…"
 
-#: pynicotine/gtkgui/userbrowse.py:1439
+#: pynicotine/gtkgui/userbrowse.py:1395
 msgid "Upload _Folders…"
 msgstr "_Klasörleri Yükle…"
 
-#: pynicotine/gtkgui/userbrowse.py:1443
+#: pynicotine/gtkgui/userbrowse.py:1399
 msgid "Upload Folder & _Subfolders…"
 msgstr "Klasörü ve _Alt Klasörleri Yükle…"
 
-#: pynicotine/gtkgui/userbrowse.py:1443
+#: pynicotine/gtkgui/userbrowse.py:1399
 msgid "Upload Folders & _Subfolders…"
 msgstr "Klasörleri ve _Alt Klasörleri Yükle…"
 
-#: pynicotine/gtkgui/userbrowse.py:1449
+#: pynicotine/gtkgui/userbrowse.py:1405
 msgid "Download _Folder"
 msgstr "_Klasörü İndir"
 
-#: pynicotine/gtkgui/userbrowse.py:1449
+#: pynicotine/gtkgui/userbrowse.py:1405
 msgid "Download _Folders"
 msgstr "_Klasörleri İndir"
 
-#: pynicotine/gtkgui/userbrowse.py:1453
+#: pynicotine/gtkgui/userbrowse.py:1409
 msgid "Download Folder & _Subfolders…"
 msgstr "Klasörü ve _Alt Klasörleri İndir…"
 
-#: pynicotine/gtkgui/userbrowse.py:1453
+#: pynicotine/gtkgui/userbrowse.py:1409
 msgid "Download Folders & _Subfolders…"
 msgstr "Klasörleri ve _Alt Klasörleri İndir…"
 
-#: pynicotine/gtkgui/userbrowse.py:1533
+#: pynicotine/gtkgui/userbrowse.py:1489
 msgid "Upload Folder (with Subfolders) To User"
 msgstr "Klasörü (Alt Klasörlerle) Kullanıcıya Yükle"
 
-#: pynicotine/gtkgui/userbrowse.py:1534
+#: pynicotine/gtkgui/userbrowse.py:1490
 msgid "Upload Folders (with Subfolders) To User"
 msgstr "Klasörleri (Alt Klasörlerle) Kullanıcıya Yükle"
 
-#: pynicotine/gtkgui/userbrowse.py:1536
+#: pynicotine/gtkgui/userbrowse.py:1492
 msgid "Upload Folder To User"
 msgstr "Klasörü Kullanıcıya Yükle"
 
-#: pynicotine/gtkgui/userbrowse.py:1536
+#: pynicotine/gtkgui/userbrowse.py:1492
 msgid "Upload Folders To User"
 msgstr "Klasörleri Kullanıcıya Yükle"
 
-#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
+#: pynicotine/gtkgui/userbrowse.py:1497 pynicotine/gtkgui/userbrowse.py:1765
 msgid "Enter the name of the user you want to upload to:"
 msgstr "Yüklemek istediğiniz kullanıcının adını girin:"
 
-#: pynicotine/gtkgui/userbrowse.py:1542 pynicotine/gtkgui/userbrowse.py:1810
+#: pynicotine/gtkgui/userbrowse.py:1498 pynicotine/gtkgui/userbrowse.py:1766
 msgid "_Upload"
 msgstr "_Yükle"
 
-#: pynicotine/gtkgui/userbrowse.py:1730
+#: pynicotine/gtkgui/userbrowse.py:1686
 msgid "Up_load File…"
 msgstr "_Dosyayı Yükle…"
 
-#: pynicotine/gtkgui/userbrowse.py:1730
+#: pynicotine/gtkgui/userbrowse.py:1686
 msgid "Up_load Files…"
 msgstr "_Dosyaları Yükle…"
 
-#: pynicotine/gtkgui/userbrowse.py:1736
+#: pynicotine/gtkgui/userbrowse.py:1692
 msgid "_Download File"
 msgstr "_Dosyayı İndir"
 
-#: pynicotine/gtkgui/userbrowse.py:1736
+#: pynicotine/gtkgui/userbrowse.py:1692
 msgid "_Download Files"
 msgstr "_Dosyaları İndir"
 
-#: pynicotine/gtkgui/userbrowse.py:1808
+#: pynicotine/gtkgui/userbrowse.py:1764
 msgid "Upload File To User"
 msgstr "Dosyayı Kullanıcıya Yükle"
 
-#: pynicotine/gtkgui/userbrowse.py:1822
+#: pynicotine/gtkgui/userbrowse.py:1778
 msgid "_Locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1823
+#: pynicotine/gtkgui/userbrowse.py:1779
 msgid "_Invisible"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1825
+#: pynicotine/gtkgui/userbrowse.py:1781
 msgid "_Same as Parent Folder"
 msgstr ""
 
@@ -11817,6 +11817,10 @@ msgid ""
 msgstr ""
 "Kullanıcıların paylaşılan dosyalarınızı indirme girişimleri burada kuyruğa "
 "alınır ve yönetilir"
+
+#: pynicotine/gtkgui/ui/mainwindow.ui:745
+msgid "_Open List"
+msgstr "Listeyi _Aç"
 
 #: pynicotine/gtkgui/ui/mainwindow.ui:747
 msgid "Opens a local list of shared files that was previously saved to disk"

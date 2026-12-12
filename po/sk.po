@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:37+0000\n"
+"POT-Creation-Date: 2026-12-12 06:38+0000\n"
 "PO-Revision-Date: 2023-07-25 18:31+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -1319,7 +1319,7 @@ msgstr "Okamžité sťahovanie"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:427
 #: pynicotine/gtkgui/search.py:963 pynicotine/gtkgui/transfers.py:215
-#: pynicotine/gtkgui/userbrowse.py:637
+#: pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
 msgstr "Veľkosť"
@@ -1350,9 +1350,9 @@ msgid "_Rename…"
 msgstr "Meno používateľa"
 
 #: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:1069
-#: pynicotine/gtkgui/transfers.py:391 pynicotine/gtkgui/userbrowse.py:594
-#: pynicotine/gtkgui/userbrowse.py:606 pynicotine/gtkgui/userbrowse.py:681
-#: pynicotine/gtkgui/userbrowse.py:693
+#: pynicotine/gtkgui/transfers.py:391 pynicotine/gtkgui/userbrowse.py:550
+#: pynicotine/gtkgui/userbrowse.py:562 pynicotine/gtkgui/userbrowse.py:637
+#: pynicotine/gtkgui/userbrowse.py:649
 #, fuzzy
 msgid "F_ile Properties"
 msgstr "F_ile vlastnosti"
@@ -1404,7 +1404,7 @@ msgid "_Rename"
 msgstr "Názov súboru"
 
 #: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2880
-#: pynicotine/gtkgui/transfers.py:1798 pynicotine/gtkgui/userbrowse.py:2086
+#: pynicotine/gtkgui/transfers.py:1798 pynicotine/gtkgui/userbrowse.py:2042
 #, fuzzy
 msgid "Collapse All"
 msgstr "Rozbaliť / Zabaliť všetko"
@@ -1412,7 +1412,7 @@ msgstr "Rozbaliť / Zabaliť všetko"
 #: pynicotine/gtkgui/dialogs/download.py:724
 #: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2887
 #: pynicotine/gtkgui/search.py:2895 pynicotine/gtkgui/transfers.py:1805
-#: pynicotine/gtkgui/transfers.py:1813 pynicotine/gtkgui/userbrowse.py:2090
+#: pynicotine/gtkgui/transfers.py:1813 pynicotine/gtkgui/userbrowse.py:2046
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -1434,7 +1434,7 @@ msgstr "Virtuálny priečinok"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
 #: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:933
-#: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:551
+#: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:507
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 #, fuzzy
 msgid "Folder"
@@ -1860,8 +1860,8 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/preferences.py:745
 #: pynicotine/gtkgui/dialogs/preferences.py:3509
 #: pynicotine/gtkgui/dialogs/preferences.py:3579
-#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:591
-#: pynicotine/gtkgui/userbrowse.py:678
+#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:547
+#: pynicotine/gtkgui/userbrowse.py:634
 #, fuzzy
 msgid "Open in File _Manager"
 msgstr "Otvoriť v Správcovi súborov"
@@ -2318,7 +2318,7 @@ msgid "Artist"
 msgstr "Interpret"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:650
+#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:606
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 #, fuzzy
@@ -3641,7 +3641,7 @@ msgid "Search your shared folders"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:374 pynicotine/gtkgui/sdusers.py:246
-#: pynicotine/gtkgui/transfers.py:691 pynicotine/gtkgui/userbrowse.py:787
+#: pynicotine/gtkgui/transfers.py:691 pynicotine/gtkgui/userbrowse.py:743
 msgid "Ctrl+F"
 msgstr ""
 
@@ -4068,7 +4068,7 @@ msgid "Your Rating"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1941 pynicotine/gtkgui/sdusers.py:426
-#: pynicotine/gtkgui/sdusers.py:648 pynicotine/gtkgui/userbrowse.py:216
+#: pynicotine/gtkgui/sdusers.py:648 pynicotine/gtkgui/userbrowse.py:215
 msgid "Uses Souldigger"
 msgstr ""
 
@@ -4077,7 +4077,7 @@ msgid "Not rated"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1960 pynicotine/gtkgui/myshares.py:1982
-#: pynicotine/gtkgui/sdusers.py:768 pynicotine/gtkgui/userbrowse.py:224
+#: pynicotine/gtkgui/sdusers.py:768 pynicotine/gtkgui/userbrowse.py:223
 #, python-format
 msgid "%(num)s file"
 msgid_plural "%(num)s files"
@@ -4146,14 +4146,14 @@ msgid "Remove Message"
 msgstr "Odstrániť alias"
 
 #: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:1084
-#: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:348
+#: pynicotine/gtkgui/userbrowse.py:529 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 #, fuzzy
 msgid "Close All Tabs…"
 msgstr "Zatvorte všetky karty…"
 
 #: pynicotine/gtkgui/privatechat.py:394 pynicotine/gtkgui/search.py:1085
-#: pynicotine/gtkgui/userbrowse.py:574 pynicotine/gtkgui/userinfo.py:349
+#: pynicotine/gtkgui/userbrowse.py:530 pynicotine/gtkgui/userinfo.py:349
 #, fuzzy
 msgid "_Close Tab"
 msgstr "Zavrieť tento panel"
@@ -8135,7 +8135,7 @@ msgid ""
 "and spaces."
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1821
+#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1777
 msgid "_Everyone"
 msgstr ""
 
@@ -8194,7 +8194,7 @@ msgid "Private"
 msgstr "Súkromný chat"
 
 #: pynicotine/gtkgui/search.py:941 pynicotine/gtkgui/transfers.py:176
-#: pynicotine/gtkgui/userbrowse.py:623
+#: pynicotine/gtkgui/userbrowse.py:579
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 #, fuzzy
 msgid "File Type"
@@ -8211,7 +8211,7 @@ msgid "Downloading"
 msgstr "Downloady"
 
 #: pynicotine/gtkgui/search.py:970 pynicotine/gtkgui/transfers.py:191
-#: pynicotine/gtkgui/userbrowse.py:643
+#: pynicotine/gtkgui/userbrowse.py:599
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 #, fuzzy
 msgid "Quality"
@@ -8276,7 +8276,7 @@ msgstr ""
 msgid "Free Slot"
 msgstr "Voľný slot"
 
-#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/userbrowse.py:808
+#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/userbrowse.py:764
 msgid "Hide What I Have"
 msgstr ""
 
@@ -8310,7 +8310,7 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1373 pynicotine/gtkgui/transfers.py:421
-#: pynicotine/gtkgui/userbrowse.py:1647
+#: pynicotine/gtkgui/userbrowse.py:1603
 msgid "File"
 msgstr ""
 
@@ -8322,7 +8322,7 @@ msgstr ""
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1437 pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/search.py:1437 pynicotine/gtkgui/userbrowse.py:1654
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr ""
@@ -8368,7 +8368,7 @@ msgstr ""
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2241 pynicotine/gtkgui/userbrowse.py:1684
+#: pynicotine/gtkgui/search.py:2241 pynicotine/gtkgui/userbrowse.py:1640
 msgid "you have it"
 msgstr ""
 
@@ -8456,12 +8456,12 @@ msgstr "S_tiahnuť súbor(y)"
 msgid "Download _Files"
 msgstr "S_tiahnuť súbor(y)"
 
-#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1740
+#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1696
 #, fuzzy
 msgid "Download File _To…"
 msgstr "Stiahnuť súbor(y) _do…"
 
-#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1740
+#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1696
 #, fuzzy
 msgid "Download Files _To…"
 msgstr "Stiahnuť súbor(y) _do…"
@@ -8476,7 +8476,7 @@ msgstr "Stiahnuť súbor(y) _do…"
 msgid "_Download Folders…"
 msgstr "Stiahnuť súbor(y) _do…"
 
-#: pynicotine/gtkgui/search.py:2717 pynicotine/gtkgui/userbrowse.py:1779
+#: pynicotine/gtkgui/search.py:2717 pynicotine/gtkgui/userbrowse.py:1735
 #, fuzzy
 msgid "Select Destination Folder for Files"
 msgstr "Vyberte Cieľ pre stiahnutie súboru(ov) od používateľa"
@@ -8692,7 +8692,7 @@ msgstr ""
 msgid "Select User's Transfers"
 msgstr "Vybrať prenosy používateľa"
 
-#: pynicotine/gtkgui/transfers.py:1888 pynicotine/gtkgui/userbrowse.py:677
+#: pynicotine/gtkgui/transfers.py:1888 pynicotine/gtkgui/userbrowse.py:633
 #, fuzzy
 msgid "_Open File"
 msgstr "Zoznam cenzúr"
@@ -8767,15 +8767,15 @@ msgid "Do you really want to clear all uploads?"
 msgstr "Zadajte používateľa, ku ktorému chcete uploadovať:"
 
 #: pynicotine/gtkgui/userbrowse.py:122
-msgid "Open Lists"
+msgid "Saved Lists"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:228
+#: pynicotine/gtkgui/userbrowse.py:227
 #, python-format
 msgid "%(num)s locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:255
+#: pynicotine/gtkgui/userbrowse.py:254
 #, python-format
 msgid "You downloaded %(num)s album from them"
 msgid_plural "You downloaded %(num)s albums from them"
@@ -8783,74 +8783,73 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: pynicotine/gtkgui/userbrowse.py:298 pynicotine/gtkgui/userbrowse.py:572
+#: pynicotine/gtkgui/userbrowse.py:273
+msgid "Save List"
+msgstr ""
+
+#: pynicotine/gtkgui/userbrowse.py:275
+msgid "Open a Saved List…"
+msgstr ""
+
+#: pynicotine/gtkgui/userbrowse.py:528
 #, fuzzy
 msgid "_Save Shares List to Disk"
 msgstr "_Save zoznam zdieľaní na disk"
 
-#: pynicotine/gtkgui/userbrowse.py:299
-msgid "_Close This List"
-msgstr ""
-
-#: pynicotine/gtkgui/userbrowse.py:302 pynicotine/gtkgui/ui/mainwindow.ui:745
-#, fuzzy
-msgid "_Open List"
-msgstr "Zoznam cenzúr"
-
-#: pynicotine/gtkgui/userbrowse.py:586 pynicotine/gtkgui/userbrowse.py:672
+#: pynicotine/gtkgui/userbrowse.py:542 pynicotine/gtkgui/userbrowse.py:628
 msgid "_Lock"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:596 pynicotine/gtkgui/userbrowse.py:608
+#: pynicotine/gtkgui/userbrowse.py:552 pynicotine/gtkgui/userbrowse.py:564
 #, fuzzy
 msgid "Copy _Folder Path"
 msgstr "Kopírovať URL adresára"
 
-#: pynicotine/gtkgui/userbrowse.py:597 pynicotine/gtkgui/userbrowse.py:609
+#: pynicotine/gtkgui/userbrowse.py:553 pynicotine/gtkgui/userbrowse.py:565
 #, fuzzy
 msgid "Copy Folder _URL"
 msgstr "K_opírovať URL priečinka"
 
-#: pynicotine/gtkgui/userbrowse.py:629
+#: pynicotine/gtkgui/userbrowse.py:585
 #, fuzzy
 msgid "File Name"
 msgstr "Názov súboru"
 
-#: pynicotine/gtkgui/userbrowse.py:683 pynicotine/gtkgui/userbrowse.py:695
+#: pynicotine/gtkgui/userbrowse.py:639 pynicotine/gtkgui/userbrowse.py:651
 #, fuzzy
 msgid "Copy _File Path"
 msgstr "Kopírovanie _File cesty"
 
-#: pynicotine/gtkgui/userbrowse.py:684 pynicotine/gtkgui/userbrowse.py:696
+#: pynicotine/gtkgui/userbrowse.py:640 pynicotine/gtkgui/userbrowse.py:652
 #, fuzzy
 msgid "Copy File _URL"
 msgstr "K_opírovať URL priečinka"
 
-#: pynicotine/gtkgui/userbrowse.py:779
+#: pynicotine/gtkgui/userbrowse.py:735
 #, python-format
 msgid "Search in %s's list"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:815
+#: pynicotine/gtkgui/userbrowse.py:771
 msgid "Download Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:914
+#: pynicotine/gtkgui/userbrowse.py:870
 #, fuzzy, python-format
 msgid "[PRIVATE]  %s"
 msgstr "[SÚKROMNÉ]"
 
-#: pynicotine/gtkgui/userbrowse.py:918
+#: pynicotine/gtkgui/userbrowse.py:874
 #, python-format
 msgid "%s (locked)"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:919
+#: pynicotine/gtkgui/userbrowse.py:875
 #, python-format
 msgid "%s  ·"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1022
+#: pynicotine/gtkgui/userbrowse.py:978
 #, fuzzy
 msgid ""
 "User's list of shared files is empty. Either the user is not sharing "
@@ -8859,17 +8858,17 @@ msgstr ""
 "Zoznam zdieľaných súborov používateľa je prázdny. Buď používateľ nič "
 "nezdieľa, alebo zdieľa súbory súkromne."
 
-#: pynicotine/gtkgui/userbrowse.py:1036
+#: pynicotine/gtkgui/userbrowse.py:992
 #, fuzzy, python-format
 msgid "Failed to load shares from disk: %(error)s"
 msgstr "Nahrávanie zdieľaných súborov z disku zlyhalo: %(error)s"
 
-#: pynicotine/gtkgui/userbrowse.py:1040 pynicotine/gtkgui/userinfo.py:547
+#: pynicotine/gtkgui/userbrowse.py:996 pynicotine/gtkgui/userinfo.py:547
 #, fuzzy
 msgid "Cannot request information from the user, since they are offline"
 msgstr "Ip používateľa %s, pretože tento používateľ je offline"
 
-#: pynicotine/gtkgui/userbrowse.py:1043 pynicotine/gtkgui/userinfo.py:549
+#: pynicotine/gtkgui/userbrowse.py:999 pynicotine/gtkgui/userinfo.py:549
 #, fuzzy
 msgid ""
 "Cannot request information from the user, possibly due to a closed listening "
@@ -8878,115 +8877,115 @@ msgstr ""
 "Nie je možné požadovať informácie od používateľa. Buď máte uzavretý port "
 "počúvania, používateľ je offline alebo sa problém s dočasným pripojením."
 
-#: pynicotine/gtkgui/userbrowse.py:1184
+#: pynicotine/gtkgui/userbrowse.py:1140
 #, fuzzy
 msgid "Folder Actions"
 msgstr "Umiestnenia priečinkov"
 
-#: pynicotine/gtkgui/userbrowse.py:1439
+#: pynicotine/gtkgui/userbrowse.py:1395
 #, fuzzy
 msgid "Upload _Folder…"
 msgstr "Nahrať priečinok do…"
 
-#: pynicotine/gtkgui/userbrowse.py:1439
+#: pynicotine/gtkgui/userbrowse.py:1395
 #, fuzzy
 msgid "Upload _Folders…"
 msgstr "Nahrať priečinok do…"
 
-#: pynicotine/gtkgui/userbrowse.py:1443
+#: pynicotine/gtkgui/userbrowse.py:1399
 #, fuzzy
 msgid "Upload Folder & _Subfolders…"
 msgstr "Nahrať priečinok (s podpriečinkami) používateľovi"
 
-#: pynicotine/gtkgui/userbrowse.py:1443
+#: pynicotine/gtkgui/userbrowse.py:1399
 #, fuzzy
 msgid "Upload Folders & _Subfolders…"
 msgstr "Nahrať priečinok (s podpriečinkami) používateľovi"
 
-#: pynicotine/gtkgui/userbrowse.py:1449
+#: pynicotine/gtkgui/userbrowse.py:1405
 #, fuzzy
 msgid "Download _Folder"
 msgstr "S_tiahnuť adresár"
 
-#: pynicotine/gtkgui/userbrowse.py:1449
+#: pynicotine/gtkgui/userbrowse.py:1405
 #, fuzzy
 msgid "Download _Folders"
 msgstr "S_tiahnuť súbor(y)"
 
-#: pynicotine/gtkgui/userbrowse.py:1453
+#: pynicotine/gtkgui/userbrowse.py:1409
 #, fuzzy
 msgid "Download Folder & _Subfolders…"
 msgstr "Stiahnuť súbor(y) _do…"
 
-#: pynicotine/gtkgui/userbrowse.py:1453
+#: pynicotine/gtkgui/userbrowse.py:1409
 #, fuzzy
 msgid "Download Folders & _Subfolders…"
 msgstr "Stiahnuť súbor(y) _do…"
 
-#: pynicotine/gtkgui/userbrowse.py:1533
+#: pynicotine/gtkgui/userbrowse.py:1489
 #, fuzzy
 msgid "Upload Folder (with Subfolders) To User"
 msgstr "Nahrať priečinok (s podpriečinkami) používateľovi"
 
-#: pynicotine/gtkgui/userbrowse.py:1534
+#: pynicotine/gtkgui/userbrowse.py:1490
 #, fuzzy
 msgid "Upload Folders (with Subfolders) To User"
 msgstr "Nahrať priečinok (s podpriečinkami) používateľovi"
 
-#: pynicotine/gtkgui/userbrowse.py:1536
+#: pynicotine/gtkgui/userbrowse.py:1492
 #, fuzzy
 msgid "Upload Folder To User"
 msgstr "Nahrať priečinok do…"
 
-#: pynicotine/gtkgui/userbrowse.py:1536
+#: pynicotine/gtkgui/userbrowse.py:1492
 #, fuzzy
 msgid "Upload Folders To User"
 msgstr "Nahrať priečinok do…"
 
-#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
+#: pynicotine/gtkgui/userbrowse.py:1497 pynicotine/gtkgui/userbrowse.py:1765
 #, fuzzy
 msgid "Enter the name of the user you want to upload to:"
 msgstr "Zadajte používateľa, ku ktorému chcete uploadovať:"
 
-#: pynicotine/gtkgui/userbrowse.py:1542 pynicotine/gtkgui/userbrowse.py:1810
+#: pynicotine/gtkgui/userbrowse.py:1498 pynicotine/gtkgui/userbrowse.py:1766
 #, fuzzy
 msgid "_Upload"
 msgstr "_Uploady"
 
-#: pynicotine/gtkgui/userbrowse.py:1730
+#: pynicotine/gtkgui/userbrowse.py:1686
 #, fuzzy
 msgid "Up_load File…"
 msgstr "Stiahn_uť súbor(y)"
 
-#: pynicotine/gtkgui/userbrowse.py:1730
+#: pynicotine/gtkgui/userbrowse.py:1686
 #, fuzzy
 msgid "Up_load Files…"
 msgstr "Stiahn_uť súbor(y)"
 
-#: pynicotine/gtkgui/userbrowse.py:1736
+#: pynicotine/gtkgui/userbrowse.py:1692
 #, fuzzy
 msgid "_Download File"
 msgstr "S_tiahnuť súbor(y)"
 
-#: pynicotine/gtkgui/userbrowse.py:1736
+#: pynicotine/gtkgui/userbrowse.py:1692
 #, fuzzy
 msgid "_Download Files"
 msgstr "S_tiahnuť súbor(y)"
 
-#: pynicotine/gtkgui/userbrowse.py:1808
+#: pynicotine/gtkgui/userbrowse.py:1764
 #, fuzzy
 msgid "Upload File To User"
 msgstr "Nahrať súbory"
 
-#: pynicotine/gtkgui/userbrowse.py:1822
+#: pynicotine/gtkgui/userbrowse.py:1778
 msgid "_Locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1823
+#: pynicotine/gtkgui/userbrowse.py:1779
 msgid "_Invisible"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1825
+#: pynicotine/gtkgui/userbrowse.py:1781
 msgid "_Same as Parent Folder"
 msgstr ""
 
@@ -12649,6 +12648,11 @@ msgid ""
 "Users' attempts to download your shared files are queued and managed here"
 msgstr ""
 "Pokusy používateľov o prevzatie zdieľaných súborov sú v rade a spravované tu"
+
+#: pynicotine/gtkgui/ui/mainwindow.ui:745
+#, fuzzy
+msgid "_Open List"
+msgstr "Zoznam cenzúr"
 
 #: pynicotine/gtkgui/ui/mainwindow.ui:747
 #, fuzzy

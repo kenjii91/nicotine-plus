@@ -119,7 +119,7 @@ class UserBrowses(IconNotebook):
         browse_button.connect("clicked", self.on_get_shares)
 
         history_button = Gtk.MenuButton(icon_name="sd-history-symbolic", valign=Gtk.Align.CENTER, margin_start=8,
-                                        tooltip_text=_("Open Lists"))
+                                        tooltip_text=_("Saved Lists"))
         add_css_class(history_button, "sd-wish-button")
         self.sd_history_menu = PopupMenu(self.window.application)
         self.sd_history_menu.set_menu_button(history_button)
@@ -168,9 +168,8 @@ class UserBrowses(IconNotebook):
 
         self.window.userbrowse_end.append(self.sd_header)  # pylint: disable=no-member
 
-        # No tabs, as in the mockup
-        self.sd_hide_tabs = True
-        self.widget.set_show_tabs(False)
+        # One tab per person, like the searches: name, ✕ and the same right click (D-333)
+        add_css_class(self.widget, "sd-search-tabs")
         self.widget.connect("switch-page", self.on_sd_switch_page)
 
     def get_sd_current_username(self):
@@ -263,54 +262,18 @@ class UserBrowses(IconNotebook):
                 return
 
     def update_sd_history_menu(self, current_username=None):
-        """🕘: the open lists (the current one marked), the recent names, and the list actions.
+        """🕘: only «Save List» and «Open a Saved List»; the open lists are tabs (D-333).
         Rebuilt when the lists change: rebuilding it while it opens leaves an empty frame around it."""
 
         menu = self.sd_history_menu
         menu.clear()
         current_username = current_username or self.get_sd_current_username()
-        shown = set()
-
-        for username in self.pages:
-            label = ("✓  " if username == current_username else "     ") + username.replace("_", "__")
-            menu.add_items(("#" + label, self.on_sd_show_list, username))
-            shown.add(username)
-
-        # Lists closed a moment ago
-        recent = []
-
-        for page_args in reversed(self.recently_removed_pages):
-            username = page_args[0]
-
-            if username not in shown and username not in recent:
-                recent.append(username)
-
-        if recent:
-            menu.add_items(("", None))
-
-            for username in recent:
-                menu.add_items(("#" + "     " + username.replace("_", "__"), self.on_sd_browse_recent, username))
-
-        menu.add_items(("", None))
 
         if current_username is not None:
-            menu.add_items(
-                ("#" + _("_Save Shares List to Disk"), self.on_sd_save_list),
-                ("#" + _("_Close This List"), self.on_sd_close_list)
-            )
+            menu.add_items(("#" + _("Save List"), self.on_sd_save_list))
 
-        menu.add_items(("#" + _("_Open List"), self.on_sd_open_saved_list))
+        menu.add_items(("#" + _("Open a Saved List…"), self.on_sd_open_saved_list))
         menu.update_model()
-
-    def on_sd_show_list(self, *args):
-        username = args[-1]
-        page = self.pages.get(username)
-
-        if page is not None:
-            self.set_current_page(page.container)
-
-    def on_sd_browse_recent(self, *args):
-        core.userbrowse.browse_user(args[-1])
 
     def on_sd_save_list(self, *_args):
 
@@ -318,13 +281,6 @@ class UserBrowses(IconNotebook):
 
         if username is not None:
             self.pages[username].on_save()
-
-    def on_sd_close_list(self, *_args):
-
-        username = self.get_sd_current_username()
-
-        if username is not None:
-            self.pages[username].on_close()
 
     def on_sd_open_saved_list(self, *_args):
         self.window.application.lookup_action("load-shares-from-disk").activate()
