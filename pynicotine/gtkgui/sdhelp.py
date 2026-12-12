@@ -140,6 +140,131 @@ def get_topics():
               _("You can give access to only part of what they ask for. What you deny can't be asked for "
                 "again for 7 days."))
          ])]),
+        ("search", _("How to Search"),
+         _("A few tricks to find exactly what you're looking for:"), [(None, [
+             ("stereolab dots", _("Separate words: finds the files that have all the words, in any order.")),
+             ('"dots and loops"', _("Exact phrase: between quotes, the words together and in this order.")),
+             ("stereolab -live", _("Leave a word out: a hyphen in front of the word you don't want.")),
+             ("*lab", _("Part of a word: with an asterisk in front, it also finds words that contain it, like "
+                       "«Stereolab».")),
+             (_("They can be combined"),
+              _('For example: "tender buttons" -live. The Soulseek network only understands separate words '
+                "and the hyphen; Souldigger does the exact phrase by filtering the results."))
+         ])]),
+        ("formats", _("Audio Formats"),
+         _("«Lossy» means the format throws away part of the sound to take less space; it can't be recovered. "
+           "«Lossless» means that, when played, the sound is identical to the original. Sizes are per minute "
+           "of stereo."), [
+             (None, [
+                 (_("MP3 · .mp3 · lossy · 2.4 MB/min at 320 kbps"),
+                  _("What any device plays. At 320 kbps or V0, most people can't tell it from the original. "
+                    "Created at the Fraunhofer Institute (Germany); a standard since 1993. It made Napster and "
+                    "the first Soulseek possible.")),
+                 (_("AAC · .m4a, .aac · lossy · 1.9 MB/min at 256 kbps"),
+                  _("Sounds a bit better than MP3 at the same size. It's the format of Apple Music and YouTube. "
+                    "The successor of MP3, a standard since 1997.")),
+                 (_("Ogg Vorbis · .ogg · lossy · 1.4 MB/min at about 192 kbps"),
+                  _("A free alternative to MP3, without patents. Today Opus has overtaken it. Created by the "
+                    "Xiph.Org Foundation; version 1.0 in 2002.")),
+                 (_("Opus · .opus · lossy · 1 MB/min at 128 kbps"),
+                  _("What sounds best at a small size. Ideal for the phone or if you're short of space. An "
+                    "internet standard since 2012, much used for voice and streaming.")),
+                 (_("FLAC · .flac · lossless · 5 to 7 MB/min (CD quality)"),
+                  _("To archive and collect: identical to the original and half the size of a WAV. It supports "
+                    "tags and covers. Created by Josh Coalson; version 1.0 in 2001. Free and open.")),
+                 (_("ALAC · .m4a · lossless · similar to FLAC"),
+                  _("Like FLAC, but for Apple's world. Careful: it uses the same extension as AAC. From Apple, "
+                    "2004; its code has been open since 2011.")),
+                 (_("WAV · .wav · lossless, uncompressed · about 10 MB/min (CD quality)"),
+                  _("To edit, or for DJ equipment that doesn't read FLAC. Tags work badly in it. From Microsoft "
+                    "and IBM, 1991.")),
+                 (_("AIFF · .aif, .aiff · lossless, uncompressed · about 10 MB/min (CD quality)"),
+                  _("The WAV of Apple's world. Very common in DJ and production programs. From Apple, 1988."))
+             ]),
+             (_("When converting makes sense"), [
+                 (_("Lossless → lossless (FLAC ↔ WAV, AIFF or ALAC)"),
+                  _("Yes, when needed. Nothing is lost: the sound is identical. For example, if your DJ "
+                    "equipment doesn't read FLAC.")),
+                 (_("Lossless → lossy (FLAC → MP3, AAC or Opus)"),
+                  _("Yes, to save space, for example for the phone. Always keep the original.")),
+                 (_("Lossy → lossy (MP3 → AAC, MP3 → Opus…)"),
+                  _("Better not. Each conversion loses a bit more. Only if a device can't play the original.")),
+                 (_("Lossy → lossless (MP3 → FLAC or WAV)"),
+                  _("Never. The file takes more space, but it sounds the same as the MP3: what was lost doesn't "
+                    "come back. That's where the fake FLACs we warn you about come from.")),
+                 (_("Raising the kbps (MP3 128 → MP3 320)"),
+                  _("Never, for the same reason: more size and the same quality."))
+             ])
+         ]),
+        ("bitrate", _("Bitrate and Quality"),
+         _("The bitrate is the amount of data per second of music, in kbps. In lossy formats, the more kbps, the "
+           "less sound is thrown away and the more space the file takes."), [(None, [
+             (_("128 kbps"),
+              _("The typical quality of the early years of MP3. With good headphones you can hear flaws, "
+                "above all in cymbals and high notes.")),
+             (_("192 kbps"), _("Fine for listening on the street or on a small speaker.")),
+             (_("320 kbps (CBR)"),
+              _("The most MP3 allows. CBR means the bitrate is the same all the time.")),
+             (_("V0 (VBR)"),
+              _("Variable bitrate: the encoder uses more in complicated passages and less in simple ones. On "
+                "average it's around 220–260 kbps, and it's usually considered as good as 320 while taking "
+                "less space.")),
+             (_("16 bits / 44.1 kHz"), _("The quality of a CD. It's what most FLACs have.")),
+             (_("24 bits / 96 kHz"),
+              _("High resolution. It takes much more space. Whether you can hear the difference is an open "
+                "debate.")),
+             (_("In lossless formats"),
+              _("The bitrate only says how much space it takes: it doesn't mean more or less quality."))
+         ])]),
+        ("fakeflac", _("How to Spot a Fake FLAC"),
+         _("A fake FLAC is an MP3 (or another lossy format) converted to FLAC. It takes the space of a FLAC, "
+           "but it sounds like the MP3 it comes from."), [
+             (None, [
+                 (_("How it shows"),
+                  _("With a spectrogram, which draws the frequencies of the sound along the song. MP3 encoders "
+                    "usually cut the high frequencies: a 128 kbps MP3 is usually cut at about 16 kHz, and a 320 "
+                    "one at about 20 kHz. A FLAC taken from a CD usually reaches about 22 kHz.")),
+                 (_("A cut doesn't always mean fake"),
+                  _("Many old recordings, from tape or vinyl, and some masterings, don't really have high "
+                    "frequencies. That's why Souldigger says «suspicious» and not «fake», and the decision is "
+                    "yours.")),
+                 (_("Look at the whole album"),
+                  _("If all the tracks are cut at exactly the same frequency, like a wall, it's more suspicious "
+                    "than if it changes from song to song."))
+             ]),
+             (_("Programs to check it yourself"), [
+                 (_("Spek"),
+                  _("Free and open source, for Windows, Mac and Linux. You drag the file and it shows the "
+                    "spectrogram.")),
+                 (_("Audacity"), _("The free audio editor also has a spectrogram view.")),
+                 (_("Fakin' The Funk?"), _("Paid. It analyzes whole folders and marks the suspicious files.")),
+                 (_("Souldigger"),
+                  _("It does this check by itself when each download finishes, if it's on in Settings › "
+                    "Downloads."))
+             ])
+         ]),
+        ("tags", _("Tags and Covers"),
+         _("Tags are data saved inside the file: artist, album, year, track number, genre and, often, the "
+           "cover."), [
+             (None, [
+                 (_("Why they matter"),
+                  _("They're what players use to sort everything. If you share well-tagged folders, whoever "
+                    "downloads from you will thank you.")),
+                 (_("Each format, its own system"),
+                  _("MP3 uses ID3; FLAC and Ogg, «Vorbis comments»; AAC and ALAC, MP4 tags. Good programs "
+                    "handle them all the same way for you.")),
+                 (_("Covers"),
+                  _("They can go inside each file or as an image in the folder (often cover.jpg or "
+                    "folder.jpg). If you share them, better with a good resolution."))
+             ]),
+             (_("Programs to fix them"), [
+                 (_("MusicBrainz Picard"),
+                  _("Free and open source. It recognizes albums and fills in the tags with the MusicBrainz "
+                    "database.")),
+                 (_("Mp3tag"), _("Free, for Windows. Very handy to edit many tags at once.")),
+                 (_("foobar2000"), _("A free player for Windows that also edits tags."))
+             ])
+         ]),
         ("ports", _("Ports and Connection"),
          _("For others to be able to download from you, your computer has to accept incoming connections "
            "through a port, a kind of numbered door."), [(None, [
@@ -158,6 +283,25 @@ def get_topics():
         ("privacy", _("Privacy and Data"),
          _("Souldigger doesn't collect anything about you: no usage statistics, no ads, no account with us. "
            "What leaves your computer is what Soulseek needs to work, or what you ask for."), privacy_sections),
+        ("artists", _("Support the Artists"),
+         _("Sharing files is the heart of Soulseek, and we celebrate it. But artists live from music, and "
+           "what you download someone made with a lot of work. If you really like a record, here are ways to "
+           "give something back:"), [(None, [
+             (_("Bandcamp"),
+              _("You buy directly from the artist or the label, digital (often in FLAC) or physical. Most of "
+                "what you pay reaches them.")),
+             (_("Discogs"),
+              _("The big second-hand market for records, vinyl and CDs from all over the world. Ideal to find "
+                "that edition you've been looking for for years.")),
+             (_("Your local record shops"),
+              _("You'll get advice no algorithm will give you, and you help them stay open.")),
+             (_("Concerts"), _("Going to see them live is often what helps them most.")),
+             (_("T-shirts and merchandise"),
+              _("A T-shirt or a poster bought at the concert or in their shop also helps them a lot.")),
+             (_("An honest note"),
+              _("What you buy second-hand doesn't reach the artist, but it keeps the physical record and the "
+                "shops alive. Combining everything is best."))
+         ])]),
         ("shortcuts", _("Keyboard Shortcuts"), None, [(None, [
             ("F1", _("This help")),
             ("Ctrl+,", _("Settings")),
@@ -169,6 +313,27 @@ def get_topics():
             ("Ctrl+Shift+A", _("Set yourself away or back")),
             ("Ctrl+Shift+R", _("Rescan your shares now (it's usually done by itself)")),
             ("Ctrl+Q", _("Quit Souldigger"))
+        ])]),
+        ("glossary", _("Glossary"), None, [(None, [
+            (_("Bitrate"), _("Data per second of an audio file, in kbps.")),
+            (_("Lock"), _("A mark you put on a folder or a file: everyone sees it, but only whoever has access "
+                          "can download it.")),
+            (_("Share"), _("The folders you let others download.")),
+            (_("Queue"), _("The waiting list to download from someone.")),
+            (_("Wishes"), _("Searches Souldigger repeats by itself until it finds what you want.")),
+            (_("Spectrogram"), _("A drawing of the frequencies of a sound. It helps to spot fake FLACs.")),
+            (_("Tags"), _("Data inside the file: artist, album, year…")),
+            (_("Fake FLAC"), _("A lossy file converted to FLAC.")),
+            (_("Leecher"), _("Someone who downloads but doesn't share. Here, whoever shares less than the "
+                             "minimum you choose.")),
+            (_("Slots"), _("How many downloads at once you accept per person.")),
+            (_("Privileges"), _("An advantage Soulseek gives to those who donate: they go first in queues. You "
+                                "can gift days of it to someone.")),
+            (_("Room"), _("A public chat about a topic.")),
+            (_("Lossless"), _("A format that keeps the sound exactly the same as the original.")),
+            (_("UPnP"), _("A system for the program to open the router's port by itself.")),
+            (_("Ban"), _("A block on a user: you don't see their messages, they can't download anything from "
+                         "you, or both. It can have an end date."))
         ])])
     ]
 
