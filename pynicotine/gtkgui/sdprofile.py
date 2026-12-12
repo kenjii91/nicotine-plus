@@ -558,7 +558,8 @@ class OwnProfileView:
 
         if rules:
             for rule in rules:
-                rules_card.append(_label(f"· {rule}", wrap=True))
+                # A line of accent colour before each rule, as in W-Perfils
+                rules_card.append(_label(rule, css_classes=("sd-profile-rule",), wrap=True))
         else:
             rules_card.append(_label(_("For example: «Ask before downloading a whole discography.»"),
                                      css_classes=("sd-t2",), wrap=True))

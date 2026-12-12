@@ -1591,3 +1591,5 @@ label.sd-users-me-name { font-weight: 600; color: var(--sd-t00); }
    other section; only the cards are lighter */
 notebook.sd-search-tabs > stack { background-color: transparent; }
 notebook.sd-search-tabs > header.top { border-bottom: none; box-shadow: none; background-color: transparent; }
+/* W-Perfils: each rule with a line of accent colour before it (D-341) */
+label.sd-profile-rule { padding: 2px 0 2px 12px; box-shadow: inset 3px 0 var(--sd-accent); }
