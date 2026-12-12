@@ -82,6 +82,7 @@ class Application:
         self.shortcuts = None
         self.statistics = None
         self.wishlist = None
+        self.sd_settings = None
         self.tray_icon = None
         self.spell_checker = None
 
@@ -662,6 +663,21 @@ class Application:
 
     def on_preferences(self, *_args, page_id=None):
 
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED and not page_id:
+            # Souldigger: Settings in 12 sections (D-126, D-190)
+            if self.sd_settings is None:
+                from pynicotine.gtkgui.sdsettings import SouldiggerSettings
+                self.sd_settings = SouldiggerSettings(self)
+
+            self.sd_settings.present()
+            return
+
+        self.show_classic_preferences(page_id=page_id)
+
+    def show_classic_preferences(self, page_id=None):
+
         if self.preferences is None:
             from pynicotine.gtkgui.dialogs.preferences import Preferences
             self.preferences = Preferences(self)
@@ -1158,6 +1174,9 @@ class Application:
 
         if self.statistics is not None:
             self.statistics.destroy()
+
+        if self.sd_settings is not None:
+            self.sd_settings.destroy()
 
         if self.wishlist is not None:
             self.wishlist.destroy()

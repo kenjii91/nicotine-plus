@@ -1,0 +1,1047 @@
+# SPDX-FileCopyrightText: 2026 Souldigger Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""Souldigger: Settings in 12 sections (D-126, D-190, D-191; mockup B-Config).
+
+Each section shows the basic options first and, at the bottom, a block of
+«Advanced Options» that doesn't hide. Every change applies at once, as in
+Windows 11: there's no «Apply» button. Only what the program already does is
+here; the rest of the mockup comes with its feature.
+"""
+
+import os
+
+from gi.repository import GLib
+from gi.repository import Graphene
+from gi.repository import Gtk
+
+import pynicotine
+
+from pynicotine.config import config
+from pynicotine.core import core
+from pynicotine.gtkgui.widgets.dialogs import Dialog
+from pynicotine.gtkgui.widgets.dialogs import EntryDialog
+from pynicotine.gtkgui.widgets.filechooser import FolderChooser
+from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.slskmessages import UserStatus
+from pynicotine.utils import open_folder_path
+from pynicotine.utils import open_uri
+
+SOURCE_URL = "https://github.com/kenjii91/nicotine-plus"
+NICOTINE_URL = "https://github.com/nicotine-plus/nicotine-plus"
+LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+
+
+def accent_labels():
+
+    return {
+        "windows": _("Same as Windows"),
+        "turquesa": _("Turquoise"),
+        "taronja_vinil": _("Vinyl Orange"),
+        "terracota": _("Terracotta"),
+        "mostassa": _("Mustard"),
+        "sorra": _("Sand"),
+        "oliva": _("Olive"),
+        "salvia": _("Sage"),
+        "blau_acer": _("Steel Blue"),
+        "lavanda": _("Lavender"),
+        "malva": _("Mauve"),
+        "cirera": _("Cherry"),
+        "pissarra": _("Slate")
+    }
+
+
+class Row:
+    """One option: a title, a line that explains it, and its control."""
+
+    def __init__(self, kind, title, subtitle="", section=None, key=None, options=None, minimum=0, maximum=0,
+                 unit="", get=None, set=None,  # pylint: disable=redefined-builtin
+                 apply=None, button=None, callback=None, sensitive=None):
+
+        self.kind = kind
+        self.title = title
+        self.subtitle = subtitle
+        self.section = section
+        self.key = key
+        self.options = options or []
+        self.minimum = minimum
+        self.maximum = maximum
+        self.unit = unit
+        self.getter = get
+        self.setter = set
+        self.apply = apply
+        self.button = button
+        self.callback = callback
+        self.sensitive = sensitive
+        self.widget = None
+
+    def get_value(self):
+
+        if self.getter is not None:
+            return self.getter()
+
+        return config.sections[self.section][self.key]
+
+    def set_value(self, value):
+
+        if self.setter is not None:
+            self.setter(value)
+        else:
+            config.sections[self.section][self.key] = value
+
+        config.write_configuration()
+
+        if self.apply is not None:
+            self.apply()
+
+    def get_default(self):
+
+        if self.section is None or self.key is None:
+            return None
+
+        return config.defaults[self.section][self.key]
+
+    def matches(self, text):
+        return text in self.title.lower() or text in self.subtitle.lower()
+
+
+def group(title):
+    return Row("group", title)
+
+
+ADVANCED = Row("advanced", "")
+
+
+# Values that are more than one key #
+
+def _get_limit(direction):
+
+    section = config.sections["transfers"]
+
+    if section[f"use_{direction}_speed_limit"] == "unlimited":
+        return 0
+
+    return section[f"{direction}limit"]
+
+
+def _set_limit(direction, value):
+
+    section = config.sections["transfers"]
+    section[f"use_{direction}_speed_limit"] = "unlimited" if value <= 0 else "primary"
+
+    if value > 0:
+        section[f"{direction}limit"] = value
+
+
+def _apply_limits():
+    core.downloads.update_transfer_limits()
+    core.uploads.update_transfer_limits()
+
+
+def _get_theme():
+
+    if config.sections["ui"]["dark_mode"]:
+        return "dark"
+
+    return config.sections["ui"].get("sd_theme") or "system"
+
+
+def _set_theme(value):
+    config.sections["ui"]["sd_theme"] = value
+    config.sections["ui"]["dark_mode"] = (value == "dark")
+
+
+def _apply_theme():
+
+    from pynicotine.gtkgui.widgets.theme import set_dark_mode
+    set_dark_mode(config.sections["ui"]["dark_mode"])
+
+
+def _apply_css():
+
+    from pynicotine.gtkgui.widgets.theme import update_souldigger_css
+    update_souldigger_css()
+
+
+def _get_port():
+    return config.sections["server"]["portrange"][0]
+
+
+def _set_port(value):
+    config.sections["server"]["portrange"] = (value, value)
+
+
+def _reconnect():
+
+    if core.users.login_status != UserStatus.OFFLINE:
+        core.reconnect()
+
+
+def _apply_upnp():
+
+    if core.portmapper is None:
+        return
+
+    if config.sections["server"]["upnp"]:
+        core.portmapper.add_port_mapping()
+    else:
+        core.portmapper.remove_port_mapping()
+
+
+def _get_who_sends():
+
+    section = config.sections["transfers"]
+
+    if not section["remotedownloads"]:
+        return "nobody"
+
+    return {1: "following", 2: "following", 3: "groups", 4: "everyone"}.get(section["uploadallowed"], "groups")
+
+
+def _set_who_sends(value):
+
+    section = config.sections["transfers"]
+    section["remotedownloads"] = (value != "nobody")
+    section["uploadallowed"] = {"following": 2, "groups": 3, "everyone": 4}.get(value, section["uploadallowed"])
+
+
+def _get_notification_kind(kind):
+
+    if kind == "pm":
+        return config.sections["notifications"]["notification_popup_private_message"]
+
+    if kind == "done":
+        return config.sections["notifications"]["notification_popup_folder"]
+
+    from pynicotine.sdactivity import is_kind_enabled
+    return is_kind_enabled(kind)
+
+
+def _set_notification_kind(kind, value):
+
+    notifications = config.sections["notifications"]
+
+    # The pop-ups that Nicotine+ already did keep their own option
+    if kind == "pm":
+        notifications["notification_popup_private_message"] = value
+        notifications["notification_popup_private_mention"] = value
+
+    elif kind == "done":
+        notifications["notification_popup_folder"] = value
+
+    kinds = dict(notifications.get("sd_kinds") or {})
+    kinds[kind] = value
+    notifications["sd_kinds"] = kinds
+
+
+class SouldiggerSettings(Dialog):
+
+    def __init__(self, application):
+
+        self.application = application
+        self.sections = self._get_sections()
+        self.section_boxes = {}
+        self.sidebar_rows = {}
+        self.all_rows = []
+
+        container = Gtk.Box()
+        add_css_class(container, "sd-settings")
+
+        # Sidebar: search field and the 12 sections
+        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, width_request=240,
+                          margin_start=12, margin_end=12, margin_top=12, margin_bottom=12)
+        self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search settings"))
+        self.search_entry.connect("search-changed", self.on_search_changed)
+        sidebar.append(self.search_entry)
+
+        self.sidebar = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        add_css_class(self.sidebar, "sd-settings-sidebar")
+        self.sidebar.connect("row-selected", self.on_section_selected)
+        sidebar.append(self.sidebar)
+        container.append(sidebar)
+
+        self.stack = Gtk.Stack(hexpand=True, vexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
+        container.append(self.stack)
+
+        for section_id, title, icon_name, rows in self.sections:
+            label_box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=8)
+            label_box.append(Gtk.Image(icon_name=icon_name))
+            label_box.append(Gtk.Label(label=title, xalign=0))
+            list_row = Gtk.ListBoxRow(child=label_box)
+            list_row.section_id = section_id
+            self.sidebar.append(list_row)
+            self.sidebar_rows[section_id] = list_row
+
+            page = self._create_page(section_id, title, rows)
+            self.stack.add_named(page, section_id)
+
+        # Results of the search: every option that matches, from all sections
+        self.results_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=24,
+                                   margin_end=24, margin_top=20, margin_bottom=24)
+        results_scrolled = Gtk.ScrolledWindow(child=self.results_box, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.stack.add_named(results_scrolled, "search-results")
+
+        super().__init__(
+            application=application,
+            content_box=container,
+            title=_("Settings"),
+            width=1000,
+            height=700,
+            show_callback=self.on_show
+        )
+
+        self.sidebar.select_row(self.sidebar_rows["general"])
+
+    # Sections #
+
+    def _get_sections(self):  # pylint: disable=too-many-locals
+
+        from pynicotine.i18n import LANGUAGES
+        from pynicotine.gtkgui.widgets import sdtheme
+
+        languages = [("", _("Same as the system")), *LANGUAGES]
+        accents = accent_labels()
+        accent_options = [(accent_id, accents.get(accent_id, accent_id))
+                          for accent_id in (sdtheme.WINDOWS_ACCENT, *sdtheme.ACCENTS)]
+        speeds = [(0, _("No limit"))] + [(value, f"{value} kB/s") for value in (50, 100, 250, 500, 1000, 2000, 5000)]
+        slow_speeds = [(value, f"{value} kB/s") for value in (10, 20, 50, 100, 250, 500)]
+
+        general = [
+            group(_("Start and Window")),
+            Row("switch", _("When you close the window, stay in the tray"),
+                _("Keeps sharing and downloading with the window closed"), "ui", "trayicon",
+                apply=self._apply_tray),
+            Row("switch", _("Open hidden in the tray"),
+                _("Connects and shares without opening the window. If you open it yourself, it shows as usual"),
+                "ui", "startup_hidden"),
+            group(_("Language")),
+            Row("choice", _("Language"), _("You need to restart the program"), "ui", "language", options=languages),
+            group(_("Updates")),
+            Row("switch", _("Check for new versions"),
+                _("Once a day, on GitHub. It only tells you: it doesn't download or install anything unless you "
+                  "say so"), "souldigger", "check_updates"),
+            ADVANCED,
+            Row("choice", _("If you close while someone is downloading from you"),
+                _("So as not to cut their upload halfway"), "ui", "exitdialog",
+                options=[(1, _("Ask me")), (2, _("Stay in the tray")), (0, _("Close anyway"))]),
+            Row("switch", _("Tell me about beta versions too"),
+                _("Test versions with the news before anyone else. They can have bugs. As always, it only "
+                  "tells you: it doesn't install anything by itself."), "souldigger", "beta_updates")
+        ]
+
+        appearance = [
+            Row("choice", _("Theme"), _("Light, dark or the same as Windows"), get=_get_theme, set=_set_theme,
+                apply=self._apply_theme_and_button,
+                options=[("light", _("Light")), ("dark", _("Dark")), ("system", _("Same as Windows"))]),
+            Row("choice", _("Accent color"),
+                _("Used on the active tab, the progress bars and the lock. We make it lighter or darker by "
+                  "ourselves, so that text can always be read"), "ui", "sd_accent", options=accent_options,
+                apply=_apply_css),
+            Row("choice", _("Font size"), _("Makes all the texts of the program bigger or smaller"), "ui",
+                "sd_font_size", options=[("petita", _("Small")), ("normal", _("Normal")), ("gran", _("Large"))],
+                apply=_apply_css),
+            ADVANCED,
+            Row("switch", _("Theme button in the top bar"),
+                _("Shows the sun and moon icon next to the gear to switch between light and dark with one "
+                  "click"), "ui", "sd_theme_button", apply=self._apply_theme_and_button)
+        ]
+
+        shares = [
+            group(_("What You Share")),
+            Row("button", _("Shared folders"),
+                _("You can add more and put locks on them in My Shares"), button=_("Go There"),
+                callback=self.on_show_my_shares),
+            group(_("Rules")),
+            Row("choice", _("Minimum files to download from you"),
+                _("Whoever shares fewer can't download anything from you, and you also have to meet it to "
+                  "download (after the grace period). With 0 there's no minimum, as in Soulseek"),
+                "souldigger", "min_shared_files", options=[(value, str(value)) for value in (0, 5, 10, 20, 50, 100)]),
+            Row("choice", _("Grace period to get started"),
+                _("The first days after installing Souldigger you can download even if you share less than the "
+                  "minimum. It only affects you"), "souldigger", "own_minimum_grace_days",
+                options=[(0, _("None"))] + [(value, _("%s days") % value) for value in (7, 14, 30, 60)]),
+            group(_("Access Requests")),
+            Row("switch", _("Accept people in my groups automatically"),
+                _("When someone presses «Request Access». Otherwise, we ask you each time"), "souldigger",
+                "requests_accept_groups"),
+            Row("switch", _("Accept people who have downloaded from me before automatically"), "",
+                "souldigger", "requests_accept_downloaded"),
+            ADVANCED,
+            Row("switch", _("Rescan shares every day"),
+                _("Changes are also detected while the program is open"), "transfers", "rescan_shares_daily",
+                apply=core.shares.start_rescan_daily_timer),
+            Row("switch", _("Ignore repeated requests for 24 hours"),
+                _("If the same person asks again for the same thing"), "souldigger", "requests_ignore_repeats"),
+            group(_("Rules")),
+            Row("switch", _("Slow down whoever downloads a lot without sharing anything"),
+                _("An optional rule, on top of the minimum"), "souldigger", "heavy_downloaders"),
+            Row("choice", _("If someone has downloaded more than"), _("files from me and shares nothing"),
+                "souldigger", "heavy_downloaders_files",
+                options=[(value, str(value)) for value in (20, 50, 100, 200, 500)]),
+            Row("choice", _("Then"), "", "souldigger", "heavy_downloaders_action",
+                options=[("slow", _("Slow them down")), ("deny", _("Don't let them download"))]),
+            Row("text", _("Message for those who don't share"),
+                _("In English, so that everyone understands it. %files% is the minimum"), "souldigger",
+                "leecher_message"),
+            Row("switch", _("Let other Souldigger users find me"),
+                _("Adds the public interest «souldigger». Without it, only the hidden mark"), "souldigger",
+                "public_interest", set=core.souldigger.set_public_interest)
+        ]
+
+        downloads = [
+            group(_("Where and How")),
+            Row("folder", _("Download folder"), "", "transfers", "downloaddir"),
+            Row("switch", _("Also share what you download"),
+                _("Recommended: this way the network works better for everyone"), "transfers",
+                "sd_share_downloads", set=core.shares.set_share_downloads),
+            ADVANCED,
+            group(_("Folders")),
+            Row("folder", _("Folder for files being downloaded"),
+                _("When they finish, they move to the download folder by themselves"), "transfers",
+                "incompletedir"),
+            Row("folder", _("Folder for what you're sent"),
+                _("What you accept when someone sends you a folder"), "transfers", "uploaddir"),
+            group(_("While Downloading")),
+            Row("choice", _("Download limit"),
+                _("To leave part of the connection free. Without a limit, they download as fast as they can"),
+                get=lambda: _get_limit("download"), set=lambda value: _set_limit("download", value),
+                apply=_apply_limits, options=speeds),
+            Row("choice", _("Ask before downloading a big folder"),
+                _("If a folder has more files than this, we ask you before starting and tell you its size"),
+                "transfers", "sd_large_folder_files",
+                options=[(0, _("Never"))] + [(value, _("%s files") % value) for value in (200, 500, 1000, 2000)]),
+            Row("choice", _("Tell me if I wait too long in a queue"),
+                _("We suggest looking for another source. We never change the source on our own: you decide"),
+                "transfers", "sd_stuck_queue_hours",
+                options=[(0, _("Never"))] + [(value, _("After %s h") % value) for value in (1, 3, 6, 12, 24)]),
+            Row("switch", _("Skip junk files when you download a folder"),
+                _("Links and files made by Windows or the Mac that are no use. Covers, .cue and .log files are "
+                  "downloaded"), "transfers", "enablefilters",
+                apply=core.downloads.update_download_filters),
+            group(_("When a Download Finishes")),
+            Row("switch", _("Remove finished ones automatically"),
+                _("Finished downloads disappear from the list. The files are never touched"), "transfers",
+                "autoclear_downloads"),
+            Row("switch", _("Check the files when they finish"),
+                _("Tells you if a FLAC looks like a converted MP3 or if a file is cut or can't be opened. "
+                  "It never deletes anything by itself"), "transfers", "sd_check_files"),
+            Row("choice", _("Who can send you folders"),
+                _("When someone sends you something without you asking for it. Never those you've banned"),
+                get=_get_who_sends, set=_set_who_sends,
+                options=[("nobody", _("Nobody")), ("following", _("People I follow")),
+                         ("groups", _("People in my groups")), ("everyone", _("Everyone"))])
+        ]
+
+        uploads = [
+            Row("choice", _("Upload limit"),
+                _("The maximum speed. To slow them down at certain hours, in full screen or on battery, see "
+                  "«Slow Down Uploads» below"), get=lambda: _get_limit("upload"),
+                set=lambda value: _set_limit("upload", value), apply=_apply_limits, options=speeds),
+            Row("choice", _("Queue order"),
+                _("Who goes first when people are waiting. Soulseek's privileged users always go first"),
+                "souldigger", "queue_order",
+                options=[("levels", _("Privileged, then your groups, then the rest")),
+                         ("privileged", _("Privileged, then everyone else"))]),
+            ADVANCED,
+            Row("choice", _("Within each level"),
+                _("Taking turns: each person gets a file and then the next one, so that someone who asks for 300 "
+                  "doesn't make everyone wait"), "transfers", "fifoqueue",
+                options=[(False, _("Taking turns")), (True, _("In order of arrival"))]),
+            group(_("Slow Down Uploads")),
+            Row("switch", _("On a schedule"),
+                _("Every day, during these hours, uploads slow down to the limit you choose. Downloads are not "
+                  "touched"), "souldigger", "slowdown_schedule"),
+            Row("text", _("From"), _("For example, 09:00"), "souldigger", "slowdown_schedule_from"),
+            Row("text", _("To"), _("For example, 18:00"), "souldigger", "slowdown_schedule_to"),
+            Row("choice", _("Limit during those hours"), _("Downloads are not touched"),
+                "souldigger", "slowdown_schedule_speed",
+                options=slow_speeds),
+            Row("switch", _("In full screen"),
+                _("If you play or watch a video in full screen. When you leave it, everything goes back to normal"),
+                "souldigger", "slowdown_fullscreen"),
+            Row("choice", _("Limit in full screen"), _("Downloads are not touched"),
+                "souldigger", "slowdown_fullscreen_speed",
+                options=slow_speeds),
+            Row("switch", _("On battery"),
+                _("On a laptop that isn't plugged in. When you plug it in, everything goes back to normal"),
+                "souldigger", "slowdown_battery"),
+            Row("choice", _("Limit on battery"), _("Downloads are not touched"),
+                "souldigger", "slowdown_battery_speed",
+                options=slow_speeds),
+            group(_("Slots and Queue")),
+            Row("choice", _("Upload slots per user"), _("How many files the same person can download at once"),
+                "souldigger", "upload_slots_per_user", options=[(value, str(value)) for value in (1, 2, 3, 4, 5)]),
+            Row("choice", _("Maximum in queue per user"),
+                _("How much the same person can have waiting, adding up all their files"), "transfers",
+                "queuelimit", options=[(value, f"{value // 1024} GB" if value >= 1024 else f"{value} MB")
+                                       for value in (256, 512, 1024, 2048, 5120)]),
+            Row("switch", _("Small files go without waiting"),
+                _("Those under 100 kB (covers, .cue, .log) don't queue"), "souldigger", "small_files_now"),
+            Row("switch", _("Your groups have no queue limit"),
+                _("People in your groups can queue as much as they want, without the maximum per user"),
+                "souldigger", "groups_no_limits")
+        ]
+
+        search = [
+            Row("switch", _("Save the search history"),
+                _("The last searches appear when you type in the search bar"), "searches", "enable_history",
+                apply=self.on_populate_search_history),
+            Row("button", _("Clear the search history"), "", button=_("Clear"), callback=self.on_clear_history),
+            ADVANCED,
+            Row("choice", _("Maximum results per search"),
+                _("More results take longer to arrive and use more memory"), "searches", "maxresults",
+                options=[(value, str(value)) for value in (100, 300, 500, 1000)])
+        ]
+
+        chat = [
+            group(_("Away")),
+            Row("choice", _("Set me as away automatically"),
+                _("If you don't touch the computer during this time"), "server", "autoaway",
+                options=[(0, _("Never"))] + [(value, _("After %s min") % value) for value in (5, 10, 15, 30, 60)]),
+            Row("text", _("Automatic reply when you're away"), _("Empty: no reply"), "server", "autoreply"),
+            ADVANCED,
+            Row("switch", _("Hide messages with filtered words"),
+                _("They're only hidden on your screen; nobody else knows"), "words", "censorwords"),
+            Row("switch", _("Accept invitations to private rooms"), "", "server", "private_chatrooms",
+                apply=lambda: self.application.room_list.toggle_room_invitations(
+                    config.sections["server"]["private_chatrooms"]))
+        ]
+
+        privacy = [
+            group(_("What Souldigger Sends")),
+            Row("note", _("We don't collect anything about you. No usage statistics, no ads. What leaves the "
+                          "computer is what Soulseek needs, or what you ask for. Soulseek is not encrypted: the "
+                          "server and other users can see your username, your IP address and what you share.")),
+            Row("button", _("How it works"), _("We explain it in the help, with what the server and others see"),
+                button=_("Read It"), callback=self.on_privacy_help),
+            group(_("Your Profile")),
+            Row("switch", _("Show my picture"), _("Soulseek shows it to everyone, in any program"), "userinfo",
+                "picture_visible")
+        ]
+
+        notifications = [
+            Row("switch", _("Do not disturb"),
+                _("Silences all notifications until you turn it off. They wait in the bell"), "notifications",
+                "sd_dnd"),
+            Row("switch", _("Sounds"), _("For notifications and messages"), "notifications",
+                "notification_popup_sound"),
+            group(_("Tell Me When…")),
+        ]
+
+        for kind, title, subtitle, is_advanced in (
+            ("request", _("Access requests"), _("When someone asks you for access to locked files"), False),
+            ("wish", _("Wishes found"), _("When something from your wishlist shows up"), False),
+            ("pm", _("Private messages"), _("When someone writes to you"), False),
+            ("done", _("Finished albums"), _("When an album download is whole"), True),
+            ("version", _("New versions"),
+             _("When there's a new version of Souldigger. It never installs by itself"), True),
+            ("leech", _("Blocked leechers"),
+             _("When Souldigger blocks someone who shares less than the minimum you chose"), True)
+        ):
+            if is_advanced and ADVANCED not in notifications:
+                notifications.append(ADVANCED)
+
+            notifications.append(Row(
+                "switch", title, subtitle,
+                get=lambda kind=kind: _get_notification_kind(kind),
+                set=lambda value, kind=kind: _set_notification_kind(kind, value)))
+
+        notifications.append(Row(
+            "note", _("Everything also goes to the bell, for 30 days. When someone takes something with a lock, "
+                      "there's only a discreet note in the bell, without a sound or a Windows notification.")))
+
+        connection = [
+            group(_("Your Account")),
+            Row("label", _("Username"), _("Your Soulseek username. It can't be changed: if you want another one, "
+                                          "you have to create a new account"),
+                get=lambda: config.sections["server"]["login"] or "—"),
+            Row("button", _("Password"), "", button=_("Change Password…"), callback=self.on_change_password),
+            Row("button", _("Session"), _("Disconnects from Soulseek. You'll need your password to log in again"),
+                button=_("Log Out"), callback=self.on_log_out),
+            group(_("Network")),
+            Row("button", _("Can others connect to you?"), _("We check that your port is open"),
+                button=_("Check the Connection"), callback=self.on_check_port),
+            Row("switch", _("Open the port automatically (UPnP)"),
+                _("Souldigger asks the router to open the port. It works in most homes"), "server", "upnp",
+                apply=_apply_upnp),
+            ADVANCED,
+            Row("text", _("Connect only through"),
+                _("A network interface or a VPN, by name. If it goes down, Souldigger disconnects instead of "
+                  "carrying on without it. Empty: any"), "server", "interface", apply=_reconnect),
+            Row("number", _("Port"), _("Change it only if your router or your provider blocks it"),
+                get=_get_port, set=_set_port, minimum=1024, maximum=65535, apply=_reconnect)
+        ]
+
+        tools = [
+            group(_("Backup")),
+            Row("switch", _("Make a backup every week"),
+                _("Saves your groups, the permissions you've given, wishes, bans and notes about users. Files "
+                  "and shares are not included"), "souldigger", "backup_weekly"),
+            Row("folder", _("Backup folder"),
+                _("Tip: if you choose your Google Drive, OneDrive or Dropbox folder, the backup goes up to the "
+                  "cloud by itself"), get=core.souldigger.get_backup_folder, section="souldigger",
+                key="backup_folder"),
+            Row("choice", _("How many backups we keep"), _("When there are more, we delete the oldest one"),
+                "souldigger", "backup_keep", options=[(value, str(value)) for value in (2, 4, 8, 12)]),
+            Row("button", _("Backup"), "", button=_("Make a Backup Now"), callback=self.on_backup_now),
+            group(_("Logs")),
+            Row("switch", _("Save private chats"), _("To be able to read them again"), "logging", "privatechat"),
+            Row("switch", _("Save chat rooms"), "", "logging", "chatrooms"),
+            Row("switch", _("Save the transfer history"), _("All downloads and uploads, with date and user"),
+                "logging", "transfers"),
+            Row("button", _("Logs folder"), "", button=_("Open"), callback=self.on_open_logs),
+            ADVANCED,
+            group(_("Plugins")),
+            Row("switch", _("Enable plugins"),
+                _("Extensions made by other people. Turn them on only if you trust them"), "plugins", "enable"),
+            group(_("All Options")),
+            Row("button", _("Classic settings"),
+                _("All the options of Nicotine+, the program Souldigger comes from, for those who want to control "
+                  "everything"), button=_("Open…"), callback=self.on_classic_settings)
+        ]
+
+        about = [
+            Row("label", _("Souldigger"), _("A Soulseek client to discover music"),
+                get=lambda: pynicotine.__version__),
+            Row("button", _("Updates"), "", button=_("Check for New Versions"), callback=self.on_check_updates),
+            group(_("Credits")),
+            Row("note", _("Souldigger wouldn't exist without the work of the people who made Nicotine+, and "
+                          "before it Nicotine and PySoulSeek, since 2002. The network was created by Nir Arbel in "
+                          "2001. Souldigger is an independent fork of Nicotine+, not related to the Nicotine+ "
+                          "team or to Soulseek, and neither of them endorses it.")),
+            group(_("License and Source Code")),
+            Row("button", _("Free software · GPL 3.0 or later"),
+                _("You can use it, study it, change it and share it under this license. It comes as it is, "
+                  "without any warranty"), button=_("Read the License"),
+                callback=lambda *_args: open_uri(LICENSE_URL)),
+            Row("button", _("Source code"), SOURCE_URL.replace("https://", ""), button=_("Open on GitHub"),
+                callback=lambda *_args: open_uri(SOURCE_URL)),
+            Row("button", _("Original project: Nicotine+"), NICOTINE_URL.replace("https://", ""),
+                button=_("Open"), callback=lambda *_args: open_uri(NICOTINE_URL)),
+            group(_("Support Soulseek")),
+            Row("button", _("Become privileged"),
+                _("The Soulseek network lives on donations. If you make one, you get «privileges» for a while: "
+                  "you go first in everyone's queues. It's done on the official Soulseek website and Souldigger "
+                  "gets nothing from it"), button=_("Open slsknet.org"),
+                callback=lambda *_args: core.users.request_check_privileges(should_open_url=True)),
+            group(_("Help and Suggestions")),
+            Row("button", _("Help and keyboard shortcuts"), _("A short guide to Soulseek and all the shortcuts (F1)"),
+                button=_("Open the Help"), callback=self.on_help)
+        ]
+
+        return [
+            ("general", _("General"), "preferences-system-symbolic", general),
+            ("appearance", _("Appearance"), "applications-graphics-symbolic", appearance),
+            ("shares", _("Shares and Locks"), "changes-prevent-symbolic", shares),
+            ("downloads", _("Downloads"), "folder-download-symbolic", downloads),
+            ("uploads", _("Uploads"), "go-up-symbolic", uploads),
+            ("search", _("Search"), "system-search-symbolic", search),
+            ("chat", _("Chat"), "mail-unread-symbolic", chat),
+            ("privacy", _("Privacy"), "security-medium-symbolic", privacy),
+            ("notifications", _("Notifications"), "sd-activity-symbolic", notifications),
+            ("connection", _("Connection"), "network-wired-symbolic", connection),
+            ("tools", _("Tools"), "applications-utilities-symbolic", tools),
+            ("about", _("About"), "help-about-symbolic", about)
+        ]
+
+    # Building #
+
+    def _create_page(self, section_id, title, rows):
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=24, margin_end=24,
+                      margin_top=20, margin_bottom=24)
+
+        header = Gtk.Box(spacing=12, margin_bottom=8)
+        title_label = Gtk.Label(label=title, xalign=0, hexpand=True)
+        add_css_class(title_label, "sd-title")
+        header.append(title_label)
+
+        num_advanced = sum(1 for row in rows[rows.index(ADVANCED) + 1:] if row.kind not in {"group", "note"}) \
+            if ADVANCED in rows else 0
+
+        if num_advanced:
+            link = Gtk.Button(label=ngettext("%s advanced option below ↓", "%s advanced options below ↓",
+                                             num_advanced) % num_advanced, valign=Gtk.Align.CENTER)
+            add_css_class(link, "sd-link")
+            add_css_class(link, "flat")
+            header.append(link)
+
+        box.append(header)
+        card = None
+        advanced_box = None
+
+        for row in rows:
+            if row is ADVANCED:
+                advanced_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_top=24)
+                separator = Gtk.Separator(margin_bottom=12)
+                advanced_box.append(separator)
+                advanced_title = Gtk.Label(label=_("Advanced Options"), xalign=0)
+                add_css_class(advanced_title, "sd-subtitle")
+                advanced_box.append(advanced_title)
+                advanced_note = Gtk.Label(
+                    label=_("For those who want to control everything. If you don't touch anything, it already "
+                            "works well."), xalign=0, wrap=True, margin_bottom=8)
+                add_css_class(advanced_note, "sd-t2")
+                advanced_box.append(advanced_note)
+                box.append(advanced_box)
+                card = None
+
+                if num_advanced:
+                    link.connect("clicked", self.on_scroll_to, advanced_box)
+                continue
+
+            parent = advanced_box if advanced_box is not None else box
+
+            if row.kind == "group":
+                label = Gtk.Label(label=row.title, xalign=0, margin_top=12, margin_bottom=4)
+                add_css_class(label, "sd-group-title")
+                parent.append(label)
+                card = None
+                continue
+
+            if card is None:
+                card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+                add_css_class(card, "sd-card")
+                add_css_class(card, "sd-settings-card")
+                parent.append(card)
+
+            row_widget = self._create_row(row)
+
+            if card.get_first_child() is not None:
+                card.append(Gtk.Separator())
+
+            card.append(row_widget)
+            self.all_rows.append((section_id, row))
+
+        if section_id not in {"about", "privacy"}:
+            restore = Gtk.Button(label=_("Restore This Section"), halign=Gtk.Align.START, margin_top=24)
+            restore.connect("clicked", self.on_restore_section, rows, title)
+            box.append(restore)
+
+        scrolled = Gtk.ScrolledWindow(child=box, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.section_boxes[section_id] = scrolled
+        return scrolled
+
+    def _create_row(self, row):
+
+        if row.kind == "note":
+            label = Gtk.Label(label=row.title, xalign=0, wrap=True, margin_start=16, margin_end=16, margin_top=12,
+                              margin_bottom=12)
+            add_css_class(label, "sd-t2")
+            return label
+
+        box = Gtk.Box(spacing=16, margin_start=16, margin_end=16, margin_top=10, margin_bottom=10)
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
+        title = Gtk.Label(label=row.title, xalign=0, wrap=True)
+        texts.append(title)
+
+        if row.subtitle:
+            subtitle = Gtk.Label(label=row.subtitle, xalign=0, wrap=True, max_width_chars=70)
+            add_css_class(subtitle, "sd-t2")
+            add_css_class(subtitle, "sd-small")
+            texts.append(subtitle)
+
+        box.append(texts)
+        control = self._create_control(row)
+
+        if control is not None:
+            control.set_valign(Gtk.Align.CENTER)
+            box.append(control)
+
+        return box
+
+    def _create_control(self, row):
+
+        if row.kind == "switch":
+            row.widget = Gtk.Switch(active=bool(row.get_value()))
+            row.widget.connect("notify::active", lambda switch, _param: row.set_value(switch.get_active()))
+            return row.widget
+
+        if row.kind == "choice":
+            values = [value for value, _label in row.options]
+            current = row.get_value()
+
+            if current not in values:
+                # A value set by hand in the config file: keep it on the list
+                row.options += [(current, str(current))]
+                values.append(current)
+
+            row.widget = Gtk.DropDown.new_from_strings([label for _value, label in row.options])
+            row.widget.set_selected(values.index(current))
+            row.values = values
+            row.widget.connect("notify::selected",
+                               lambda dropdown, _param: row.set_value(values[dropdown.get_selected()]))
+            return row.widget
+
+        if row.kind == "number":
+            row.widget = Gtk.SpinButton.new_with_range(row.minimum, row.maximum, 1)
+            row.widget.set_value(row.get_value())
+            row.widget.connect("value-changed", lambda spin: row.set_value(spin.get_value_as_int()))
+            return row.widget
+
+        if row.kind == "text":
+            row.widget = Gtk.Entry(text=str(row.get_value() or ""), width_chars=28)
+            row.widget.connect("changed", self.on_text_changed, row)
+            return row.widget
+
+        if row.kind == "folder":
+            box = Gtk.Box(spacing=8)
+            row.widget = Gtk.Label(label=self._get_folder_text(row), ellipsize=1, max_width_chars=32)
+            add_css_class(row.widget, "sd-t2")
+            button = Gtk.Button(label=_("Change…"))
+            button.connect("clicked", self.on_change_folder, row)
+            box.append(row.widget)
+            box.append(button)
+            return box
+
+        if row.kind == "button":
+            button = Gtk.Button(label=row.button)
+            button.connect("clicked", lambda *_args: row.callback())
+            return button
+
+        if row.kind == "label":
+            row.widget = Gtk.Label(label=str(row.get_value()), selectable=True)
+            add_css_class(row.widget, "sd-t2")
+            return row.widget
+
+        return None
+
+    @staticmethod
+    def _get_folder_text(row):
+
+        value = row.get_value()
+        return os.path.normpath(os.path.expandvars(value)) if value else "—"
+
+    def update_values(self):
+        """What changed elsewhere (the theme button, the share downloads switch…)."""
+
+        for _section_id, row in self.all_rows:
+            if row.widget is None:
+                continue
+
+            value = row.get_value()
+
+            if row.kind == "switch" and row.widget.get_active() != bool(value):
+                row.widget.set_active(bool(value))
+
+            elif row.kind == "label":
+                row.widget.set_label(str(value))
+
+    # Events #
+
+    def on_show(self, *_args):
+        self.update_values()
+
+    def on_section_selected(self, _list_box, list_row):
+
+        if list_row is None:
+            return
+
+        self.search_entry.set_text("")
+        self.stack.set_visible_child_name(list_row.section_id)
+
+    def on_scroll_to(self, _button, widget):
+
+        scrolled = widget.get_ancestor(Gtk.ScrolledWindow)
+        result = widget.compute_point(scrolled.get_child(), Graphene.Point())
+
+        if result[0]:
+            scrolled.get_vadjustment().set_value(result[1].y)
+
+    def on_search_changed(self, entry):
+
+        text = entry.get_text().strip().lower()
+
+        while (child := self.results_box.get_first_child()) is not None:
+            self.results_box.remove(child)
+
+        if not text:
+            selected = self.sidebar.get_selected_row()
+
+            if selected is not None:
+                self.stack.set_visible_child_name(selected.section_id)
+            return
+
+        titles = {section_id: title for section_id, title, _icon, _rows in self.sections}
+        num_found = 0
+
+        for section_id, row in self.all_rows:
+            if row.kind == "note" or not row.matches(text):
+                continue
+
+            num_found += 1
+            button = Gtk.Button(halign=Gtk.Align.FILL)
+            add_css_class(button, "flat")
+            label_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            title = Gtk.Label(label=row.title, xalign=0)
+            where = Gtk.Label(label=titles[section_id], xalign=0)
+            add_css_class(where, "sd-t3")
+            add_css_class(where, "sd-small")
+            label_box.append(title)
+            label_box.append(where)
+            button.set_child(label_box)
+            button.connect("clicked", self.on_search_result_clicked, section_id)
+            self.results_box.append(button)
+
+        if not num_found:
+            label = Gtk.Label(label=_("No option matches «%s»") % entry.get_text().strip(), xalign=0)
+            add_css_class(label, "sd-t2")
+            self.results_box.append(label)
+
+        self.stack.set_visible_child_name("search-results")
+
+    def on_search_result_clicked(self, _button, section_id):
+
+        self.search_entry.set_text("")
+        self.sidebar.select_row(self.sidebar_rows[section_id])
+        self.stack.set_visible_child_name(section_id)
+
+    @staticmethod
+    def on_text_changed(entry, row):
+
+        if getattr(row, "timer_id", None):
+            GLib.source_remove(row.timer_id)
+
+        def save():
+            row.timer_id = None
+            row.set_value(entry.get_text())
+            return False
+
+        # Saved when you stop typing
+        row.timer_id = GLib.timeout_add(600, save)
+
+    def on_change_folder(self, _button, row):
+
+        def on_selected(selected, _data):
+
+            folder_path = next(iter(selected), None)
+
+            if folder_path:
+                row.set_value(folder_path)
+                row.widget.set_label(self._get_folder_text(row))
+
+        FolderChooser(
+            application=self.application,
+            title=row.title,
+            callback=on_selected,
+            initial_folder=row.get_value()
+        ).present()
+
+    def on_restore_section(self, _button, rows, title):
+
+        from pynicotine.gtkgui.widgets.dialogs import OptionDialog
+
+        def on_response(_dialog, response_id, _data):
+
+            if response_id != "ok":
+                return
+
+            for row in rows:
+                default = row.get_default()
+
+                if default is None or row.kind not in {"switch", "choice", "number", "text", "folder"}:
+                    continue
+
+                row.set_value(default)
+
+                if row.kind == "switch":
+                    row.widget.set_active(bool(default))
+
+                elif row.kind == "choice":
+                    values = [value for value, _label in row.options]
+
+                    if default in values:
+                        row.widget.set_selected(values.index(default))
+
+                elif row.kind == "number":
+                    row.widget.set_value(default)
+
+                elif row.kind == "text":
+                    row.widget.set_text(str(default))
+
+                elif row.kind == "folder":
+                    row.widget.set_label(self._get_folder_text(row))
+
+        OptionDialog(
+            application=self.application,
+            title=_("Restore This Section"),
+            message=_("We'll put the factory values back in «%s». Your data (groups, permissions, wishes and "
+                      "notes) is not touched.") % title,
+            buttons=[("cancel", _("_Cancel")), ("ok", _("Restore"))],
+            callback=on_response
+        ).present()
+
+    # Actions #
+
+    def _apply_tray(self):
+
+        if config.sections["ui"]["trayicon"]:
+            self.application.tray_icon.load()
+        else:
+            self.application.tray_icon.unload(is_shutdown=False)
+
+    def _apply_theme_and_button(self):
+
+        _apply_theme()
+        chrome = getattr(self.application.window, "sd_chrome", None)
+
+        if chrome is not None:
+            chrome.update_theme_button()
+
+    def on_show_my_shares(self):
+        self.close()
+        self.application.window.change_main_page(self.application.window.myshares.page)
+
+    def on_populate_search_history(self):
+        self.application.window.search.populate_search_history()
+
+    def on_clear_history(self):
+        self.application.window.search.clear_search_history()
+
+    def on_privacy_help(self):
+        self.on_help()
+
+    def on_help(self):
+        self.application.lookup_action("keyboard-shortcuts").activate()
+
+    def on_change_password(self):
+
+        def on_response(dialog, _response_id, _data):
+
+            password = dialog.get_entry_value()
+
+            if password:
+                core.users.request_change_password(password)
+
+        EntryDialog(
+            application=self.application,
+            title=_("Change Password"),
+            message=_("Enter a new password for your Soulseek account:"),
+            visibility=False,
+            action_button_label=_("_Change"),
+            callback=on_response
+        ).present()
+
+    def on_log_out(self):
+        core.disconnect()
+
+    def on_check_port(self):
+
+        if core.port_checker is not None:
+            core.port_checker.check_status(_get_port())
+
+    def on_backup_now(self):
+        core.souldigger.backup_now()
+
+    @staticmethod
+    def on_open_logs():
+        open_folder_path(os.path.dirname(config.sections["logging"]["privatelogsdir"].replace(
+            "${NICOTINE_DATA_HOME}", config.data_folder_path)))
+
+    def on_classic_settings(self):
+        self.application.show_classic_preferences()
+
+    def on_check_updates(self):
+
+        if core.update_checker is not None:
+            core.update_checker.check()

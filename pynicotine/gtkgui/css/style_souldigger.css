@@ -1113,3 +1113,10 @@ button.sd-activity-item { padding: 6px 8px; border-radius: 4px; }
 button.sd-activity-item:hover { background-color: var(--sd-hover); }
 .sd-unseen-dot { min-width: 6px; min-height: 6px; border-radius: 3px; background-color: var(--sd-accent); }
 .sd-seen-dot { min-width: 6px; min-height: 6px; }
+
+/* Settings in 12 sections (D-126, B-Config) */
+list.sd-settings-sidebar { background-color: transparent; }
+list.sd-settings-sidebar > row { border-radius: 4px; margin: 1px 0; }
+list.sd-settings-sidebar > row:selected { background-color: var(--sd-sel); color: inherit; box-shadow: inset 3px 0 var(--sd-accent); }
+.sd-group-title { font-weight: 600; }
+.sd-settings-card > separator { background-color: var(--sd-l1); min-height: 1px; }

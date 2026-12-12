@@ -267,6 +267,8 @@ class Config:
                 "last_grant_duration": "week",
                 "watch_interval": 120,
                 "public_interest": False,
+                "check_updates": True,  # D-150, D-269: once a day, on Souldigger's GitHub releases
+                "beta_updates": False,  # D-280: only offered to who already has a test version
                 "min_shared_files": 10,
                 "own_minimum_grace_days": 30,
                 "leecher_message": ("Hey, Soulseek works because we all share. Share at least %files% files "
@@ -377,6 +379,8 @@ class Config:
                 "dark_mode": False,
                 "sd_accent": "turquesa",
                 "sd_font_size": "normal",
+                "sd_theme": "system",  # Souldigger: light, dark or the same as Windows
+                "sd_theme_button": True,  # Souldigger: the sun and moon button in the top bar
                 "header_bar": True,
                 "icontheme": "",
                 "chatme": "#908E8B",

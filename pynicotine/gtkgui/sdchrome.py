@@ -205,12 +205,14 @@ class SouldiggerChrome:
             is_dark = config.sections["ui"]["dark_mode"]
 
         config.sections["ui"]["dark_mode"] = not is_dark
+        config.sections["ui"]["sd_theme"] = "light" if is_dark else "dark"
         set_dark_mode(not is_dark)
         self.update_theme_button()
 
     def update_theme_button(self):
 
         is_dark = config.sections["ui"]["dark_mode"]
+        self.theme_button.set_visible(config.sections["ui"].get("sd_theme_button", True))
         self.theme_button.set_icon_name("sd-theme-dark-symbolic" if is_dark else "sd-theme-light-symbolic")
         self.theme_button.set_tooltip_text(_("Light Mode") if is_dark else _("Dark Mode"))
 

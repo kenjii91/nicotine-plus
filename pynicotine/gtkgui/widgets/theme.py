@@ -208,8 +208,15 @@ if LIBADWAITA_API_VERSION:
 
 def set_dark_mode(enabled):
 
+    # Souldigger: «Light» stays light even if Windows is dark
+    force_light = not enabled and config.sections["ui"].get("sd_theme") == "light"
+
     if LIBADWAITA_API_VERSION:
         color_scheme = Adw.ColorScheme.FORCE_DARK if enabled else Adw.ColorScheme.DEFAULT
+
+        if force_light:
+            color_scheme = Adw.ColorScheme.FORCE_LIGHT
+
         style_manager = Adw.StyleManager.get_default()
         style_manager.set_color_scheme(color_scheme)
 
@@ -226,6 +233,8 @@ def set_dark_mode(enabled):
     if (GTK_API_VERSION, GTK_MINOR_VERSION) >= (4, 20):
         if enabled:
             GTK_SETTINGS.props.gtk_interface_color_scheme = Gtk.InterfaceColorScheme.DARK
+        elif force_light:
+            GTK_SETTINGS.props.gtk_interface_color_scheme = Gtk.InterfaceColorScheme.LIGHT
         else:
             GTK_SETTINGS.reset_property("gtk_interface_color_scheme")
         return
