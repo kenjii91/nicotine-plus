@@ -235,11 +235,22 @@ class Searches(IconNotebook):
             page = Gtk.Box(visible=True)
             content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True, hexpand=True, visible=True)
             page.append(content)
+            # As the other empty pages (W-Buides): icon, title and text inside a card
+            add_css_class(content, "sd-empty-card")
+            empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER,
+                            vexpand=True, visible=True)
+            icon = Gtk.Image(icon_name="sd-search-symbolic", pixel_size=36, visible=True)
+            add_css_class(icon, "sd-empty-icon")
+            empty.append(icon)
+            title = Gtk.Label(label=_("Search for an artist, a record or a song"), visible=True)
+            add_css_class(title, "sd-empty-title")
+            empty.append(title)
             status = Gtk.Label(
                 label=_("Enter a search term to search for files shared by other online users"),
-                vexpand=True, wrap=True, justify=Gtk.Justification.CENTER, visible=True)
-            add_css_class(status, "sd-empty-hint")
-            content.append(status)
+                wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=66, visible=True)
+            add_css_class(status, "sd-empty-text")
+            empty.append(status)
+            content.append(empty)
             self.append_page(page, _("New Search"), close_callback=self.on_close_new_search_tab)
             self.sd_new_search_page = page
 

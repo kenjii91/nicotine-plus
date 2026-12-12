@@ -333,6 +333,8 @@ class SouldiggerChrome:
             if icon is not None:
                 icon.set_from_icon_name(icon_name)
 
+    empty_text_labels = {}
+
     def _arrange_empty_states(self):
         """W-Buides (D-299): Nicotine+'s empty pages (128 px grey icon and a big title) become
         the mockup's: 44 px icon in --t3, 14 px title and a short explanation."""
@@ -376,7 +378,7 @@ class SouldiggerChrome:
                 continue
 
             image.set_from_icon_name(icon_name)
-            image.set_pixel_size(44)
+            image.set_pixel_size(36)
             image.remove_css_class("dim-label")
             add_css_class(image, "sd-empty-icon")
 
@@ -400,8 +402,68 @@ class SouldiggerChrome:
 
             if text_label is not None:
                 text_label.set_text(text)
-                text_label.set_max_width_chars(60)
+                text_label.set_max_width_chars(66)
                 add_css_class(text_label, "sd-empty-text")
+                self.empty_text_labels[page_id] = text_label
+
+            # As in W-Buides: inside a card, with the main action under the text
+            card = outer_box.get_parent()
+
+            if isinstance(card, Gtk.Box):
+                add_css_class(card, "sd-empty-card")
+
+            buttons = self._get_empty_state_buttons(page_id)
+
+            if buttons is not None:
+                text_box.append(buttons)
+
+        self.update_empty_texts()
+
+    def _get_empty_state_buttons(self, page_id):
+
+        window = self.window
+        actions = {
+            "downloads": (_("Search for the First Time"), "sd-search-symbolic",
+                          lambda *_args: window.change_main_page(window.search_page)),
+            "uploads": (_("Lock Your Gems"), "sd-lock-symbolic",
+                        lambda *_args: window.change_main_page(window.myshares_ui.page))
+            if getattr(window, "myshares_ui", None) is not None else None,
+            "chatrooms": (_("All Rooms"), "sd-globe-symbolic",
+                          lambda *_args: window.application.lookup_action("room-list").activate()),
+            "userbrowse": None,
+            "private": None
+        }
+        action = actions.get(page_id)
+
+        if action is None:
+            return None
+
+        label, icon_name, callback = action
+        content = Gtk.Box(spacing=8)
+        content.append(Gtk.Image(icon_name=icon_name))
+        content.append(Gtk.Label(label=label))
+        button = Gtk.Button(child=content, halign=Gtk.Align.CENTER, margin_top=8)
+        add_css_class(button, "suggested-action")
+        add_css_class(button, "sd-empty-button")
+        button.connect("clicked", callback)
+        return button
+
+    def update_empty_texts(self):
+        """Texts with real data, as in W-Buides: your downloads folder, how many files you share."""
+
+        text_label = self.empty_text_labels.get("downloads")
+
+        if text_label is not None and core.downloads is not None:
+            text_label.set_text(
+                _("Search for an artist or a record. What you download will show up here, grouped by album, "
+                  "and will move to %s when it's complete.") % core.downloads.get_default_download_folder())
+
+        text_label = self.empty_text_labels.get("uploads")
+
+        if text_label is not None and core.shares is not None:
+            text_label.set_text(
+                _("Your %s files are already visible on the network. When someone downloads something from you, "
+                  "you'll see who, what and when here.") % humanize(core.shares.get_num_shared_files()))
 
     def _find_empty_state_image(self, widget):
 
@@ -480,6 +542,9 @@ class SouldiggerChrome:
 
         self._set_active_group(group_id)
         self.update_counts()
+
+        if page_id in ("downloads", "uploads"):
+            self.update_empty_texts()
 
     def update_counts(self):
 

@@ -399,8 +399,7 @@ class UsersView:
 
             if not self.rows:
                 empty_text = {
-                    "following": _("You don't follow anyone yet. You can follow someone from the chat, from search "
-                                   "results or from their profile."),
+                    "following": _("The people you follow will show up here, and whether they're online."),
                     "suggestions": _("Here you'll see the people who download the most from you."),
                     "banned": _("You haven't banned anyone.")
                 }[self.view_id]
@@ -570,12 +569,30 @@ class UsersView:
 
         if username is None:
             empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER, vexpand=True)
-            icon = Gtk.Image(icon_name="sd-users-symbolic", pixel_size=44)
+            icon = Gtk.Image(icon_name="sd-users-symbolic", pixel_size=36)
             add_css_class(icon, "sd-empty-icon")
             empty.append(icon)
-            empty.append(_label(_("Choose someone from the list"), css_classes=("sd-empty-title",), xalign=0.5))
-            empty.append(_label(_("You'll see what they share, what you've downloaded from each other, and your "
-                                  "private note."), css_classes=("sd-empty-text",), xalign=0.5, wrap=True))
+
+            if not self.get_following():
+                # W-Buides: nobody followed yet
+                empty.append(_label(_("You don't follow anyone yet"), css_classes=("sd-empty-title",), xalign=0.5))
+                text = _label(_("You can follow someone from the chat, from search results or from their profile. "
+                                "When someone downloads a lot from you, we'll suggest them in Suggestions."),
+                              css_classes=("sd-empty-text",), xalign=0.5, wrap=True)
+                text.set_justify(Gtk.Justification.CENTER)
+                text.set_max_width_chars(66)
+                empty.append(text)
+                button = _icon_button("sd-person-add-symbolic", _("Follow Someone"),
+                                      css_classes=("suggested-action", "sd-empty-button"))
+                button.set_halign(Gtk.Align.CENTER)
+                button.set_margin_top(8)
+                button.connect("clicked", self.on_follow_someone)
+                empty.append(button)
+            else:
+                empty.append(_label(_("Choose someone from the list"), css_classes=("sd-empty-title",), xalign=0.5))
+                empty.append(_label(_("You'll see what they share, what you've downloaded from each other, and "
+                                      "your private note."), css_classes=("sd-empty-text",), xalign=0.5, wrap=True))
+
             self.card.append(empty)
             return
 

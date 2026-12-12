@@ -259,6 +259,7 @@ class Transfers:
         )
 
         self.sd_summary_label = None
+        self.sd_show_bar = self.sd_toolbar_actions = None
         self.sd_summary_timer_id = None
         self.sd_show = "all"
         self.sd_show_chips = {}
@@ -337,25 +338,44 @@ class Transfers:
                 ("", None)
             )
 
+        # As in the mockup: Pause, Try Again, Find Another Source, Remove | Copy Link, the person ›, Clear ›
+        is_downloads = (type(self).__name__ == "Downloads")
         self.popup_menu.add_items(
-            ("#" + self.retry_label, self.on_retry_transfer),
-            ("#" + self.abort_label, self.on_abort_transfer)
+            ("#" + (_("Pause") if is_downloads else _("Abort")), self.on_abort_transfer),
+            ("#" + (_("Try Again") if is_downloads else _("Retry")), self.on_retry_transfer)
         )
 
-        if type(self).__name__ == "Downloads":
+        if is_downloads:
             self.popup_menu.add_items(("#" + _("Find Another Source"), self._on_sd_find_another_source))
+
+        self.sd_popup_menu_clear = PopupMenu(self.window.application)
+        self.sd_popup_menu_clear.add_items(
+            ("#" + _("The Finished Ones"), self.on_clear_finished),
+            ("#" + _("The Failed Ones"), self._on_sd_clear_failed),
+            *((("#" + _("The Paused Ones"), self.on_clear_paused),) if is_downloads else ()),
+            ("", None),
+            ("#" + _("Everything…"), self.on_try_clear_all)
+        )
+        self.sd_popup_menu_clear.update_model()
 
         self.popup_menu.add_items(
             ("#" + _("Remove From List"), self.on_remove_transfer),
             ("", None),
             ("#" + _("Copy Link"), self.on_copy_file_url),
-            (">" + "user_actions", self.popup_menu_users)
+            (">" + "user_actions", self.popup_menu_users),
+            (">" + _("Clear"), self.sd_popup_menu_clear)
         )
         self.popup_menu.update_model()
         self.popup_menu.set_accel_label(_("Remove From List"), "Delete")
 
         if not self.window.application.isolated_mode:
             self.popup_menu.set_accel_label("open_file", "Return")
+
+    def _on_sd_clear_failed(self, *_args):
+        self.clear_with_undo(statuses={
+            TransferStatus.CANCELLED, TransferStatus.USER_LOGGED_OFF, TransferStatus.CONNECTION_CLOSED,
+            TransferStatus.CONNECTION_TIMEOUT, TransferStatus.DOWNLOAD_FOLDER_ERROR,
+            TransferStatus.LOCAL_FILE_ERROR, TransferStatus.NOT_ENOUGH_SHARED_FILES})
 
     def _on_sd_find_another_source(self, *_args):
 
@@ -401,13 +421,17 @@ class Transfers:
             "size": {"position": 1, "width": 90},
             "quality": {"position": 2, "use_markup": True, "text_callback": self.get_quality_markup},
             "status": {"position": 3, "width": 170, "use_markup": True, "text_callback": self.get_status_markup},
-            "percent": {"title": _("Progress"), "position": 4, "width": 110},
-            "speed": {"position": 5, "width": 90},
+            "percent": {"title": _("Progress"), "position": 4, "width": 100},
+            "speed": {"position": 5, "width": 80},
             **({"to_listen": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
                               "position": 6, "width": 170, "label_callback": self.get_to_listen_button,
                               "click_callback": self.on_to_listen_clicked,
                               "css_classes": ("sd-row-tag-on", "sd-row-tag-off", "sd-row-neutral")}}
                if self.type == "download" else {}),
+            "sd_more": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
+                        "position": 7, "width": 40, "label_callback": self._get_sd_more_button,
+                        "click_callback": self._on_sd_more_clicked, "pass_widget": True,
+                        "css_classes": ("sd-row-more",)},
             "user": hidden,
             "path": hidden,
             "file_type": hidden,
@@ -441,6 +465,10 @@ class Transfers:
             ("sd-pause-symbolic", self.abort_label, self.on_abort_transfer)
         ]
 
+        if type(self).__name__ == "Downloads":
+            # As in the mockup, also for failed downloads (Resume is for paused ones)
+            buttons.append(("sd-retry-symbolic", _("_Try Again"), self.on_retry_transfer))
+
         if not self.window.application.isolated_mode:
             buttons.append(("sd-folder-open-symbolic", _("_Open Folder"), self.on_open_file_manager))
 
@@ -468,6 +496,7 @@ class Transfers:
             actions.append(button)
 
         self.toolbar_end_content.append(actions)  # pylint: disable=no-member
+        self.sd_toolbar_actions = actions
 
         # The old action bar at the bottom of the list
         self.container.get_last_child().set_visible(False)
@@ -665,6 +694,7 @@ class Transfers:
 
         Accelerator("<Primary>f", self.container, self.on_show_search_accelerator)
 
+        self.sd_show_bar = show_bar
         list_box = self.tree_container.get_parent()
         list_box.get_parent().insert_child_after(show_bar, list_box.get_prev_sibling())
         self.tree_view.set_root_filter(self.is_album_shown)
@@ -836,6 +866,28 @@ class Transfers:
 
         return "", None
 
+    def _get_sd_more_button(self, _view, row):
+        """«···» at the end of each album row, as in the mockup."""
+
+        if not self.get_album_transfers(row):
+            return "", None
+
+        return "", "sd-row-more", "sd-more-symbolic"
+
+    def _on_sd_more_clicked(self, view, row, button):
+
+        view.unselect_all_rows()
+        view.select_row(row, expand_rows=False, should_scroll=False)
+
+        success, bounds = button.compute_bounds(view.widget)
+
+        if not success:
+            return
+
+        pos_x = bounds.get_x() + bounds.get_width() / 2
+        pos_y = bounds.get_y() + bounds.get_height()
+        self.popup_menu._callback(pos_x=pos_x, pos_y=pos_y)  # pylint: disable=protected-access
+
     def find_missing(self, transfers):
         """«Find Missing» (D-081): search the album, with the same filters as
         «Find Another Source». Only downloads have it."""
@@ -892,6 +944,14 @@ class Transfers:
         speed = sum(transfer.speed for transfer in self.transfer_list
                     if transfer.status == TransferStatus.TRANSFERRING)
         text = _("%(num)s albums") % {"num": humanize(num_albums)} if num_albums != 1 else _("1 album")
+
+        if not num_albums:
+            # W-Buides: «nothing in progress», without the toolbar and the chips
+            text = _("nothing in progress")
+
+        for widget in (self.sd_show_bar, self.sd_toolbar_actions):
+            if widget is not None:
+                widget.set_visible(bool(num_albums))
 
         if speed > 0:
             text += " · " + human_speed(speed)

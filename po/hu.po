@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 03:43+0000\n"
+"POT-Creation-Date: 2026-12-12 03:51+0000\n"
 "PO-Revision-Date: 2026-09-25 23:05+0000\n"
 "Last-Translator: Szia Tomi <sziatomi01@gmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -540,7 +540,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
-#: pynicotine/gtkgui/privatechat.py:527 pynicotine/gtkgui/sdsettings.py:1029
+#: pynicotine/gtkgui/privatechat.py:528 pynicotine/gtkgui/sdsettings.py:1029
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:581
@@ -651,7 +651,7 @@ msgid "Status"
 msgstr "Állapot"
 
 #: pynicotine/gtkgui/buddies.py:62 pynicotine/gtkgui/chatrooms.py:620
-#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:730
+#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:741
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:347
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:391
 msgid "Country"
@@ -661,13 +661,13 @@ msgstr "Ország"
 #: pynicotine/gtkgui/dialogs/chathistory.py:58
 #: pynicotine/gtkgui/dialogs/preferences.py:1358
 #: pynicotine/gtkgui/dialogs/preferences.py:1566
-#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/search.py:724
+#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/search.py:735
 #: pynicotine/gtkgui/transfers.py:161
 msgid "User"
 msgstr "Felhasználó"
 
 #: pynicotine/gtkgui/buddies.py:75 pynicotine/gtkgui/interests.py:135
-#: pynicotine/gtkgui/search.py:736 pynicotine/gtkgui/transfers.py:223
+#: pynicotine/gtkgui/search.py:747 pynicotine/gtkgui/transfers.py:223
 msgid "Speed"
 msgstr "Sebesség"
 
@@ -723,7 +723,7 @@ msgstr "Felhasz_nálói megjegyzés hozzáadása…"
 #: pynicotine/gtkgui/dialogs/preferences.py:1849
 #: pynicotine/gtkgui/dialogs/preferences.py:3121
 #: pynicotine/gtkgui/dialogs/wishlist.py:119 pynicotine/gtkgui/interests.py:190
-#: pynicotine/gtkgui/interests.py:199 pynicotine/gtkgui/transfers.py:374
+#: pynicotine/gtkgui/interests.py:199 pynicotine/gtkgui/transfers.py:394
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:538
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:554
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:126
@@ -822,20 +822,20 @@ msgid "Search chat log…"
 msgstr "Csevegésnapló keresés…"
 
 #: pynicotine/gtkgui/chatrooms.py:668 pynicotine/gtkgui/chatrooms.py:680
-#: pynicotine/gtkgui/privatechat.py:397
+#: pynicotine/gtkgui/privatechat.py:398
 msgid "Find…"
 msgstr "Találat…"
 
 #: pynicotine/gtkgui/chatrooms.py:670 pynicotine/gtkgui/chatrooms.py:682
 #: pynicotine/gtkgui/chatrooms.py:886 pynicotine/gtkgui/chatrooms.py:889
 #: pynicotine/gtkgui/dialogs/shortcuts.py:68
-#: pynicotine/gtkgui/privatechat.py:399 pynicotine/gtkgui/privatechat.py:484
+#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/privatechat.py:485
 #: pynicotine/gtkgui/sddata.py:165
 msgid "Copy"
 msgstr "Másolás"
 
 #: pynicotine/gtkgui/chatrooms.py:671 pynicotine/gtkgui/chatrooms.py:684
-#: pynicotine/gtkgui/privatechat.py:401
+#: pynicotine/gtkgui/privatechat.py:402
 msgid "Copy All"
 msgstr "Az öszes másolása"
 
@@ -850,8 +850,8 @@ msgid "_Leave Room"
 msgstr "Kilé_pés a szobából"
 
 #: pynicotine/gtkgui/chatrooms.py:683 pynicotine/gtkgui/chatrooms.py:890
-#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/privatechat.py:485
-#: pynicotine/gtkgui/search.py:877 pynicotine/gtkgui/transfers.py:351
+#: pynicotine/gtkgui/privatechat.py:401 pynicotine/gtkgui/privatechat.py:486
+#: pynicotine/gtkgui/search.py:888 pynicotine/gtkgui/transfers.py:364
 msgid "Copy Link"
 msgstr "Link másolása"
 
@@ -863,7 +863,7 @@ msgstr "Szobanapló megtekintése"
 msgid "Delete Room Log…"
 msgstr "Szobanapló törlése…"
 
-#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:411
+#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:412
 msgid "Clear Message View"
 msgstr "Üzenetnézet törlése"
 
@@ -995,7 +995,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/chatrooms.py:1432
 #: pynicotine/gtkgui/dialogs/chathistory.py:301
-#: pynicotine/gtkgui/privatechat.py:524
+#: pynicotine/gtkgui/privatechat.py:525
 msgid "Delete Logged Messages?"
 msgstr "Törli a naplózott üzeneteket?"
 
@@ -1007,7 +1007,7 @@ msgstr "Véglegesen törölni akarja a szoba összes naplózott üzenetét?"
 #: pynicotine/gtkgui/chatrooms.py:1436
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
 #: pynicotine/gtkgui/dialogs/roomlist.py:330
-#: pynicotine/gtkgui/privatechat.py:528
+#: pynicotine/gtkgui/privatechat.py:529
 msgid "Delete"
 msgstr "Töröl"
 
@@ -1141,7 +1141,7 @@ msgid ""
 msgstr ""
 
 #: pynicotine/gtkgui/dialogs/ban.py:121 pynicotine/gtkgui/sdhelp.py:335
-#: pynicotine/gtkgui/sdusers.py:908
+#: pynicotine/gtkgui/sdusers.py:925
 msgid "Ban"
 msgstr ""
 
@@ -1163,7 +1163,7 @@ msgid "_Open Chat"
 msgstr "_Nyílt csevegés"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:79
-#: pynicotine/gtkgui/privatechat.py:409
+#: pynicotine/gtkgui/privatechat.py:410
 msgid "Delete Chat Log…"
 msgstr "Csevegési napló törlése…"
 
@@ -1178,7 +1178,7 @@ msgstr ""
 "Adja meg annak a felhasználónak a nevét akinek üzenetet szeretne küldeni:"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:302
-#: pynicotine/gtkgui/privatechat.py:525
+#: pynicotine/gtkgui/privatechat.py:526
 msgid ""
 "Do you really want to permanently delete all logged messages for this user?"
 msgstr ""
@@ -1197,7 +1197,7 @@ msgid "Incomplete"
 msgstr "Befejezetlen"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:390
-#: pynicotine/gtkgui/search.py:788 pynicotine/gtkgui/transfers.py:216
+#: pynicotine/gtkgui/search.py:799 pynicotine/gtkgui/transfers.py:216
 #: pynicotine/gtkgui/userbrowse.py:636
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
@@ -1224,8 +1224,8 @@ msgstr "Kiválasztás _megszüntetése"
 msgid "_Rename…"
 msgstr "Át_nevezés…"
 
-#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:887
-#: pynicotine/gtkgui/transfers.py:370 pynicotine/gtkgui/userbrowse.py:593
+#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:898
+#: pynicotine/gtkgui/transfers.py:390 pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/userbrowse.py:605 pynicotine/gtkgui/userbrowse.py:680
 #: pynicotine/gtkgui/userbrowse.py:692
 msgid "F_ile Properties"
@@ -1274,15 +1274,15 @@ msgstr "Adjon meg új nevet '%s' számára:"
 msgid "_Rename"
 msgstr "Át_nevezés"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2698
-#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2085
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2709
+#: pynicotine/gtkgui/transfers.py:1856 pynicotine/gtkgui/userbrowse.py:2085
 msgid "Collapse All"
 msgstr "Az összes összecsukása"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2705
-#: pynicotine/gtkgui/search.py:2713 pynicotine/gtkgui/transfers.py:1803
-#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2089
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2716
+#: pynicotine/gtkgui/search.py:2724 pynicotine/gtkgui/transfers.py:1863
+#: pynicotine/gtkgui/transfers.py:1871 pynicotine/gtkgui/userbrowse.py:2089
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -1300,7 +1300,7 @@ msgid "Virtual Folder"
 msgstr "Virtuális mappa"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
-#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:758
+#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:769
 #: pynicotine/gtkgui/transfers.py:169 pynicotine/gtkgui/userbrowse.py:550
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 msgid "Folder"
@@ -1431,7 +1431,7 @@ msgid "_Add…"
 msgstr "Hozzá_adás…"
 
 #: pynicotine/gtkgui/dialogs/pluginsettings.py:260
-#: pynicotine/gtkgui/search.py:898
+#: pynicotine/gtkgui/search.py:909
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:507
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:95
 #: pynicotine/gtkgui/ui/settings/chats.ui:116
@@ -1587,7 +1587,7 @@ msgid "Search"
 msgstr "Keresés"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:360
-#: pynicotine/gtkgui/ui/downloads.ui:76
+#: pynicotine/gtkgui/transfers.py:344 pynicotine/gtkgui/ui/downloads.ui:76
 msgid "Pause"
 msgstr "Szünet"
 
@@ -1653,13 +1653,13 @@ msgstr "Módosítsa a következő letöltésszűrőt:"
 #: pynicotine/gtkgui/dialogs/preferences.py:830
 #: pynicotine/gtkgui/dialogs/preferences.py:944
 #: pynicotine/gtkgui/dialogs/preferences.py:970
-#: pynicotine/gtkgui/search.py:1115
+#: pynicotine/gtkgui/search.py:1126
 msgid "Public"
 msgstr "Nyilvános"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:655
 #: pynicotine/gtkgui/dialogs/preferences.py:835
-#: pynicotine/gtkgui/mainwindow.py:840 pynicotine/gtkgui/search.py:451
+#: pynicotine/gtkgui/mainwindow.py:840 pynicotine/gtkgui/search.py:462
 #: pynicotine/gtkgui/ui/buddies.ui:22 pynicotine/gtkgui/ui/mainwindow.ui:1248
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:706
 msgid "Buddies"
@@ -1699,7 +1699,7 @@ msgstr "Hozzáférhető"
 #: pynicotine/gtkgui/dialogs/preferences.py:745
 #: pynicotine/gtkgui/dialogs/preferences.py:3509
 #: pynicotine/gtkgui/dialogs/preferences.py:3579
-#: pynicotine/gtkgui/transfers.py:325 pynicotine/gtkgui/userbrowse.py:590
+#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:590
 #: pynicotine/gtkgui/userbrowse.py:677
 msgid "Open in File _Manager"
 msgstr "Megnyitás fájl_kezelőben"
@@ -1801,12 +1801,12 @@ msgid "Modify the following share filter:"
 msgstr "Módosítsa a következő megosztásszűrőt:"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1170
-#: pynicotine/gtkgui/ui/uploads.ui:45
+#: pynicotine/gtkgui/transfers.py:344 pynicotine/gtkgui/ui/uploads.ui:45
 msgid "Abort"
 msgstr "Megszakít"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1172
-#: pynicotine/gtkgui/mainwindow.py:1369
+#: pynicotine/gtkgui/mainwindow.py:1369 pynicotine/gtkgui/transfers.py:345
 #: pynicotine/gtkgui/ui/dialogs/download.ui:55
 #: pynicotine/gtkgui/ui/search.ui:10 pynicotine/gtkgui/ui/userbrowse.ui:10
 #: pynicotine/gtkgui/ui/userinfo.ui:10
@@ -2011,8 +2011,8 @@ msgstr "Jobbra"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/privatechat.py:457
-#: pynicotine/gtkgui/sdsettings.py:516 pynicotine/gtkgui/sdusers.py:643
+#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/privatechat.py:458
+#: pynicotine/gtkgui/sdsettings.py:516 pynicotine/gtkgui/sdusers.py:660
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:459
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -2020,7 +2020,7 @@ msgid "Away"
 msgstr "Távollét"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2474
-#: pynicotine/gtkgui/mainwindow.py:1083 pynicotine/gtkgui/sdusers.py:644
+#: pynicotine/gtkgui/mainwindow.py:1083 pynicotine/gtkgui/sdusers.py:661
 #: pynicotine/gtkgui/widgets/iconnotebook.py:632
 #: pynicotine/gtkgui/widgets/theme.py:460
 #: pynicotine/gtkgui/ui/mainwindow.ui:1789
@@ -2117,7 +2117,7 @@ msgid "Artist"
 msgstr "Előadó"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:803 pynicotine/gtkgui/userbrowse.py:649
+#: pynicotine/gtkgui/search.py:814 pynicotine/gtkgui/userbrowse.py:649
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 msgid "Duration"
@@ -2338,7 +2338,7 @@ msgid "Pick a File Name for Config Backup"
 msgstr "Válasszon egy fájlnevet a konfiguráció biztonsági mentéséhez"
 
 #: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:51
-#: pynicotine/gtkgui/sdchat.py:54
+#: pynicotine/gtkgui/sdchat.py:54 pynicotine/gtkgui/sdchrome.py:431
 msgid "All Rooms"
 msgstr "Minden szoba"
 
@@ -2781,7 +2781,7 @@ msgid "Do you really want to clear your wishlist?"
 msgstr "Valóban törölni szeretné a kívánságlistáját?"
 
 #: pynicotine/gtkgui/dialogs/wishlist.py:377 pynicotine/gtkgui/downloads.py:417
-#: pynicotine/gtkgui/downloads.py:434 pynicotine/gtkgui/transfers.py:380
+#: pynicotine/gtkgui/downloads.py:434 pynicotine/gtkgui/transfers.py:400
 #: pynicotine/gtkgui/uploads.py:154 pynicotine/gtkgui/uploads.py:171
 msgid "Clear All"
 msgstr "Mindent töröl"
@@ -2888,7 +2888,8 @@ msgstr "Törölt"
 msgid "Queued…"
 msgstr "Sorba állított…"
 
-#: pynicotine/gtkgui/downloads.py:84 pynicotine/gtkgui/uploads.py:68
+#: pynicotine/gtkgui/downloads.py:84 pynicotine/gtkgui/transfers.py:357
+#: pynicotine/gtkgui/uploads.py:68
 msgid "Everything…"
 msgstr "Minden…"
 
@@ -2896,7 +2897,7 @@ msgstr "Minden…"
 msgid "Share a Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:166 pynicotine/gtkgui/transfers.py:346
+#: pynicotine/gtkgui/downloads.py:166 pynicotine/gtkgui/transfers.py:349
 msgid "Find Another Source"
 msgstr ""
 
@@ -3062,23 +3063,23 @@ msgstr "Felhasználók akik kedvelik ezt: %(item)s"
 msgid "Search log…"
 msgstr "Keresési napló…"
 
-#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:561
+#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:562
 #, python-format
 msgid "Mentioned by %(user)s in Private"
 msgstr "%(user)s felhasználó említette privát üzenetben"
 
-#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:568
+#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:569
 #, python-format
 msgid "Keyword %(keyword)s Mentioned by %(user)s in Private"
 msgstr ""
 "%(user)s felhasználó említette a kulcsszót („%(keyword)s”) privát üzenetben"
 
-#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:578
+#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:579
 #, python-format
 msgid "Private Message from %(user)s"
 msgstr "Privát üzenet tőle: %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:495 pynicotine/gtkgui/search.py:1551
+#: pynicotine/gtkgui/mainwindow.py:495 pynicotine/gtkgui/search.py:1562
 msgid "Wishlist Results Found"
 msgstr "A kívánságlista találatai"
 
@@ -3117,6 +3118,7 @@ msgid "Disconnected"
 msgstr "Nincs csatlakoztatva"
 
 #: pynicotine/gtkgui/mainwindow.py:1131 pynicotine/gtkgui/sdsettings.py:508
+#: pynicotine/gtkgui/transfers.py:366
 msgid "Clear"
 msgstr "Törlés"
 
@@ -3147,7 +3149,7 @@ msgid "_Find…"
 msgstr "_Találat…"
 
 #: pynicotine/gtkgui/mainwindow.py:1230 pynicotine/gtkgui/mainwindow.py:1264
-#: pynicotine/gtkgui/search.py:892
+#: pynicotine/gtkgui/search.py:903
 msgid "_Copy"
 msgstr "_Másolás"
 
@@ -3308,7 +3310,7 @@ msgid "Search your shares"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:338 pynicotine/gtkgui/sdusers.py:243
-#: pynicotine/gtkgui/transfers.py:658 pynicotine/gtkgui/userbrowse.py:786
+#: pynicotine/gtkgui/transfers.py:687 pynicotine/gtkgui/userbrowse.py:786
 msgid "Ctrl+F"
 msgstr ""
 
@@ -3620,17 +3622,17 @@ msgstr ""
 msgid "uses Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/myshares.py:1595 pynicotine/gtkgui/sdusers.py:651
+#: pynicotine/gtkgui/myshares.py:1595 pynicotine/gtkgui/sdusers.py:668
 #: pynicotine/gtkgui/userbrowse.py:141
 msgid "Profile"
 msgstr ""
 
-#: pynicotine/gtkgui/myshares.py:1599 pynicotine/gtkgui/sdusers.py:668
+#: pynicotine/gtkgui/myshares.py:1599 pynicotine/gtkgui/sdusers.py:685
 #: pynicotine/gtkgui/userbrowse.py:142
 msgid "Follow"
 msgstr ""
 
-#: pynicotine/gtkgui/myshares.py:1601 pynicotine/gtkgui/sdusers.py:673
+#: pynicotine/gtkgui/myshares.py:1601 pynicotine/gtkgui/sdusers.py:690
 #: pynicotine/gtkgui/userbrowse.py:143
 msgid "Message"
 msgstr ""
@@ -3687,7 +3689,7 @@ msgid "We remember the last duration"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1713 pynicotine/gtkgui/myshares.py:1739
-#: pynicotine/gtkgui/sdusers.py:754 pynicotine/gtkgui/userbrowse.py:223
+#: pynicotine/gtkgui/sdusers.py:771 pynicotine/gtkgui/userbrowse.py:223
 #, python-format
 msgid "%(num)s file"
 msgid_plural "%(num)s files"
@@ -3755,49 +3757,49 @@ msgstr ""
 msgid "Remove Message"
 msgstr "Üzenet eltávolítása"
 
-#: pynicotine/gtkgui/privatechat.py:391 pynicotine/gtkgui/search.py:902
+#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:913
 #: pynicotine/gtkgui/userbrowse.py:572 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "Minden lapot bezár…"
 
-#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:903
+#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:914
 #: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "Lap _bezárása"
 
-#: pynicotine/gtkgui/privatechat.py:406
+#: pynicotine/gtkgui/privatechat.py:407
 msgid "View Chat Log"
 msgstr "Csevegési napló megtekintése"
 
-#: pynicotine/gtkgui/privatechat.py:413 pynicotine/gtkgui/search.py:893
-#: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1894
+#: pynicotine/gtkgui/privatechat.py:414 pynicotine/gtkgui/search.py:904
+#: pynicotine/gtkgui/transfers.py:401 pynicotine/gtkgui/transfers.py:1954
 #: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
 #: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
 msgid "User Actions"
 msgstr "Felhasználói tevékenység"
 
-#: pynicotine/gtkgui/privatechat.py:456 pynicotine/gtkgui/sdusers.py:642
+#: pynicotine/gtkgui/privatechat.py:457 pynicotine/gtkgui/sdusers.py:659
 msgid "Online now"
 msgstr ""
 
-#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdusers.py:470
+#: pynicotine/gtkgui/privatechat.py:459 pynicotine/gtkgui/sdusers.py:469
 msgid "offline"
 msgstr ""
 
-#: pynicotine/gtkgui/privatechat.py:541
+#: pynicotine/gtkgui/privatechat.py:542
 #, python-format
 msgid "%(user)s mentioned you in a private message"
 msgstr "%(user)s felhasználó említette önt egy privát üzenetben"
 
-#: pynicotine/gtkgui/privatechat.py:544
+#: pynicotine/gtkgui/privatechat.py:545
 #, python-format
 msgid "Keyword %(keyword)s mentioned by %(user)s in private"
 msgstr ""
 "A kulcsszót („%(keyword)s”) %(user)s felhasználó megemlítette egy privát "
 "üzenetben"
 
-#: pynicotine/gtkgui/privatechat.py:602
+#: pynicotine/gtkgui/privatechat.py:603
 msgid "* Messages sent while you were offline"
 msgstr "* Üzenetet kapott, amíg nem volt elérhető"
 
@@ -3958,7 +3960,7 @@ msgstr ""
 msgid "Transfers"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdusers.py:656
+#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdusers.py:673
 #: pynicotine/gtkgui/userbrowse.py:115
 msgid "Browse"
 msgstr ""
@@ -3981,7 +3983,7 @@ msgstr ""
 msgid "About Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:172 pynicotine/gtkgui/sdusers.py:677
+#: pynicotine/gtkgui/sdchrome.py:172 pynicotine/gtkgui/sdusers.py:694
 #: pynicotine/gtkgui/wishes.py:126
 msgid "More"
 msgstr ""
@@ -3994,84 +3996,106 @@ msgstr ""
 msgid "Dark Mode"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:342
+#: pynicotine/gtkgui/sdchrome.py:344
 msgid "You haven't downloaded anything yet"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:343
+#: pynicotine/gtkgui/sdchrome.py:345
 msgid ""
 "Search for an artist or a record. What you download will show up here, "
 "grouped by album, and will move to your downloads folder when it's complete."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:346
+#: pynicotine/gtkgui/sdchrome.py:348
 msgid "Nobody has downloaded anything from you yet"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:347
+#: pynicotine/gtkgui/sdchrome.py:349
 msgid ""
 "Your files are already visible on the network. When someone downloads "
 "something from you, you'll see who, what and when here."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:350
+#: pynicotine/gtkgui/sdchrome.py:352
 msgid "Browse someone's folders"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:351
+#: pynicotine/gtkgui/sdchrome.py:353
 msgid ""
 "Write a username above, or open their folders from a search result, the chat "
 "or their profile."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:354
+#: pynicotine/gtkgui/sdchrome.py:356
 msgid "No profile is open"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:355
+#: pynicotine/gtkgui/sdchrome.py:357
 msgid ""
 "Open someone's profile from a search result, the chat or the people you "
 "follow."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:357
+#: pynicotine/gtkgui/sdchrome.py:359
 msgid "No private conversations"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:358
+#: pynicotine/gtkgui/sdchrome.py:360
 msgid ""
 "Start one from a search result, someone's profile or the people you follow."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:360
+#: pynicotine/gtkgui/sdchrome.py:362 pynicotine/gtkgui/sdusers.py:578
 msgid "You don't follow anyone yet"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:361
+#: pynicotine/gtkgui/sdchrome.py:363
 msgid ""
 "You can follow someone from the chat, from search results or from their "
 "profile."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:363
+#: pynicotine/gtkgui/sdchrome.py:365
 msgid "You're not in any room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:364
+#: pynicotine/gtkgui/sdchrome.py:366
 msgid "Join one from «All Rooms» on the left, or create a private room."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:443
+#: pynicotine/gtkgui/sdchrome.py:426
+msgid "Search for the First Time"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:428
+msgid "Lock Your Gems"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:458
+#, python-format
+msgid ""
+"Search for an artist or a record. What you download will show up here, "
+"grouped by album, and will move to %s when it's complete."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:465
+#, python-format
+msgid ""
+"Your %s files are already visible on the network. When someone downloads "
+"something from you, you'll see who, what and when here."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:505
 #, python-format
 msgid "You share %(num)s files"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:446
+#: pynicotine/gtkgui/sdchrome.py:508
 #, python-format
 msgid "You share %(num)s files (%(locked)s locked)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:452
+#: pynicotine/gtkgui/sdchrome.py:514
 #, python-format
 msgid "minimum to download from you: %s files"
 msgstr ""
@@ -6750,7 +6774,7 @@ msgstr ""
 msgid "Restore This Section"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:833 pynicotine/gtkgui/sdusers.py:877
+#: pynicotine/gtkgui/sdsettings.py:833 pynicotine/gtkgui/sdusers.py:894
 msgid "Change…"
 msgstr ""
 
@@ -6893,7 +6917,8 @@ msgstr ""
 msgid "Search the people you follow"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:268 pynicotine/gtkgui/sdusers.py:511
+#: pynicotine/gtkgui/sdusers.py:268 pynicotine/gtkgui/sdusers.py:510
+#: pynicotine/gtkgui/sdusers.py:585
 msgid "Follow Someone"
 msgstr ""
 
@@ -6916,187 +6941,192 @@ msgid ""
 msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:402
-msgid ""
-"You don't follow anyone yet. You can follow someone from the chat, from "
-"search results or from their profile."
+msgid "The people you follow will show up here, and whether they're online."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:404
+#: pynicotine/gtkgui/sdusers.py:403
 msgid "Here you'll see the people who download the most from you."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:405
+#: pynicotine/gtkgui/sdusers.py:404
 msgid "You haven't banned anyone."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:409
+#: pynicotine/gtkgui/sdusers.py:408
 #, python-format
 msgid "Nobody matches «%s»."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:456 pynicotine/gtkgui/sdusers.py:634
+#: pynicotine/gtkgui/sdusers.py:455 pynicotine/gtkgui/sdusers.py:651
 #: pynicotine/gtkgui/userbrowse.py:215
 msgid "Uses Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:462
+#: pynicotine/gtkgui/sdusers.py:461
 msgid "Alerts when they connect"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:467
+#: pynicotine/gtkgui/sdusers.py:466
 msgid "away"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:512
+#: pynicotine/gtkgui/sdusers.py:511
 msgid "Write the username of the person you want to follow."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:513
+#: pynicotine/gtkgui/sdusers.py:512
 msgid "_Follow"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:576
+#: pynicotine/gtkgui/sdusers.py:579
+msgid ""
+"You can follow someone from the chat, from search results or from their "
+"profile. When someone downloads a lot from you, we'll suggest them in "
+"Suggestions."
+msgstr ""
+
+#: pynicotine/gtkgui/sdusers.py:592
 msgid "Choose someone from the list"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:577
+#: pynicotine/gtkgui/sdusers.py:593
 msgid ""
 "You'll see what they share, what you've downloaded from each other, and your "
 "private note."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:598
+#: pynicotine/gtkgui/sdusers.py:615
 msgid "Artists They Share Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:613
+#: pynicotine/gtkgui/sdusers.py:630
 msgid "What Their Profile Says"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:664
+#: pynicotine/gtkgui/sdusers.py:681
 msgid "Following"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:665
+#: pynicotine/gtkgui/sdusers.py:682
 msgid "Click to stop following them"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:684
+#: pynicotine/gtkgui/sdusers.py:701
 msgid "Alert me when they connect"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:726
+#: pynicotine/gtkgui/sdusers.py:743
 msgid "Their profile is empty."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:728
+#: pynicotine/gtkgui/sdusers.py:745
 msgid "Connect to see their profile."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:730
+#: pynicotine/gtkgui/sdusers.py:747
 msgid "Asking for their profile…"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:743
+#: pynicotine/gtkgui/sdusers.py:760
 msgid "They Share"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:751
+#: pynicotine/gtkgui/sdusers.py:768
 msgid "You Downloaded"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:752
+#: pynicotine/gtkgui/sdusers.py:769
 #, python-format
 msgid "%(num)s album"
 msgid_plural "%(num)s albums"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/sdusers.py:753
+#: pynicotine/gtkgui/sdusers.py:770
 msgid "They Downloaded"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:756
+#: pynicotine/gtkgui/sdusers.py:773
 msgid "Average Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:794
+#: pynicotine/gtkgui/sdusers.py:811
 msgid "Your Rating (Private)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:800
+#: pynicotine/gtkgui/sdusers.py:817
 #, python-format
 msgid "%(num)s star"
 msgid_plural "%(num)s stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/sdusers.py:817
+#: pynicotine/gtkgui/sdusers.py:834
 msgid "Your Note (Private)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:819
+#: pynicotine/gtkgui/sdusers.py:836
 msgid "Only you see it"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:835
+#: pynicotine/gtkgui/sdusers.py:852
 msgid "Your Relationship"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:838
+#: pynicotine/gtkgui/sdusers.py:855
 msgid "They have no access to your locked files."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:868
+#: pynicotine/gtkgui/sdusers.py:885
 #, python-format
 msgid "They have access because they're in the group «%s»."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:870
+#: pynicotine/gtkgui/sdusers.py:887
 msgid "You gave them access yourself."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:873 pynicotine/gtkgui/sdusers.py:897
+#: pynicotine/gtkgui/sdusers.py:890 pynicotine/gtkgui/sdusers.py:914
 #, python-format
 msgid "Until %s."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:875
+#: pynicotine/gtkgui/sdusers.py:892
 msgid "No expiry."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:879
+#: pynicotine/gtkgui/sdusers.py:896
 msgid "Access to Locked Files"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:889
+#: pynicotine/gtkgui/sdusers.py:906
 msgid "can't download from you"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:892
+#: pynicotine/gtkgui/sdusers.py:909
 msgid "you don't see their messages"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:894
+#: pynicotine/gtkgui/sdusers.py:911
 #, python-format
 msgid "Banned: %s."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:899
+#: pynicotine/gtkgui/sdusers.py:916
 msgid "Remove Ban"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:901 pynicotine/gtkgui/transfers.py:82
+#: pynicotine/gtkgui/sdusers.py:918 pynicotine/gtkgui/transfers.py:82
 msgid "Banned"
 msgstr "Tiltva"
 
-#: pynicotine/gtkgui/sdusers.py:903
+#: pynicotine/gtkgui/sdusers.py:920
 msgid ""
 "If you ban them, you choose whether they can't download from you, whether "
 "you don't want to see their messages, or both. It can be temporary."
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:905
+#: pynicotine/gtkgui/sdusers.py:922
 msgid "Ban…"
 msgstr ""
 
@@ -7391,289 +7421,293 @@ msgstr ""
 msgid "A _User"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:221 pynicotine/gtkgui/search.py:243
+#: pynicotine/gtkgui/search.py:221 pynicotine/gtkgui/search.py:254
 msgid "New Search"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:239 pynicotine/gtkgui/ui/mainwindow.ui:216
+#: pynicotine/gtkgui/search.py:245
+msgid "Search for an artist, a record or a song"
+msgstr ""
+
+#: pynicotine/gtkgui/search.py:249 pynicotine/gtkgui/ui/mainwindow.ui:216
 msgid "Enter a search term to search for files shared by other online users"
 msgstr ""
 "Adjon meg egy keresési kifejezést a hálózaton elérhető felhasználók által "
 "megosztott fájlok kereséséhez"
 
-#: pynicotine/gtkgui/search.py:277
+#: pynicotine/gtkgui/search.py:288
 msgid ""
 "How to search: \"exact phrase\" for words together, -word to leave a word "
 "out, *ord for part of a word. More in Help (F1)"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:544 pynicotine/gtkgui/wishes.py:169
+#: pynicotine/gtkgui/search.py:555 pynicotine/gtkgui/wishes.py:169
 msgid "Wish"
 msgstr "Kívánság"
 
-#: pynicotine/gtkgui/search.py:743
+#: pynicotine/gtkgui/search.py:754
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:283
 msgid "In Queue"
 msgstr "Sorban áll"
 
-#: pynicotine/gtkgui/search.py:750 pynicotine/gtkgui/widgets/theme.py:441
+#: pynicotine/gtkgui/search.py:761 pynicotine/gtkgui/widgets/theme.py:441
 msgid "Private"
 msgstr "Privát"
 
-#: pynicotine/gtkgui/search.py:766 pynicotine/gtkgui/transfers.py:177
+#: pynicotine/gtkgui/search.py:777 pynicotine/gtkgui/transfers.py:177
 #: pynicotine/gtkgui/userbrowse.py:622
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 msgid "File Type"
 msgstr "Fájltípus"
 
-#: pynicotine/gtkgui/search.py:773 pynicotine/gtkgui/transfers.py:184
+#: pynicotine/gtkgui/search.py:784 pynicotine/gtkgui/transfers.py:184
 msgid "Filename"
 msgstr "Fájlnév"
 
-#: pynicotine/gtkgui/search.py:781 pynicotine/gtkgui/widgets/theme.py:442
+#: pynicotine/gtkgui/search.py:792 pynicotine/gtkgui/widgets/theme.py:442
 #: pynicotine/gtkgui/wishes.py:314
 msgid "Downloading"
 msgstr "Letöltés"
 
-#: pynicotine/gtkgui/search.py:795 pynicotine/gtkgui/transfers.py:192
+#: pynicotine/gtkgui/search.py:806 pynicotine/gtkgui/transfers.py:192
 #: pynicotine/gtkgui/userbrowse.py:642
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 msgid "Quality"
 msgstr "Minőség"
 
-#: pynicotine/gtkgui/search.py:858 pynicotine/gtkgui/transfers.py:308
+#: pynicotine/gtkgui/search.py:869 pynicotine/gtkgui/transfers.py:309
 msgid "Copy File Path"
 msgstr "Fájlútvonal másolása"
 
-#: pynicotine/gtkgui/search.py:859 pynicotine/gtkgui/transfers.py:309
+#: pynicotine/gtkgui/search.py:870 pynicotine/gtkgui/transfers.py:310
 msgid "Copy File URL"
 msgstr "Fájl URL-ének másolása"
 
-#: pynicotine/gtkgui/search.py:860 pynicotine/gtkgui/transfers.py:310
+#: pynicotine/gtkgui/search.py:871 pynicotine/gtkgui/transfers.py:311
 msgid "Copy Folder URL"
 msgstr "Mappa URL-ének másolása"
 
-#: pynicotine/gtkgui/search.py:874
+#: pynicotine/gtkgui/search.py:885
 msgid "Browse Their Folders"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:875
+#: pynicotine/gtkgui/search.py:886
 msgid "Private Message"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:889 pynicotine/gtkgui/transfers.py:376
+#: pynicotine/gtkgui/search.py:900 pynicotine/gtkgui/transfers.py:396
 #: pynicotine/gtkgui/widgets/popupmenu.py:498
 msgid "View User _Profile"
 msgstr "Felhasználói _profil megtekintése"
 
-#: pynicotine/gtkgui/search.py:890 pynicotine/gtkgui/transfers.py:377
+#: pynicotine/gtkgui/search.py:901 pynicotine/gtkgui/transfers.py:397
 msgid "_Browse Folder"
 msgstr "Mappák _böngészése"
 
-#: pynicotine/gtkgui/search.py:899
+#: pynicotine/gtkgui/search.py:910
 msgid "Search _Again"
 msgstr "Keresés ú_jra"
 
-#: pynicotine/gtkgui/search.py:900
+#: pynicotine/gtkgui/search.py:911
 msgid "Copy Search Term"
 msgstr "Keresési kifejezés másolása"
 
-#: pynicotine/gtkgui/search.py:983 pynicotine/gtkgui/wishes.py:38
+#: pynicotine/gtkgui/search.py:994 pynicotine/gtkgui/wishes.py:38
 msgid "FLAC"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:984 pynicotine/gtkgui/search.py:1091
+#: pynicotine/gtkgui/search.py:995 pynicotine/gtkgui/search.py:1102
 msgid "MP3 320"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:985 pynicotine/gtkgui/search.py:1114
+#: pynicotine/gtkgui/search.py:996 pynicotine/gtkgui/search.py:1125
 msgid "Free Slot"
 msgstr "Szabad feltöltő szál"
 
-#: pynicotine/gtkgui/search.py:986 pynicotine/gtkgui/userbrowse.py:807
+#: pynicotine/gtkgui/search.py:997 pynicotine/gtkgui/userbrowse.py:807
 msgid "Hide What I Have"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:987
+#: pynicotine/gtkgui/search.py:998
 msgid "FLAC 24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1005
+#: pynicotine/gtkgui/search.py:1016
 msgid "Save as Quick Filter"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1005
+#: pynicotine/gtkgui/search.py:1016
 msgid "Add a chip with these filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1098
+#: pynicotine/gtkgui/search.py:1109
 msgid "24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1101
+#: pynicotine/gtkgui/search.py:1112
 #, python-format
 msgid "%s kbps"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1116
+#: pynicotine/gtkgui/search.py:1127
 msgid "Not Mine"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1134
+#: pynicotine/gtkgui/search.py:1145
 msgid "Right-click to remove"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1191 pynicotine/gtkgui/transfers.py:400
+#: pynicotine/gtkgui/search.py:1202 pynicotine/gtkgui/transfers.py:420
 #: pynicotine/gtkgui/userbrowse.py:1646
 msgid "File"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1197
+#: pynicotine/gtkgui/search.py:1208
 msgid "Queue · Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1253 pynicotine/gtkgui/wishes.py:584
+#: pynicotine/gtkgui/search.py:1264 pynicotine/gtkgui/wishes.py:584
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1697
+#: pynicotine/gtkgui/search.py:1266 pynicotine/gtkgui/userbrowse.py:1697
 #: pynicotine/gtkgui/wishes.py:584
 msgid "Download"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1284
+#: pynicotine/gtkgui/search.py:1295
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1284
+#: pynicotine/gtkgui/search.py:1295
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1314
+#: pynicotine/gtkgui/search.py:1325
 msgid "Clear Filters"
 msgstr "Szűrők törlése"
 
-#: pynicotine/gtkgui/search.py:1317
+#: pynicotine/gtkgui/search.py:1328
 msgid "Restore Filters"
 msgstr "Szűrők visszaállítása"
 
-#: pynicotine/gtkgui/search.py:1406
+#: pynicotine/gtkgui/search.py:1417
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr ""
 "Amíg nincs bejelentkezve, addig nem kereshet más felhasználók által "
 "megosztott fájlokat"
 
-#: pynicotine/gtkgui/search.py:1666
+#: pynicotine/gtkgui/search.py:1677
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1667
+#: pynicotine/gtkgui/search.py:1678
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1683
+#: pynicotine/gtkgui/search.py:2062 pynicotine/gtkgui/userbrowse.py:1683
 msgid "you have it"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2054
+#: pynicotine/gtkgui/search.py:2065
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2071
+#: pynicotine/gtkgui/search.py:2082
 msgid "_Filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2077
+#: pynicotine/gtkgui/search.py:2088
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "Szűrők _eredménye [%d]"
 
-#: pynicotine/gtkgui/search.py:2079 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2090 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "Szűrők _eredménye"
 
-#: pynicotine/gtkgui/search.py:2090
+#: pynicotine/gtkgui/search.py:2101
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%(num)s kiválasztott fájl"
 msgstr[1] "%(num)s kiválasztott fájl"
 
-#: pynicotine/gtkgui/search.py:2147
+#: pynicotine/gtkgui/search.py:2158
 msgid "Add Wi_sh"
 msgstr "Kíván_ság hozzáadása"
 
-#: pynicotine/gtkgui/search.py:2153
+#: pynicotine/gtkgui/search.py:2164
 msgid "Remove Wi_sh"
 msgstr "Kíván_ság eltávolítása"
 
-#: pynicotine/gtkgui/search.py:2161
+#: pynicotine/gtkgui/search.py:2172
 msgid "In Wishes"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2161
+#: pynicotine/gtkgui/search.py:2172
 msgid "Save as Wish"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2203
+#: pynicotine/gtkgui/search.py:2214
 msgid "Select User's Results"
 msgstr "Felhasználók eredményeinek kiválasztása"
 
-#: pynicotine/gtkgui/search.py:2330
+#: pynicotine/gtkgui/search.py:2341
 #, python-format
 msgid "Total: %s"
 msgstr "Összesen: %s"
 
-#: pynicotine/gtkgui/search.py:2333 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2344 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "Eredmények"
 
-#: pynicotine/gtkgui/search.py:2346
+#: pynicotine/gtkgui/search.py:2357
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2349
+#: pynicotine/gtkgui/search.py:2360
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2414
+#: pynicotine/gtkgui/search.py:2425
 msgid "Download _File"
 msgstr "_Fájl letöltése"
 
-#: pynicotine/gtkgui/search.py:2414
+#: pynicotine/gtkgui/search.py:2425
 msgid "Download _Files"
 msgstr "_Fájlok letöltése"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
+#: pynicotine/gtkgui/search.py:2429 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download File _To…"
 msgstr "Fájl letöltése _ide…"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
+#: pynicotine/gtkgui/search.py:2429 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download Files _To…"
 msgstr "Fájlok letöltése _ide…"
 
-#: pynicotine/gtkgui/search.py:2430
+#: pynicotine/gtkgui/search.py:2441
 msgid "_Download Folder…"
 msgstr "_Mappa letöltése…"
 
-#: pynicotine/gtkgui/search.py:2430
+#: pynicotine/gtkgui/search.py:2441
 msgid "_Download Folders…"
 msgstr "_Mappák letöltése…"
 
-#: pynicotine/gtkgui/search.py:2436
+#: pynicotine/gtkgui/search.py:2447
 #, python-format
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1778
+#: pynicotine/gtkgui/search.py:2546 pynicotine/gtkgui/userbrowse.py:1778
 msgid "Select Destination Folder for Files"
 msgstr "Fájlok célmappájának kiválasztása"
 
@@ -7705,7 +7739,7 @@ msgstr "A kapcsolat lezárva"
 msgid "Connection timeout"
 msgstr "Kapcsolódási időtúllépés"
 
-#: pynicotine/gtkgui/transfers.py:74 pynicotine/gtkgui/transfers.py:1426
+#: pynicotine/gtkgui/transfers.py:74 pynicotine/gtkgui/transfers.py:1486
 msgid "User logged off"
 msgstr "A felhasználó kilépett"
 
@@ -7749,139 +7783,163 @@ msgstr "Eltelt idő"
 msgid "Time Left"
 msgstr "Hátralévő idő"
 
-#: pynicotine/gtkgui/transfers.py:312
+#: pynicotine/gtkgui/transfers.py:313
 msgid "Search for Folder Name"
 msgstr "Keresés mappanévre"
 
-#: pynicotine/gtkgui/transfers.py:313
+#: pynicotine/gtkgui/transfers.py:314
 msgid "Search for File Name"
 msgstr "Keresés fájlnévre"
 
-#: pynicotine/gtkgui/transfers.py:336
+#: pynicotine/gtkgui/transfers.py:337
 msgid "Open Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:349 pynicotine/gtkgui/transfers.py:355
+#: pynicotine/gtkgui/transfers.py:345
+msgid "Try Again"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:353
+msgid "The Finished Ones"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:354
+msgid "The Failed Ones"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:355
+msgid "The Paused Ones"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:362 pynicotine/gtkgui/transfers.py:369
 msgid "Remove From List"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:379
+#: pynicotine/gtkgui/transfers.py:399
 msgid "_Copy & Search"
 msgstr "_Másolás és keresés"
 
-#: pynicotine/gtkgui/transfers.py:404
+#: pynicotine/gtkgui/transfers.py:424
 msgid "Progress"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:445
+#: pynicotine/gtkgui/transfers.py:470
+msgid "_Try Again"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:473
 msgid "_Open Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:449
+#: pynicotine/gtkgui/transfers.py:477
 msgid "_Remove"
 msgstr "_Eltávolít"
 
-#: pynicotine/gtkgui/transfers.py:450
+#: pynicotine/gtkgui/transfers.py:478
 msgid "Clear _Finished"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:496
+#: pynicotine/gtkgui/transfers.py:525
 msgid "_Undo"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:574
+#: pynicotine/gtkgui/transfers.py:603
 msgid "1 file removed"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:574
+#: pynicotine/gtkgui/transfers.py:603
 #, python-format
 msgid "%(num)s files removed"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:631
+#: pynicotine/gtkgui/transfers.py:660
 msgid "Show"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:651
+#: pynicotine/gtkgui/transfers.py:680
 msgid "Search downloads"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:794
+#: pynicotine/gtkgui/transfers.py:824
 msgid "All"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:794 pynicotine/gtkgui/transfers.py:828
-#: pynicotine/gtkgui/transfers.py:835
+#: pynicotine/gtkgui/transfers.py:824 pynicotine/gtkgui/transfers.py:858
+#: pynicotine/gtkgui/transfers.py:865
 msgid "To Listen"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:794
+#: pynicotine/gtkgui/transfers.py:824
 msgid "Incomplete Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:832
+#: pynicotine/gtkgui/transfers.py:862
 msgid "Find Missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:894
+#: pynicotine/gtkgui/transfers.py:946
 #, python-format
 msgid "%(num)s albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:894
+#: pynicotine/gtkgui/transfers.py:946
 msgid "1 album"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1022
+#: pynicotine/gtkgui/transfers.py:950
+msgid "nothing in progress"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:1082
 #, python-format
 msgid "Queue full · back at %s"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1030
+#: pynicotine/gtkgui/transfers.py:1090
 msgid "FLAC suspect"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1033
+#: pynicotine/gtkgui/transfers.py:1093
 msgid "Broken file"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1036
+#: pynicotine/gtkgui/transfers.py:1096
 msgid "Finished · FLAC checked"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1218
+#: pynicotine/gtkgui/transfers.py:1278
 #, python-format
 msgid "%(finished)s of %(total)s · %(missing)s missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1221
+#: pynicotine/gtkgui/transfers.py:1281
 #, python-format
 msgid "%(finished)s of %(total)s · %(percent)s %%"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1229
+#: pynicotine/gtkgui/transfers.py:1289
 #, python-format
 msgid "about %s left"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1761
+#: pynicotine/gtkgui/transfers.py:1821
 msgid "Select User's Transfers"
 msgstr "Felhasználó átvitelének kiválasztása"
 
-#: pynicotine/gtkgui/transfers.py:1886 pynicotine/gtkgui/userbrowse.py:676
+#: pynicotine/gtkgui/transfers.py:1946 pynicotine/gtkgui/userbrowse.py:676
 msgid "_Open File"
 msgstr "Fájl _megnyitása"
 
-#: pynicotine/gtkgui/transfers.py:1886
+#: pynicotine/gtkgui/transfers.py:1946
 msgid "_Open Files"
 msgstr "Fájlok _megnyitása"
 
-#: pynicotine/gtkgui/transfers.py:1902
+#: pynicotine/gtkgui/transfers.py:1962
 #, python-format
 msgid "%(username)s (%(status)s)"
 msgstr "%(username)s (%(status)s)"
 
-#: pynicotine/gtkgui/transfers.py:1902
+#: pynicotine/gtkgui/transfers.py:1962
 msgid "Buddy"
 msgstr "Barát"
 
@@ -8216,17 +8274,17 @@ msgstr "%(days)s nap maradt"
 msgid "Gift Privileges"
 msgstr "Jogosultság adása"
 
-#: pynicotine/gtkgui/widgets/columnview.py:1236
+#: pynicotine/gtkgui/widgets/columnview.py:1245
 #, python-format
 msgid "%(bits)s bits · %(rate)s kHz"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1242
+#: pynicotine/gtkgui/widgets/columnview.py:1251
 #, python-format
 msgid "~%(bitrate)s kbps · VBR"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1244
+#: pynicotine/gtkgui/widgets/columnview.py:1253
 #, python-format
 msgid "%(bitrate)s kbps"
 msgstr ""

@@ -16,7 +16,7 @@ class FakeUploads:
         self.failed_users = {}
         self.cleared = []
 
-    def clear_uploads(self, uploads=None, statuses=None, denied_message=None):
+    def clear_uploads(self, uploads=None, _statuses=None, denied_message=None):
         self.cleared.append((list(uploads), denied_message))
 
         for upload in uploads:

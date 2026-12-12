@@ -86,10 +86,12 @@ class _Cell:
         if column_type == "button":
             # Virtual column: the callback says what the button of this row is ("" = none)
             label, css_class, *icon_name = column_data["label_callback"](view, row)
-            target.set_visible(bool(label))
+            target.set_visible(bool(label or icon_name and icon_name[0]))
 
-            if label and self.button_label.get_label() != label:
+            if self.button_label.get_label() != label:
                 self.button_label.set_label(label)
+
+            self.button_label.set_visible(bool(label))
 
             # Optional icon before the text, e.g. the headphones of «To Listen»
             icon_name = icon_name[0] if icon_name else None
@@ -604,8 +606,15 @@ class ColumnTreeView:
 
     def on_cell_button_clicked(self, _button, cell, callback):
 
-        if cell.row is not None:
-            callback(self, cell.row)
+        if cell.row is None:
+            return
+
+        if cell.column_data.get("pass_widget"):
+            # E.g. «···», which opens the row's menu next to the button
+            callback(self, cell.row, _button)
+            return
+
+        callback(self, cell.row)
 
     def on_toggle_cell(self, _check_button, cell, callback):
 
