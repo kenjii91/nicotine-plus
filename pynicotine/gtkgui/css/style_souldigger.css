@@ -1431,3 +1431,21 @@ label.sd-star-off { color: var(--sd-l3); font-size: 16px; }
 list.sd-request-folders { background-color: transparent; }
 .sd-request-wishes { padding: 8px 12px; border-radius: 4px; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 100%; background-position: left; background-repeat: no-repeat; }
 .sd-request-library-footer { border-top: 1px solid var(--sd-l1); padding-top: 8px; }
+/* ← in the title bar while Settings is open (as in Windows 11 apps) */
+button.sd-titlebar-back { min-width: 32px; min-height: 32px; padding: 0; margin-right: 4px; background: none; box-shadow: none; border-radius: 4px; }
+button.sd-titlebar-back:hover { background-color: var(--sd-hover); }
+/* B-Config inside the main window: a line between the sections and the page */
+.sd-settings-nav { box-shadow: 1px 0 var(--sd-l1); }
+.sd-settings-card > box { min-height: 48px; }
+/* Light · Dark · System side by side, the chosen one lit (B-Config) */
+.sd-segmented { padding: 3px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sd-l2); background-color: var(--sd-win); }
+.sd-segmented > button { min-height: 26px; padding: 0 16px; border-radius: 3px; background: none; box-shadow: none; color: var(--sd-t2); }
+.sd-segmented > button:hover { color: var(--sd-t0); background-color: var(--sd-hover); }
+.sd-segmented > button:checked { background-color: var(--sd-sel); color: var(--sd-t0); }
+/* The accent colours as circles */
+button.sd-swatch { min-width: 22px; min-height: 22px; padding: 0; border-radius: 11px; box-shadow: none; border: none; }
+button.sd-swatch:hover { box-shadow: 0 0 0 2px var(--sd-l3); }
+button.sd-swatch:checked { box-shadow: 0 0 0 2px var(--sd-win), 0 0 0 4px var(--sd-t0); }
+button.sd-swatch-windows { background-color: #0078d4; color: #ffffff; border-radius: 4px; }
+button.sd-swatch-windows image { -gtk-icon-size: 14px; }
+label.sd-settings-row-title { font-size: var(--sd-fs-body); color: var(--sd-t00); }

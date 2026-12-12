@@ -114,7 +114,42 @@ class SouldiggerChrome:
         for widget in (logo, name_label, beta_label):
             brand.append(widget)
 
+        # ← back from Settings, as Windows 11 apps do when Settings is inside the window
+        self.back_button = Gtk.Button(icon_name="sd-arrow-left-symbolic", valign=Gtk.Align.CENTER,
+                                      tooltip_text=_("Back"), visible=False)
+        add_css_class(self.back_button, "sd-titlebar-back")
+        self.back_button.connect("clicked", lambda *_args: self.hide_settings())
+        self.header_bar.pack_start(self.back_button)
         self.header_bar.pack_start(brand)
+        self.content_stack = None
+
+    # Settings in the main window (B-Config) #
+
+    def show_settings(self, settings_widget):
+
+        window = self.window.widget
+
+        if self.content_stack is None:
+            main_content = window.get_child()
+            window.set_child(None)
+
+            self.content_stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
+                                           transition_duration=83)
+            self.content_stack.add_named(main_content, "main")
+            self.content_stack.add_named(settings_widget, "settings")
+            window.set_child(self.content_stack)
+
+        self.content_stack.set_visible_child_name("settings")
+        self.back_button.set_visible(True)
+        settings_widget.child_focus(Gtk.DirectionType.TAB_FORWARD)
+
+    def hide_settings(self):
+
+        if self.content_stack is None:
+            return
+
+        self.content_stack.set_visible_child_name("main")
+        self.back_button.set_visible(False)
 
     def show_header_bar(self):
 

@@ -20,9 +20,10 @@ import pynicotine
 from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.gtkgui.sdimportdialog import last_import_text
-from pynicotine.gtkgui.widgets.dialogs import Dialog
+from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
+from pynicotine.gtkgui.widgets import sdtheme
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.slskmessages import UserStatus
 from pynicotine.utils import humanize
@@ -252,7 +253,8 @@ def _set_notification_kind(kind, value):
     notifications["sd_kinds"] = kinds
 
 
-class SouldiggerSettings(Dialog):
+class SouldiggerSettings:
+    """Settings inside the main window, as in B-Config (Víctor, 12-12: «in the big window, integrated»)."""
 
     def __init__(self, application):
 
@@ -266,8 +268,8 @@ class SouldiggerSettings(Dialog):
         add_css_class(container, "sd-settings")
 
         # Sidebar: search field and the 12 sections
-        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, width_request=240,
-                          margin_start=12, margin_end=12, margin_top=12, margin_bottom=12)
+        sidebar = Gtk.Box(css_classes=["sd-settings-nav"], orientation=Gtk.Orientation.VERTICAL, spacing=8,
+                          width_request=240, margin_start=12, margin_end=12, margin_top=12, margin_bottom=12)
         self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search settings"))
         self.search_entry.connect("search-changed", self.on_search_changed)
         sidebar.append(self.search_entry)
@@ -299,14 +301,9 @@ class SouldiggerSettings(Dialog):
         results_scrolled = Gtk.ScrolledWindow(child=self.results_box, hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.stack.add_named(results_scrolled, "search-results")
 
-        super().__init__(
-            application=application,
-            content_box=container,
-            title=_("Settings"),
-            width=1000,
-            height=700,
-            show_callback=self.on_show
-        )
+        # Esc goes back to where you were, as the ← in the title bar
+        self.widget = container
+        Accelerator("Escape", container, self.on_escape)
 
         self.sidebar.select_row(self.sidebar_rows["general"])
 
@@ -315,7 +312,6 @@ class SouldiggerSettings(Dialog):
     def _get_sections(self):  # pylint: disable=too-many-locals
 
         from pynicotine.i18n import LANGUAGES
-        from pynicotine.gtkgui.widgets import sdtheme
 
         languages = [("", _("Same as the system")), *LANGUAGES]
         accents = accent_labels()
@@ -350,7 +346,7 @@ class SouldiggerSettings(Dialog):
         appearance = [
             Row("choice", _("Theme"), _("Light, dark or the same as Windows"), get=_get_theme, set=_set_theme,
                 apply=self._apply_theme_and_button,
-                options=[("light", _("Light")), ("dark", _("Dark")), ("system", _("Same as Windows"))]),
+                options=[("light", _("Light")), ("dark", _("Dark")), ("system", _("System"))]),
             Row("choice", _("Accent color"),
                 _("Used on the active tab, the progress bars and the lock. We make it lighter or darker by "
                   "ourselves, so that text can always be read"), "ui", "sd_accent", options=accent_options,
@@ -690,7 +686,7 @@ class SouldiggerSettings(Dialog):
 
     def _create_page(self, section_id, title, rows):
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=24, margin_end=24,
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=24, margin_end=24,
                       margin_top=20, margin_bottom=24)
 
         header = Gtk.Box(spacing=12, margin_bottom=8)
@@ -755,6 +751,10 @@ class SouldiggerSettings(Dialog):
             card.append(row_widget)
             self.all_rows.append((section_id, row))
 
+            if advanced_box is None:
+                # As in B-Config: each main option in its own card; the advanced ones together
+                card = None
+
         if section_id not in {"about", "privacy"}:
             restore = Gtk.Button(label=_("Restore This Section"), halign=Gtk.Align.START, margin_top=24)
             restore.connect("clicked", self.on_restore_section, rows, title)
@@ -772,9 +772,10 @@ class SouldiggerSettings(Dialog):
             add_css_class(label, "sd-t2")
             return label
 
-        box = Gtk.Box(spacing=16, margin_start=16, margin_end=16, margin_top=10, margin_bottom=10)
+        box = Gtk.Box(spacing=16, margin_start=16, margin_end=16, margin_top=12, margin_bottom=12)
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
         title = Gtk.Label(label=row.title, xalign=0, wrap=True)
+        add_css_class(title, "sd-settings-row-title")
         texts.append(title)
 
         if row.subtitle:
@@ -782,6 +783,7 @@ class SouldiggerSettings(Dialog):
             add_css_class(subtitle, "sd-t2")
             add_css_class(subtitle, "sd-small")
             texts.append(subtitle)
+            row.subtitle_label = subtitle
 
         box.append(texts)
         control = self._create_control(row)
@@ -807,6 +809,12 @@ class SouldiggerSettings(Dialog):
                 # A value set by hand in the config file: keep it on the list
                 row.options += [(current, str(current))]
                 values.append(current)
+
+            if row.key == "sd_accent":
+                return self._create_swatches(row, values, current)
+
+            if len(row.options) <= 3:
+                return self._create_segmented(row, values, current)
 
             row.widget = Gtk.DropDown.new_from_strings([label for _value, label in row.options])
             row.widget.set_selected(values.index(current))
@@ -849,6 +857,84 @@ class SouldiggerSettings(Dialog):
         return None
 
     @staticmethod
+    def _create_segmented(row, values, current):
+        """Two or three choices: buttons side by side, as in B-Config (Light · Dark · System)."""
+
+        box = Gtk.Box(homogeneous=True)
+        add_css_class(box, "sd-segmented")
+        group_button = None
+
+        for value, label in row.options:
+            button = Gtk.ToggleButton(label=label, active=(value == current), group=group_button)
+            button.connect("toggled", lambda button, value: button.get_active() and row.set_value(value), value)
+            box.append(button)
+            group_button = group_button or button
+
+        row.widget = box
+        row.values = values
+        return box
+
+    def _create_swatches(self, row, values, current):
+        """The accent colours as circles, and Windows' own at the end (B-Config)."""
+
+        box = Gtk.Box(spacing=8)
+        add_css_class(box, "sd-swatches")
+        group_button = None
+        labels = accent_labels()
+        css = []
+        ordered = [value for value in values if value != sdtheme.WINDOWS_ACCENT]
+
+        if sdtheme.WINDOWS_ACCENT in values:
+            ordered.append(sdtheme.WINDOWS_ACCENT)
+
+        for value in ordered:
+            button = Gtk.ToggleButton(active=(value == current), group=group_button, valign=Gtk.Align.CENTER,
+                                      tooltip_text=labels.get(value, str(value)))
+            add_css_class(button, "sd-swatch")
+
+            if value == sdtheme.WINDOWS_ACCENT:
+                button.set_child(Gtk.Image(icon_name="sd-windows-symbolic"))
+                add_css_class(button, "sd-swatch-windows")
+            else:
+                css_name = "sd-swatch-" + "".join(char for char in str(value) if char.isalnum())
+                add_css_class(button, css_name)
+                css.append(f"button.{css_name} {{ background-color: {sdtheme.resolve_accent(value)}; }}")
+
+            button.connect("toggled", self.on_swatch_toggled, row, value)
+            box.append(button)
+            group_button = group_button or button
+
+        provider = Gtk.CssProvider()
+        provider.load_from_string("\n".join(css))
+        Gtk.StyleContext.add_provider_for_display(  # pylint: disable=no-member
+            box.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+
+        row.widget = box
+        row.values = values
+        self._update_accent_subtitle(row)
+        return box
+
+    def on_swatch_toggled(self, button, row, value):
+
+        if not button.get_active():
+            return
+
+        row.set_value(value)
+        self._update_accent_subtitle(row)
+
+    @staticmethod
+    def _update_accent_subtitle(row):
+        """«Now: Turquoise. Used on the active tab…», as in the mockup."""
+
+        subtitle_label = getattr(row, "subtitle_label", None)
+
+        if subtitle_label is None:
+            return
+
+        name = accent_labels().get(row.get_value(), str(row.get_value()))
+        subtitle_label.set_label(_("Now: %(name)s. %(text)s") % {"name": name, "text": row.subtitle})
+
+    @staticmethod
     def _get_folder_text(row):
 
         value = row.get_value()
@@ -870,6 +956,29 @@ class SouldiggerSettings(Dialog):
                 row.widget.set_label(str(value))
 
     # Events #
+
+    def present(self):
+
+        chrome = getattr(self.application.window, "sd_chrome", None)
+
+        if chrome is not None:
+            chrome.show_settings(self.widget)
+
+        self.on_show()
+
+    def close(self):
+
+        chrome = getattr(self.application.window, "sd_chrome", None)
+
+        if chrome is not None:
+            chrome.hide_settings()
+
+    def destroy(self):
+        """Nothing to do: the main window takes it away."""
+
+    def on_escape(self, *_args):
+        self.close()
+        return True
 
     def on_show(self, *_args):
         self.update_values()
