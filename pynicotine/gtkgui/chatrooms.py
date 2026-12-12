@@ -7,6 +7,7 @@
 # SPDX-FileCopyrightText: 2003-2004 Hyriand <hyriand@thegraveyard.org>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+from gi.repository import Gdk
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
@@ -633,6 +634,14 @@ class ChatRoom:
                     "sensitive_column": "is_unignored_data",
                     "tooltip_callback": self.on_username_tooltip
                 },
+                # W-Xat: the country as a grey code («ES») after the name, instead of a flag
+                "country_code": {
+                    "column_type": "text",
+                    "title": _("Country"),
+                    "width": 36,
+                    "hide_header": True,
+                    "sensitive_column": "is_unignored_data"
+                },
                 "files": {
                     "column_type": "number",
                     "title": _("Files"),
@@ -773,6 +782,7 @@ class ChatRoom:
             status_icon_name,
             flag_icon_name,
             username,
+            stats.country_code or "",
             h_num_files,
             upload_speed,
             num_files,
@@ -1063,8 +1073,8 @@ class ChatRoom:
 
             self.users_list_view.set_row_values(
                 iterator,
-                column_ids=["status", "files", "files_data", "folders_data", "speed_data", "country"],
-                values=[status_icon_name, empty_str, empty_int, empty_int, empty_int, empty_str]
+                column_ids=["status", "files", "files_data", "folders_data", "speed_data", "country", "country_code"],
+                values=[status_icon_name, empty_str, empty_int, empty_int, empty_int, empty_str, empty_str]
             )
         else:
             self.users_list_view.remove_row(iterator)
@@ -1245,8 +1255,20 @@ class ChatRoom:
         self.users_list_view.widget.set_tooltip_text(None)
 
         for column in self.users_list_view.widget.get_columns():
-            if getattr(column, "id", None) == "country":
+            column_id = getattr(column, "id", None)
+
+            if column_id == "country":
                 column.set_visible(False)
+
+            elif column_id == "user":
+                # As wide as the longest name, so the country code comes right after it
+                column.set_expand(False)
+                column.set_sizing(Gtk.TreeViewColumnSizing.AUTOSIZE)
+
+            elif column_id == "country_code":
+                # Grey, like the secondary texts (W-Xat: «vinil_bcn ◉ ES»)
+                renderer = column.get_cells()[0]
+                renderer.set_property("foreground-rgba", Gdk.RGBA(red=0.55, green=0.55, blue=0.55, alpha=1))
 
         # The count goes in «In the Room · 7»; its box and the frame around the list go away
         count_box = self.users_label.get_parent()
@@ -1394,6 +1416,9 @@ class ChatRoom:
 
         if flag_icon_name and flag_icon_name != self.users_list_view.get_row_value(iterator, "country"):
             self.users_list_view.set_row_value(iterator, "country", flag_icon_name)
+
+        if country_code and country_code != self.users_list_view.get_row_value(iterator, "country_code"):
+            self.users_list_view.set_row_value(iterator, "country_code", country_code)
 
     def room_name_event(self, _pos_x, _pos_y, room_name):
         core.chatrooms.show_room(room_name)
