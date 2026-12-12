@@ -156,6 +156,7 @@ class Searches(IconNotebook):
             self._sd_arrange_search_field()
 
         self.wishes_page = None
+        self.discover_page = None
         self.sd_num_found_wishes = 0
 
         if get_list_view_class() is ColumnTreeView:
@@ -167,6 +168,15 @@ class Searches(IconNotebook):
             self.set_tab_reorderable(self.wishes_page.container, False)
             self.tab_labels[self.wishes_page.container].set_close_button_visibility(False)
             self.wishes_page.content.set_visible(True)
+
+            # Souldigger: «Discover», a third fixed page (W-Descobreix, D-344, D-349)
+            from pynicotine.gtkgui.sddiscover import DiscoverPage
+
+            self.discover_page = DiscoverPage(self)
+            self.insert_page(self.discover_page.container, _("Discover"), position=1)
+            self.set_tab_reorderable(self.discover_page.container, False)
+            self.tab_labels[self.discover_page.container].set_close_button_visibility(False)
+            self.discover_page.content.set_visible(True)
 
             # The old «Wishlist» button: «Searches | Wishes» replaces it
             self.window.search_end.get_first_child().set_visible(False)
@@ -231,6 +241,19 @@ class Searches(IconNotebook):
         self.window.change_main_page(self.window.search_page)
         return True
 
+    def show_discover(self):
+
+        if self.discover_page is None:
+            return False
+
+        self.set_current_page(self.discover_page.container)
+        self.window.change_main_page(self.window.search_page)
+        return True
+
+    def _sd_fixed_pages(self):
+        """«Wishes» and «Discover»: pages without the search field or the row of searches."""
+        return {page.container for page in (self.wishes_page, self.discover_page) if page is not None}
+
     def _sd_set_up_tab_row(self):
         """The tabs go above the search field, as in the mockup (D-295): the search field moves into the
         current search tab, and the «Wishes» tab has its own field instead. «+» opens a new, empty search."""
@@ -264,16 +287,17 @@ class Searches(IconNotebook):
         self.sd_mode_buttons = []
         self.sd_last_search_page = None
 
-        # The «Wishes» tab itself is not shown
-        tab_label = self.tab_labels[self.wishes_page.container]
-        tab_widget = tab_label.container.get_parent()
+        # The «Wishes» and «Discover» tabs themselves are not shown
+        for container in self._sd_fixed_pages():
+            tab_widget = self.tab_labels[container].container.get_parent()
 
-        if tab_widget is not None:
-            tab_widget.set_visible(False)
+            if tab_widget is not None:
+                tab_widget.set_visible(False)
 
         search_bar = self.window.search_toolbar.get_first_child()
         search_bar.prepend(self._sd_create_mode_switcher())
         self.wishes_page.add_row.prepend(self._sd_create_mode_switcher())
+        self.discover_page.add_row.prepend(self._sd_create_mode_switcher())
         self.sd_update_mode_switchers()
 
     def _sd_create_mode_switcher(self):
@@ -283,7 +307,7 @@ class Searches(IconNotebook):
         add_css_class(switcher, "sd-search-modes")
         buttons = {}
 
-        for mode, label in (("searches", _("Searches")), ("wishes", _("Wishes"))):
+        for mode, label in (("searches", _("Searches")), ("wishes", _("Wishes")), ("discover", _("Discover"))):
             content = Gtk.Box(spacing=4, visible=True)
             content.append(Gtk.Label(label=label, visible=True))
             count_label = Gtk.Label(visible=False)
@@ -304,7 +328,16 @@ class Searches(IconNotebook):
         if not getattr(self, "sd_mode_buttons", None):
             return
 
-        on_wishes = self.get_current_page() is self.wishes_page.container
+        current_page = self.get_current_page()
+
+        if current_page is self.wishes_page.container:
+            current_mode = "wishes"
+        elif self.discover_page is not None and current_page is self.discover_page.container:
+            current_mode = "discover"
+        else:
+            current_mode = "searches"
+
+        on_fixed_page = current_mode != "searches"
 
         if num_found is not None:
             self.sd_num_found_wishes = num_found
@@ -313,19 +346,22 @@ class Searches(IconNotebook):
 
         for buttons in self.sd_mode_buttons:
             for mode, (button, count_label) in buttons.items():
-                button.set_active((mode == "wishes") == on_wishes)
+                button.set_active(mode == current_mode)
 
                 if mode == "wishes":
                     count_label.set_text(humanize(num_found))
                     count_label.set_visible(bool(num_found))
 
-        if self.widget.get_show_tabs() == on_wishes:
-            self.widget.set_show_tabs(not on_wishes)
+        if self.widget.get_show_tabs() == on_fixed_page:
+            self.widget.set_show_tabs(not on_fixed_page)
 
     def on_sd_mode_clicked(self, _button, mode):
 
         if mode == "wishes":
             self.show_wishes()
+
+        elif mode == "discover":
+            self.show_discover()
 
         else:
             page = self.sd_last_search_page
@@ -436,7 +472,7 @@ class Searches(IconNotebook):
 
         toolbar = self.window.search_toolbar
         target = self._sd_bar_target(page) if page is not None else None
-        on_wishes = self.wishes_page is not None and page is self.wishes_page.container
+        on_fixed_page = page in self._sd_fixed_pages()
 
         if target is None:
             target = self.sd_toolbar_home
@@ -446,7 +482,7 @@ class Searches(IconNotebook):
             target.prepend(toolbar)
 
         # The toolbar itself is shown by the main window; on «Wishes» only its content hides
-        toolbar.get_first_child().set_visible(not on_wishes)
+        toolbar.get_first_child().set_visible(not on_fixed_page)
         self.sd_filters_tab = next((tab for tab in self.pages.values() if tab.container is page), None)
         self.sd_update_filters_proxy()
 
@@ -505,7 +541,7 @@ class Searches(IconNotebook):
         if self.wishes_page is not None:
             self._sd_move_bar(page)
 
-            if page is not self.wishes_page.container:
+            if page not in self._sd_fixed_pages():
                 self.sd_last_search_page = page
 
             GLib.idle_add(self._sd_update_modes_idle)

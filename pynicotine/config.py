@@ -293,6 +293,7 @@ class Config:
                 "last_grant_duration": "week",
                 "watch_interval": 120,
                 "public_interest": False,
+                "likes_seeded": [],  # D-350: artists already put in «Likes» by themselves (normalized)
                 "check_updates": True,  # D-150, D-269: once a day, on Souldigger's GitHub releases
                 "beta_updates": False,  # D-280: only offered to who already has a test version
                 "notified_version": "",
