@@ -16188,3 +16188,42 @@ msgstr "_Actualizar el perfil"
 
 #~ msgid "URL Catching"
 #~ msgstr "Captura de URL"
+
+msgid "Write a username above, or choose someone below. You can also open their folders from a search result, the chat or their profile."
+msgstr "Escribe un nombre de usuario arriba o elige a alguien aquí abajo. También puedes abrir sus carpetas desde un resultado de búsqueda, el chat o su perfil."
+
+msgid "Browsed Lately"
+msgstr "Explorados hace poco"
+
+msgid "Forget the people you browsed lately"
+msgstr "Olvidar a quién has explorado hace poco"
+
+msgid "People You Follow"
+msgstr "Gente a la que sigues"
+
+msgid "See your own folders as others see them"
+msgstr "Ver tus carpetas como las ven los demás"
+
+msgid "Remove from the List"
+msgstr "Quitar de la lista"
+
+msgid "The people whose folders you browse will show up here."
+msgstr "Aquí aparecerá la gente cuyas carpetas explores."
+
+msgid "When you follow someone, from the chat, a search result or their profile, you'll have them here, one click away."
+msgstr "Cuando sigas a alguien, desde el chat, un resultado de búsqueda o su perfil, lo tendrás aquí a un clic."
+
+msgid "See All (%s)"
+msgstr "Ver todos (%s)"
+
+msgid "saved %s"
+msgstr "guardada %s"
+
+msgid "Save someone's list with the clock button above, and you can look at it here later, even when they're not online."
+msgstr "Guarda la lista de alguien con el botón del reloj de arriba y podrás mirarla aquí más tarde, aunque no esté conectado."
+
+msgid "Set as Connected"
+msgstr "Ponerte como conectado"
+
+msgid "Set as Away"
+msgstr "Ponerte como ausente"

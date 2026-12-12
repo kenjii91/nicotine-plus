@@ -263,7 +263,6 @@ class SouldiggerChrome:
         settings_button.set_action_name("app.preferences")
 
         menu = Gio.Menu()
-        menu.append(_("My Profile"), "app.sd-my-profile")
         menu.append(_("Help and Shortcuts"), "app.keyboard-shortcuts")
         menu.append(_("Guided Tour"), "app.guided-tour")
         menu.append(_("About Souldigger"), "app.about")
@@ -283,9 +282,16 @@ class SouldiggerChrome:
         self.bell = ActivityBell(self.window)
         end_box.append(self.bell.button)
 
-        for button in (self.theme_button, settings_button, more_button):
+        for button in (self.theme_button, settings_button):
             add_css_class(button, "sd-icon-button")
             end_box.append(button)
+
+        # You, at the top right (D-357): your initial and a status dot. Its menu takes you to your profile,
+        # history and statistics, and changes your status. «My Profile» leaves the ··· menu.
+        end_box.append(self._create_me_button())
+
+        add_css_class(more_button, "sd-icon-button")
+        end_box.append(more_button)
 
         self.tab_row.append(end_box)
         self.window.content.prepend(self.tab_row)
@@ -296,6 +302,92 @@ class SouldiggerChrome:
         if LIBADWAITA_API_VERSION:
             from gi.repository import Adw  # pylint: disable=no-name-in-module
             Adw.StyleManager.get_default().connect("notify::dark", self.update_theme_button)
+
+    def _create_me_button(self):
+
+        application = self.window.application
+
+        for page_id in ("profile", "history", "stats"):
+            action = Gio.SimpleAction(name="sd-my-" + page_id)
+            action.connect("activate", self.on_show_own_page, page_id)
+            application.add_action(action)
+
+        # The name line of the menu, greyed out (app.disabled has a shortcut of its own)
+        application.add_action(Gio.SimpleAction(name="sd-me-header", enabled=False))
+
+        self.me_menu = Gio.Menu()
+        self.me_button = Gtk.MenuButton(menu_model=self.me_menu, valign=Gtk.Align.CENTER,
+                                        tooltip_text=_("My Profile"))
+        add_css_class(self.me_button, "sd-icon-button")
+        add_css_class(self.me_button, "sd-me-button")
+
+        overlay = Gtk.Overlay()
+        self.me_initial = Gtk.Label(xalign=0.5, valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER)
+        add_css_class(self.me_initial, "sd-me-initial")
+        overlay.set_child(self.me_initial)
+
+        self.me_dot = Gtk.Box(halign=Gtk.Align.END, valign=Gtk.Align.END)
+        add_css_class(self.me_dot, "sd-me-dot")
+        overlay.add_overlay(self.me_dot)
+        self.me_button.set_child(overlay)
+
+        from pynicotine.events import events
+
+        for event_name in ("server-login", "server-disconnect", "user-status"):
+            events.connect(event_name, self.update_me_button)
+
+        self.update_me_button()
+        return self.me_button
+
+    def update_me_button(self, *_args):
+
+        from pynicotine.slskmessages import UserStatus
+
+        status = core.users.login_status if core.users is not None else UserStatus.OFFLINE
+        username = (core.users.login_username if core.users is not None else None) or \
+            config.sections["server"]["login"] or ""
+
+        self.me_initial.set_text(username[:1].upper() or "?")
+
+        for css_class in ("sd-online", "sd-absent", "sd-offline"):
+            remove_css_class(self.me_dot, css_class)
+
+        add_css_class(self.me_dot, {UserStatus.ONLINE: "sd-online", UserStatus.AWAY: "sd-absent"}.get(
+            status, "sd-offline"))
+
+        status_text = {UserStatus.ONLINE: _("Connected"), UserStatus.AWAY: _("Away")}.get(status, _("Disconnected"))
+        self.me_button.set_tooltip_text(f"{username} · {status_text}" if username else _("My Profile"))
+
+        # Your name and status on top, then your pages, then the status you can change to
+        self.me_menu.remove_all()
+        header = Gio.Menu()
+        header.append(f"{username} · {status_text}" if username else status_text, "app.sd-me-header")
+        self.me_menu.append_section(None, header)
+
+        pages = Gio.Menu()
+        pages.append(_("My Profile"), "app.sd-my-profile")
+        pages.append(_("History"), "app.sd-my-history")
+        pages.append(_("Statistics"), "app.sd-my-stats")
+        self.me_menu.append_section(None, pages)
+
+        status_section = Gio.Menu()
+
+        if status == UserStatus.OFFLINE:
+            status_section.append(_("Connect"), "app.connect")
+        else:
+            status_section.append(_("Set as Connected") if status == UserStatus.AWAY else _("Set as Away"),
+                                  "app.away")
+            status_section.append(_("Disconnect"), "app.disconnect")
+
+        self.me_menu.append_section(None, status_section)
+
+    def on_show_own_page(self, _action, _parameter, page_id):
+
+        users_view = getattr(self.window, "sd_users", None)
+
+        if users_view is not None:
+            self.window.change_main_page(self.window.userlist_page)
+            users_view.show_own_profile(page_id)
 
     def on_group_toggled(self, button, group_id):
 
@@ -496,10 +588,6 @@ class SouldiggerChrome:
                 "sd-arrow-upload-symbolic", _("Nobody has downloaded anything from you yet"),
                 _("Your files are already visible on the network. When someone downloads something from you, "
                   "you'll see who, what and when here.")),
-            "userbrowse": (
-                "sd-browse-symbolic", _("Browse someone's folders"),
-                _("Write a username above, or open their folders from a search result, the chat or their "
-                  "profile.")),
             "userinfo": (
                 "sd-users-symbolic", _("No profile is open"),
                 _("Open someone's profile from a search result, the chat or the people you follow.")),

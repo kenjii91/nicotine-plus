@@ -16798,3 +16798,42 @@ msgstr "_Actualiser le profil"
 
 #~ msgid "Away Mode"
 #~ msgstr "Mode absent"
+
+msgid "Write a username above, or choose someone below. You can also open their folders from a search result, the chat or their profile."
+msgstr "Saisissez un nom d'utilisateur en haut ou choisissez quelqu'un ci-dessous. Vous pouvez aussi ouvrir ses dossiers depuis un résultat de recherche, le chat ou son profil."
+
+msgid "Browsed Lately"
+msgstr "Parcourus récemment"
+
+msgid "Forget the people you browsed lately"
+msgstr "Oublier les personnes parcourues récemment"
+
+msgid "People You Follow"
+msgstr "Personnes que vous suivez"
+
+msgid "See your own folders as others see them"
+msgstr "Voir vos dossiers comme les autres les voient"
+
+msgid "Remove from the List"
+msgstr "Enlever de la liste"
+
+msgid "The people whose folders you browse will show up here."
+msgstr "Les personnes dont vous parcourez les dossiers apparaîtront ici."
+
+msgid "When you follow someone, from the chat, a search result or their profile, you'll have them here, one click away."
+msgstr "Quand vous suivrez quelqu'un, depuis le chat, un résultat de recherche ou son profil, vous l'aurez ici, à un clic."
+
+msgid "See All (%s)"
+msgstr "Tout voir (%s)"
+
+msgid "saved %s"
+msgstr "enregistrée %s"
+
+msgid "Save someone's list with the clock button above, and you can look at it here later, even when they're not online."
+msgstr "Enregistrez la liste de quelqu'un avec le bouton horloge en haut et vous pourrez la consulter ici plus tard, même s'il n'est pas connecté."
+
+msgid "Set as Connected"
+msgstr "Passer en connecté"
+
+msgid "Set as Away"
+msgstr "Passer en absent"

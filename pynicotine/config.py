@@ -260,7 +260,8 @@ class Config:
                 "expand_uploads": "all"
             },
             "userbrowse": {
-                "expand_folders": True
+                "expand_folders": True,
+                "sd_recent": []  # Souldigger (D-356): [[username, timestamp], …] for Browse with no list open
             },
             "userinfo": {
                 "descr": "''",

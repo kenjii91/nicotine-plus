@@ -78,8 +78,11 @@ class UserBrowses(IconNotebook):
 
         self.sd_header = None
 
+        self.sd_home = None
+
         if SOULDIGGER_THEME_ENABLED and GTK_API_VERSION >= 4:
             self._sd_arrange_toolbar()
+            self._sd_arrange_home()
 
         # Events
         for event_name, callback in (
@@ -171,6 +174,27 @@ class UserBrowses(IconNotebook):
         # One tab per person, like the searches: name, ✕ and the same right click (D-333)
         add_css_class(self.widget, "sd-search-tabs")
         self.widget.connect("switch-page", self.on_sd_switch_page)
+
+    def _sd_arrange_home(self):
+        """Browse with no list open (D-356): recent people, people you follow and saved lists, in place of
+        Nicotine+'s empty frame. It goes in the box that shows while no list is open."""
+
+        from pynicotine.gtkgui.sdbrowsehome import BrowseHome
+
+        placeholder = self.window.userbrowse_content.get_prev_sibling()
+
+        if placeholder is None:
+            return
+
+        child = placeholder.get_first_child()
+
+        while child is not None:
+            next_child = child.get_next_sibling()
+            placeholder.remove(child)
+            child = next_child
+
+        self.sd_home = BrowseHome(self.window)
+        placeholder.append(self.sd_home.widget)
 
     def get_sd_current_username(self):
 
@@ -371,6 +395,10 @@ class UserBrowses(IconNotebook):
                              close_callback=page.on_close, username=username)
             page.set_label(self.get_tab_label_inner(page.container))
 
+        if self.sd_home is not None:
+            from pynicotine.gtkgui.sdbrowsehome import remember_browsed
+            remember_browsed(username)
+
         if switch_page:
             self.set_current_page(page.container)
             self.window.change_main_page(self.window.userbrowse_page)
@@ -402,6 +430,9 @@ class UserBrowses(IconNotebook):
 
         if page is not None:
             self.set_user_status(page.container, msg.username, msg.status)
+
+        if self.sd_home is not None:
+            self.sd_home.on_user_status(msg)
 
     def shared_file_list_failed(self, username, is_offline=False, disk_error=None):
 

@@ -16701,3 +16701,42 @@ msgstr "_Aggiorna Profilo"
 
 #~ msgid "File P_roperties"
 #~ msgstr "P_roprietà File"
+
+msgid "Write a username above, or choose someone below. You can also open their folders from a search result, the chat or their profile."
+msgstr "Scrivi un nome utente qui sopra o scegli qualcuno qui sotto. Puoi aprire le sue cartelle anche da un risultato di ricerca, dalla chat o dal suo profilo."
+
+msgid "Browsed Lately"
+msgstr "Sfogliati di recente"
+
+msgid "Forget the people you browsed lately"
+msgstr "Dimentica le persone sfogliate di recente"
+
+msgid "People You Follow"
+msgstr "Persone che segui"
+
+msgid "See your own folders as others see them"
+msgstr "Guarda le tue cartelle come le vedono gli altri"
+
+msgid "Remove from the List"
+msgstr "Togli dalla lista"
+
+msgid "The people whose folders you browse will show up here."
+msgstr "Qui compariranno le persone di cui sfogli le cartelle."
+
+msgid "When you follow someone, from the chat, a search result or their profile, you'll have them here, one click away."
+msgstr "Quando seguirai qualcuno, dalla chat, da un risultato di ricerca o dal suo profilo, lo avrai qui a portata di clic."
+
+msgid "See All (%s)"
+msgstr "Mostra tutti (%s)"
+
+msgid "saved %s"
+msgstr "salvata %s"
+
+msgid "Save someone's list with the clock button above, and you can look at it here later, even when they're not online."
+msgstr "Salva la lista di qualcuno con il pulsante dell'orologio qui sopra e potrai guardarla qui più tardi, anche se non è connesso."
+
+msgid "Set as Connected"
+msgstr "Imposta come connesso"
+
+msgid "Set as Away"
+msgstr "Imposta come assente"
