@@ -1157,6 +1157,10 @@ class ChatRoom:
         add_css_class(self.chat_container, "sd-chat-card")
         add_css_class(self.users_container, "sd-chat-card")
         add_css_class(self.users_container, "sd-chat-people")
+
+        for widget in (self.chat_container, self.users_container):
+            widget.set_overflow(Gtk.Overflow.HIDDEN)
+
         self.users_description_label.set_label(_("In the Room"))
 
     def _sd_arrange_people(self):

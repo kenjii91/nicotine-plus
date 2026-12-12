@@ -1469,3 +1469,9 @@ image.sd-scope-icon.sd-scope-narrow { color: var(--sd-accent); }
 /* PC review E8: a long message shown cut with «…», looking like the other fields */
 button.sd-text-preview { min-height: 32px; padding: 0 8px; background-color: var(--sd-card); border: 1px solid var(--sd-l3); box-shadow: none; font-weight: normal; }
 button.sd-text-preview:hover { background-color: var(--sd-hover); }
+/* Víctor, 12-12 (chat room): no lines between panels, only space, as in the mockups. Nicotine+'s
+   border helper classes draw them (e.g. a vertical line between the conversation and «In the Room») */
+.sd-main .border-top, .sd-main .border-bottom { border-top-width: 0; border-bottom-width: 0; }
+.sd-main .border-start, .sd-main .border-end, .sd-main .border-start-dim, .sd-main .border-end-dim { box-shadow: none; }
+/* …and the cards clip what's inside, so a long room list ends at the rounded bottom with a margin */
+.sd-chat-card.sd-chat-people { padding-bottom: 8px; }
