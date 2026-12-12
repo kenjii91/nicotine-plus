@@ -1395,11 +1395,14 @@ class SouldiggerSettings:
 
     def _apply_theme_and_button(self):
 
-        _apply_theme()
         chrome = getattr(self.application.window, "sd_chrome", None)
 
-        if chrome is not None:
-            chrome.update_theme_button()
+        if chrome is None:
+            _apply_theme()
+            return
+
+        chrome.change_theme_with_fade(_apply_theme)
+        chrome.update_theme_button()
 
     def on_show_my_shares(self):
         self.close()
