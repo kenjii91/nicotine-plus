@@ -163,7 +163,9 @@ class WishesPage:
         self.content.append(paned)
 
         # The list
-        list_side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+        list_side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, margin_start=12, margin_end=6,
+                            margin_bottom=12)
+        add_css_class(list_side, "sd-wish-card")
 
         header = self._create_row_box()
         for index, text in enumerate((_("Wish"), _("Minimum Quality"), _("Download Automatically"), _("Status"))):
@@ -185,30 +187,46 @@ class WishesPage:
         scrolled.set_child(self.list_box)
         list_side.append(scrolled)
 
-        note = Gtk.Label(
-            label=_("We search your wishes again every few minutes, even when you're away from the computer. "
-                    "The ones we haven't found in 3 months, once a day. If the switch is off, we ask you "
-                    "before downloading."),
-            wrap=True, xalign=0, margin_start=12, margin_end=12, margin_top=8, margin_bottom=8)
-        add_css_class(note, "sd-t3")
-        add_css_class(note, "sd-small")
-        list_side.append(note)
+        # The note at the bottom of the card, in two columns as in the mockup
+        note_box = Gtk.Box(spacing=24, margin_start=12, margin_end=12, margin_top=8, margin_bottom=8)
+        add_css_class(note_box, "sd-wish-note")
+
+        for text in (_("We search your wishes again every few minutes, even when you're away from the "
+                       "computer. The ones we haven't found in 3 months, once a day."),
+                     _("If the switch is off, we ask you before downloading.")):
+            note = Gtk.Label(label=text, wrap=True, xalign=0, hexpand=True, valign=Gtk.Align.START,
+                             max_width_chars=30)
+            add_css_class(note, "sd-t2")
+            note_box.append(note)
+
+        list_side.append(note_box)
 
         paned.set_start_child(list_side)
 
         # The chosen wish
-        self.detail = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, width_request=340,
-                              margin_start=16, margin_end=16, margin_top=12, margin_bottom=12)
-        add_css_class(self.detail, "sd-wish-detail")
+        self.detail = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, width_request=300,
+                              margin_start=12, margin_end=12, margin_top=12, margin_bottom=12)
 
         self.detail_title = Gtk.Label(xalign=0, wrap=True, selectable=True, max_width_chars=28)
-        add_css_class(self.detail_title, "sd-title")
+        add_css_class(self.detail_title, "sd-wish-detail-title")
         self.detail_quality = Gtk.Label(xalign=0)
         add_css_class(self.detail_quality, "sd-t2")
-        self.detail_info = Gtk.Label(xalign=0, wrap=True, max_width_chars=40)
+        self.detail_info = Gtk.Label(xalign=0, wrap=True, max_width_chars=40, margin_top=4, margin_bottom=8)
 
         for widget in (self.detail_title, self.detail_quality, self.detail_info):
             self.detail.append(widget)
+
+        # «User  Format  Queue» above the people who have it
+        self.sources_header = Gtk.Box(spacing=12, margin_top=4, margin_bottom=4)
+        add_css_class(self.sources_header, "sd-wish-sources-header")
+
+        for text, width in ((_("User"), 10), (_("Format"), 5), (_("Queue"), 9)):
+            label = Gtk.Label(label=text, xalign=0, width_chars=width, hexpand=(width == 10))
+            add_css_class(label, "sd-t2")
+            self.sources_header.append(label)
+
+        self.sources_header.append(Gtk.Box(width_request=112))
+        self.detail.append(self.sources_header)
 
         self.sources_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         add_css_class(self.sources_box, "sd-wish-sources")
@@ -219,20 +237,25 @@ class WishesPage:
         # The buttons stay at the bottom
         self.detail.append(Gtk.Box(vexpand=True))
 
+        # As in the mockup: «Search Now» on the left, «Remove Wish» on the right
         buttons = Gtk.Box(spacing=8)
-        self.search_now_button = Gtk.Button(label=_("Search Now"))
+        self.search_now_button = self._create_icon_button("sd-search-symbolic", _("Search Now"))
         self.search_now_button.connect("clicked", self.on_search_now)
         self.discard_button = Gtk.Button(label=_("Discard"))
         self.discard_button.connect("clicked", self.on_discard)
-        self.remove_button = Gtk.Button(label=_("Remove Wish"))
+        self.remove_button = self._create_icon_button("sd-remove-symbolic", _("Remove Wish"))
         self.remove_button.connect("clicked", self.on_remove)
 
-        for button in (self.search_now_button, self.discard_button, self.remove_button):
-            buttons.append(button)
+        buttons.append(self.search_now_button)
+        buttons.append(Gtk.Box(hexpand=True))
+        buttons.append(self.discard_button)
+        buttons.append(self.remove_button)
 
         self.detail.append(buttons)
 
-        detail_scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        detail_scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, margin_start=6,
+                                             margin_end=12, margin_bottom=12)
+        add_css_class(detail_scrolled, "sd-wish-card")
         detail_scrolled.set_child(self.detail)
         paned.set_end_child(detail_scrolled)
         self.detail_scrolled = detail_scrolled
@@ -256,6 +279,16 @@ class WishesPage:
         return box
 
     @staticmethod
+    def _create_icon_button(icon_name, text):
+
+        content = Gtk.Box(spacing=8)
+        content.append(Gtk.Image(icon_name=icon_name))
+        content.append(Gtk.Label(label=text))
+        button = Gtk.Button(child=content)
+        button.label = content.get_last_child()
+        return button
+
+    @staticmethod
     def _create_row_box():
         return Gtk.Box(spacing=12, margin_start=12, margin_end=12, margin_top=4, margin_bottom=4)
 
@@ -268,7 +301,7 @@ class WishesPage:
             return
 
         # Every column the same width in all rows
-        sizes = (-1, 140, 180, 260)
+        sizes = (-1, 104, 160, 224)
         column = Gtk.Box(width_request=sizes[index], hexpand=False)
         widget.set_hexpand(True)
         column.append(widget)
@@ -397,7 +430,7 @@ class WishesPage:
                 counts["active"] += 1
 
         labels = {
-            "active": _("Active"), PENDING: _("Pending"), FOUND: _("Found"),
+            "active": _("Active"), PENDING: _("Pending Wishes"), FOUND: _("Found Wishes"),
             DOWNLOADED: _("Archive: Downloaded"), DISCARDED: _("Discarded")
         }
 
@@ -490,13 +523,19 @@ class WishesPage:
         row_box = self._create_row_box()
 
         # A short natural width: the other columns keep theirs, and the title takes the rest
-        title = Gtk.Label(label=query, xalign=0, ellipsize=3, max_width_chars=8)  # Pango.EllipsizeMode.END
+        title = Gtk.Label(label=query, xalign=0, ellipsize=3, max_width_chars=8,  # Pango.EllipsizeMode.END
+                          tooltip_text=query)
         add_css_class(title, "sd-wish-title")
         self._put(row_box, 0, title)
 
         quality_labels = get_quality_labels()
         quality = Gtk.DropDown.new_from_strings([quality_labels[key] for key in QUALITIES])
         quality.set_valign(Gtk.Align.CENTER)
+        quality.set_halign(Gtk.Align.START)
+        quality.set_tooltip_text(_("Minimum Quality"))
+
+        # Plain text as in the mockup; it shows it's a drop-down when the pointer is over it
+        add_css_class(quality, "sd-flat-dropdown")
         quality.set_selected(QUALITIES.index(row["min_quality"] if row["min_quality"] in QUALITIES else QUALITY_ANY))
         quality.connect("notify::selected", self.on_quality_changed, query)
         quality.set_sensitive(row["state"] in ACTIVE_STATES)
@@ -517,7 +556,7 @@ class WishesPage:
         self._put(row_box, 2, auto_box)
 
         status_box = Gtk.Box(spacing=8)
-        pill = Gtk.Label(label=get_state_labels()[row["state"]])
+        pill = Gtk.Label(label=get_state_labels()[row["state"]], valign=Gtk.Align.CENTER)
         add_css_class(pill, "sd-wish-state")
         add_css_class(pill, f"sd-wish-{row['state']}")
         status = Gtk.Label(label=self.get_status_text(row), xalign=0, ellipsize=3, max_width_chars=8, hexpand=True)
@@ -561,6 +600,7 @@ class WishesPage:
             self.sources_box.append(self._create_source_row(row["query"], source))
 
         self.sources_scrolled.set_visible(bool(sources))
+        self.sources_header.set_visible(bool(sources))
         self.search_now_button.set_visible(is_active)
         self.discard_button.set_label(_("Discard") if is_active else _("Look for It Again"))
 

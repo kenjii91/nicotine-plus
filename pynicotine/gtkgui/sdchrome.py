@@ -543,7 +543,7 @@ class SouldiggerChrome:
         self._set_active_group(group_id)
         self.update_counts()
 
-        if page_id in ("downloads", "uploads"):
+        if page_id in {"downloads", "uploads"}:
             self.update_empty_texts()
 
     def update_counts(self):

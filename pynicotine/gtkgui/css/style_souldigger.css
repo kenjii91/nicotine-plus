@@ -841,14 +841,16 @@ button.sd-view-tab:checked {
 }
 .sd-chip image { -gtk-icon-size: 12px; }
 .sd-help-line { color: var(--sd-t2); }
+/* As in the mockups: a dark square with the initial in the accent colour */
 .sd-avatar {
-    min-width: 24px;
-    min-height: 24px;
-    border-radius: 12px;
+    min-width: 28px;
+    min-height: 28px;
+    border-radius: 4px;
     font-size: var(--sd-fs-small);
     font-weight: 600;
-    color: var(--sd-t2);
-    background-color: var(--sd-l2);
+    color: var(--sd-accent);
+    background-color: var(--sd-l1);
+    box-shadow: inset 0 0 0 1px var(--sd-l1);
 }
 .sd-access-list, .sd-access-list row { background: none; }
 .sd-access-list row:not(:last-child) { box-shadow: inset 0 -1px var(--sd-l2); }
@@ -1403,3 +1405,29 @@ notebook.sd-search-tabs > header > tabs > tab:checked {
 /* Sense les línies de Nicotine+ sota les barres d'eines: a les maquetes, les barres
    van seguides sobre el mateix fons (PC review S2, línia solta al Xat) */
 .sd-main .border-bottom { border-bottom: none; box-shadow: none; }
+/* W-Desitjos: the list and the chosen wish inside cards */
+.sd-wish-card { border-radius: 4px; background-color: var(--sd-card); box-shadow: inset 0 0 0 1px var(--sd-l1); }
+.sd-wish-note { border-top: 1px solid var(--sd-l1); }
+label.sd-wish-title { font-weight: 600; }
+label.sd-wish-detail-title { font-size: var(--sd-fs-body); font-weight: 600; color: var(--sd-t00); }
+.sd-wish-sources-header { border-bottom: 1px solid var(--sd-l1); padding-bottom: 4px; }
+list.sd-wish-sources > row { border-bottom: 1px solid var(--sd-l1); }
+dropdown.sd-flat-dropdown > button { background-color: transparent; box-shadow: none; border-color: transparent; padding: 0 8px; min-height: 24px; }
+dropdown.sd-flat-dropdown > button arrow { opacity: 0; }
+dropdown.sd-flat-dropdown > button:hover { background-color: var(--sd-hover); }
+dropdown.sd-flat-dropdown > button:hover arrow, dropdown.sd-flat-dropdown > button:checked arrow { opacity: 1; }
+.sd-wishes paned > separator { background: none; min-width: 1px; }
+/* W-Peticions: three cards, the request in the middle and their library on the right */
+list.sd-request-list { background-color: transparent; }
+list.sd-request-list > row { padding: 4px; border-bottom: 1px solid var(--sd-l1); }
+list.sd-request-list > row:selected { background-color: var(--sd-sel); background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 16px; background-position: left center; background-repeat: no-repeat; color: inherit; }
+label.sd-request-name { font-weight: 600; color: var(--sd-t00); }
+label.sd-request-title { font-size: var(--sd-fs-body); font-weight: 600; color: var(--sd-t00); }
+label.sd-request-item { font-size: var(--sd-fs-body); font-weight: 600; }
+label.sd-request-library-title { font-weight: 600; color: var(--sd-t00); }
+image.sd-accent-icon { color: var(--sd-accent); }
+label.sd-star-on { color: var(--sd-accent); font-size: 16px; }
+label.sd-star-off { color: var(--sd-l3); font-size: 16px; }
+list.sd-request-folders { background-color: transparent; }
+.sd-request-wishes { padding: 8px 12px; border-radius: 4px; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 100%; background-position: left; background-repeat: no-repeat; }
+.sd-request-library-footer { border-top: 1px solid var(--sd-l1); padding-top: 8px; }

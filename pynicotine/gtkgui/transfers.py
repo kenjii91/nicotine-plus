@@ -350,11 +350,11 @@ class Transfers:
 
         self.sd_popup_menu_clear = PopupMenu(self.window.application)
         self.sd_popup_menu_clear.add_items(
-            ("#" + _("The Finished Ones"), self.on_clear_finished),
+            ("#" + _("The Finished Ones"), self.on_clear_finished),  # pylint: disable=no-member
             ("#" + _("The Failed Ones"), self._on_sd_clear_failed),
             *((("#" + _("The Paused Ones"), self.on_clear_paused),) if is_downloads else ()),
             ("", None),
-            ("#" + _("Everything…"), self.on_try_clear_all)
+            ("#" + _("Everything…"), self.on_try_clear_all)  # pylint: disable=no-member
         )
         self.sd_popup_menu_clear.update_model()
 

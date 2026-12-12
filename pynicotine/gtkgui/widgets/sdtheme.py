@@ -29,7 +29,7 @@ WINDOWS_ACCENT = "windows"  # «El de Windows» (D-133): segueix el color d'èmf
 
 # Mides en px: (petit, llista, cos, subtítol, títol). Normal = escala de D-201.
 # Petita i Gran: la llista fa 11 i 14 px (D-199); la resta es mou en proporció. ⚠️ Proposta.
-FONT_SIZES = {
+FONT_SIZES = {  # pylint: disable=consider-using-namedtuple-or-dataclass
     "petita": (11, 11, 13, 18, 26),
     "normal": (12, 12, 14, 20, 28),
     "gran": (14, 14, 16, 22, 30),

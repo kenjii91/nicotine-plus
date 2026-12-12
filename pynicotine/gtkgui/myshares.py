@@ -26,6 +26,8 @@ from pynicotine.events import events
 from pynicotine.gtkgui.application import GTK_API_VERSION
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
+from pynicotine.gtkgui.sdrequestlib import RequestLibrary
+from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_ui_scale
 from pynicotine.sddb import Access
 from pynicotine.sddb import PathMode
@@ -359,7 +361,7 @@ class MyShares:
         help_box.append(help_button)
 
         left_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        left_box.add_css_class("sd-card")
+        add_css_class(left_box, "sd-card")
         left_box.append(folder_search)
         left_box.append(folder_scroll)
         left_box.append(Gtk.Separator(margin_start=12, margin_end=12))
@@ -486,7 +488,7 @@ class MyShares:
         path_box.add_css_class("sd-breadcrumb-bar")
 
         right_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        right_box.add_css_class("sd-card")
+        add_css_class(right_box, "sd-card")
         right_box.append(path_box)
         right_box.append(self.preview_bar)
         right_box.append(file_scroll)
@@ -1390,7 +1392,7 @@ class MyShares:
         self.request_tab_buttons = {}
 
         for page_id, tab_title in (
-            ("pending", _("Pending")),
+            ("pending", _("Pending Requests")),
             ("answered", _("Answers")),
             ("rules", _("Automatic Rules"))
         ):
@@ -1409,23 +1411,30 @@ class MyShares:
             self.request_tab_buttons[page_id] = button
             group_button = group_button or button
 
-        # Pending: list and detail
-        pending_paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, position=300, wide_handle=True)
+        # Pending: three cards as in the mockup: the list, the request, and their library
+        pending_box = Gtk.Box(spacing=12)
         self.request_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
-        self.request_list.add_css_class("navigation-sidebar")
+        self.request_list.add_css_class("sd-request-list")
         self.request_list.set_placeholder(_label(
             _("No pending requests.\nWhen someone wants one of your gems, it will show up here."),
             xalign=0.5, wrap=True, css_classes=("dim-label",)))
         self.request_list.connect("row-selected", self.on_request_selected)
-        pending_paned.set_start_child(Gtk.ScrolledWindow(child=self.request_list, vexpand=True))
-        pending_paned.set_shrink_start_child(False)
+        request_list_card = Gtk.ScrolledWindow(child=self.request_list, vexpand=True, width_request=260,
+                                               hscrollbar_policy=Gtk.PolicyType.NEVER)
+        add_css_class(request_list_card, "sd-card")
+        pending_box.append(request_list_card)
 
         self.request_detail = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=16,
-                                      margin_end=8)
+                                      margin_end=16, margin_top=16, margin_bottom=16)
         self.request_detail.add_css_class("sd-request-detail")
-        pending_paned.set_end_child(Gtk.ScrolledWindow(child=self.request_detail, vexpand=True,
-                                                       hscrollbar_policy=Gtk.PolicyType.NEVER))
-        self.requests_stack.add_named(pending_paned, "pending")
+        detail_card = Gtk.ScrolledWindow(child=self.request_detail, vexpand=True, hexpand=True,
+                                         hscrollbar_policy=Gtk.PolicyType.NEVER)
+        add_css_class(detail_card, "sd-card")
+        pending_box.append(detail_card)
+
+        self.request_library = RequestLibrary(self.window)
+        pending_box.append(self.request_library.widget)
+        self.requests_stack.add_named(pending_box, "pending")
 
         # Answered
         self.answered_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
@@ -1504,9 +1513,12 @@ class MyShares:
 
             text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
             top = Gtk.Box(spacing=6)
-            user_label = _label(request["username"], css_classes=("heading",))
-            user_label.set_hexpand(True)
-            top.append(user_label)
+            top.append(_label(request["username"], css_classes=("sd-request-name",)))
+
+            if core.souldigger.uses_souldigger(request["username"]):
+                top.append(self._souldigger_mark())
+
+            top.append(Gtk.Box(hexpand=True))
             top.append(_label(_format_when(request["created_at"]), css_classes=("dim-label",)))
             text_box.append(top)
             text_box.append(self._icon_and_label("sd-lock-symbolic", item_text))
@@ -1583,22 +1595,31 @@ class MyShares:
         if core.souldigger.uses_souldigger(username):
             relation.append(_("uses Souldigger"))
 
+        self.request_library.show_user(username)
+
         # Who: avatar, name, Profile / Follow / Message
         header = Gtk.Box(spacing=12)
         header.append(self._avatar(username, large=True))
         name_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, valign=Gtk.Align.CENTER)
-        name_box.append(_label(username, css_classes=("title-2",)))
-        name_box.append(_label(" · ".join(relation), css_classes=("dim-label",)))
+        name_row = Gtk.Box(spacing=6)
+        name_row.append(_label(username, css_classes=("sd-request-title",)))
+
+        if core.souldigger.uses_souldigger(username):
+            name_row.append(self._souldigger_mark())
+
+        name_box.append(name_row)
+        name_box.append(_label(" · ".join(relation), css_classes=("dim-label",), wrap=True))
         header.append(name_box)
 
         buttons = [
-            ("avatar-default-symbolic", _("Profile"), lambda *_a: core.userinfo.show_user(username))
+            ("sd-person-symbolic", _("Profile"), lambda *_a: core.userinfo.show_user(username))
         ]
 
         if not is_following:
-            buttons.append(("list-add-symbolic", _("Follow"), lambda *_a: self.on_follow(username, request_id)))
+            buttons.append(("sd-person-add-symbolic", _("Follow"),
+                            lambda *_a: self.on_follow(username, request_id)))
 
-        buttons.append(("mail-unread-symbolic", _("Message"), lambda *_a: core.privatechat.show_user(username)))
+        buttons.append(("sd-chat-symbolic", _("Message"), lambda *_a: core.privatechat.show_user(username)))
 
         for icon_name, label, callback in buttons:
             button = Gtk.Button(child=self._icon_and_label(icon_name, label), valign=Gtk.Align.CENTER)
@@ -1609,18 +1630,7 @@ class MyShares:
         self.request_detail.append(Gtk.Separator(margin_top=4, margin_bottom=4))
 
         # What we know about them, from our own history
-        stats = Gtk.Box(spacing=32)
-
-        for title, value in (
-            (_("Downloaded From You"), self._files_text(database.count_finished_transfers(username, "up"))),
-            (_("You Downloaded From Them"), self._files_text(database.count_finished_transfers(username, "down"))),
-            (_("Your Rating"), self._stars_text(person["stars"] if person is not None else None))
-        ):
-            stat = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            stat.append(_label(title, css_classes=("dim-label",)))
-            stat.append(_label(value, css_classes=("heading",)))
-            stats.append(stat)
-
+        stats = self._create_request_stats(username, database, person)
         self.request_detail.append(stats)
         self.request_detail.append(Gtk.Separator(margin_top=4, margin_bottom=4))
 
@@ -1631,7 +1641,7 @@ class MyShares:
         for item in items:
             row = Gtk.Box(spacing=8)
             row.append(Gtk.Image(icon_name="sd-lock-symbolic"))
-            row.append(_label(item["name"] or _real_name(item["path"]), css_classes=("heading",)))
+            row.append(_label(item["name"] or _real_name(item["path"]), css_classes=("sd-request-item",)))
             row.append(_label(self._describe_item(item["path"]), css_classes=("dim-label",)))
 
             if len(items) > 1:
@@ -1701,20 +1711,71 @@ class MyShares:
         deny_button = Gtk.Button(child=self._icon_and_label("sd-prohibited-symbolic", _("Deny")))
         deny_button.connect("clicked", self.on_deny, request_id)
 
-        buttons = Gtk.Box(spacing=12, margin_top=12)
+        # The buttons stay at the bottom of the card, below a line
+        self.request_detail.append(Gtk.Box(vexpand=True))
+        self.request_detail.append(Gtk.Separator(margin_top=8))
+
+        buttons = Gtk.Box(spacing=12, margin_top=4)
         buttons.append(split_button)
         buttons.append(_label(_("We remember the last duration"), css_classes=("dim-label",)))
         buttons.append(Gtk.Box(hexpand=True))
         buttons.append(deny_button)
         self.request_detail.append(buttons)
 
+    @classmethod
+    def _create_request_stats(cls, username, database, person):
+
+        stats = Gtk.Box(spacing=32)
+        watched_user = core.users.watched.get(username)
+        browsed_user = core.userbrowse.users.get(username)
+        num_shared = browsed_user.num_files if browsed_user is not None else None
+
+        if num_shared is None and watched_user is not None:
+            num_shared = watched_user.stats.num_files or None
+
+        stat_rows = [
+            (_("Shares"), cls._files_text(num_shared)) if num_shared is not None else None,
+            (_("Downloaded From You"), cls._files_text(database.count_finished_transfers(username, "up"))),
+            (_("You Downloaded From Them"), cls._files_text(database.count_finished_transfers(username, "down"))),
+            (_("Your Rating"), None)
+        ]
+
+        for stat_row in stat_rows:
+            if stat_row is None:
+                continue
+
+            title, value = stat_row
+            stat = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            stat.append(_label(title, css_classes=("dim-label",)))
+            stat.append(_label(value, css_classes=("heading",)) if value is not None
+                        else cls._stars(person["stars"] if person is not None else None))
+            stats.append(stat)
+
+        return stats
+
+    @staticmethod
+    def _souldigger_mark():
+
+        mark = Gtk.Image(icon_name="sd-logo-symbolic", tooltip_text=_("Uses Souldigger"))
+        add_css_class(mark, "sd-accent-icon")
+        return mark
+
+    @staticmethod
+    def _stars(stars):
+        """Five stars, the given ones in the accent colour (W-Peticions)."""
+
+        box = Gtk.Box(spacing=2, tooltip_text=_("Not rated") if stars is None else None)
+
+        for index in range(5):
+            star = Gtk.Label(label="★")
+            add_css_class(star, "sd-star-on" if stars is not None and index < stars else "sd-star-off")
+            box.append(star)
+
+        return box
+
     @staticmethod
     def _files_text(num):
         return ngettext("%(num)s file", "%(num)s files", num) % {"num": num}
-
-    @staticmethod
-    def _stars_text(stars):
-        return "★" * stars + "☆" * (5 - stars) if stars is not None else _("Not rated")
 
     @staticmethod
     def _describe_item(path):

@@ -660,10 +660,17 @@ USER_STATUS_COLORS = {
 }
 
 
+# Rounded boxes: what's inside must not paint over their corners (D-305)
+SD_ROUNDED_CLASSES = {"sd-card", "sd-list-card", "sd-chat-card", "sd-chat-sidebar", "sd-empty-card", "sd-wish-card"}
+
+
 def add_css_class(widget, css_class):
 
     if GTK_API_VERSION >= 4:
         widget.add_css_class(css_class)              # pylint: disable=no-member
+
+        if css_class in SD_ROUNDED_CLASSES:
+            widget.set_overflow(Gtk.Overflow.HIDDEN)  # pylint: disable=no-member
         return
 
     widget.get_style_context().add_class(css_class)  # pylint: disable=no-member
