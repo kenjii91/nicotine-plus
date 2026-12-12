@@ -24,6 +24,7 @@ from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.slskmessages import UserStatus
+from pynicotine.utils import humanize
 from pynicotine.utils import open_folder_path
 from pynicotine.utils import open_uri
 
@@ -161,6 +162,16 @@ def _apply_css():
 
     from pynicotine.gtkgui.widgets.theme import update_souldigger_css
     update_souldigger_css()
+
+
+def _get_privilege_days():
+
+    seconds = core.users.privileges_left
+
+    if seconds is None:
+        return _("We'll know when you connect")
+
+    return humanize(seconds // 86400)
 
 
 def _get_port():
@@ -619,6 +630,8 @@ class SouldiggerSettings(Dialog):
             Row("button", _("Original project: Nicotine+"), NICOTINE_URL.replace("https://", ""),
                 button=_("Open"), callback=lambda *_args: open_uri(NICOTINE_URL)),
             group(_("Support Soulseek")),
+            Row("label", _("Privilege days you have left"),
+                _("You can gift some to someone from their menu: Gift Privilege Days"), get=_get_privilege_days),
             Row("button", _("Become privileged"),
                 _("The Soulseek network lives on donations. If you make one, you get «privileges» for a while: "
                   "you go first in everyone's queues. It's done on the official Soulseek website and Souldigger "

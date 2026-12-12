@@ -476,7 +476,10 @@ class UserPopupMenu(PopupMenu):
             self.add_items(("#" + _("_Browse Files"), self.on_browse_user))
 
         # Souldigger (D-093, D-286)
-        self.add_items(("#" + _("Send Them a _Folder…"), self.on_send_folder))
+        self.add_items(
+            ("#" + _("Send Them a _Folder…"), self.on_send_folder),
+            ("#" + _("_Gift Privilege Days…"), self.on_gift_privileges)
+        )
 
         if self.tab_name != "userlist":
             self.add_items(("$" + _("_Add Buddy"), self.on_add_to_list))
@@ -618,6 +621,52 @@ class UserPopupMenu(PopupMenu):
 
             MessageDialog(application=self.application, title=_("Send Them a Folder"), message=message).present()
             return
+
+    def on_gift_privileges_response(self, dialog, _response_id, username):
+
+        try:
+            days = int(dialog.get_entry_value())
+
+        except ValueError:
+            days = 0
+
+        if days <= 0:
+            self.on_gift_privileges(username=username, error=_("Write a number of days."))
+            return
+
+        core.users.request_give_privileges(username, days)
+
+    def on_gift_privileges(self, *_args, username=None, error=None):
+
+        from pynicotine.gtkgui.widgets.dialogs import EntryDialog
+        from pynicotine.gtkgui.widgets.dialogs import MessageDialog
+
+        username = username or self.username
+        seconds = core.users.privileges_left
+
+        if seconds is not None and seconds < 86400:
+            MessageDialog(
+                application=self.application, title=_("Gift Privilege Days"),
+                message=_("You have no privilege days to gift. You get them by making a donation to Soulseek: "
+                          "Settings › About › Become privileged.")
+            ).present()
+            return
+
+        days_left = _("Unknown") if seconds is None else humanize(seconds // 86400)
+        message = _("Gift %(user)s some of your Soulseek privilege days. You have %(days)s left.") % {
+            "user": username, "days": days_left}
+
+        if error:
+            message = error + "\n\n" + message
+
+        EntryDialog(
+            application=self.application,
+            title=_("Gift Privilege Days"),
+            message=message,
+            action_button_label=_("_Gift"),
+            callback=self.on_gift_privileges_response,
+            callback_data=username
+        ).present()
 
     def on_send_folder(self, *_args):
 
