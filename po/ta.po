@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 05:35+0000\n"
+"POT-Creation-Date: 2026-12-12 05:36+0000\n"
 "PO-Revision-Date: 2025-02-25 02:41+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -1155,7 +1155,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:72
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:83
 #, fuzzy
 msgid "Chat History"
 msgstr "அரட்டை _ வரலாறு"
@@ -2357,8 +2357,8 @@ msgstr "செருகுநிரல்கள்"
 msgid "Pick a File Name for Config Backup"
 msgstr "கட்டமைப்பு காப்புப்பிரதிக்கு கோப்பு பெயரைத் தேர்ந்தெடுக்கவும்"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:52
-#: pynicotine/gtkgui/sdchat.py:55 pynicotine/gtkgui/sdchrome.py:512
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:63
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:512
 #, fuzzy
 msgid "All Rooms"
 msgstr "_ அறைகள்"
@@ -4021,27 +4021,35 @@ msgstr ""
 msgid "%(user)s shares %(num)s files: uploads denied"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:36
+#: pynicotine/gtkgui/sdchat.py:47
 msgid "Search rooms and people"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:51 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:70 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:81 pynicotine/gtkgui/sdchrome.py:39
 msgid "Private Messages"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:87 pynicotine/gtkgui/sdchat.py:309
+#: pynicotine/gtkgui/sdchat.py:98 pynicotine/gtkgui/sdchat.py:400
 msgid "New Private Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:310
+#: pynicotine/gtkgui/sdchat.py:292 pynicotine/gtkgui/sdchat.py:334
+msgid "Leave Room"
+msgstr "அறை விடுங்கள்"
+
+#: pynicotine/gtkgui/sdchat.py:295 pynicotine/gtkgui/sdchat.py:337
+msgid "Close Conversation"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchat.py:401
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:311
+#: pynicotine/gtkgui/sdchat.py:402
 msgid "_Create"
 msgstr ""
 
@@ -13223,9 +13231,6 @@ msgstr "_Refresh சுயவிவரம்"
 
 #~ msgid "Join Room"
 #~ msgstr "அறையில் சேரவும்"
-
-#~ msgid "Leave Room"
-#~ msgstr "அறை விடுங்கள்"
 
 #~ msgid "_Download Folder & Subfolders"
 #~ msgstr "_ கோப்புறை மற்றும் துணை கோப்புறைகள்"

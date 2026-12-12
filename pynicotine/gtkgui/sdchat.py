@@ -9,6 +9,8 @@ itself (the room's people on the right), from Nicotine+'s own pages with their t
 The same list is moved between the «Private Messages» and «Rooms» pages, so both look like
 one screen."""
 
+from gi.repository import Gdk
+from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Gtk
 
@@ -32,6 +34,15 @@ class ChatSidebar:
 
         self.widget = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=True)
         add_css_class(self.widget, "sd-chat-sidebar")
+
+        # Leave a room or close a conversation from its row (right click or ✕), like Windows 11 tabs
+        actions = Gio.SimpleActionGroup()
+        for action_name, callback in (("leave-room", self.on_leave_room_action),
+                                      ("close-chat", self.on_close_chat_action)):
+            action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType("s"))
+            action.connect("activate", callback)
+            actions.add_action(action)
+        self.widget.insert_action_group("sdchat", actions)
 
         self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search rooms and people"), visible=True)
         self.search_entry.add_css_class("sd-panel-search")
@@ -224,8 +235,13 @@ class ChatSidebar:
                 text = humanize(value) if value else ""
                 if count_label.get_text() != text:
                     count_label.set_text(text)
+                count_label.sd_shown = True
             else:
-                count_label.set_visible(bool(value))
+                count_label.sd_shown = bool(value)
+
+            count_label.set_visible(count_label.sd_shown and not count_label.sd_hovered)
+
+            if kind == "user":
                 status = core.users.statuses.get(name, UserStatus.OFFLINE)
 
                 for css_class, css_status in (("sd-online", UserStatus.ONLINE), ("sd-absent", UserStatus.AWAY),
@@ -265,8 +281,83 @@ class ChatSidebar:
             add_css_class(count_label, "sd-badge")
             box.append(count_label)
 
+        count_label.sd_shown = count_label.get_visible()
+        count_label.sd_hovered = False
+
+        close_button = Gtk.Button(icon_name="window-close-symbolic", visible=False, valign=Gtk.Align.CENTER)
+        add_css_class(close_button, "flat")
+        add_css_class(close_button, "sd-row-close")
+
+        if kind == "room":
+            close_button.set_tooltip_text(_("Leave Room"))
+            close_button.set_action_name("sdchat.leave-room")
+        else:
+            close_button.set_tooltip_text(_("Close Conversation"))
+            close_button.set_action_name("sdchat.close-chat")
+
+        close_button.set_action_target_value(GLib.Variant("s", name))
+        box.append(close_button)
+
+        # The ✕ takes the place of the count while the pointer is over the row
+        motion = Gtk.EventControllerMotion()
+        motion.connect("enter", self.on_row_enter, count_label, close_button)
+        motion.connect("leave", self.on_row_leave, count_label, close_button)
+        row.add_controller(motion)
+
+        right_click = Gtk.GestureClick(button=3)
+        right_click.connect("pressed", self.on_row_right_click, row)
+        row.add_controller(right_click)
+
         list_box.append(row)
         return row, (count_label, dot)
+
+    @staticmethod
+    def on_row_enter(_controller, _x, _y, count_label, close_button):
+        count_label.sd_hovered = True
+        count_label.set_visible(False)
+        close_button.set_visible(True)
+
+    @staticmethod
+    def on_row_leave(_controller, count_label, close_button):
+        count_label.sd_hovered = False
+        close_button.set_visible(False)
+        count_label.set_visible(count_label.sd_shown)
+
+    def on_row_right_click(self, gesture, _num_press, x, y, row):
+
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+        kind, name = row.sd_key
+        menu = Gio.Menu()
+        target = GLib.Variant("s", name)
+
+        if kind == "room":
+            item = Gio.MenuItem.new(_("Leave Room"), None)
+            item.set_action_and_target_value("sdchat.leave-room", target)
+        else:
+            item = Gio.MenuItem.new(_("Close Conversation"), None)
+            item.set_action_and_target_value("sdchat.close-chat", target)
+
+        menu.append_item(item)
+
+        popover = Gtk.PopoverMenu(menu_model=menu, has_arrow=False, halign=Gtk.Align.START)
+        popover.set_parent(row)
+        rectangle = Gdk.Rectangle()
+        rectangle.x, rectangle.y, rectangle.width, rectangle.height = int(x), int(y), 1, 1
+        popover.set_pointing_to(rectangle)
+        popover.connect("closed", self.on_row_menu_closed)
+        popover.popup()
+
+    @staticmethod
+    def on_row_menu_closed(popover):
+        GLib.idle_add(popover.unparent)
+
+    @staticmethod
+    def on_leave_room_action(_action, parameter):
+        core.chatrooms.remove_room(parameter.get_string())
+
+    @staticmethod
+    def on_close_chat_action(_action, parameter):
+        core.privatechat.remove_user(parameter.get_string())
 
     def on_row_activated(self, _list_box, row):
 

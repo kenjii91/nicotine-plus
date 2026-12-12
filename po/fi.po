@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 05:35+0000\n"
+"POT-Creation-Date: 2026-12-12 05:36+0000\n"
 "PO-Revision-Date: 2025-08-01 11:02+0000\n"
 "Last-Translator: whywhy123456789whylol <whywhy123456789whylol@gmail.com>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -1229,7 +1229,7 @@ msgstr ""
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:72
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:83
 #, fuzzy
 msgid "Chat History"
 msgstr "Keskustelu_historia"
@@ -2534,8 +2534,8 @@ msgstr "Lisäosat"
 msgid "Pick a File Name for Config Backup"
 msgstr "Valitse tiedostonimi asetusten varmuuskopiolle"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:52
-#: pynicotine/gtkgui/sdchat.py:55 pynicotine/gtkgui/sdchrome.py:512
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:63
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:512
 #, fuzzy
 msgid "All Rooms"
 msgstr "_Huoneet"
@@ -4272,27 +4272,36 @@ msgstr ""
 msgid "%(user)s shares %(num)s files: uploads denied"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:36
+#: pynicotine/gtkgui/sdchat.py:47
 msgid "Search rooms and people"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:51 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:70 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:81 pynicotine/gtkgui/sdchrome.py:39
 msgid "Private Messages"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:87 pynicotine/gtkgui/sdchat.py:309
+#: pynicotine/gtkgui/sdchat.py:98 pynicotine/gtkgui/sdchat.py:400
 msgid "New Private Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:310
+#: pynicotine/gtkgui/sdchat.py:292 pynicotine/gtkgui/sdchat.py:334
+#, fuzzy
+msgid "Leave Room"
+msgstr "Poistu huoneesta"
+
+#: pynicotine/gtkgui/sdchat.py:295 pynicotine/gtkgui/sdchat.py:337
+msgid "Close Conversation"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchat.py:401
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:311
+#: pynicotine/gtkgui/sdchat.py:402
 msgid "_Create"
 msgstr ""
 
@@ -14198,10 +14207,6 @@ msgstr "Päivitä profiili"
 #, fuzzy
 #~ msgid "Join Room"
 #~ msgstr "Liity huoneeseen"
-
-#, fuzzy
-#~ msgid "Leave Room"
-#~ msgstr "Poistu huoneesta"
 
 #, fuzzy
 #~ msgid "_Download Folder & Subfolders"

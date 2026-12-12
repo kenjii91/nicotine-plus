@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 05:35+0000\n"
+"POT-Creation-Date: 2026-12-12 05:36+0000\n"
 "PO-Revision-Date: 2026-09-14 15:27+0000\n"
 "Last-Translator: Hosted Weblate user 54392 <hamburger2048@users.noreply."
 "hosted.weblate.org>\n"
@@ -1134,7 +1134,7 @@ msgstr ""
 msgid "Cancel"
 msgstr "取消"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:72
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:83
 msgid "Chat History"
 msgstr "聊天记录"
 
@@ -2288,8 +2288,8 @@ msgstr "插件"
 msgid "Pick a File Name for Config Backup"
 msgstr "为配置备份选择一个文件名"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:52
-#: pynicotine/gtkgui/sdchat.py:55 pynicotine/gtkgui/sdchrome.py:512
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:63
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:512
 msgid "All Rooms"
 msgstr "所有聊天室"
 
@@ -3892,27 +3892,35 @@ msgstr ""
 msgid "%(user)s shares %(num)s files: uploads denied"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:36
+#: pynicotine/gtkgui/sdchat.py:47
 msgid "Search rooms and people"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:51 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:70 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:81 pynicotine/gtkgui/sdchrome.py:39
 msgid "Private Messages"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:87 pynicotine/gtkgui/sdchat.py:309
+#: pynicotine/gtkgui/sdchat.py:98 pynicotine/gtkgui/sdchat.py:400
 msgid "New Private Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:310
+#: pynicotine/gtkgui/sdchat.py:292 pynicotine/gtkgui/sdchat.py:334
+msgid "Leave Room"
+msgstr "离开聊天室"
+
+#: pynicotine/gtkgui/sdchat.py:295 pynicotine/gtkgui/sdchat.py:337
+msgid "Close Conversation"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchat.py:401
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:311
+#: pynicotine/gtkgui/sdchat.py:402
 msgid "_Create"
 msgstr ""
 
@@ -12867,9 +12875,6 @@ msgstr "_刷新资料"
 
 #~ msgid "Join Room"
 #~ msgstr "加入聊天室"
-
-#~ msgid "Leave Room"
-#~ msgstr "离开聊天室"
 
 #~ msgid "_Download Folder & Subfolders"
 #~ msgstr "_下载文件夹及其子文件夹"
