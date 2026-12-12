@@ -133,7 +133,8 @@ class UsersView:
         self._refresh_timer_id = None
         self._menu_user_popup = None
 
-        self.widget = Gtk.Box(spacing=12, margin_start=12, margin_end=12, margin_bottom=12, margin_top=12,
+        # No top margin: the page already starts 12 px under the tabs, as in the mockup (PC review M1)
+        self.widget = Gtk.Box(spacing=12, margin_start=12, margin_end=12, margin_bottom=12, margin_top=0,
                               hexpand=True, vexpand=True)
         add_css_class(self.widget, "sd-users-view")
 
@@ -237,6 +238,7 @@ class UsersView:
         card.append(Gtk.Separator())
 
         self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search the people you follow"), hexpand=True)
+        add_css_class(self.search_entry, "sd-panel-search")
         self.search_entry.connect("search-changed", self.on_search_changed)
         search_box = Gtk.Overlay(child=self.search_entry, margin_start=8, margin_end=8, margin_top=8,
                                  margin_bottom=4)

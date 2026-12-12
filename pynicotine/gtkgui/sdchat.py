@@ -34,6 +34,7 @@ class ChatSidebar:
         add_css_class(self.widget, "sd-chat-sidebar")
 
         self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search rooms and people"), visible=True)
+        self.search_entry.add_css_class("sd-panel-search")
         add_css_class(self.search_entry, "sd-chat-search")
         self.search_entry.connect("activate", self.on_search_activate)
         self.search_entry.connect("search-changed", self.on_search_changed)

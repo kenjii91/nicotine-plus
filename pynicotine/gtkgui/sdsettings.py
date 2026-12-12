@@ -547,6 +547,12 @@ class SouldiggerSettings:
                 "sd_dnd"),
             Row("switch", _("Sounds"), _("For notifications and messages"), "notifications",
                 "notification_popup_sound"),
+            Row("choice", _("Flash the icon on the taskbar"),
+                _("When the window isn't in front. In a busy room, «Everything» flashes very often"),
+                "souldigger", "taskbar_flash",
+                options=[("mentions", _("Private messages and when they write your name")),
+                         ("private", _("Only private messages")), ("never", _("Never")),
+                         ("all", _("Everything: also people you follow and keywords"))]),
             group(_("Tell Me When…")),
         ]
 

@@ -467,7 +467,8 @@ class MainWindow(Window):
             else:
                 notification_text = _("Private Message from %(user)s") % {"user": username}
 
-            self.set_urgency_hint(True)
+            # Souldigger (D-314): the taskbar icon flashes for private messages, unless it never should
+            self.set_urgency_hint(config.sections["souldigger"].get("taskbar_flash", "mentions") != "never")
 
         elif self.chatrooms.highlighted_rooms:
             # Allow for the possibility the username is not available
@@ -489,7 +490,10 @@ class MainWindow(Window):
                     "room": room_name
                 }
 
-            self.set_urgency_hint(True)
+            # Souldigger (D-314): in a busy room the icon flashed all the time. Only when someone writes
+            # your name, unless you chose otherwise
+            flash = config.sections["souldigger"].get("taskbar_flash", "mentions")
+            self.set_urgency_hint(flash == "all" or (flash == "mentions" and mention_type == MentionType.SELF))
 
         elif any(is_important for is_important in self.search.unread_pages.values()):
             notification_text = _("Wishlist Results Found")

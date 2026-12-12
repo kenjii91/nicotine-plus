@@ -1243,13 +1243,13 @@ label.sd-empty-hint { color: var(--sd-t2); font-size: var(--sd-fs-body); margin:
 /* Xat en tres columnes, com W-Xat (D-295): llista de sales i converses a l'esquerra */
 .sd-chat-sidebar {
     min-width: 240px;
-    margin: 12px 0 12px 12px;
+    margin: 0 0 12px 12px;  /* the page already starts 12 px under the tabs (PC review M1) */
     padding: 12px 0 12px 0;
     border-radius: 8px;
     background-color: var(--sd-card);
     box-shadow: inset 0 0 0 1px var(--sd-l1);
 }
-.sd-chat-sidebar entry.sd-chat-search, .sd-chat-sidebar searchentry.sd-chat-search { margin: 0 12px 8px 12px; min-height: 28px; }
+.sd-chat-sidebar entry.sd-chat-search, .sd-chat-sidebar searchentry.sd-chat-search { margin: 0 12px 8px 12px; }
 .sd-chat-section { margin: 8px 12px 2px 16px; min-height: 24px; color: var(--sd-t2); font-size: var(--sd-fs-list); }
 .sd-chat-section > label { color: var(--sd-t2); font-size: var(--sd-fs-list); }
 .sd-chat-section button.sd-link-button { color: var(--sd-accent); min-height: 24px; padding: 0 4px; font-size: var(--sd-fs-list); }
@@ -1280,7 +1280,7 @@ button.sd-chat-new-room {
 }
 /* Al mig, la conversa en una targeta amb capçalera; a la dreta, la gent de la sala */
 .sd-chat-card {
-    margin: 12px 0 12px 12px;
+    margin: 0 0 12px 12px;
     border-radius: 8px;
     background-color: var(--sd-card);
     box-shadow: inset 0 0 0 1px var(--sd-l1);
@@ -1475,3 +1475,6 @@ button.sd-text-preview:hover { background-color: var(--sd-hover); }
 .sd-main .border-start, .sd-main .border-end, .sd-main .border-start-dim, .sd-main .border-end-dim { box-shadow: none; }
 /* …and the cards clip what's inside, so a long room list ends at the rounded bottom with a margin */
 .sd-chat-card.sd-chat-people { padding-bottom: 8px; }
+/* PC review M2: the search fields of the panels (Chat, Users, Shared Folders) are 24 px with a 12 px icon */
+searchentry.sd-panel-search { min-height: 24px; padding-top: 0; padding-bottom: 0; }
+searchentry.sd-panel-search > image { -gtk-icon-size: 12px; }

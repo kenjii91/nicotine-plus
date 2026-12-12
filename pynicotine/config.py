@@ -270,6 +270,7 @@ class Config:
             "souldigger": {
                 "window_size_set": False,
                 "transfers_tab_count": True,
+                "taskbar_flash": "mentions",
                 "backup_weekly": True,
                 "backup_folder": "",
                 "backup_keep": 4,
