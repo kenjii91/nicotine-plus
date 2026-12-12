@@ -42,3 +42,57 @@ class I18nTest(TestCase):
 
             self.assertNotIn("untranslated", output, f"{language}.po: {output}")
             self.assertNotIn("fuzzy", output, f"{language}.po: {output}")
+
+    def test_no_nicotine_name_in_catalan(self):
+        """Souldigger (D-294): the program never calls itself Nicotine+ in Catalan. The name may only
+        appear where we talk about Nicotine+ itself: bringing your data over from it, the credits and
+        the first-run assistant. AppStream files (data/) and the classic assistant aren't used in
+        Souldigger on Windows."""
+
+        allowed_sources = (
+            "data/", "pynicotine/gtkgui/ui/dialogs/fastconfigure.ui", "pynicotine/gtkgui/sdimportdialog.py",
+            "pynicotine/gtkgui/sdsettings.py", "pynicotine/gtkgui/sdwizard.py"
+        )
+        offending = []
+        sources = []
+        msgstr_lines = []
+        reading_msgstr = False
+
+        def check_entry():
+            text = "".join(msgstr_lines)
+
+            if "Nicotine" in text and not all(source.startswith(allowed_sources) for source in sources):
+                offending.append((sources[:], text))
+
+        with open(os.path.join(BASE_PATH, "po", "ca.po"), encoding="utf-8") as file_handle:
+            for line in file_handle:
+                line = line.strip()
+
+                if not line:
+                    if msgstr_lines:
+                        check_entry()
+
+                    sources.clear()
+                    msgstr_lines.clear()
+                    reading_msgstr = False
+
+                elif line.startswith("#:"):
+                    sources.extend(reference.rpartition(":")[0] for reference in line[2:].split())
+
+                elif line.startswith("#~"):
+                    continue
+
+                elif line.startswith("msgstr"):
+                    reading_msgstr = True
+                    msgstr_lines.append(line.partition(" ")[2].strip('"'))
+
+                elif line.startswith('"') and reading_msgstr:
+                    msgstr_lines.append(line.strip('"'))
+
+                elif line.startswith("msgid"):
+                    reading_msgstr = False
+
+        if msgstr_lines:
+            check_entry()
+
+        self.assertFalse(offending, offending)
