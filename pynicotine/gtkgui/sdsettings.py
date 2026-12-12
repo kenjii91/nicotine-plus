@@ -313,9 +313,10 @@ class SouldiggerSettings:
 
     def _get_sections(self):  # pylint: disable=too-many-locals
 
-        from pynicotine.i18n import LANGUAGES
+        from pynicotine.i18n import OFFERED_LANGUAGES
 
-        languages = [("", _("Same as the system")), *LANGUAGES]
+        # Only complete languages (D-296): with just one, the section isn't shown
+        languages = list(OFFERED_LANGUAGES)
         accents = accent_labels()
         accent_options = [(accent_id, accents.get(accent_id, accent_id))
                           for accent_id in (sdtheme.WINDOWS_ACCENT, *sdtheme.ACCENTS)]
@@ -330,8 +331,9 @@ class SouldiggerSettings:
             Row("switch", _("Open hidden in the tray"),
                 _("Connects and shares without opening the window. If you open it yourself, it shows as usual"),
                 "ui", "startup_hidden"),
-            group(_("Language")),
-            Row("choice", _("Language"), _("You need to restart the program"), "ui", "language", options=languages),
+            *([group(_("Language")),
+               Row("choice", _("Language"), _("You need to restart the program"), "ui", "language",
+                   options=languages)] if len(languages) > 1 else []),
             group(_("Updates")),
             Row("switch", _("Check for new versions"),
                 _("Once a day, on GitHub. It only tells you: it doesn't download or install anything unless you "

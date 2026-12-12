@@ -34,12 +34,13 @@ class AnonymizeTest(TestCase):
         for private in ("victor91", "laia_m", "pere.k", "83.45.12.9", "Stereolab", "Cybele", "Victor", "Música"):
             self.assertNotIn(private, text)
 
-        self.assertIn("[you]", text)
-        self.assertEqual(text.count("[user-1]"), 2)
-        self.assertIn("[user-2]", text)
+        # In the language of the program (Catalan by default, D-296)
+        self.assertIn(_("[you]"), text)
+        self.assertEqual(text.count(_("[user-%s]") % 1), 2)
+        self.assertIn(_("[user-%s]") % 2, text)
         self.assertIn("[IP]:2234", text)
-        self.assertIn("[file].flac", text)
-        self.assertIn("[file].mp3", text)
+        self.assertIn(_("[file]") + ".flac", text)
+        self.assertIn(_("[file]") + ".mp3", text)
 
     def test_report_has_the_system_line(self):
 

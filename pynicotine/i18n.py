@@ -37,6 +37,13 @@ LANGUAGES: tuple[tuple[str, str], ...] = (
     ("zh_CN", "汉语")
 )
 
+# Souldigger (D-294, D-296): only complete languages are offered, never a mix with English.
+# Add a language here when its .po has every text translated (test_i18n checks it).
+OFFERED_LANGUAGES: tuple[tuple[str, str], ...] = (
+    ("ca", "Català"),
+)
+DEFAULT_LANGUAGE = "ca"
+
 
 def _set_system_language(language=None) -> None:
     """Extracts the default system locale/language and applies it on systems that

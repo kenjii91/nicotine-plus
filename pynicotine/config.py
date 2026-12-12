@@ -17,6 +17,8 @@ import sys
 from collections import defaultdict
 
 from pynicotine.events import events
+from pynicotine.i18n import DEFAULT_LANGUAGE
+from pynicotine.i18n import OFFERED_LANGUAGES
 from pynicotine.i18n import apply_translations
 from pynicotine.utils import (
     encode_path,
@@ -389,7 +391,7 @@ class Config:
                 "private_search_results": True  # Souldigger: W-Cerca shows locked results with "Request Access"
             },
             "ui": {
-                "language": "",
+                "language": "ca",
                 "dark_mode": False,
                 "sd_accent": "turquesa",
                 "sd_font_size": "normal",
@@ -665,8 +667,11 @@ class Config:
 
         language = self.sections["ui"]["language"]
 
-        if language:
-            apply_translations(language)
+        if language not in {code for code, _name in OFFERED_LANGUAGES}:
+            # «Same as the system» or a language that isn't complete yet: never a mix (D-296)
+            language = self.sections["ui"]["language"] = DEFAULT_LANGUAGE
+
+        apply_translations(language)
 
         from pynicotine.logfacility import log
         log.init_log_levels()

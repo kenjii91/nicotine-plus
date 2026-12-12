@@ -76,6 +76,11 @@ class SouldiggerWizard(Dialog):
         content.append(self._create_sidebar())
 
         right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, vexpand=True)
+
+        # «Step 1 of 4» above the content, in grey, as in mockup 4 (PC review A2)
+        self.step_label = _label("", "dim-label", wrap=False)
+        add_css_class(self.step_label, "sd-wizard-step-count")
+        right.append(self.step_label)
         self.stack = Gtk.Stack(vexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
         self.pages = [
             self._create_account_page(),
@@ -136,18 +141,14 @@ class SouldiggerWizard(Dialog):
         self.step_rows = []
         names = (_("Your Account"), _("Your Folders"), _("Locks (optional)"), _("Appearance"))
 
-        for index, name in enumerate(names):
+        # As in mockup 4: only the names, with the current step marked (no numbers or ✓, PC review A3)
+        for name in names:
             row = Gtk.Box(spacing=8)
             add_css_class(row, "sd-wizard-step")
-            number = _label(str(index + 1), "sd-wizard-step-number", wrap=False, xalign=0.5)
-            row.append(number)
             row.append(_label(name, wrap=False))
             sidebar.append(row)
-            self.step_rows.append((row, number))
+            self.step_rows.append(row)
 
-        sidebar.append(Gtk.Box(vexpand=True))
-        self.step_label = _label("", "dim-label", wrap=False)
-        sidebar.append(self.step_label)
         return sidebar
 
     def _create_footer(self):
@@ -190,36 +191,22 @@ class SouldiggerWizard(Dialog):
 
     def _create_account_page(self):
 
-        from pynicotine.i18n import LANGUAGES
+        from pynicotine.i18n import OFFERED_LANGUAGES
 
         page = self._page()
         page.append(_label(_("Hi!"), "sd-wizard-title"))
         page.append(_label(_("In a few minutes you'll have everything ready to share music and discover new "
                              "music.")))
 
-        # W-Importa: an offer to bring the data of Nicotine+, if it's on this computer
-        self.import_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        add_css_class(self.import_card, "sd-wizard-note")
-        self.import_card.append(_label(_("Coming from Nicotine+?"), "sd-wizard-field-title"))
-        self.import_card.append(_label(_("We found it on this computer. We can bring the people, the bans, the "
-                                         "folders and the wishes.")))
-        import_button = Gtk.Button(label=_("Bring It…"), halign=Gtk.Align.START)
-        add_css_class(import_button, "suggested-action")
-        import_button.connect("clicked", self.on_import)
-        self.import_card.append(import_button)
-        page.append(self.import_card)
-
-        other_button = Gtk.Button(label=_("Coming from SoulseekQt or another folder?"), halign=Gtk.Align.START)
-        add_css_class(other_button, "flat")
-        other_button.connect("clicked", self.on_import)
-        page.append(other_button)
-
-        self.languages = [("", _("Same as the system")), *LANGUAGES]
+        # Only complete languages (D-296): with just one, there is nothing to choose
+        self.languages = list(OFFERED_LANGUAGES)
         self.language_dropdown = Gtk.DropDown.new_from_strings([name for _code, name in self.languages])
         self.language_dropdown.set_halign(Gtk.Align.START)
         self.language_dropdown.connect("notify::selected", self.on_language_changed)
-        page.append(self._field(_("Language"), self.language_dropdown,
-                                _("It changes the next time you open Souldigger")))
+        language_field = self._field(_("Language"), self.language_dropdown,
+                                     _("It changes the next time you open Souldigger"))
+        language_field.set_visible(len(self.languages) > 1)
+        page.append(language_field)
 
         self.account_error_label = _label("", "error")
         page.append(self.account_error_label)
@@ -237,6 +224,26 @@ class SouldiggerWizard(Dialog):
 
         page.append(self._field(_("Username"), self.username_entry))
         page.append(self._field(_("Password"), self.password_entry))
+
+        # W-Importa: an offer to bring the data of Nicotine+, if it's on this computer. Compact and under
+        # the form, so that the step fits without scrolling (PC review A4)
+        self.import_card = Gtk.Box(spacing=12)
+        add_css_class(self.import_card, "sd-wizard-note")
+        import_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+        import_text.append(_label(_("Coming from Nicotine+?"), "sd-wizard-field-title"))
+        import_text.append(_label(_("We found it on this computer. We can bring the people, the bans, the "
+                                    "folders and the wishes.")))
+        import_button = Gtk.Button(label=_("Bring It…"), valign=Gtk.Align.CENTER)
+        add_css_class(import_button, "suggested-action")
+        import_button.connect("clicked", self.on_import)
+        self.import_card.append(import_text)
+        self.import_card.append(import_button)
+        page.append(self.import_card)
+
+        other_button = Gtk.Button(label=_("Coming from SoulseekQt or another folder?"), halign=Gtk.Align.START)
+        add_css_class(other_button, "flat")
+        other_button.connect("clicked", self.on_import)
+        page.append(other_button)
         return page
 
     def on_import(self, *_args):
@@ -536,22 +543,26 @@ class SouldiggerWizard(Dialog):
 
         accents = accent_labels()
         self.accent_names = accents
-        flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=13,
-                           min_children_per_line=7, column_spacing=8, row_spacing=8, halign=Gtk.Align.START)
+        # Small circles in one row, with a ring round the chosen one, as in Settings and mockup 23 (PC review A7)
+        flow = Gtk.Box(spacing=8, halign=Gtk.Align.START)
+        add_css_class(flow, "sd-swatches")
         self.accent_buttons = {}
+        group_button = None
 
         for accent_id in (*sdtheme.ACCENTS, sdtheme.WINDOWS_ACCENT):
-            button = Gtk.Button(tooltip_text=accents.get(accent_id, accent_id), width_request=32,
-                                height_request=32)
+            button = Gtk.ToggleButton(tooltip_text=accents.get(accent_id, accent_id), group=group_button,
+                                      valign=Gtk.Align.CENTER)
             add_css_class(button, "sd-swatch")
             add_css_class(button, f"sd-swatch-{accent_id.replace('_', '-')}")
 
             if accent_id == sdtheme.WINDOWS_ACCENT:
-                button.set_icon_name("sd-windows-symbolic")
+                button.set_child(Gtk.Image(icon_name="sd-windows-symbolic"))
+                add_css_class(button, "sd-swatch-windows")
 
-            button.connect("clicked", self.on_accent_clicked, accent_id)
+            button.connect("toggled", self.on_accent_clicked, accent_id)
             flow.append(button)
             self.accent_buttons[accent_id] = button
+            group_button = group_button or button
 
         self.accent_label = _label("", "dim-label", wrap=False)
         accent_field = self._field(_("Accent color"), flow)
@@ -574,11 +585,12 @@ class SouldiggerWizard(Dialog):
 
         accent = config.sections["ui"]["sd_accent"] or sdtheme.DEFAULT_ACCENT
 
-        for accent_id, button in self.accent_buttons.items():
-            if accent_id == accent:
-                add_css_class(button, "sd-swatch-selected")
-            else:
-                remove_css_class(button, "sd-swatch-selected")
+        button = self.accent_buttons.get(accent)
+
+        if button is not None and not button.get_active():
+            self._updating = True
+            button.set_active(True)
+            self._updating = False
 
         self.accent_label.set_label(_("Chosen: %s") % self.accent_names.get(accent, accent))
 
@@ -598,7 +610,10 @@ class SouldiggerWizard(Dialog):
         if chrome is not None:
             chrome.update_theme_button()
 
-    def on_accent_clicked(self, _button, accent_id):
+    def on_accent_clicked(self, button, accent_id):
+
+        if self._updating or not button.get_active():
+            return
 
         from pynicotine.gtkgui.widgets.theme import update_souldigger_css
 
@@ -781,15 +796,11 @@ class SouldiggerWizard(Dialog):
         self.step = max(0, min(step, self.STEPS))
         self.stack.set_visible_child(self.stack.get_pages().get_item(self.step).get_child())
 
-        for index, (row, number) in enumerate(self.step_rows):
-            for css_class, active in (("sd-wizard-step-current", index == self.step),
-                                      ("sd-wizard-step-done", index < self.step)):
-                if active:
-                    add_css_class(row, css_class)
-                else:
-                    remove_css_class(row, css_class)
-
-            number.set_label("✓" if index < self.step else str(index + 1))
+        for index, row in enumerate(self.step_rows):
+            if index == self.step:
+                add_css_class(row, "sd-wizard-step-current")
+            else:
+                remove_css_class(row, "sd-wizard-step-current")
 
         if self.step < self.STEPS:
             self.step_label.set_label(_("Step %(num)s of %(total)s") % {"num": self.step + 1, "total": self.STEPS})
