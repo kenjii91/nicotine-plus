@@ -1461,3 +1461,8 @@ button.sd-filters-proxy:checked { color: var(--sd-accent); box-shadow: inset 0 0
     outline: none;
 }
 .sd-summary-sep { min-width: 1px; min-height: 16px; margin: 0 4px; background-color: var(--sd-l4); }
+/* PC check of 64c4f7a (K1-K3): B-Config measures, the same with Segoe UI and Inter */
+label.sd-settings-title { font-size: var(--sd-fs-subtitle); font-weight: 600; color: var(--sd-t00); }
+.sd-settings-nav > entry, .sd-settings-nav > searchentry { min-height: 34px; }
+list.sd-settings-sidebar > row { min-height: 34px; padding: 0; }
+.sd-settings-card > box { min-height: 43px; }

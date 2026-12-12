@@ -691,7 +691,7 @@ class SouldiggerSettings:
 
         header = Gtk.Box(spacing=12, margin_bottom=8)
         title_label = Gtk.Label(label=title, xalign=0, hexpand=True)
-        add_css_class(title_label, "sd-title")
+        add_css_class(title_label, "sd-settings-title")
         header.append(title_label)
 
         num_advanced = sum(1 for row in rows[rows.index(ADVANCED) + 1:] if row.kind not in {"group", "note"}) \
@@ -772,7 +772,7 @@ class SouldiggerSettings:
             add_css_class(label, "sd-t2")
             return label
 
-        box = Gtk.Box(spacing=16, margin_start=16, margin_end=16, margin_top=12, margin_bottom=12)
+        box = Gtk.Box(spacing=16, margin_start=16, margin_end=16, margin_top=8, margin_bottom=8)
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
         title = Gtk.Label(label=row.title, xalign=0, wrap=True)
         add_css_class(title, "sd-settings-row-title")

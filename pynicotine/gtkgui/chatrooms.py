@@ -653,6 +653,9 @@ class ChatRoom:
             }
         )
 
+        if self.sd_header_count is not None:
+            self._sd_arrange_people()
+
         self.popup_menu_user_chat = UserPopupMenu(
             self.window.application, parent=self.chat_view.widget, connect_events=False,
             tab_name="chatrooms"
@@ -1156,9 +1159,36 @@ class ChatRoom:
         add_css_class(self.users_container, "sd-chat-people")
         self.users_description_label.set_label(_("In the Room"))
 
+    def _sd_arrange_people(self):
+        """W-Xat: «In the Room · 214» and «Files» on top, no column headers and no flags: just the
+        people with their number of files. The wall of the room stays, as an icon."""
+
+        self.users_list_view.widget.set_headers_visible(False)
+
+        for column in self.users_list_view.widget.get_columns():
+            if getattr(column, "id", None) == "country":
+                column.set_visible(False)
+
+        # The count goes in «In the Room · 7»; its box and the frame around the list go away
+        count_box = self.users_label.get_parent()
+        (count_box if count_box is not self.users_description_label.get_parent() else self.users_label).set_visible(
+            False)
+        self.users_list_container.remove_css_class("sd-list-card")
+        self.users_list_container.set_overflow(Gtk.Overflow.VISIBLE)
+        self.room_wall_label.set_visible(False)
+        self.room_wall_button.set_tooltip_text(_("Room Wall"))
+
+        files_label = Gtk.Label(label=_("Files"), hexpand=True, xalign=1)
+        add_css_class(files_label, "sd-t2")
+        self.users_description_label.get_parent().insert_child_after(files_label, self.users_description_label)
+        add_css_class(self.users_description_label, "sd-t2")
+
     def update_user_count(self):
         user_count = len(self.users_list_view.iterators)
         self.users_label.set_text(humanize(user_count))
+
+        if self.sd_header_count is not None:
+            self.users_description_label.set_label(_("In the Room · %s") % humanize(user_count))
 
         if self.sd_header_count is not None:
             self.sd_header_count.set_text(
@@ -1309,7 +1339,7 @@ class ChatRoom:
         private_room = core.chatrooms.private_rooms.get(self.room_name)
 
         self.users_description_label.set_label(
-            _("In the Room") if self.sd_header_count is not None
+            _("In the Room · %s") % humanize(len(msg.users)) if self.sd_header_count is not None
             else _("Members") if self.is_private else _("Online"))
         self.add_room_member_button.set_visible(
             private_room is not None
