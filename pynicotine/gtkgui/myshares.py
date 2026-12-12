@@ -171,8 +171,11 @@ class MyShares:
         self.toolbar_default_widget = None
 
         self.current_folder = None
-        self.expanded_paths = set()
-        self.collapsed_paths = set()
+        # Víctor, 12-12: the tree starts folded, or as you left it (Settings › Shared Folders)
+        if config.sections["souldigger"]["myshares_tree"] == "remember":
+            self.expanded_paths = set(config.sections["souldigger"]["myshares_expanded"])
+        else:
+            self.expanded_paths = set()
         self.folder_expanders = {}
         self.root_paths = []
         self.preview_as = None        # None: your own view; "": anyone; or a username
@@ -352,7 +355,7 @@ class MyShares:
                                            vexpand=True)
 
         # «Cerca a les teves comparticions  Ctrl+F»
-        self.folder_search_entry = Gtk.SearchEntry(placeholder_text=_("Search your shares"), hexpand=True)
+        self.folder_search_entry = Gtk.SearchEntry(placeholder_text=_("Search your shared folders"), hexpand=True)
         self.folder_search_entry.add_css_class("sd-panel-search")
         self.folder_search_entry.connect("search-changed", self.on_folder_search_changed)
         folder_search = Gtk.Overlay(child=self.folder_search_entry, margin_start=8, margin_end=8, margin_top=8)
@@ -672,14 +675,9 @@ class MyShares:
                 self.folder_selection.set_selected(0)
                 self.current_folder = self.folder_paths[0][1]
 
-    def _is_expanded(self, folder_path, depth):
-        """Shared folders and the way to the open folder are open; the rest, as the user left them."""
-
-        if depth == 0 or folder_path in self.expanded_paths:
-            return True
-
-        current_folder = self.current_folder or ""
-        return current_folder == folder_path or current_folder.startswith(folder_path.rstrip(os.sep) + os.sep)
+    def _is_expanded(self, folder_path):
+        """Only what you opened yourself. Opening or closing a folder doesn't depend on which one is selected."""
+        return folder_path in self.expanded_paths
 
     def _add_folder_rows(self, folder_path, depth, database, query=""):
 
@@ -701,7 +699,7 @@ class MyShares:
         if depth >= 6:
             subfolders = []
 
-        expanded = bool(query) or (self._is_expanded(folder_path, depth) and folder_path not in self.collapsed_paths)
+        expanded = bool(query) or self._is_expanded(folder_path)
 
         if not query or query in os.path.basename(folder_path.rstrip(os.sep)).casefold():
             self.folder_paths.append((depth, folder_path, mode))
@@ -730,11 +728,13 @@ class MyShares:
         _has_children, expanded = self.folder_expanders.get(folder_path, (False, False))
 
         if expanded:
-            self.collapsed_paths.add(folder_path)
             self.expanded_paths.discard(folder_path)
         else:
             self.expanded_paths.add(folder_path)
-            self.collapsed_paths.discard(folder_path)
+
+        if config.sections["souldigger"]["myshares_tree"] == "remember":
+            config.sections["souldigger"]["myshares_expanded"] = sorted(self.expanded_paths)
+            config.write_configuration()
 
         gesture.set_state(Gtk.EventSequenceState.CLAIMED)
         self.refresh_folders()

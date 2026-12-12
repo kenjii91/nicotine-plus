@@ -421,6 +421,8 @@ class SouldiggerSettings:
                 # xgettext:no-python-format
                 _("In English, so that everyone understands it. %files% is the minimum"), "souldigger",
                 "leecher_message"),
+            Row("choice", _("Folder tree when opening"), _("In Shared Folders"), "souldigger", "myshares_tree",
+                options=[("folded", _("Folded")), ("remember", _("As I left it"))]),
             # D-325
             Row("text", _("Message when someone tries to download something locked"),
                 _("In English, so that everyone understands it. It's sent once a day at most"), "souldigger",
@@ -723,7 +725,7 @@ class SouldiggerSettings:
         return [
             ("general", _("General"), "sd-config-general-symbolic", general),
             ("appearance", _("Appearance"), "sd-config-appearance-symbolic", appearance),
-            ("shares", _("Shared Folders"), "sd-config-shares-symbolic", shares),
+            ("shares", _("Shared Folders"), "sd-shared-folder-symbolic", shares),
             ("downloads", _("Downloads"), "sd-config-downloads-symbolic", downloads),
             ("uploads", _("Uploads"), "sd-config-uploads-symbolic", uploads),
             ("search", _("Search"), "sd-config-search-symbolic", search),

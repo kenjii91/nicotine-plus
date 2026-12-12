@@ -39,7 +39,7 @@ class SouldiggerChrome:
         ("chat", _("Chat"), "sd-chat-symbolic", ("private", "chatrooms"), (_("Messages"), _("Rooms"))),
         ("browse", _("Browse"), "sd-browse-symbolic", ("userbrowse",), ()),
         ("users", _("Users"), "sd-users-symbolic", ("userlist",), ()),
-        ("myshares", _("My Shares"), "sd-myshares-symbolic", ("myshares",), ())
+        ("myshares", _("My Shares"), "sd-shared-folder-symbolic", ("myshares",), ())
     )
     HIDDEN_PAGES = ("interests", "userinfo")  # Discover: v2 (D-218). Profiles: in Users (W-Usuaris, D-303)
 

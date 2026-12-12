@@ -277,6 +277,8 @@ class Config:
                 "separate_strangers": True,
                 "chat_requests": [],
                 "room_joins": "followed",
+                "myshares_tree": "folded",
+                "myshares_expanded": [],
                 "tab_order": ["transfers", "chat", "search", "users", "browse", "myshares"],
                 "backup_weekly": True,
                 "backup_folder": "",
