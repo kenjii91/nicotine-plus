@@ -46,6 +46,7 @@ class SouldiggerChrome:
     def __init__(self, window):
 
         self.window = window
+        self.snap_layouts = None
         self.group_buttons = {}
         self.group_badges = {}
         self.group_of_page = {}
@@ -162,6 +163,10 @@ class SouldiggerChrome:
             # GTK names the window buttons in the language of Windows («Cerrar»): ours instead (PC review E10)
             window.connect("notify::maximized", lambda *_args: GLib.idle_add(self._translate_window_buttons))
             self.header_bar.connect("map", lambda *_args: GLib.idle_add(self._translate_window_buttons))
+
+            # Snap Layouts when you hover the maximize button, as in Windows 11 (R6)
+            from pynicotine.gtkgui.sdsnap import SnapLayouts
+            self.snap_layouts = SnapLayouts(window, self.header_bar)
 
         window.set_show_menubar(False)
 

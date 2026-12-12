@@ -555,8 +555,8 @@ button.sd-chip:checked:active  { background-color: color-mix(in srgb, var(--sd-a
 /* Tecla («Ctrl+F») */
 .sd-kbd {
     padding: 0 4px;
-    border-radius: 3px;
-    font-size: 11px;
+    border-radius: 4px;
+    font-size: 12px;
     color: var(--sd-t2);
     box-shadow: inset 0 0 0 1px var(--sd-l3);
 }
@@ -857,8 +857,8 @@ button.sd-view-tab:checked {
 .sd-avatar.large {
     min-width: 40px;
     min-height: 40px;
-    border-radius: 6px;
-    font-size: 16px;
+    border-radius: 4px;
+    font-size: 14px;
 }
 .sd-quote {
     padding: 10px 12px;
@@ -936,6 +936,9 @@ windowcontrols > button:hover { background-color: var(--sd-hover); }
 windowcontrols > button:active { background-color: var(--sd-hover); color: var(--sd-t2); }
 windowcontrols > button.close:hover { background-color: #c42b1c; color: #ffffff; }
 windowcontrols > button.close:active { background-color: #c84031; color: rgba(255, 255, 255, 0.7); }
+/* Snap Layouts (R6): Windows sends the maximize button's mouse to sdsnap.py, which sets these */
+windowcontrols > button.sd-snap-hover { background-color: var(--sd-hover); }
+windowcontrols > button.sd-snap-pressed { background-color: var(--sd-hover); color: var(--sd-t2); }
 /* GtkImage no deixa canviar la icona amb CSS: s'amaga i el glif va de fons del botó */
 windowcontrols > button > image { opacity: 0; }
 windowcontrols > button {
@@ -1184,9 +1187,6 @@ label.sd-wizard-step-count { padding: 24px 32px 0 32px; font-size: 12px; }
 .sd-wizard-note { background-color: var(--sd-card); border: 1px solid var(--sd-l1); border-radius: 8px; padding: 12px; }
 .sd-wizard-footer { padding: 12px 32px 16px 32px; border-top: 1px solid var(--sd-l1); }
 .sd-souldigger-mark { color: var(--sd-accent); }
-button.sd-swatch { border-radius: 16px; padding: 0; min-width: 32px; min-height: 32px; border: 2px solid transparent; }
-button.sd-swatch.sd-swatch-selected { border-color: var(--sd-t00); }
-button.sd-swatch-windows { background-image: linear-gradient(135deg, #0078d4, #6b69d6); color: #ffffff; }
 button.sd-swatch-turquesa { background-color: #2a9d8f; background-image: none; }
 button.sd-swatch-taronja-vinil { background-color: #e8762b; background-image: none; }
 button.sd-swatch-terracota { background-color: #c8664a; background-image: none; }
@@ -1205,7 +1205,7 @@ popover.sd-tour-popover > contents { padding: 16px 16px 12px 16px; }
 .sd-tour-title { font-weight: 600; font-size: var(--sd-fs-subtitle); color: var(--sd-t00); }
 .sd-tour-dot { min-height: 3px; border-radius: 2px; background-color: var(--sd-l1); }
 .sd-tour-dot.sd-tour-dot-done { background-color: var(--sd-accent); }
-.sd-tour-target { outline: 2px solid var(--sd-accent); outline-offset: -2px; border-radius: 6px; }
+.sd-tour-target { outline: 2px solid var(--sd-accent); outline-offset: -2px; border-radius: 8px; }
 .sd-wizard-page .linked > button:checked { background-color: var(--sd-accent); color: var(--sd-onA); }
 
 /* Help (D-153, W-Estats) and data dialogs (W-Dades) */
@@ -1236,7 +1236,7 @@ notebook.sd-search-tabs > header button.sd-search-add { min-height: 28px; min-wi
 }
 image.sd-empty-icon { color: var(--sd-t2); -gtk-icon-size: 36px; }
 label.sd-empty-title { font-size: var(--sd-fs-body); font-weight: 600; color: var(--sd-t00); }
-label.sd-empty-text { font-size: 13px; color: var(--sd-t2); }
+label.sd-empty-text { font-size: 12px; color: var(--sd-t2); }
 button.sd-empty-button { min-height: 32px; padding: 0 16px; }
 label.sd-empty-hint { color: var(--sd-t2); font-size: var(--sd-fs-body); margin: 24px; }
 
@@ -1361,7 +1361,7 @@ button.sd-users-follow { min-height: 32px; }
     min-width: 56px;
     min-height: 56px;
     border-radius: 4px;
-    font-size: 24px;
+    font-size: 20px;
     color: var(--sd-accent);
     background-color: var(--sd-row2);
 }
@@ -1374,7 +1374,7 @@ label.sd-user-card-name { font-size: 20px; font-weight: 600; color: var(--sd-t00
     background-color: var(--sd-row2);
     box-shadow: inset 0 0 0 1px var(--sd-l1);
 }
-label.sd-stat-value { font-size: 16px; font-weight: 600; color: var(--sd-t00); }
+label.sd-stat-value { font-size: 14px; font-weight: 600; color: var(--sd-t00); }
 label.sd-section-title { color: var(--sd-t2); }
 button.sd-artist-chip { min-height: 24px; padding: 0 8px; font-weight: normal; }
 button.sd-rating-star { min-height: 24px; min-width: 24px; padding: 0; color: var(--sd-t3); }
@@ -1425,8 +1425,8 @@ label.sd-request-title { font-size: var(--sd-fs-body); font-weight: 600; color: 
 label.sd-request-item { font-size: var(--sd-fs-body); font-weight: 600; }
 label.sd-request-library-title { font-weight: 600; color: var(--sd-t00); }
 image.sd-accent-icon { color: var(--sd-accent); }
-label.sd-star-on { color: var(--sd-accent); font-size: 16px; }
-label.sd-star-off { color: var(--sd-l3); font-size: 16px; }
+label.sd-star-on { color: var(--sd-accent); font-size: 14px; }
+label.sd-star-off { color: var(--sd-l3); font-size: 14px; }
 list.sd-request-folders { background-color: transparent; }
 .sd-request-wishes { padding: 8px 12px; border-radius: 4px; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 100%; background-position: left; background-repeat: no-repeat; }
 .sd-request-library-footer { border-top: 1px solid var(--sd-l1); padding-top: 8px; }
@@ -1438,7 +1438,7 @@ button.sd-titlebar-back:hover { background-color: var(--sd-hover); }
 .sd-settings-card > box { min-height: 48px; }
 /* Light · Dark · System side by side, the chosen one lit (B-Config) */
 .sd-segmented { padding: 3px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sd-l2); background-color: var(--sd-win); }
-.sd-segmented > button { min-height: 26px; padding: 0 16px; border-radius: 3px; background: none; box-shadow: none; color: var(--sd-t2); }
+.sd-segmented > button { min-height: 26px; padding: 0 16px; border-radius: 4px; background: none; box-shadow: none; color: var(--sd-t2); }
 .sd-segmented > button:hover { color: var(--sd-t0); background-color: var(--sd-hover); }
 .sd-segmented > button:checked { background-color: var(--sd-sel); color: var(--sd-t0); }
 /* The accent colours as circles */
