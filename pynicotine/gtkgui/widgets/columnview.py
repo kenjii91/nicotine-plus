@@ -1265,7 +1265,8 @@ def format_quality(basename, attributes, markup=False):
     """Format and quality, as in the mockup: "FLAC 24 bits · 96 kHz", "MP3 320 kbps" (D-186).
 
     With markup, "24 bits" (and more) goes in the accent colour. If the other client
-    sends no quality, "—"."""
+    sends no quality, only the format ("FLAC", "JPG"), or "—" without one (PC review of 2f251d1, R7:
+    it said «FLAC · —»)."""
 
     _name, dot, extension = basename.rpartition(".")
     file_format = extension.upper() if dot and len(extension) <= 5 else ""
@@ -1286,7 +1287,7 @@ def format_quality(basename, attributes, markup=False):
                 quality = _("%(bitrate)s kbps") % {"bitrate": attributes.bitrate}
 
     if not quality:
-        return f"{file_format} · —" if file_format else "—"
+        return file_format or "—"
 
     if not markup:
         return f"{file_format} {quality}".strip()

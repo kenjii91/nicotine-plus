@@ -42,6 +42,7 @@ from pynicotine.shares import PermissionLevel
 from pynicotine.utils import encode_path
 from pynicotine.utils import human_size
 from pynicotine.utils import humanize
+from pynicotine.utils import natural_sort_key
 from pynicotine.utils import open_folder_path
 
 DURATION_LABELS = {
@@ -248,6 +249,17 @@ class MyShares:
         for action_name, callback in (("open-folder", self.on_open_folder_action),
                                       ("stop-sharing", self.on_stop_sharing_action)):
             action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType.new("s"))
+            action.connect("activate", callback)
+            actions.add_action(action)
+
+        # The right-click menu of the list: on the selected rows, as the bar below
+        for action_name, callback in (("lock", self.on_lock_with_permission),
+                                      ("unlock", self.on_unlock),
+                                      ("revoke-all", self.on_revoke_all_access),
+                                      ("invisible", self.on_make_invisible_action),
+                                      ("visible", self.on_make_visible_action),
+                                      ("note", self.on_note_clicked)):
+            action = Gio.SimpleAction(name=action_name)
             action.connect("activate", callback)
             actions.add_action(action)
 
@@ -620,10 +632,14 @@ class MyShares:
             check.set_active(self.file_selection.is_selected(position))
             check.handler_unblock(check.handler)
 
-    @staticmethod
-    def _setup_cell(_factory, list_item):
+    def _setup_cell(self, _factory, list_item):
 
         box = Gtk.Box(spacing=6)
+
+        # Right click: the same as the bar below, for that row (PC review of 2f251d1, R5)
+        right_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        right_click.connect("pressed", self.on_file_row_pressed, list_item)
+        box.add_controller(right_click)
         box.append(Gtk.Image())
         box.append(_label())
 
@@ -660,7 +676,7 @@ class MyShares:
             note_icon.set_tooltip_text(row["note"])
 
         elif key == "size":
-            label.set_text("—" if row["is_folder"] else human_size(row["size"]))
+            label.set_text("—" if row["size"] is None else human_size(row["size"]))
 
         elif key == "origin":
             label.set_text(row["origin"])
@@ -714,8 +730,8 @@ class MyShares:
         try:
             with os.scandir(encode_path(folder_path, prefix=False)) as entries:
                 subfolders = sorted(
-                    entry.name.decode("utf-8", "replace") for entry in entries
-                    if entry.is_dir() and not entry.name.startswith(b".")
+                    (entry.name.decode("utf-8", "replace") for entry in entries
+                     if entry.is_dir() and not entry.name.startswith(b".")), key=natural_sort_key
                 )
 
         except OSError:
@@ -792,11 +808,17 @@ class MyShares:
 
         folder_path = self.folder_paths[position][1]
 
-        if folder_path not in self.root_paths:
-            return
+        if folder_path in self.root_paths:
+            menu = self._create_folder_menu(folder_path)
+        else:
+            # A folder inside: open it; its lock is set in the list, as for files
+            menu = Gio.Menu()
+            item = Gio.MenuItem.new(_("Open in File Manager"), None)
+            item.set_action_and_target_value("myshares.open-folder", GLib.Variant("s", folder_path))
+            menu.append_item(item)
 
         widget = gesture.get_widget()
-        popover = Gtk.PopoverMenu(menu_model=self._create_folder_menu(folder_path), has_arrow=False,
+        popover = Gtk.PopoverMenu(menu_model=menu, has_arrow=False,
                                   halign=Gtk.Align.START)
         popover.set_parent(widget)
         rectangle = Gdk.Rectangle()
@@ -804,6 +826,71 @@ class MyShares:
         popover.set_pointing_to(rectangle)
         popover.connect("closed", lambda *_args: GLib.idle_add(popover.unparent))
         popover.popup()
+
+    def on_file_row_pressed(self, gesture, _num_press, pos_x, pos_y, list_item):
+
+        position = list_item.get_position()
+
+        if position == Gtk.INVALID_LIST_POSITION or position >= len(self.file_rows):
+            return
+
+        if not self.file_selection.is_selected(position):
+            self.file_selection.select_item(position, True)
+
+        database = _get_database()
+
+        if database is None:
+            return
+
+        selected_paths = self._get_selected_paths()
+        modes = [database.get_effective_rule(path)[1] for path in selected_paths]
+        row = self.file_rows[position]
+
+        menu = Gio.Menu()
+        section = Gio.Menu()
+        open_path = row["path"] if row["is_folder"] else os.path.dirname(row["path"])
+        item = Gio.MenuItem.new(_("Open in File Manager"), None)
+        item.set_action_and_target_value("myshares.open-folder", GLib.Variant("s", open_path))
+        section.append_item(item)
+        menu.append_section(None, section)
+
+        section = Gio.Menu()
+
+        if any(mode == PathMode.PUBLIC for mode in modes):
+            section.append(_("Lock With Permission"), "myshares.lock")
+
+        if any(mode != PathMode.PUBLIC for mode in modes):
+            section.append(_("Remove Lock"), "myshares.unlock")
+
+        if self.revoke_all_button.get_sensitive():
+            section.append(_("Remove All Access"), "myshares.revoke-all")
+
+        if all(mode == PathMode.INVISIBLE for mode in modes):
+            section.append(_("Make Visible"), "myshares.visible")
+        else:
+            section.append(_("Make Invisible"), "myshares.invisible")
+
+        menu.append_section(None, section)
+
+        if len(selected_paths) == 1:
+            section = Gio.Menu()
+            section.append(_("Public Note…"), "myshares.note")
+            menu.append_section(None, section)
+
+        widget = gesture.get_widget()
+        popover = Gtk.PopoverMenu(menu_model=menu, has_arrow=False, halign=Gtk.Align.START)
+        popover.set_parent(widget)
+        rectangle = Gdk.Rectangle()
+        rectangle.x, rectangle.y, rectangle.width, rectangle.height = int(pos_x), int(pos_y), 1, 1
+        popover.set_pointing_to(rectangle)
+        popover.connect("closed", lambda *_args: GLib.idle_add(popover.unparent))
+        popover.popup()
+
+    def on_make_invisible_action(self, *_args):
+        self._apply_lock(PermissionLevel.TRUSTED, keep_invisible=False)
+
+    def on_make_visible_action(self, *_args):
+        self._apply_lock(PermissionLevel.BUDDY, keep_invisible=False)
 
     @staticmethod
     def on_open_folder_action(_action, parameter):
@@ -902,13 +989,15 @@ class MyShares:
         origins = self._get_origins(database)
 
         if self.current_folder:
+            folder_sizes = self._get_folder_sizes(self.current_folder)
             self.path_label.set_text(self._breadcrumb(self.current_folder))
             root_path = self._get_root_path(self.current_folder) or self.current_folder
             self.root_label.set_text(root_path)
 
             try:
                 with os.scandir(encode_path(self.current_folder, prefix=False)) as entries:
-                    for entry in sorted(entries, key=lambda e: (not e.is_dir(), e.name.lower())):
+                    for entry in sorted(entries, key=lambda e: (not e.is_dir(), natural_sort_key(
+                            e.name.decode("utf-8", "replace")))):
                         if entry.name.startswith(b"."):
                             continue
 
@@ -928,7 +1017,8 @@ class MyShares:
                             "path": path,
                             "name": os.path.basename(path),
                             "is_folder": entry.is_dir(),
-                            "size": 0 if entry.is_dir() else entry.stat().st_size,
+                            "size": folder_sizes.get(entry.name.decode("utf-8", "replace"))
+                            if entry.is_dir() else entry.stat().st_size,
                             "mode": mode,
                             "who": who,
                             "locked_look": locked_look,
@@ -943,6 +1033,33 @@ class MyShares:
 
         self.file_store.splice(0, self.file_store.get_n_items(), [row["path"] for row in self.file_rows])
         self._update_action_bar()
+
+    @staticmethod
+    def _get_folder_sizes(folder_path):
+        """Size of each folder inside, from the scanned shares (PC review of 2f251d1, R5: it said «—»).
+        Only shared files count; a folder with nothing scanned has no size."""
+
+        sizes = {}
+
+        if core.shares is None:
+            return sizes
+
+        prefix = folder_path.rstrip("\\/") + os.sep
+        prefix_length = len(prefix)
+
+        for destination in ("public_files", "buddy_files", "trusted_files"):
+            files = core.shares.share_dbs.get(destination) or {}
+
+            for file_path, file_data in files.items():
+                if not file_path.startswith(prefix):
+                    continue
+
+                name, separator, _rest = file_path[prefix_length:].partition(os.sep)
+
+                if separator:
+                    sizes[name] = sizes.get(name, 0) + (file_data[1] or 0)
+
+        return sizes
 
     def _get_origins(self, database):
         """Who each downloaded file came from (the Origen column): {local path: (user, when)}."""
@@ -1485,11 +1602,14 @@ class MyShares:
 
             granted_paths = {grant["path"] for grant in database.get_grants()}
 
-            for rule in database.get_path_rules():
-                if rule["mode"] != PathMode.PUBLIC and not any(
-                        path_is_inside(rule["path"], granted_path, database.case_insensitive_paths)
-                        for granted_path in granted_paths):
-                    locked_without_access.append(_real_name(rule["path"]))
+            # Counted in files with a lock, as the status bar does (PC review of 2f251d1, R4: «1 locked»
+            # there, «3 locked things» here). Invisible files don't count: nobody sees them anyway.
+            locked_files = (core.shares.share_dbs.get("buddy_files") or {}) if core.shares is not None else {}
+
+            for file_path in locked_files:
+                if not any(path_is_inside(file_path, granted_path, database.case_insensitive_paths)
+                           for granted_path in granted_paths):
+                    locked_without_access.append(os.path.basename(file_path))
 
         people = {row["username"] for row in rows.values()}
         self.groups_list.refresh()
@@ -1510,7 +1630,8 @@ class MyShares:
                 _("Nobody can download «%(item)s»") % {"item": locked_without_access[0]})
         elif locked_without_access:
             self.access_nobody.set_text(
-                _("Nobody can download %(num)s locked things") % {"num": len(locked_without_access)})
+                ngettext("Nobody can download %(num)s locked file", "Nobody can download %(num)s locked files",
+                         len(locked_without_access)) % {"num": humanize(len(locked_without_access))})
         else:
             self.access_nobody.set_text("")
 

@@ -1440,7 +1440,8 @@ class Search:
         if not tree_view.get_row_value(row, "public_data"):
             return _("Request Access"), "sd-row-request"
 
-        return _("Download"), "sd-row-download"
+        # A button with ↓ and a border, as in the mockup (PC review of 2f251d1, R9: it read as plain text)
+        return _("Download"), "sd-row-download", "sd-arrow-download-symbolic"
 
     def on_row_action(self, _tree_view, row):
 

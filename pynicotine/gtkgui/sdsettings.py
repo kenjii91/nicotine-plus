@@ -724,6 +724,11 @@ class SouldiggerSettings:
             Row("label", _("Souldigger"), _("A Soulseek client to discover music"),
                 get=_get_version),
             Row("button", _("Updates"), "", button=_("Check for New Versions"), callback=self.on_check_updates),
+            # D-347: Linux and Mac, some day, and help welcome
+            Row("button", _("Linux and Mac"),
+                _("For now Souldigger is for Windows. We'd like to make it for Linux and Mac too, but we don't "
+                  "know when yet. If you want to help, with code, testing or ideas, you're welcome"),
+                button=_("Help on GitHub"), callback=lambda *_args: open_uri(SOURCE_URL), link="web"),
             group(_("Credits")),
             Row("note", _("Souldigger wouldn't exist without the work of the people who made Nicotine+, and "
                           "before it Nicotine and PySoulSeek, since 2002. The network was created by Nir Arbel in "

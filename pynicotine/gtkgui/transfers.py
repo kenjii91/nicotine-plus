@@ -45,6 +45,7 @@ from pynicotine.transfers import TransferStatus
 from pynicotine.utils import UINT64_LIMIT
 from pynicotine.utils import human_length
 from pynicotine.utils import human_size
+from pynicotine.utils import natural_sort_key
 from pynicotine.utils import human_speed
 from pynicotine.utils import humanize
 
@@ -277,6 +278,7 @@ class Transfers:
 
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
+            self.tree_view.default_sort_callback = self._compare_album_files
 
         Accelerator("<Primary>t", self.tree_view.widget, self.on_abort_transfers_accelerator)
         Accelerator("<Primary>s", self.tree_view.widget, self.on_retry_transfers_accelerator)
@@ -413,6 +415,23 @@ class Transfers:
             return escape_markup(view.get_row_value(row, "quality") or "", quote=False)
 
         return format_quality(transfer.virtual_path.rpartition("\\")[2], transfer.file_attributes, markup=True)
+
+    def _compare_album_files(self, row_a, row_b):
+        """The files of an album by name, as in the folder (they came in the order they were sent,
+        PC review of 2f251d1, R6). Albums and people keep their order."""
+
+        transfer_a = self.tree_view.get_row_value(row_a, "transfer_data")
+        transfer_b = self.tree_view.get_row_value(row_b, "transfer_data")
+
+        if isinstance(transfer_a, TransferParent) or isinstance(transfer_b, TransferParent):
+            return 0
+
+        if transfer_a is None or transfer_b is None or row_a.parent is not row_b.parent:
+            return 0
+
+        key_a = natural_sort_key(transfer_a.virtual_path.rpartition("\\")[2])
+        key_b = natural_sort_key(transfer_b.virtual_path.rpartition("\\")[2])
+        return (key_a > key_b) - (key_a < key_b)
 
     def get_album_column_overrides(self):
         """Columns of the mockup, in order: File, Size, Quality, Status, Progress, Speed."""

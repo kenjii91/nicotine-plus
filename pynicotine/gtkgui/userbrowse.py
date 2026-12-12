@@ -781,7 +781,26 @@ class UserBrowse:
         add_css_class(right_card, "sd-card")
         add_css_class(right_card, "sd-browse-files")
         right_card.append(path_header)
-        right_card.append(self.file_list_container)
+
+        # A folder without files of its own (the top of someone's list, most of the time): say so
+        # instead of an empty list (PC review of 2f251d1, R8)
+        empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER,
+                        halign=Gtk.Align.CENTER, margin_start=24, margin_end=24)
+        empty_icon = Gtk.Image(icon_name="sd-folder-symbolic")
+        add_css_class(empty_icon, "sd-empty-icon")
+        empty_title = Gtk.Label(label=_("No files in this folder"))
+        add_css_class(empty_title, "sd-empty-title")
+        empty_text = Gtk.Label(label=_("Open one of the folders inside it, on the left."), wrap=True,
+                               justify=Gtk.Justification.CENTER)
+        add_css_class(empty_text, "sd-empty-text")
+
+        for widget in (empty_icon, empty_title, empty_text):
+            empty.append(widget)
+
+        self.sd_files_stack = Gtk.Stack(vexpand=True)
+        self.sd_files_stack.add_named(self.file_list_container, "files")
+        self.sd_files_stack.add_named(empty, "empty")
+        right_card.append(self.sd_files_stack)
 
         paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, position=int(256 * get_ui_scale()),
                           wide_handle=True, vexpand=True, margin_start=12, margin_end=12, margin_bottom=12)
@@ -852,9 +871,11 @@ class UserBrowse:
         self.num_folders_label.set_text(humanize(browsed_user.num_folders))
         self.share_size_label.set_text(human_size(browsed_user.shared_size))
 
-        if self.expand_button.get_active():
+        if self.expand_button.get_active() and not self.sd_layout:
             self.folder_tree_view.expand_all_rows()
         else:
+            # Folded, as Shared Folders (D-326): a list of thousands of files opened whole was hard to read
+            # (PC review of 2f251d1, R8)
             self.folder_tree_view.expand_root_rows()
 
         self.select_search_match_folder()
@@ -1100,6 +1121,9 @@ class UserBrowse:
         if hasattr(self, "sd_download_folder_button"):
             self.sd_download_folder_button.set_sensitive(bool(folder_path))
 
+            # Not at the top of the list: it would download the whole collection (R8)
+            self.sd_download_folder_button.set_visible("\\" in folder_path.strip("\\"))
+
         folder_path_split = folder_path.split("\\")
 
         if self.sd_layout:
@@ -1228,6 +1252,9 @@ class UserBrowse:
             return
 
         files = self._get_folder_files(browsed_user, folder_path)
+
+        if hasattr(self, "sd_files_stack"):
+            self.sd_files_stack.set_visible_child_name("files" if files else "empty")
 
         if not files:
             return
@@ -1704,6 +1731,9 @@ class UserBrowse:
         browsed_user = core.userbrowse.users[self.username]
 
         files = self._get_folder_files(browsed_user, folder_path)
+
+        if hasattr(self, "sd_files_stack"):
+            self.sd_files_stack.set_visible_child_name("files" if files else "empty")
 
         if not files:
             return

@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 from collections.abc import Callable, Iterable
@@ -238,12 +239,16 @@ def _human_speed_or_size(number: int, unit: Literal["B"] | None = None) -> str:
     if unit == "B":
         return humanize(number)
 
-    for suffix in FILE_SIZE_SUFFIXES:
+    for index, suffix in enumerate(FILE_SIZE_SUFFIXES):
         if number < 1024:
-            if number > 999:
+            if index == 0:
+                text = str(int(number))
+            elif number > 999:
                 text = f"{number:.4g}"
             else:
-                text = f"{number:.3g}"
+                # Souldigger: three digits always, as the Windows Explorer («29,0 MB» next to «14,1 MB»;
+                # it was «29 MB», PC review of 2f251d1, R6)
+                text = f"{number:#.3g}".rstrip(".")
 
             return f"{text.replace('.', get_decimal_separator())} {suffix}"
 
@@ -266,6 +271,12 @@ def human_speed(speed: int) -> str:
 
 def human_size(filesize: int, unit: Literal["B"] | None = None) -> str:
     return _human_speed_or_size(filesize, unit)
+
+
+def natural_sort_key(name: str) -> list:
+    """«2.» before «10.», as the Windows Explorer sorts (Souldigger, PC review of 2f251d1)."""
+    return [(0, int(part), "") if part.isdigit() else (1, 0, part.casefold())
+            for part in re.split(r"(\d+)", name)]
 
 
 def humanize(number: float) -> str:
