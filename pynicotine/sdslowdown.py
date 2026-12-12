@@ -95,9 +95,15 @@ class UploadSlowdown:
         self._limit = limit
 
         if limit is None:
-            log.add_transfer("Uploads are no longer slowed down")
+            log.add_transfer(_("Uploads are no longer slowed down"))
         else:
-            log.add_transfer("Uploads slowed down to %s kB/s (%s)", (limit, ", ".join(active_reasons)))
+            reason_names = {
+                "schedule": _("schedule"),
+                "fullscreen": _("full screen app"),
+                "battery": _("on battery")
+            }
+            log.add_transfer(_("Uploads slowed down to %(speed)s kB/s (%(reasons)s)"), {
+                "speed": limit, "reasons": ", ".join(reason_names.get(reason, reason) for reason in active_reasons)})
 
         if core.uploads is not None:
             core.uploads.update_transfer_limits()

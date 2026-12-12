@@ -385,7 +385,7 @@ class Wishes:
         if db.get_wish(query)["state"] == PENDING:
             db.set_wish_state(query, FOUND)
 
-        log.add_transfer("Downloading wish %(wish)s from user %(user)s", {"wish": query, "user": source.username})
+        log.add_transfer(_("Downloading wish %(wish)s from user %(user)s"), {"wish": query, "user": source.username})
         self._emit_changed(query)
 
     # Slow wishes (D-068) #

@@ -131,12 +131,12 @@ class LeechRules:
 
             if username in config.sections["souldigger"]["messaged_leechers"]:
                 config.sections["souldigger"]["messaged_leechers"].remove(username)
-                log.add("%(user)s now shares %(num)s files: they can download from you again",
+                log.add(_("%(user)s now shares %(num)s files: they can download from you again"),
                         {"user": username, "num": num_files})
             return
 
         self._probed_users[username] = "leecher"
-        log.add("%(user)s only shares %(num)s files (minimum %(minimum)s): uploads denied",
+        log.add(_("%(user)s only shares %(num)s files (minimum %(minimum)s): uploads denied"),
                 {"user": username, "num": num_files, "minimum": minimum})
         self.deny_uploads(username)
         self.message_leecher(username)
@@ -176,14 +176,14 @@ class LeechRules:
         if options["heavy_downloaders_action"] == "deny":
             if username not in self._denied_heavy_users:
                 self._denied_heavy_users.add(username)
-                log.add("%s has downloaded a lot from you and shares nothing: uploads denied", username)
+                log.add(_("%s has downloaded a lot from you and shares nothing: uploads denied"), username)
 
             self.deny_uploads(username)
             return
 
         if username not in self._slowed_users:
             self._slowed_users.add(username)
-            log.add("%s has downloaded a lot from you and shares nothing: uploads slowed down", username)
+            log.add(_("%s has downloaded a lot from you and shares nothing: uploads slowed down"), username)
             self._send_slowed_users()
 
     def is_slowed(self, username):

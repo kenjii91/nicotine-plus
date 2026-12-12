@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 08:08+0000\n"
+"POT-Creation-Date: 2026-12-12 11:27+0000\n"
 "PO-Revision-Date: 2025-08-01 11:02+0000\n"
 "Last-Translator: whywhy123456789whylol <whywhy123456789whylol@gmail.com>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -12224,6 +12224,28 @@ msgstr ""
 msgid "Friends"
 msgstr ""
 
+#: pynicotine/sdleech.py:134
+#, python-format
+msgid "%(user)s now shares %(num)s files: they can download from you again"
+msgstr ""
+
+#: pynicotine/sdleech.py:139
+#, python-format
+msgid ""
+"%(user)s only shares %(num)s files (minimum %(minimum)s): uploads denied"
+msgstr ""
+
+#: pynicotine/sdleech.py:179
+#, python-format
+msgid "%s has downloaded a lot from you and shares nothing: uploads denied"
+msgstr ""
+
+#: pynicotine/sdleech.py:186
+#, python-format
+msgid ""
+"%s has downloaded a lot from you and shares nothing: uploads slowed down"
+msgstr ""
+
 #: pynicotine/sdprivacy.py:66
 msgid "[folder]"
 msgstr ""
@@ -12261,9 +12283,35 @@ msgstr ""
 msgid "New Version"
 msgstr ""
 
+#: pynicotine/sdslowdown.py:98
+msgid "Uploads are no longer slowed down"
+msgstr ""
+
+#: pynicotine/sdslowdown.py:101
+msgid "schedule"
+msgstr ""
+
+#: pynicotine/sdslowdown.py:102
+msgid "full screen app"
+msgstr ""
+
+#: pynicotine/sdslowdown.py:103
+msgid "on battery"
+msgstr ""
+
+#: pynicotine/sdslowdown.py:105
+#, python-format
+msgid "Uploads slowed down to %(speed)s kB/s (%(reasons)s)"
+msgstr ""
+
 #: pynicotine/sdwatcher.py:208
 #, python-format
 msgid "Moved locks and access from %(old)s to %(new)s"
+msgstr ""
+
+#: pynicotine/sdwishes.py:388
+#, python-format
+msgid "Downloading wish %(wish)s from user %(user)s"
 msgstr ""
 
 #: pynicotine/search.py:776
