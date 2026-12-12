@@ -931,6 +931,10 @@ class MainWindow(Window):
     def on_change_primary_tab(self, _widget, _state, tab_num=1):
         """Alt+1-9 or Ctrl+1-9 - change main tab."""
 
+        if self.sd_chrome is not None:
+            # Souldigger (D-298): Ctrl+1…6 are the 6 tabs of the mockup, not Nicotine+'s views
+            return self.sd_chrome.select_group_num(tab_num)
+
         visible_pages = []
 
         for i in range(self.notebook.get_n_pages()):
@@ -1076,6 +1080,10 @@ class MainWindow(Window):
         else:
             username = None
             status_text = _("Offline")
+
+        if SOULDIGGER_THEME_ENABLED and status != UserStatus.AWAY:
+            # B-Win11: «Connectat» / «Desconnectat», as in the status menu of the mockup
+            status_text = _("Connected") if status == UserStatus.ONLINE else _("Disconnected")
 
         if self.user_status_button.get_tooltip_text() != username:
             # Hide widget to keep tooltips for other widgets visible

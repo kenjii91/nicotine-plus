@@ -1029,9 +1029,16 @@ menubutton.sd-icon-button > button:hover { background-color: var(--sd-hover); }
 .sd-subtab-count { color: var(--sd-t2); font-weight: normal; }
 
 /* Barra d'estat (B-Win11): estat a l'esquerra, què comparteixes, velocitats a la dreta */
-.sd-statusbar { min-height: 26px; padding: 0 8px; font-size: var(--sd-fs-list); box-shadow: inset 0 1px var(--sd-l2); }
-.sd-statusbar button, .sd-statusbar menubutton > button { min-height: 24px; padding: 0 8px; font-size: var(--sd-fs-list); }
-.sd-shares-summary { color: var(--sd-t2); }
+/* B-Win11 (D-298): 26 px, text --t3 de 12 px, botons sense caixa que passen a --t0 amb el ratolí */
+.sd-statusbar { min-height: 26px; padding: 0 12px; font-size: var(--sd-fs-list); color: var(--sd-t3); box-shadow: inset 0 1px var(--sd-l2); border-spacing: 8px; }
+.sd-statusbar button, .sd-statusbar menubutton > button {
+    min-height: 22px; padding: 0 4px; font-size: var(--sd-fs-list); font-weight: 400;
+    color: inherit; background: transparent; box-shadow: none; border-radius: 4px;
+}
+.sd-statusbar button:hover, .sd-statusbar menubutton > button:hover { color: var(--sd-t0); background-color: var(--sd-hover); }
+.sd-statusbar button image, .sd-statusbar menubutton > button image { -gtk-icon-size: 12px; }
+.sd-statusbar menubutton > button > box { border-spacing: 4px; }
+.sd-shares-summary { color: var(--sd-t3); }
 .sd-subtabs button.sd-view-tab { font-size: var(--sd-fs-list); min-height: 28px; padding: 0 12px; }
 
 /* Barra de Transferències com B-Win11 (D-249): resum i accions a dalt */

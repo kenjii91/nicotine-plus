@@ -19,6 +19,7 @@ from pynicotine.gtkgui.popovers.uploadspeeds import UploadSpeeds
 from pynicotine.gtkgui.transfers import Transfers
 from pynicotine.gtkgui.widgets import clipboard
 from pynicotine.gtkgui.widgets.dialogs import OptionDialog
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.transfers import TransferStatus
 from pynicotine.utils import human_speed
 from pynicotine.utils import open_file_path
@@ -110,6 +111,10 @@ class Uploads(Transfers):
         upload_bandwidth = human_speed(upload_bandwidth)
         active_users = len(core.uploads.active_users)
         upload_bandwidth_text = f"{upload_bandwidth} ( {active_users} )"
+
+        if SOULDIGGER_THEME_ENABLED:
+            # B-Win11: only the speed («1,2 MB/s»); the number of people is in Transfers
+            upload_bandwidth_text = upload_bandwidth
 
         if self.window.upload_status_label.get_text() == upload_bandwidth_text:
             return

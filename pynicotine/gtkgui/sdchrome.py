@@ -191,6 +191,24 @@ class SouldiggerChrome:
         if tab is not None:
             self.window.change_main_page(tab.page)
 
+    def select_group_num(self, num):
+        """Ctrl+1…6: the main tabs, in order."""
+
+        if num > len(self.GROUPS):
+            return False
+
+        button = self.group_buttons[self.GROUPS[num - 1][0]]
+
+        if not button.get_visible():
+            return True
+
+        if button.get_active():
+            self.on_group_toggled(button, self.GROUPS[num - 1][0])
+        else:
+            button.set_active(True)
+
+        return True
+
     def _set_active_group(self, active_group_id):
 
         self._updating = True
@@ -287,6 +305,35 @@ class SouldiggerChrome:
         if connections_button is not window.download_status_button:
             # Not in the mockup; still in the transfer statistics
             connections_button.set_visible(False)
+
+        # B-Win11 status bar (D-298): status · what you share · ↓ speed ↑ speed. No log lines
+        # («Rescan complete…», privileges), and no button for the log pane.
+        window.status_label.get_parent().set_visible(False)
+        window.user_status_label.set_text(_("Disconnected"))
+        self.shares_summary_label.set_hexpand(True)
+        self._hide_log_pane_button(self.status_bar)
+
+        for button, icon_name in ((window.download_status_button, "sd-arrow-download-symbolic"),
+                                  (window.upload_status_button, "sd-arrow-upload-symbolic")):
+            icon = button.get_child()
+
+            while icon is not None and not isinstance(icon, Gtk.Image):
+                icon = icon.get_first_child()
+
+            if icon is not None:
+                icon.set_from_icon_name(icon_name)
+
+    def _hide_log_pane_button(self, widget):
+
+        child = widget.get_first_child()
+
+        while child is not None:
+            if isinstance(child, Gtk.Actionable) and child.get_action_name() == "win.show-log-pane":
+                child.set_visible(False)
+                return
+
+            self._hide_log_pane_button(child)
+            child = child.get_next_sibling()
 
     def update_shares_summary(self):
 

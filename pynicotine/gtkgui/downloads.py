@@ -22,6 +22,7 @@ from pynicotine.gtkgui.popovers.downloadspeeds import DownloadSpeeds
 from pynicotine.gtkgui.transfers import Transfers
 from pynicotine.gtkgui.widgets import clipboard
 from pynicotine.gtkgui.widgets.dialogs import OptionDialog
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.transfers import TransferStatus
 from pynicotine.utils import human_speed
 from pynicotine.utils import humanize
@@ -389,6 +390,10 @@ class Downloads(Transfers):
         download_bandwidth = human_speed(download_bandwidth)
         active_users = len(core.downloads.active_users)
         download_bandwidth_text = f"{download_bandwidth} ( {active_users} )"
+
+        if SOULDIGGER_THEME_ENABLED:
+            # B-Win11: only the speed («1,2 MB/s»); the number of people is in Transfers
+            download_bandwidth_text = download_bandwidth
 
         if self.window.download_status_label.get_text() == download_bandwidth_text:
             return

@@ -292,6 +292,13 @@ class Application:
 
         numpad_accels = []
 
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED:
+            # The shortcuts dialog shows Ctrl+1…6, the 6 tabs (D-298)
+            self._set_accels_for_action("accel.change-main-tab-start", ["<Primary>1"])
+            self._set_accels_for_action("accel.change-main-tab-end", ["<Primary>6"])
+
         for num in range(1, 10):
             numpad_accels.append(f"<Alt>KP_{num}")
             self._set_accels_for_action(f"win.primary-tab-{num}", [f"<Primary>{num}", f"<Alt>{num}"])

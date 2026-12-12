@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:09+0000\n"
+"POT-Creation-Date: 2026-12-12 02:13+0000\n"
 "PO-Revision-Date: 2025-01-10 09:00+0000\n"
 "Last-Translator: Олег Грицун <oleg.gritsun@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -67,7 +67,7 @@ msgstr "Пошук файлів"
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:34
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:50
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
-#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1201
+#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1205
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:678
 #: pynicotine/gtkgui/sdwizard.py:307 pynicotine/gtkgui/sdwizard.py:452
 #: pynicotine/gtkgui/widgets/trayicon.py:74
@@ -548,20 +548,20 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/preferences.py:3740
 #: pynicotine/gtkgui/dialogs/roomlist.py:329
 #: pynicotine/gtkgui/dialogs/statistics.py:112
-#: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:411
-#: pynicotine/gtkgui/downloads.py:428 pynicotine/gtkgui/downloads.py:458
+#: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
+#: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
 #: pynicotine/gtkgui/privatechat.py:500 pynicotine/gtkgui/sdsettings.py:1029
-#: pynicotine/gtkgui/uploads.py:148 pynicotine/gtkgui/uploads.py:165
+#: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:571
 #: pynicotine/gtkgui/widgets/iconnotebook.py:456
-#: pynicotine/gtkgui/widgets/popupmenu.py:730 pynicotine/gtkgui/wishes.py:734
+#: pynicotine/gtkgui/widgets/popupmenu.py:737 pynicotine/gtkgui/wishes.py:734
 #: pynicotine/gtkgui/ui/dialogs/download.ui:9
 #: pynicotine/gtkgui/ui/dialogs/preferences.ui:9
 msgid "_Cancel"
 msgstr "_Скасувати"
 
-#: pynicotine/gtkgui/application.py:617 pynicotine/gtkgui/uploads.py:32
+#: pynicotine/gtkgui/application.py:617 pynicotine/gtkgui/uploads.py:33
 msgid "_Retry"
 msgstr "_Повторити спробу"
 
@@ -737,7 +737,7 @@ msgstr "Додати _примітку користувача…"
 #: pynicotine/gtkgui/dialogs/preferences.py:1849
 #: pynicotine/gtkgui/dialogs/preferences.py:3121
 #: pynicotine/gtkgui/dialogs/wishlist.py:119 pynicotine/gtkgui/interests.py:190
-#: pynicotine/gtkgui/interests.py:199 pynicotine/gtkgui/transfers.py:369
+#: pynicotine/gtkgui/interests.py:199 pynicotine/gtkgui/transfers.py:374
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:538
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:554
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:126
@@ -991,7 +991,7 @@ msgstr "Вивантаження: %(speed)s"
 #: pynicotine/gtkgui/chatrooms.py:1362
 #: pynicotine/gtkgui/dialogs/preferences.py:145
 #: pynicotine/gtkgui/userinfo.py:672 pynicotine/gtkgui/userinfo.py:690
-#: pynicotine/gtkgui/userinfo.py:836 pynicotine/gtkgui/widgets/popupmenu.py:676
+#: pynicotine/gtkgui/userinfo.py:836 pynicotine/gtkgui/widgets/popupmenu.py:683
 #: pynicotine/gtkgui/widgets/treeview.py:726 pynicotine/users.py:356
 #: pynicotine/gtkgui/ui/settings/network.ui:264
 #: pynicotine/gtkgui/ui/userinfo.ui:186 pynicotine/gtkgui/ui/userinfo.ui:216
@@ -1259,7 +1259,7 @@ msgid "_Rename…"
 msgstr "Ім'я користувача…"
 
 #: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:857
-#: pynicotine/gtkgui/transfers.py:365 pynicotine/gtkgui/userbrowse.py:311
+#: pynicotine/gtkgui/transfers.py:370 pynicotine/gtkgui/userbrowse.py:311
 #: pynicotine/gtkgui/userbrowse.py:323 pynicotine/gtkgui/userbrowse.py:397
 #: pynicotine/gtkgui/userbrowse.py:409
 msgid "F_ile Properties"
@@ -1312,15 +1312,15 @@ msgid "_Rename"
 msgstr "Ім'я файлу"
 
 #: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2636
-#: pynicotine/gtkgui/transfers.py:1780 pynicotine/gtkgui/userbrowse.py:1565
+#: pynicotine/gtkgui/transfers.py:1785 pynicotine/gtkgui/userbrowse.py:1565
 #, fuzzy
 msgid "Collapse All"
 msgstr "Розгорнути/Згорнути все"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
 #: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2643
-#: pynicotine/gtkgui/search.py:2651 pynicotine/gtkgui/transfers.py:1787
-#: pynicotine/gtkgui/transfers.py:1795 pynicotine/gtkgui/userbrowse.py:1569
+#: pynicotine/gtkgui/search.py:2651 pynicotine/gtkgui/transfers.py:1792
+#: pynicotine/gtkgui/transfers.py:1800 pynicotine/gtkgui/userbrowse.py:1569
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -1588,7 +1588,7 @@ msgid "Change Password"
 msgstr "Змінити пароль"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:303
-#: pynicotine/gtkgui/widgets/popupmenu.py:731
+#: pynicotine/gtkgui/widgets/popupmenu.py:738
 #, fuzzy
 msgid "Ch_ange"
 msgstr "_Змінити"
@@ -1619,7 +1619,7 @@ msgstr "Відкрити в диспетчері файлів"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:359
 #: pynicotine/gtkgui/dialogs/preferences.py:1169
-#: pynicotine/gtkgui/mainwindow.py:1203 pynicotine/gtkgui/sdchrome.py:34
+#: pynicotine/gtkgui/mainwindow.py:1207 pynicotine/gtkgui/sdchrome.py:34
 #: pynicotine/gtkgui/sdsettings.py:680 pynicotine/gtkgui/sdtour.py:30
 #: pynicotine/gtkgui/search.py:133
 msgid "Search"
@@ -1850,7 +1850,7 @@ msgid "Abort"
 msgstr "Перервати"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1172
-#: pynicotine/gtkgui/mainwindow.py:1355
+#: pynicotine/gtkgui/mainwindow.py:1359
 #: pynicotine/gtkgui/ui/dialogs/download.ui:55
 #: pynicotine/gtkgui/ui/search.ui:10 pynicotine/gtkgui/ui/userbrowse.ui:10
 #: pynicotine/gtkgui/ui/userinfo.ui:10
@@ -2342,7 +2342,7 @@ msgid "Shares"
 msgstr "Спільні файли"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3817
-#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1202
+#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1206
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:679
 #: pynicotine/gtkgui/widgets/trayicon.py:75
 #: pynicotine/gtkgui/ui/mainwindow.ui:655
@@ -2883,9 +2883,9 @@ msgstr "Очистити список побажань?"
 msgid "Do you really want to clear your wishlist?"
 msgstr "Ви дійсно хочете очистити свій список побажань?"
 
-#: pynicotine/gtkgui/dialogs/wishlist.py:377 pynicotine/gtkgui/downloads.py:412
-#: pynicotine/gtkgui/downloads.py:429 pynicotine/gtkgui/transfers.py:375
-#: pynicotine/gtkgui/uploads.py:149 pynicotine/gtkgui/uploads.py:166
+#: pynicotine/gtkgui/dialogs/wishlist.py:377 pynicotine/gtkgui/downloads.py:417
+#: pynicotine/gtkgui/downloads.py:434 pynicotine/gtkgui/transfers.py:380
+#: pynicotine/gtkgui/uploads.py:154 pynicotine/gtkgui/uploads.py:171
 msgid "Clear All"
 msgstr "Очистити все"
 
@@ -2898,159 +2898,159 @@ msgstr ""
 "Елементи списку бажань автоматично шукаються через регулярні проміжки часу "
 "для виявлення файлів."
 
-#: pynicotine/gtkgui/downloads.py:39
+#: pynicotine/gtkgui/downloads.py:40
 #, python-format
 msgid "%s January"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:39
+#: pynicotine/gtkgui/downloads.py:40
 #, python-format
 msgid "%s February"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:39
+#: pynicotine/gtkgui/downloads.py:40
 #, python-format
 msgid "%s March"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:39
+#: pynicotine/gtkgui/downloads.py:40
 #, python-format
 msgid "%s April"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:39
+#: pynicotine/gtkgui/downloads.py:40
 #, python-format
 msgid "%s May"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:39
+#: pynicotine/gtkgui/downloads.py:40
 #, python-format
 msgid "%s June"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:40
+#: pynicotine/gtkgui/downloads.py:41
 #, python-format
 msgid "%s July"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:40
+#: pynicotine/gtkgui/downloads.py:41
 #, python-format
 msgid "%s August"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:40
+#: pynicotine/gtkgui/downloads.py:41
 #, python-format
 msgid "%s September"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:40
+#: pynicotine/gtkgui/downloads.py:41
 #, python-format
 msgid "%s October"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:40
+#: pynicotine/gtkgui/downloads.py:41
 #, python-format
 msgid "%s November"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:40
+#: pynicotine/gtkgui/downloads.py:41
 #, python-format
 msgid "%s December"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:46
+#: pynicotine/gtkgui/downloads.py:47
 msgid "_Resume"
 msgstr "_Відновити"
 
-#: pynicotine/gtkgui/downloads.py:47
+#: pynicotine/gtkgui/downloads.py:48
 msgid "P_ause"
 msgstr "П_ауза"
 
-#: pynicotine/gtkgui/downloads.py:75
+#: pynicotine/gtkgui/downloads.py:76
 msgid "Finished / Filtered"
 msgstr "Готово / відфільтровано"
 
-#: pynicotine/gtkgui/downloads.py:77 pynicotine/gtkgui/transfers.py:77
-#: pynicotine/gtkgui/uploads.py:61
+#: pynicotine/gtkgui/downloads.py:78 pynicotine/gtkgui/transfers.py:77
+#: pynicotine/gtkgui/uploads.py:62
 msgid "Finished"
 msgstr "Готово"
 
-#: pynicotine/gtkgui/downloads.py:78 pynicotine/gtkgui/transfers.py:75
+#: pynicotine/gtkgui/downloads.py:79 pynicotine/gtkgui/transfers.py:75
 msgid "Paused"
 msgstr "Призупинено"
 
-#: pynicotine/gtkgui/downloads.py:79 pynicotine/gtkgui/transfers.py:78
+#: pynicotine/gtkgui/downloads.py:80 pynicotine/gtkgui/transfers.py:78
 msgid "Filtered"
 msgstr "Відфільтровано"
 
-#: pynicotine/gtkgui/downloads.py:80
+#: pynicotine/gtkgui/downloads.py:81
 msgid "Deleted"
 msgstr "Видалено"
 
-#: pynicotine/gtkgui/downloads.py:81 pynicotine/gtkgui/uploads.py:65
+#: pynicotine/gtkgui/downloads.py:82 pynicotine/gtkgui/uploads.py:66
 msgid "Queued…"
 msgstr "У черзі…"
 
-#: pynicotine/gtkgui/downloads.py:83 pynicotine/gtkgui/uploads.py:67
+#: pynicotine/gtkgui/downloads.py:84 pynicotine/gtkgui/uploads.py:68
 msgid "Everything…"
 msgstr "Все…"
 
-#: pynicotine/gtkgui/downloads.py:128
+#: pynicotine/gtkgui/downloads.py:129
 msgid "Share a Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:165 pynicotine/gtkgui/transfers.py:346
+#: pynicotine/gtkgui/downloads.py:166 pynicotine/gtkgui/transfers.py:346
 msgid "Find Another Source"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:167
+#: pynicotine/gtkgui/downloads.py:168
 msgid "Keep Waiting"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:235
+#: pynicotine/gtkgui/downloads.py:236
 #, python-format
 msgid "You've been waiting %(hours)s h for %(album)s"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:239
+#: pynicotine/gtkgui/downloads.py:240
 #, python-format
 msgid "You're number %(position)s in %(user)s's queue and it hasn't moved."
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:242
+#: pynicotine/gtkgui/downloads.py:243
 #, python-format
 msgid "Your place in %(user)s's queue hasn't moved."
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:244
+#: pynicotine/gtkgui/downloads.py:245
 msgid ""
 "We can look for the same album, in the same quality, from someone with a "
 "free slot."
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:247
+#: pynicotine/gtkgui/downloads.py:248
 #, python-format
 msgid "%(num)s more albums are waiting too."
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:339
+#: pynicotine/gtkgui/downloads.py:340
 #, python-format
 msgid "You have %(days)s days left to share at least %(minimum)s files"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:342
+#: pynicotine/gtkgui/downloads.py:343
 #, python-format
 msgid ""
 "You share %(num)s now. Until %(date)s you can download anyway; after that, "
 "Souldigger asks you for the same minimum you ask of others."
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:348
+#: pynicotine/gtkgui/downloads.py:349
 #, python-format
 msgid "You can't download anything until you share at least %s files"
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:350
+#: pynicotine/gtkgui/downloads.py:351
 #, python-format
 msgid ""
 "You share %(num)s now and the month of grace is over. You ask others for "
@@ -3058,28 +3058,28 @@ msgid ""
 "in Settings › Shares and Locks (0 = like the Soulseek of always)."
 msgstr ""
 
-#: pynicotine/gtkgui/downloads.py:398
+#: pynicotine/gtkgui/downloads.py:403
 #, fuzzy, python-format
 msgid "Downloading: %(speed)s ( %(active_users)s )"
 msgstr "Завантаження (швидкість / активні користувачі)"
 
-#: pynicotine/gtkgui/downloads.py:408
+#: pynicotine/gtkgui/downloads.py:413
 msgid "Clear Queued Downloads"
 msgstr "Очистити завантаження в черзі"
 
-#: pynicotine/gtkgui/downloads.py:409
+#: pynicotine/gtkgui/downloads.py:414
 msgid "Do you really want to clear all queued downloads?"
 msgstr "Ви дійсно хочете очистити всі завантаження в черзі?"
 
-#: pynicotine/gtkgui/downloads.py:425
+#: pynicotine/gtkgui/downloads.py:430
 msgid "Clear All Downloads"
 msgstr "Очистити всі завантаження"
 
-#: pynicotine/gtkgui/downloads.py:426
+#: pynicotine/gtkgui/downloads.py:431
 msgid "Do you really want to clear all downloads?"
 msgstr "Ви дійсно хочете очистити всі завантаження?"
 
-#: pynicotine/gtkgui/downloads.py:448
+#: pynicotine/gtkgui/downloads.py:453
 #, fuzzy, python-format
 msgid "Download %(num)s File?"
 msgid_plural "Download %(num)s Files?"
@@ -3087,7 +3087,7 @@ msgstr[0] "Завантажити файли %(num)i?"
 msgstr[1] "Завантажити файли %(num)i?"
 msgstr[2] "Завантажити файли %(num)i?"
 
-#: pynicotine/gtkgui/downloads.py:453
+#: pynicotine/gtkgui/downloads.py:458
 #, fuzzy, python-format
 msgid ""
 "Do you really want to download %(num)s file from %(user)s's folder "
@@ -3102,7 +3102,7 @@ msgstr[1] ""
 msgstr[2] ""
 "Ви дійсно хочете завантажити файли %(num)i з каталогу %(user)s %(folder)s?"
 
-#: pynicotine/gtkgui/downloads.py:459
+#: pynicotine/gtkgui/downloads.py:464
 #: pynicotine/gtkgui/ui/dialogs/download.ui:15
 #, fuzzy
 msgid "_Download"
@@ -3215,85 +3215,93 @@ msgstr "Інтереси"
 msgid "My Shares"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:1118 pynicotine/gtkgui/sdsettings.py:508
+#: pynicotine/gtkgui/mainwindow.py:1082
+msgid "Connected"
+msgstr "Підключено"
+
+#: pynicotine/gtkgui/mainwindow.py:1082 pynicotine/gtkgui/sdchrome.py:294
+msgid "Disconnected"
+msgstr "Відключено"
+
+#: pynicotine/gtkgui/mainwindow.py:1122 pynicotine/gtkgui/sdsettings.py:508
 msgid "Clear"
 msgstr "Очистити"
 
-#: pynicotine/gtkgui/mainwindow.py:1204 pynicotine/gtkgui/sdchrome.py:37
+#: pynicotine/gtkgui/mainwindow.py:1208 pynicotine/gtkgui/sdchrome.py:37
 #: pynicotine/gtkgui/sdsettings.py:681
 #: pynicotine/plugins/core_commands/__init__.py:12
 msgid "Chat"
 msgstr "Чат"
 
-#: pynicotine/gtkgui/mainwindow.py:1206
+#: pynicotine/gtkgui/mainwindow.py:1210
 #, fuzzy
 msgid "[Debug] [SLOW] Connections"
 msgstr "[Відлагодження] Підключення"
 
-#: pynicotine/gtkgui/mainwindow.py:1207
+#: pynicotine/gtkgui/mainwindow.py:1211
 #, fuzzy
 msgid "[Debug] [SLOW] Messages"
 msgstr "[Відлагодження] Повідомлення"
 
-#: pynicotine/gtkgui/mainwindow.py:1208
+#: pynicotine/gtkgui/mainwindow.py:1212
 #, fuzzy
 msgid "[Debug] [SLOW] Transfers"
 msgstr "[Відлагодження] Передачі"
 
-#: pynicotine/gtkgui/mainwindow.py:1209
+#: pynicotine/gtkgui/mainwindow.py:1213
 msgid "[Debug] Miscellaneous"
 msgstr "[Відлагодження] Різне"
 
-#: pynicotine/gtkgui/mainwindow.py:1214
+#: pynicotine/gtkgui/mainwindow.py:1218
 msgid "_Find…"
 msgstr "_Знайти…"
 
-#: pynicotine/gtkgui/mainwindow.py:1216 pynicotine/gtkgui/mainwindow.py:1250
+#: pynicotine/gtkgui/mainwindow.py:1220 pynicotine/gtkgui/mainwindow.py:1254
 #: pynicotine/gtkgui/search.py:862
 msgid "_Copy"
 msgstr "_Копіювати"
 
-#: pynicotine/gtkgui/mainwindow.py:1217
+#: pynicotine/gtkgui/mainwindow.py:1221
 msgid "Copy _All"
 msgstr "Копіювати _Все"
 
-#: pynicotine/gtkgui/mainwindow.py:1222
+#: pynicotine/gtkgui/mainwindow.py:1226
 #, fuzzy
 msgid "View _Debug Logs"
 msgstr "Переглянути журнали _налагодження"
 
-#: pynicotine/gtkgui/mainwindow.py:1223
+#: pynicotine/gtkgui/mainwindow.py:1227
 #, fuzzy
 msgid "View _Transfer Logs"
 msgstr "Переглянути журнал _передач"
 
-#: pynicotine/gtkgui/mainwindow.py:1227
+#: pynicotine/gtkgui/mainwindow.py:1231
 msgid "_Log Categories"
 msgstr "_Категорії журналу"
 
-#: pynicotine/gtkgui/mainwindow.py:1229
+#: pynicotine/gtkgui/mainwindow.py:1233
 msgid "Clear Log View"
 msgstr "Очистити вигляд журналу"
 
-#: pynicotine/gtkgui/mainwindow.py:1301
+#: pynicotine/gtkgui/mainwindow.py:1305
 msgid "Scanning Shares"
 msgstr "Сканування спільних каталогів"
 
-#: pynicotine/gtkgui/mainwindow.py:1307
+#: pynicotine/gtkgui/mainwindow.py:1311
 #, fuzzy, python-format
 msgid "Scanned Folders: %s"
 msgstr "Спільні каталоги"
 
-#: pynicotine/gtkgui/mainwindow.py:1310
+#: pynicotine/gtkgui/mainwindow.py:1314
 #, fuzzy
 msgid "Preparing Shares"
 msgstr "Підготовка спільних каталогів"
 
-#: pynicotine/gtkgui/mainwindow.py:1327
+#: pynicotine/gtkgui/mainwindow.py:1331
 msgid "Stop Scanning"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:1339
+#: pynicotine/gtkgui/mainwindow.py:1343
 #, fuzzy
 msgid "Rescan Failed"
 msgstr "Пересканування спільних каталогів"
@@ -3359,7 +3367,7 @@ msgid ""
 "with access see it."
 msgstr ""
 
-#: pynicotine/gtkgui/myshares.py:292 pynicotine/gtkgui/transfers.py:626
+#: pynicotine/gtkgui/myshares.py:292 pynicotine/gtkgui/transfers.py:631
 msgid "Show"
 msgstr ""
 
@@ -3813,7 +3821,7 @@ msgid "View Chat Log"
 msgstr "Переглянути журнал чату"
 
 #: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:863
-#: pynicotine/gtkgui/transfers.py:376 pynicotine/gtkgui/transfers.py:1878
+#: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1883
 #: pynicotine/gtkgui/userbrowse.py:316 pynicotine/gtkgui/userbrowse.py:328
 #: pynicotine/gtkgui/userbrowse.py:402 pynicotine/gtkgui/userbrowse.py:414
 #, fuzzy
@@ -4037,17 +4045,17 @@ msgstr ""
 msgid "Dark Mode"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:299
+#: pynicotine/gtkgui/sdchrome.py:328
 #, python-format
 msgid "You share %(num)s files"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:302
+#: pynicotine/gtkgui/sdchrome.py:331
 #, python-format
 msgid "You share %(num)s files (%(locked)s locked)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:308
+#: pynicotine/gtkgui/sdchrome.py:337
 #, python-format
 msgid "minimum to download from you: %s files"
 msgstr ""
@@ -7212,17 +7220,13 @@ msgstr ""
 msgid "Private Message"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:850
-msgid "Enter"
-msgstr ""
-
-#: pynicotine/gtkgui/search.py:859 pynicotine/gtkgui/transfers.py:371
-#: pynicotine/gtkgui/widgets/popupmenu.py:491
+#: pynicotine/gtkgui/search.py:859 pynicotine/gtkgui/transfers.py:376
+#: pynicotine/gtkgui/widgets/popupmenu.py:498
 #, fuzzy
 msgid "View User _Profile"
 msgstr "Переглянути _профіль користувача"
 
-#: pynicotine/gtkgui/search.py:860 pynicotine/gtkgui/transfers.py:372
+#: pynicotine/gtkgui/search.py:860 pynicotine/gtkgui/transfers.py:377
 #, fuzzy
 msgid "_Browse Folder"
 msgstr "Перегляд папки"
@@ -7281,7 +7285,7 @@ msgstr ""
 msgid "Right-click to remove"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1156 pynicotine/gtkgui/transfers.py:395
+#: pynicotine/gtkgui/search.py:1156 pynicotine/gtkgui/transfers.py:400
 msgid "File"
 msgstr ""
 
@@ -7465,11 +7469,11 @@ msgstr "З'єднання закрито"
 msgid "Connection timeout"
 msgstr "Час очікування з'єднання вичерпано"
 
-#: pynicotine/gtkgui/transfers.py:74 pynicotine/gtkgui/transfers.py:1410
+#: pynicotine/gtkgui/transfers.py:74 pynicotine/gtkgui/transfers.py:1415
 msgid "User logged off"
 msgstr "Користувач вийшов"
 
-#: pynicotine/gtkgui/transfers.py:76 pynicotine/gtkgui/uploads.py:62
+#: pynicotine/gtkgui/transfers.py:76 pynicotine/gtkgui/uploads.py:63
 msgid "Cancelled"
 msgstr "Скасовано"
 
@@ -7527,172 +7531,172 @@ msgstr "_Знайти елемент"
 msgid "Open Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:349
+#: pynicotine/gtkgui/transfers.py:349 pynicotine/gtkgui/transfers.py:355
 msgid "Remove From List"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:374
+#: pynicotine/gtkgui/transfers.py:379
 #, fuzzy
 msgid "_Copy & Search"
 msgstr "Копіювати пошуковий термін"
 
-#: pynicotine/gtkgui/transfers.py:399
+#: pynicotine/gtkgui/transfers.py:404
 msgid "Progress"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:440
+#: pynicotine/gtkgui/transfers.py:445
 msgid "_Open Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:444
+#: pynicotine/gtkgui/transfers.py:449
 msgid "_Remove"
 msgstr "_Видалити"
 
-#: pynicotine/gtkgui/transfers.py:445
+#: pynicotine/gtkgui/transfers.py:450
 msgid "Clear _Finished"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:491
+#: pynicotine/gtkgui/transfers.py:496
 msgid "_Undo"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:569
+#: pynicotine/gtkgui/transfers.py:574
 msgid "1 file removed"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:569
+#: pynicotine/gtkgui/transfers.py:574
 #, python-format
 msgid "%(num)s files removed"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:646
+#: pynicotine/gtkgui/transfers.py:651
 msgid "Search downloads"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:780
+#: pynicotine/gtkgui/transfers.py:785
 msgid "All"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:780 pynicotine/gtkgui/transfers.py:814
-#: pynicotine/gtkgui/transfers.py:820
+#: pynicotine/gtkgui/transfers.py:785 pynicotine/gtkgui/transfers.py:819
+#: pynicotine/gtkgui/transfers.py:825
 msgid "To Listen"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:780
+#: pynicotine/gtkgui/transfers.py:785
 msgid "Incomplete Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:817
+#: pynicotine/gtkgui/transfers.py:822
 msgid "Find Missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:879
+#: pynicotine/gtkgui/transfers.py:884
 #, python-format
 msgid "%(num)s albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:879
+#: pynicotine/gtkgui/transfers.py:884
 msgid "1 album"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1007
+#: pynicotine/gtkgui/transfers.py:1012
 #, python-format
 msgid "Queue full · back at %s"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1015
+#: pynicotine/gtkgui/transfers.py:1020
 msgid "FLAC suspect"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1018
+#: pynicotine/gtkgui/transfers.py:1023
 msgid "Broken file"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1021
+#: pynicotine/gtkgui/transfers.py:1026
 msgid "Finished · FLAC checked"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1202
+#: pynicotine/gtkgui/transfers.py:1207
 #, python-format
 msgid "%(finished)s of %(total)s · %(missing)s missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1205
+#: pynicotine/gtkgui/transfers.py:1210
 #, python-format
 msgid "%(finished)s of %(total)s · %(percent)s %%"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1213
+#: pynicotine/gtkgui/transfers.py:1218
 #, python-format
 msgid "about %s left"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1745
+#: pynicotine/gtkgui/transfers.py:1750
 msgid "Select User's Transfers"
 msgstr "Виберіть передачі користувачів"
 
-#: pynicotine/gtkgui/transfers.py:1870 pynicotine/gtkgui/userbrowse.py:393
+#: pynicotine/gtkgui/transfers.py:1875 pynicotine/gtkgui/userbrowse.py:393
 msgid "_Open File"
 msgstr "_Відкрити файл"
 
-#: pynicotine/gtkgui/transfers.py:1870
+#: pynicotine/gtkgui/transfers.py:1875
 #, fuzzy
 msgid "_Open Files"
 msgstr "_Відкрити файл"
 
-#: pynicotine/gtkgui/transfers.py:1886
+#: pynicotine/gtkgui/transfers.py:1891
 #, python-format
 msgid "%(username)s (%(status)s)"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1886
+#: pynicotine/gtkgui/transfers.py:1891
 #, fuzzy
 msgid "Buddy"
 msgstr "Додати _друга"
 
-#: pynicotine/gtkgui/uploads.py:33
+#: pynicotine/gtkgui/uploads.py:34
 msgid "_Abort"
 msgstr "_Перервати"
 
-#: pynicotine/gtkgui/uploads.py:58
+#: pynicotine/gtkgui/uploads.py:59
 msgid "Finished / Cancelled / Failed"
 msgstr "Завершено / Скасовано / Не вдалося"
 
-#: pynicotine/gtkgui/uploads.py:59
+#: pynicotine/gtkgui/uploads.py:60
 msgid "Finished / Cancelled"
 msgstr "Завершено / Скасовано"
 
-#: pynicotine/gtkgui/uploads.py:63
+#: pynicotine/gtkgui/uploads.py:64
 msgid "Failed"
 msgstr "Не вдалося"
 
-#: pynicotine/gtkgui/uploads.py:64
+#: pynicotine/gtkgui/uploads.py:65
 msgid "User Logged Off"
 msgstr "Користувач вийшов"
 
-#: pynicotine/gtkgui/uploads.py:119
+#: pynicotine/gtkgui/uploads.py:124
 #, fuzzy, python-format
 msgid "Uploading: %(speed)s ( %(active_users)s )"
 msgstr "Вивантаження (швидкість / активні користувачі)"
 
-#: pynicotine/gtkgui/uploads.py:136
+#: pynicotine/gtkgui/uploads.py:141
 #, fuzzy
 msgid "Quitting…"
 msgstr "_Вийти…"
 
-#: pynicotine/gtkgui/uploads.py:145
+#: pynicotine/gtkgui/uploads.py:150
 msgid "Clear Queued Uploads"
 msgstr "Очистити чергу вивантажень"
 
-#: pynicotine/gtkgui/uploads.py:146
+#: pynicotine/gtkgui/uploads.py:151
 msgid "Do you really want to clear all queued uploads?"
 msgstr "Ви дійсно хочете очистити всі вивантаження в черзі?"
 
-#: pynicotine/gtkgui/uploads.py:162
+#: pynicotine/gtkgui/uploads.py:167
 msgid "Clear All Uploads"
 msgstr "Очистити всі вивантаження"
 
-#: pynicotine/gtkgui/uploads.py:163
+#: pynicotine/gtkgui/uploads.py:168
 msgid "Do you really want to clear all uploads?"
 msgstr "Ви дійсно хочете очистити всі вивантаження?"
 
@@ -7925,8 +7929,8 @@ msgstr "Додати _друга"
 msgid "Unban User"
 msgstr "Блокувати користувача"
 
-#: pynicotine/gtkgui/userinfo.py:612 pynicotine/gtkgui/widgets/popupmenu.py:510
-#: pynicotine/gtkgui/widgets/popupmenu.py:546
+#: pynicotine/gtkgui/userinfo.py:612 pynicotine/gtkgui/widgets/popupmenu.py:517
+#: pynicotine/gtkgui/widgets/popupmenu.py:553
 msgid "Ban User"
 msgstr "Блокувати користувача"
 
@@ -7935,8 +7939,8 @@ msgstr "Блокувати користувача"
 msgid "Unignore User"
 msgstr "Ігнорувати користувача"
 
-#: pynicotine/gtkgui/userinfo.py:616 pynicotine/gtkgui/widgets/popupmenu.py:511
-#: pynicotine/gtkgui/widgets/popupmenu.py:547
+#: pynicotine/gtkgui/userinfo.py:616 pynicotine/gtkgui/widgets/popupmenu.py:518
+#: pynicotine/gtkgui/widgets/popupmenu.py:554
 msgid "Ignore User"
 msgstr "Ігнорувати користувача"
 
@@ -8070,7 +8074,7 @@ msgstr "Всі вкладки"
 msgid "Re_open Closed Tab"
 msgstr "_Закрити вкладинку"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:461
+#: pynicotine/gtkgui/widgets/popupmenu.py:468
 #, fuzzy, python-format
 msgid "%(num)s File Selected"
 msgid_plural "%(num)s Files Selected"
@@ -8078,137 +8082,137 @@ msgstr[0] "Вибрано %s файл(-ів)"
 msgstr[1] "Вибрано %s файл(-ів)"
 msgstr[2] "Вибрано %s файл(-ів)"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:494
+#: pynicotine/gtkgui/widgets/popupmenu.py:501
 #: pynicotine/gtkgui/ui/userinfo.ui:504
 msgid "_Send Message"
 msgstr "_Відправити повідомлення"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:497
+#: pynicotine/gtkgui/widgets/popupmenu.py:504
 #: pynicotine/gtkgui/ui/userinfo.ui:538
 msgid "_Browse Files"
 msgstr "_Перегляд файлів"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:501
+#: pynicotine/gtkgui/widgets/popupmenu.py:508
 msgid "Send Them a _Folder…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:502
+#: pynicotine/gtkgui/widgets/popupmenu.py:509
 msgid "_Gift Privilege Days…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:506
-#: pynicotine/gtkgui/widgets/popupmenu.py:540
+#: pynicotine/gtkgui/widgets/popupmenu.py:513
+#: pynicotine/gtkgui/widgets/popupmenu.py:547
 #, fuzzy
 msgid "_Add Buddy"
 msgstr "Д_одати друга"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:513
-#: pynicotine/gtkgui/widgets/popupmenu.py:548
+#: pynicotine/gtkgui/widgets/popupmenu.py:520
+#: pynicotine/gtkgui/widgets/popupmenu.py:555
 msgid "Ban IP Address"
 msgstr "Забанити IP-адресу"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:514
-#: pynicotine/gtkgui/widgets/popupmenu.py:549
+#: pynicotine/gtkgui/widgets/popupmenu.py:521
+#: pynicotine/gtkgui/widgets/popupmenu.py:556
 msgid "Ignore IP Address"
 msgstr "Ігнорувати IP-адресу"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:515
+#: pynicotine/gtkgui/widgets/popupmenu.py:522
 msgid "Show IP A_ddress"
 msgstr "Показати IP-_адресу"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:517
-#: pynicotine/gtkgui/widgets/popupmenu.py:558
+#: pynicotine/gtkgui/widgets/popupmenu.py:524
+#: pynicotine/gtkgui/widgets/popupmenu.py:565
 msgid "Private Rooms"
 msgstr "Приватні кімнати"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:565
+#: pynicotine/gtkgui/widgets/popupmenu.py:572
 #, python-format
 msgid "Make Owner of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:583
+#: pynicotine/gtkgui/widgets/popupmenu.py:590
 #, python-format
 msgid "Remove from Private Room %s"
 msgstr "Видалити з приватної кімнати %s"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:586
+#: pynicotine/gtkgui/widgets/popupmenu.py:593
 #, python-format
 msgid "Add to Private Room %s"
 msgstr "Додати до приватної кімнати %s"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:593
+#: pynicotine/gtkgui/widgets/popupmenu.py:600
 #, python-format
 msgid "Remove as Operator of %s"
 msgstr "Видалити як оператора %s"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:597
+#: pynicotine/gtkgui/widgets/popupmenu.py:604
 #, python-format
 msgid "Add as Operator of %s"
 msgstr "Додати як оператора %s"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:628
+#: pynicotine/gtkgui/widgets/popupmenu.py:635
 msgid "You can only send folders you share. Add it in My Shares first."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:631
+#: pynicotine/gtkgui/widgets/popupmenu.py:638
 #, python-format
 msgid ""
 "Everything in this folder is locked, and %s has no access to it. Give them "
 "access first in My Shares."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:635
+#: pynicotine/gtkgui/widgets/popupmenu.py:642
 #, python-format
 msgid ""
 "%(num)s files are in %(user)s's queue. They'll get them if their program "
 "lets you send them files: in Souldigger, if you're in one of their groups."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:640
+#: pynicotine/gtkgui/widgets/popupmenu.py:647
 #, python-format
 msgid "%s locked files stay out because they have no access."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:643
+#: pynicotine/gtkgui/widgets/popupmenu.py:650
 msgid "Send Them a Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:655
+#: pynicotine/gtkgui/widgets/popupmenu.py:662
 msgid "Write a number of days."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:670
-#: pynicotine/gtkgui/widgets/popupmenu.py:685
+#: pynicotine/gtkgui/widgets/popupmenu.py:677
+#: pynicotine/gtkgui/widgets/popupmenu.py:692
 msgid "Gift Privilege Days"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:671
+#: pynicotine/gtkgui/widgets/popupmenu.py:678
 msgid ""
 "You have no privilege days to gift. You get them by making a donation to "
 "Soulseek: Settings › About › Become privileged."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:677
+#: pynicotine/gtkgui/widgets/popupmenu.py:684
 #, python-format
 msgid ""
 "Gift %(user)s some of your Soulseek privilege days. You have %(days)s left."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:687
+#: pynicotine/gtkgui/widgets/popupmenu.py:694
 msgid "_Gift"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:701
+#: pynicotine/gtkgui/widgets/popupmenu.py:708
 #, python-format
 msgid "Send a Folder to %s"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:724
+#: pynicotine/gtkgui/widgets/popupmenu.py:731
 #, fuzzy
 msgid "Change Room Owner?"
 msgstr "Назви кімнат"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:725
+#: pynicotine/gtkgui/widgets/popupmenu.py:732
 #, fuzzy, python-format
 msgid ""
 "Do you really want to make %(user)s the new owner of your private room "
@@ -13589,12 +13593,6 @@ msgstr "Команда Nicotine+"
 
 #~ msgid "Block IP Address"
 #~ msgstr "Блокувати IP-адресу"
-
-#~ msgid "Connected"
-#~ msgstr "Підключено"
-
-#~ msgid "Disconnected"
-#~ msgstr "Відключено"
 
 #~ msgid "Disconnected (Tray)"
 #~ msgstr "Відключено (лоток)"
