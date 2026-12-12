@@ -1442,6 +1442,9 @@ button.sd-swatch:hover { box-shadow: 0 0 0 2px var(--sd-l3); }
 button.sd-swatch:checked { box-shadow: 0 0 0 2px var(--sd-win), 0 0 0 4px var(--sd-t0); }
 button.sd-swatch-windows { background-color: #0078d4; color: #ffffff; border-radius: 4px; }
 button.sd-swatch-windows image { -gtk-icon-size: 14px; }
+button.sd-swatch-custom { background-color: transparent; background-image: none; border: 1px dashed var(--sd-l3); color: var(--sd-t2); }
+button.sd-swatch-custom image { -gtk-icon-size: 14px; }
+button.sd-swatch-custom.sd-swatch-on { border: none; box-shadow: 0 0 0 2px var(--sd-win), 0 0 0 4px var(--sd-t0); }
 label.sd-settings-row-title { font-size: var(--sd-fs-body); color: var(--sd-t00); }
 /* W-Cerca: «Filters 2» between the field and «Search» */
 button.sd-filters-proxy { min-height: 32px; padding: 0 12px; }
@@ -1495,8 +1498,16 @@ box.sd-chat-notice image { color: var(--sd-accent); margin-top: 2px; }
 box.sd-chat-notice button { min-height: 24px; padding: 0 12px; }
 menubutton.sd-chat-more > button { min-height: 24px; min-width: 24px; padding: 0; }
 .sd-search-modes { margin-right: 8px; }
-.sd-order-list button { min-height: 24px; min-width: 24px; padding: 0; }
-.sd-order-list > box { min-height: 28px; }
+.sd-order-preview { padding: 8px 8px; border-radius: 4px; background-color: var(--sd-win); border: 1px solid var(--sd-card-stroke); }
+.sd-order-preview-tab { padding: 0 8px; color: var(--sd-t0); font-size: var(--sd-fs-list); }
+.sd-order-preview .sd-tab-sep { margin: 2px 4px; }
+list.sd-order-list { min-width: 360px; padding: 4px; border-radius: 4px; background-color: var(--sd-ctl); border: 1px solid var(--sd-ctl-stroke); }
+list.sd-order-list > row { border-radius: 4px; padding: 0 4px 0 8px; min-height: 36px; }
+list.sd-order-list > row:hover { background-color: color-mix(in srgb, var(--sd-t0) 6%, transparent); }
+list.sd-order-list > row.sd-order-drop { box-shadow: inset 0 2px var(--sd-accent); }
+list.sd-order-list menubutton > button { min-height: 28px; min-width: 28px; padding: 0; }
+.sd-order-handle { color: var(--sd-t3); -gtk-icon-size: 16px; }
+list.sd-order-list > row:hover .sd-order-handle { color: var(--sd-t2); }
 
 /* Who Has Access › Groups (D-331): people and things as chips with ✕ */
 .sd-group-chip { padding: 0 2px 0 8px; min-height: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--sd-l3); }

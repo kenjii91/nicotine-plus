@@ -11,6 +11,8 @@ here; the rest of the mockup comes with its feature.
 
 import os
 
+from gi.repository import Gdk
+from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Graphene
 from gi.repository import Gtk
@@ -25,6 +27,7 @@ from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
 from pynicotine.gtkgui.widgets import sdtheme
 from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.slskmessages import UserStatus
 from pynicotine.utils import humanize
 from pynicotine.utils import open_folder_path
@@ -885,11 +888,18 @@ class SouldiggerSettings:
         box.append(texts)
 
         if row.kind == "order":
-            row.widget = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-            add_css_class(row.widget, "sd-order-list")
-            self._fill_order(row)
+            # The title above and the control below, full width (D-337): the list on the right was lost
+            box.set_orientation(Gtk.Orientation.VERTICAL)
+            box.set_spacing(12)
+            box.append(self._create_order(row))
 
-        control = row.widget if row.kind == "order" else self._create_control(row)
+            if row.sensitive is not None:
+                row.row_box = box
+                box.set_sensitive(bool(row.sensitive()))
+
+            return box
+
+        control = self._create_control(row)
 
         if control is not None:
             control.set_valign(Gtk.Align.CENTER)
@@ -991,40 +1001,171 @@ class SouldiggerSettings:
 
         return None
 
-    def _fill_order(self, row):
+    def _create_order(self, row):
+        """The order of the tabs at the top (D-324, D-337): a preview of the bar as it will look, and a list
+        that can be dragged by its handle, or moved with the ··· menu or Alt+↑/↓, as in Windows 11 lists."""
+
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        add_css_class(card, "sd-order")
+
+        row.order_preview = Gtk.Box(spacing=0, halign=Gtk.Align.START)
+        add_css_class(row.order_preview, "sd-order-preview")
+        card.append(row.order_preview)
+
+        row.widget = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, halign=Gtk.Align.START)
+        add_css_class(row.widget, "sd-order-list")
+        card.append(row.widget)
+
+        restore = Gtk.Button(label=_("Restore Classic Order"), halign=Gtk.Align.START)
+        add_css_class(restore, "flat")
+        add_css_class(restore, "sd-link-button")
+        restore.connect("clicked", self.on_order_restore, row)
+        card.append(restore)
+        row.order_restore = restore
+
+        self._fill_order(row)
+        return card
+
+    def _get_order(self, row):
 
         chrome = getattr(self.application.window, "sd_chrome", None)
-        names = {group_id: label for group_id, label, *_rest in chrome.GROUPS} if chrome is not None else {}
-        order = [group_id for group_id in row.get_value() if group_id in names]
-        order += [group_id for group_id in names if group_id not in order]
+        groups = {group[0]: group for group in chrome.GROUPS} if chrome is not None else {}
+        order = [group_id for group_id in row.get_value() if group_id in groups]
+        order += [group_id for group_id in groups if group_id not in order]
+        return order, groups
 
-        child = row.widget.get_first_child()
+    def _fill_order(self, row, focus_index=None):
+
+        order, groups = self._get_order(row)
+
+        # The preview: the tabs as they'll be at the top, with their lines between them
+        child = row.order_preview.get_first_child()
 
         while child is not None:
             next_child = child.get_next_sibling()
-            row.widget.remove(child)
+            row.order_preview.remove(child)
             child = next_child
 
         for index, group_id in enumerate(order):
-            line = Gtk.Box(spacing=4)
-            label = Gtk.Label(label=names[group_id], xalign=0, hexpand=True, width_chars=20)
-            line.append(label)
+            _group_id, label, icon_name, *_rest = groups[group_id]
 
-            for icon_name, tooltip, offset in (("go-up-symbolic", _("Move Up"), -1),
-                                               ("go-down-symbolic", _("Move Down"), 1)):
-                button = Gtk.Button(icon_name=icon_name, tooltip_text=tooltip)
-                add_css_class(button, "flat")
-                button.set_sensitive(0 <= index + offset < len(order))
-                button.connect("clicked", self.on_order_move, row, order, index, offset)
-                line.append(button)
+            if index:
+                separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
+                add_css_class(separator, "sd-tab-sep")
+                row.order_preview.append(separator)
 
-            row.widget.append(line)
+            tab = Gtk.Box(spacing=6)
+            add_css_class(tab, "sd-order-preview-tab")
+            tab.append(Gtk.Image(icon_name=icon_name))
+            tab.append(Gtk.Label(label=label))
+            row.order_preview.append(tab)
 
-    def on_order_move(self, _button, row, order, index, offset):
+        # The list
+        row.widget.remove_all()
+        last = len(order) - 1
 
-        order = list(order)
-        order[index], order[index + offset] = order[index + offset], order[index]
+        for index, group_id in enumerate(order):
+            _group_id, label, icon_name, *_rest = groups[group_id]
+
+            line = Gtk.Box(spacing=12)
+            add_css_class(line, "sd-order-line")
+
+            handle = Gtk.Image(icon_name="sd-drag-handle-symbolic", tooltip_text=_("Drag to move"))
+            add_css_class(handle, "sd-order-handle")
+            line.append(handle)
+
+            position = Gtk.Label(label=str(index + 1), width_chars=2, xalign=1)
+            add_css_class(position, "sd-t2")
+            line.append(position)
+            line.append(Gtk.Image(icon_name=icon_name))
+            line.append(Gtk.Label(label=label, xalign=0, hexpand=True))
+
+            menu_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("Move"), has_frame=False,
+                                         valign=Gtk.Align.CENTER)
+            add_css_class(menu_button, "sd-order-more")
+            line.append(menu_button)
+
+            list_row = Gtk.ListBoxRow(child=line, activatable=False)
+            menu_button.set_popover(self._create_order_menu(list_row, row, index, last))
+            list_row.order_index = index
+            row.widget.append(list_row)
+
+            # Drag by the handle (or anywhere on the line) to another place in the list
+            drag_source = Gtk.DragSource(actions=Gdk.DragAction.MOVE)
+            drag_source.connect("prepare", self._on_order_drag_prepare, index)
+            drag_source.connect("drag-begin", self._on_order_drag_begin, list_row)
+            list_row.add_controller(drag_source)
+
+            drop_target = Gtk.DropTarget.new(int, Gdk.DragAction.MOVE)
+            drop_target.connect("enter", self._on_order_drop_enter, list_row)
+            drop_target.connect("leave", self._on_order_drop_leave, list_row)
+            drop_target.connect("drop", self._on_order_drop, row, index)
+            list_row.add_controller(drop_target)
+
+            # Alt+↑ / Alt+↓, as in Windows lists that can be put in order
+            key_controller = Gtk.EventControllerKey()
+            key_controller.connect("key-pressed", self._on_order_key_pressed, row, index)
+            list_row.add_controller(key_controller)
+            list_row.set_focusable(True)
+
+        is_classic = order == list(row.get_default() or order)
+        row.order_restore.set_visible(not is_classic)
+
+        if focus_index is not None:
+            focus_row = row.widget.get_row_at_index(focus_index)
+
+            if focus_row is not None:
+                focus_row.grab_focus()
+
+    def _create_order_menu(self, list_row, row, index, last):
+        """«Move Up / Down / to the Start / to the End», a menu like the others (D-297)."""
+
+        actions = Gio.SimpleActionGroup()
+        menu = Gio.Menu()
+        section = Gio.Menu()
+
+        for name, text, target, enabled in (("up", _("Move Up"), index - 1, index > 0),
+                                            ("down", _("Move Down"), index + 1, index < last),
+                                            ("start", _("Move to the Start"), 0, index > 0),
+                                            ("end", _("Move to the End"), last, index < last)):
+            action = Gio.SimpleAction(name=name, enabled=enabled)
+            action.connect("activate", self._on_order_action, row, index, target)
+            actions.add_action(action)
+
+            if name == "start":
+                menu.append_section(None, section)
+                section = Gio.Menu()
+
+            section.append(text, f"order.{name}")
+
+        menu.append_section(None, section)
+        list_row.insert_action_group("order", actions)
+        return Gtk.PopoverMenu.new_from_model(menu)
+
+    def _on_order_action(self, _action, _parameter, row, index, target):
+        GLib.idle_add(self._move_order_item, row, index, target)
+
+    def _move_order_item(self, row, index, target):
+
+        order, _groups = self._get_order(row)
+
+        if index == target or not 0 <= target < len(order):
+            return False
+
+        order.insert(target, order.pop(index))
         row.set_value(order)
+        self._fill_order(row, focus_index=target)
+
+        chrome = getattr(self.application.window, "sd_chrome", None)
+
+        if chrome is not None:
+            chrome.update_tab_order()
+
+        return False
+
+    def on_order_restore(self, _button, row):
+
+        row.set_value(list(row.get_default()))
         self._fill_order(row)
 
         chrome = getattr(self.application.window, "sd_chrome", None)
@@ -1032,18 +1173,42 @@ class SouldiggerSettings:
         if chrome is not None:
             chrome.update_tab_order()
 
-        # Keep the focus on the moved item's arrow, so that it can be moved again with the keyboard
-        line = row.widget.get_first_child()
+    def _on_order_key_pressed(self, _controller, keyval, _keycode, state, row, index):
 
-        for _index in range(index + offset):
-            line = line.get_next_sibling()
+        if not state & Gdk.ModifierType.ALT_MASK:
+            return False
 
-        arrow = line.get_last_child() if offset > 0 else line.get_first_child().get_next_sibling()
+        if keyval in (Gdk.KEY_Up, Gdk.KEY_KP_Up):
+            self._move_order_item(row, index, index - 1)
+            return True
 
-        if not arrow.get_sensitive():
-            arrow = line.get_first_child().get_next_sibling() if offset > 0 else line.get_last_child()
+        if keyval in (Gdk.KEY_Down, Gdk.KEY_KP_Down):
+            self._move_order_item(row, index, index + 1)
+            return True
 
-        arrow.grab_focus()
+        return False
+
+    @staticmethod
+    def _on_order_drag_prepare(_source, _x, _y, index):
+        return Gdk.ContentProvider.new_for_value(index)
+
+    @staticmethod
+    def _on_order_drag_begin(source, _drag, list_row):
+        source.set_icon(Gtk.WidgetPaintable(widget=list_row), 16, 16)
+
+    @staticmethod
+    def _on_order_drop_enter(_target, _x, _y, list_row):
+        add_css_class(list_row, "sd-order-drop")
+        return Gdk.DragAction.MOVE
+
+    @staticmethod
+    def _on_order_drop_leave(_target, list_row):
+        remove_css_class(list_row, "sd-order-drop")
+
+    def _on_order_drop(self, _target, value, _x, _y, row, index):
+
+        GLib.idle_add(self._move_order_item, row, int(value), index)
+        return True
 
     @staticmethod
     def _create_long_text(row):
@@ -1113,7 +1278,9 @@ class SouldiggerSettings:
         group_button = None
         labels = accent_labels()
         css = []
-        ordered = [value for value in values if value != sdtheme.WINDOWS_ACCENT]
+        # A colour of one's own (#rrggbb) goes on the palette button at the end, not as one more circle
+        ordered = [value for value in values
+                   if value != sdtheme.WINDOWS_ACCENT and not str(value).startswith("#")]
 
         if sdtheme.WINDOWS_ACCENT in values:
             ordered.append(sdtheme.WINDOWS_ACCENT)
@@ -1140,10 +1307,90 @@ class SouldiggerSettings:
         Gtk.StyleContext.add_provider_for_display(  # pylint: disable=no-member
             box.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
 
+        # Any colour, with the system's colour picker, after a line, as in mockup 23
+        box.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_start=4, margin_end=4))
+        custom_button = Gtk.Button(valign=Gtk.Align.CENTER, tooltip_text=_("Custom Color…"),
+                                   child=Gtk.Image(icon_name="sd-palette-symbolic"))
+        add_css_class(custom_button, "sd-swatch")
+        add_css_class(custom_button, "sd-swatch-custom")
+        custom_button.connect("clicked", self.on_custom_accent_clicked, row)
+        box.append(custom_button)
+
+        row.custom_button = custom_button
+        row.custom_provider = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_display(  # pylint: disable=no-member
+            box.get_display(), row.custom_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 2)
         row.widget = box
         row.values = values
+        self._update_custom_swatch(row)
         self._update_accent_subtitle(row)
         return box
+
+    @staticmethod
+    def _update_custom_swatch(row):
+        """The palette button takes the colour of one's own, with the ring, when it's the one in use."""
+
+        value = str(row.get_value())
+        is_custom = value.startswith("#")
+        css = f"button.sd-swatch-custom.sd-swatch-on {{ background-color: {value}; }}" if is_custom else ""
+        row.custom_provider.load_from_string(css)
+
+        if is_custom:
+            add_css_class(row.custom_button, "sd-swatch-on")
+            row.custom_button.get_child().set_visible(False)
+        else:
+            remove_css_class(row.custom_button, "sd-swatch-on")
+            row.custom_button.get_child().set_visible(True)
+
+    def on_custom_accent_clicked(self, button, row):
+
+        initial = Gdk.RGBA()
+        initial.parse(sdtheme.resolve_accent(row.get_value()))
+        parent = button.get_root()
+
+        if hasattr(Gtk, "ColorDialog"):
+            dialog = Gtk.ColorDialog(title=_("Custom Color"), with_alpha=False, modal=True)
+            dialog.choose_rgba(parent, initial, None, self._on_custom_accent_chosen, row)
+            return
+
+        dialog = Gtk.ColorChooserDialog(title=_("Custom Color"), transient_for=parent, modal=True,
+                                        use_alpha=False, rgba=initial)
+        dialog.connect("response", self._on_custom_accent_response, row)
+        dialog.present()
+
+    def _on_custom_accent_chosen(self, dialog, result, row):
+
+        try:
+            rgba = dialog.choose_rgba_finish(result)
+        except GLib.Error:
+            # Closed without choosing
+            return
+
+        self._set_custom_accent(row, rgba)
+
+    def _on_custom_accent_response(self, dialog, response_id, row):
+
+        if response_id == Gtk.ResponseType.OK:
+            self._set_custom_accent(row, dialog.get_rgba())
+
+        dialog.destroy()
+
+    def _set_custom_accent(self, row, rgba):
+
+        value = f"#{round(rgba.red * 255):02x}{round(rgba.green * 255):02x}{round(rgba.blue * 255):02x}"
+
+        # None of the circles stays ringed
+        button = row.custom_button.get_parent().get_first_child()
+
+        while button is not None:
+            if isinstance(button, Gtk.ToggleButton):
+                button.set_active(False)
+
+            button = button.get_next_sibling()
+
+        row.set_value(value)
+        self._update_custom_swatch(row)
+        self._update_accent_subtitle(row)
 
     def on_swatch_toggled(self, button, row, value):
 
@@ -1151,6 +1398,7 @@ class SouldiggerSettings:
             return
 
         row.set_value(value)
+        self._update_custom_swatch(row)
         self._update_accent_subtitle(row)
 
     @staticmethod
@@ -1162,7 +1410,8 @@ class SouldiggerSettings:
         if subtitle_label is None:
             return
 
-        name = accent_labels().get(row.get_value(), str(row.get_value()))
+        value = str(row.get_value())
+        name = (_("Custom (%s)") % value.upper()) if value.startswith("#") else accent_labels().get(value, value)
         subtitle_label.set_label(_("Now: %(name)s. %(text)s") % {"name": name, "text": row.subtitle})
 
     @staticmethod
