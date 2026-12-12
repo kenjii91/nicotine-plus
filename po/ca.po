@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:13+0000\n"
+"POT-Creation-Date: 2026-12-12 02:15+0000\n"
 "PO-Revision-Date: 2026-11-23 21:25+0000\n"
 "Last-Translator: Aniol <aniol@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/ca/>\n"
@@ -67,7 +67,7 @@ msgstr "Cerca fitxers"
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:34
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:50
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
-#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1205
+#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1209
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:678
 #: pynicotine/gtkgui/sdwizard.py:307 pynicotine/gtkgui/sdwizard.py:452
 #: pynicotine/gtkgui/widgets/trayicon.py:74
@@ -263,7 +263,7 @@ msgstr "S'ha fet una còpia de seguretat de la configuració a: %s"
 msgid "Starting %(program)s %(version)s"
 msgstr "Iniciant %(program)s %(version)s"
 
-#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1207
+#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1214
 #, python-format
 msgid "Loaded %(program)s %(version)s"
 msgstr "S'ha carregat %(program)s %(version)s"
@@ -391,139 +391,139 @@ msgstr "%s no és compatible amb aquest sistema operatiu"
 msgid "Cannot find %s, please install it"
 msgstr "No es troba %s; cal instal·lar-lo"
 
-#: pynicotine/gtkgui/application.py:328
+#: pynicotine/gtkgui/application.py:335
 #: pynicotine/gtkgui/widgets/trayicon.py:86
 msgid "_Connect"
 msgstr "_Connectar"
 
-#: pynicotine/gtkgui/application.py:329
+#: pynicotine/gtkgui/application.py:336
 #: pynicotine/gtkgui/widgets/trayicon.py:87
 msgid "_Disconnect"
 msgstr "_Desconnectar"
 
-#: pynicotine/gtkgui/application.py:330
+#: pynicotine/gtkgui/application.py:337
 msgid "Soulseek Pri_vileges"
 msgstr "Pri_vilegis de Soulseek"
 
-#: pynicotine/gtkgui/application.py:336
+#: pynicotine/gtkgui/application.py:343
 msgid "_Preferences"
 msgstr "_Preferències"
 
-#: pynicotine/gtkgui/application.py:342 pynicotine/gtkgui/application.py:585
+#: pynicotine/gtkgui/application.py:349 pynicotine/gtkgui/application.py:592
 #: pynicotine/gtkgui/widgets/trayicon.py:92
 msgid "_Quit"
 msgstr "_Surt"
 
-#: pynicotine/gtkgui/application.py:359
+#: pynicotine/gtkgui/application.py:366
 msgid "Browse _Public Shares"
 msgstr "Navega pels _fitxers compartits públics"
 
-#: pynicotine/gtkgui/application.py:360
+#: pynicotine/gtkgui/application.py:367
 msgid "Browse _Buddy Shares"
 msgstr "Navega pels _fitxers compartits dels amics"
 
-#: pynicotine/gtkgui/application.py:361
+#: pynicotine/gtkgui/application.py:368
 msgid "Browse _Trusted Shares"
 msgstr "Navega pels _fitxers compartits de confiança"
 
-#: pynicotine/gtkgui/application.py:370 pynicotine/gtkgui/application.py:443
+#: pynicotine/gtkgui/application.py:377 pynicotine/gtkgui/application.py:450
 msgid "_Rescan Shares"
 msgstr "_Torna a explorar els fitxers compartits"
 
-#: pynicotine/gtkgui/application.py:371 pynicotine/gtkgui/application.py:445
+#: pynicotine/gtkgui/application.py:378 pynicotine/gtkgui/application.py:452
 msgid "Configure _Shares"
 msgstr "Configura _els fitxers compartits"
 
-#: pynicotine/gtkgui/application.py:400
+#: pynicotine/gtkgui/application.py:407
 msgid "_Keyboard Shortcuts"
 msgstr "_Dreceres de teclat"
 
-#: pynicotine/gtkgui/application.py:401
+#: pynicotine/gtkgui/application.py:408
 msgid "_Setup Assistant"
 msgstr "_Assistent de configuració"
 
-#: pynicotine/gtkgui/application.py:402
+#: pynicotine/gtkgui/application.py:409
 msgid "_Transfer Statistics"
 msgstr "_Estadístiques de transferència"
 
-#: pynicotine/gtkgui/application.py:407
+#: pynicotine/gtkgui/application.py:414
 msgid "Report a _Bug"
 msgstr "Informar d'un _error"
 
-#: pynicotine/gtkgui/application.py:408
+#: pynicotine/gtkgui/application.py:415
 msgid "Improve T_ranslations"
 msgstr "Millora les traduccions"
 
-#: pynicotine/gtkgui/application.py:412
+#: pynicotine/gtkgui/application.py:419
 msgid "_About Souldigger"
 msgstr "_Sobre Souldigger"
 
-#: pynicotine/gtkgui/application.py:423
+#: pynicotine/gtkgui/application.py:430
 msgid "_File"
 msgstr "_Fitxer"
 
-#: pynicotine/gtkgui/application.py:424
+#: pynicotine/gtkgui/application.py:431
 msgid "_Shares"
 msgstr "_Fitxers compartits"
 
-#: pynicotine/gtkgui/application.py:429
+#: pynicotine/gtkgui/application.py:436
 #: pynicotine/gtkgui/widgets/popupmenu.py:185
 msgid "_Window"
 msgstr "_Finestra"
 
-#: pynicotine/gtkgui/application.py:431 pynicotine/gtkgui/application.py:447
+#: pynicotine/gtkgui/application.py:438 pynicotine/gtkgui/application.py:454
 msgid "_Help"
 msgstr "_Ajuda"
 
-#: pynicotine/gtkgui/application.py:444
+#: pynicotine/gtkgui/application.py:451
 msgid "_Browse Shares"
 msgstr "_Navega pels fitxers compartits"
 
-#: pynicotine/gtkgui/application.py:503
+#: pynicotine/gtkgui/application.py:510
 #, python-format
 msgid "Unable to show notification: %s"
 msgstr "No es pot mostrar la notificació: %s"
 
-#: pynicotine/gtkgui/application.py:577
+#: pynicotine/gtkgui/application.py:584
 msgid "You are still uploading files. Do you really want to exit?"
 msgstr "Encara estàs compartint fitxers. Realment vols sortir?"
 
-#: pynicotine/gtkgui/application.py:578
+#: pynicotine/gtkgui/application.py:585
 msgid "Wait for uploads to finish"
 msgstr "Espereu que acabin les pujades"
 
-#: pynicotine/gtkgui/application.py:580
+#: pynicotine/gtkgui/application.py:587
 msgid "Do you really want to exit?"
 msgstr "Realment vols sortir?"
 
-#: pynicotine/gtkgui/application.py:584
+#: pynicotine/gtkgui/application.py:591
 #: pynicotine/gtkgui/widgets/dialogs.py:531
 msgid "_No"
 msgstr "_No"
 
-#: pynicotine/gtkgui/application.py:586
+#: pynicotine/gtkgui/application.py:593
 msgid "_Run in Background"
 msgstr "_Executa en segon pla"
 
-#: pynicotine/gtkgui/application.py:591
+#: pynicotine/gtkgui/application.py:598
 #: pynicotine/gtkgui/dialogs/preferences.py:2300
-#: pynicotine/gtkgui/sdchrome.py:161 pynicotine/gtkgui/sdhelp.py:315
+#: pynicotine/gtkgui/sdchrome.py:162 pynicotine/gtkgui/sdhelp.py:315
 #: pynicotine/plugins/core_commands/__init__.py:51
 msgid "Quit Souldigger"
 msgstr "Surt de Souldigger"
 
-#: pynicotine/gtkgui/application.py:612
+#: pynicotine/gtkgui/application.py:619
 msgid "Shares Not Available"
 msgstr "Fitxers compartits no disponibles"
 
-#: pynicotine/gtkgui/application.py:613 pynicotine/headless/application.py:125
+#: pynicotine/gtkgui/application.py:620 pynicotine/headless/application.py:125
 msgid ""
 "Verify that external disks are mounted and folder permissions are correct."
 msgstr ""
 "Comproveu que els discs externs estiguin muntats i que els permisos de les "
 "carpetes siguin correctes."
 
-#: pynicotine/gtkgui/application.py:616 pynicotine/gtkgui/application.py:643
+#: pynicotine/gtkgui/application.py:623 pynicotine/gtkgui/application.py:650
 #: pynicotine/gtkgui/chatrooms.py:233 pynicotine/gtkgui/chatrooms.py:1435
 #: pynicotine/gtkgui/dialogs/chathistory.py:304
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:134
@@ -546,19 +546,19 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Cancel·lar"
 
-#: pynicotine/gtkgui/application.py:617 pynicotine/gtkgui/uploads.py:33
+#: pynicotine/gtkgui/application.py:624 pynicotine/gtkgui/uploads.py:33
 msgid "_Retry"
 msgstr "_Torna-ho a provar"
 
-#: pynicotine/gtkgui/application.py:618
+#: pynicotine/gtkgui/application.py:625
 msgid "_Force Rescan"
 msgstr "_Força la nova exploració"
 
-#: pynicotine/gtkgui/application.py:639
+#: pynicotine/gtkgui/application.py:646
 msgid "Room Invitation Rejected"
 msgstr "Invitació a la sala rebutjada"
 
-#: pynicotine/gtkgui/application.py:640
+#: pynicotine/gtkgui/application.py:647
 #, python-format
 msgid ""
 "User %(user)s has not enabled private room invitations. Message them and ask "
@@ -567,42 +567,42 @@ msgstr ""
 "L'usuari %(user)s no ha habilitat les invitacions a sales privades. Envia-li "
 "un missatge i demana-li que ho faci abans de tornar a convidar-lo."
 
-#: pynicotine/gtkgui/application.py:644
+#: pynicotine/gtkgui/application.py:651
 msgid "Open _Private Chat"
 msgstr "Obre un xat _privat"
 
-#: pynicotine/gtkgui/application.py:935
+#: pynicotine/gtkgui/application.py:942
 msgid "Message Downloading Users"
 msgstr "Envia un missatge als usuaris que estan descarregant"
 
-#: pynicotine/gtkgui/application.py:936
+#: pynicotine/gtkgui/application.py:943
 msgid "Send private message to all users who are downloading from you:"
 msgstr ""
 "Envieu un missatge privat a tots els usuaris que estiguin descarregant de "
 "vosaltres:"
 
-#: pynicotine/gtkgui/application.py:937 pynicotine/gtkgui/application.py:951
+#: pynicotine/gtkgui/application.py:944 pynicotine/gtkgui/application.py:958
 #: pynicotine/gtkgui/userinfo.py:852
 msgid "_Send"
 msgstr "_Envia"
 
-#: pynicotine/gtkgui/application.py:949
+#: pynicotine/gtkgui/application.py:956
 msgid "Message Buddies"
 msgstr "Envia missatge a amics"
 
-#: pynicotine/gtkgui/application.py:950
+#: pynicotine/gtkgui/application.py:957
 msgid "Send private message to all online buddies:"
 msgstr "Envieu un missatge privat a tots els amics en línia:"
 
-#: pynicotine/gtkgui/application.py:982
+#: pynicotine/gtkgui/application.py:989
 msgid "Select a Saved Shares List File"
 msgstr "Selecciona un fitxer desat a llista de fitxers compartits"
 
-#: pynicotine/gtkgui/application.py:1061
+#: pynicotine/gtkgui/application.py:1068
 msgid "Souldigger Has to Close"
 msgstr "Souldigger s'ha de tancar"
 
-#: pynicotine/gtkgui/application.py:1062
+#: pynicotine/gtkgui/application.py:1069
 msgid ""
 "Something went wrong and Souldigger needs to close. If you tell us, we can "
 "fix it: «Report the Error» shows you exactly what would be sent."
@@ -610,19 +610,19 @@ msgstr ""
 "Alguna cosa ha fallat i Souldigger s'ha de tancar. Si ens ho dius, ho podrem "
 "arreglar: «Informa de l'error» et mostra exactament què s'enviaria."
 
-#: pynicotine/gtkgui/application.py:1066
+#: pynicotine/gtkgui/application.py:1073
 msgid "_Close Souldigger"
 msgstr "_Tanca Souldigger"
 
-#: pynicotine/gtkgui/application.py:1067
+#: pynicotine/gtkgui/application.py:1074
 msgid "_Report the Error…"
 msgstr "_Informa de l'error…"
 
-#: pynicotine/gtkgui/application.py:1076
+#: pynicotine/gtkgui/application.py:1083
 msgid "Critical Error"
 msgstr "Error crític"
 
-#: pynicotine/gtkgui/application.py:1077
+#: pynicotine/gtkgui/application.py:1084
 msgid ""
 "Souldigger has encountered a critical error and needs to exit. Please copy "
 "the following message and include it in a bug report:"
@@ -630,15 +630,15 @@ msgstr ""
 "Souldigger ha trobat un error crític i ha de sortir. Copia el missatge "
 "següent i inclou-lo en un informe d'error:"
 
-#: pynicotine/gtkgui/application.py:1081
+#: pynicotine/gtkgui/application.py:1088
 msgid "_Quit Souldigger"
 msgstr "_Surt de Souldigger"
 
-#: pynicotine/gtkgui/application.py:1082
+#: pynicotine/gtkgui/application.py:1089
 msgid "_Copy & Report Bug"
 msgstr "_Copia i informar d'error"
 
-#: pynicotine/gtkgui/application.py:1250
+#: pynicotine/gtkgui/application.py:1257
 msgid "Saving configuration…"
 msgstr "Desant la configuració…"
 
@@ -951,7 +951,7 @@ msgstr "Membres"
 
 #: pynicotine/gtkgui/chatrooms.py:1313
 #: pynicotine/gtkgui/dialogs/preferences.py:2472
-#: pynicotine/gtkgui/mainwindow.py:1074
+#: pynicotine/gtkgui/mainwindow.py:1078
 #: pynicotine/gtkgui/widgets/iconnotebook.py:629
 #: pynicotine/gtkgui/widgets/theme.py:458 pynicotine/gtkgui/ui/chatrooms.ui:170
 msgid "Online"
@@ -1573,7 +1573,7 @@ msgstr "Obre al gestor de fitxers"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:359
 #: pynicotine/gtkgui/dialogs/preferences.py:1169
-#: pynicotine/gtkgui/mainwindow.py:1207 pynicotine/gtkgui/sdchrome.py:34
+#: pynicotine/gtkgui/mainwindow.py:1211 pynicotine/gtkgui/sdchrome.py:34
 #: pynicotine/gtkgui/sdsettings.py:680 pynicotine/gtkgui/sdtour.py:30
 #: pynicotine/gtkgui/search.py:133
 msgid "Search"
@@ -1796,7 +1796,7 @@ msgid "Abort"
 msgstr "Avortar"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1172
-#: pynicotine/gtkgui/mainwindow.py:1359
+#: pynicotine/gtkgui/mainwindow.py:1363
 #: pynicotine/gtkgui/ui/dialogs/download.ui:55
 #: pynicotine/gtkgui/ui/search.ui:10 pynicotine/gtkgui/ui/userbrowse.ui:10
 #: pynicotine/gtkgui/ui/userinfo.ui:10
@@ -2001,7 +2001,7 @@ msgstr "Dreta"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1071 pynicotine/gtkgui/sdsettings.py:516
+#: pynicotine/gtkgui/mainwindow.py:1075 pynicotine/gtkgui/sdsettings.py:516
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:459
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -2009,7 +2009,7 @@ msgid "Away"
 msgstr "Absent"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2474
-#: pynicotine/gtkgui/mainwindow.py:1078
+#: pynicotine/gtkgui/mainwindow.py:1082
 #: pynicotine/gtkgui/widgets/iconnotebook.py:632
 #: pynicotine/gtkgui/widgets/theme.py:460
 #: pynicotine/gtkgui/ui/mainwindow.ui:1789
@@ -2262,7 +2262,7 @@ msgid "Shares"
 msgstr "Compartits"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3817
-#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1206
+#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1210
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:679
 #: pynicotine/gtkgui/widgets/trayicon.py:75
 #: pynicotine/gtkgui/ui/mainwindow.ui:655
@@ -3098,87 +3098,87 @@ msgstr "Interessos"
 msgid "My Shares"
 msgstr "Les meves comparticions"
 
-#: pynicotine/gtkgui/mainwindow.py:1082
+#: pynicotine/gtkgui/mainwindow.py:1086
 msgid "Connected"
 msgstr "Connectat"
 
-#: pynicotine/gtkgui/mainwindow.py:1082 pynicotine/gtkgui/sdchrome.py:294
+#: pynicotine/gtkgui/mainwindow.py:1086 pynicotine/gtkgui/sdchrome.py:313
 msgid "Disconnected"
 msgstr "Desconnectat"
 
-#: pynicotine/gtkgui/mainwindow.py:1122 pynicotine/gtkgui/sdsettings.py:508
+#: pynicotine/gtkgui/mainwindow.py:1126 pynicotine/gtkgui/sdsettings.py:508
 msgid "Clear"
 msgstr "Neteja"
 
-#: pynicotine/gtkgui/mainwindow.py:1208 pynicotine/gtkgui/sdchrome.py:37
+#: pynicotine/gtkgui/mainwindow.py:1212 pynicotine/gtkgui/sdchrome.py:37
 #: pynicotine/gtkgui/sdsettings.py:681
 #: pynicotine/plugins/core_commands/__init__.py:12
 msgid "Chat"
 msgstr "Xat"
 
-#: pynicotine/gtkgui/mainwindow.py:1210
+#: pynicotine/gtkgui/mainwindow.py:1214
 msgid "[Debug] [SLOW] Connections"
 msgstr "[Depuració] [LENT] Connexions"
 
-#: pynicotine/gtkgui/mainwindow.py:1211
+#: pynicotine/gtkgui/mainwindow.py:1215
 msgid "[Debug] [SLOW] Messages"
 msgstr "[Depuració] [LENT] Missatges"
 
-#: pynicotine/gtkgui/mainwindow.py:1212
+#: pynicotine/gtkgui/mainwindow.py:1216
 msgid "[Debug] [SLOW] Transfers"
 msgstr "[Depuració] [LENT] Transferències"
 
-#: pynicotine/gtkgui/mainwindow.py:1213
+#: pynicotine/gtkgui/mainwindow.py:1217
 msgid "[Debug] Miscellaneous"
 msgstr "[Debug] Miscel·lània"
 
-#: pynicotine/gtkgui/mainwindow.py:1218
+#: pynicotine/gtkgui/mainwindow.py:1222
 msgid "_Find…"
 msgstr "_Trobar…"
 
-#: pynicotine/gtkgui/mainwindow.py:1220 pynicotine/gtkgui/mainwindow.py:1254
+#: pynicotine/gtkgui/mainwindow.py:1224 pynicotine/gtkgui/mainwindow.py:1258
 #: pynicotine/gtkgui/search.py:862
 msgid "_Copy"
 msgstr "_Còpia"
 
-#: pynicotine/gtkgui/mainwindow.py:1221
+#: pynicotine/gtkgui/mainwindow.py:1225
 msgid "Copy _All"
 msgstr "Copia _Tot"
 
-#: pynicotine/gtkgui/mainwindow.py:1226
+#: pynicotine/gtkgui/mainwindow.py:1230
 msgid "View _Debug Logs"
 msgstr "Veure _Registres de Depuració"
 
-#: pynicotine/gtkgui/mainwindow.py:1227
+#: pynicotine/gtkgui/mainwindow.py:1231
 msgid "View _Transfer Logs"
 msgstr "Veure _Registres de Transferències"
 
-#: pynicotine/gtkgui/mainwindow.py:1231
+#: pynicotine/gtkgui/mainwindow.py:1235
 msgid "_Log Categories"
 msgstr "_ Categories de registre"
 
-#: pynicotine/gtkgui/mainwindow.py:1233
+#: pynicotine/gtkgui/mainwindow.py:1237
 msgid "Clear Log View"
 msgstr "Neteja la vista de registre"
 
-#: pynicotine/gtkgui/mainwindow.py:1305
+#: pynicotine/gtkgui/mainwindow.py:1309
 msgid "Scanning Shares"
 msgstr "Examinant fitxers compartits"
 
-#: pynicotine/gtkgui/mainwindow.py:1311
+#: pynicotine/gtkgui/mainwindow.py:1315
 #, python-format
 msgid "Scanned Folders: %s"
 msgstr "Carpetes escanejades: %s"
 
-#: pynicotine/gtkgui/mainwindow.py:1314
+#: pynicotine/gtkgui/mainwindow.py:1318
 msgid "Preparing Shares"
 msgstr "Preparant fitxers compartits"
 
-#: pynicotine/gtkgui/mainwindow.py:1331
+#: pynicotine/gtkgui/mainwindow.py:1335
 msgid "Stop Scanning"
 msgstr "Atura l'escaneig"
 
-#: pynicotine/gtkgui/mainwindow.py:1343
+#: pynicotine/gtkgui/mainwindow.py:1347
 msgid "Rescan Failed"
 msgstr "No s'ha pogut reescanejar"
 
@@ -3897,47 +3897,127 @@ msgstr "Seguint"
 msgid "Profiles"
 msgstr "Perfils"
 
-#: pynicotine/gtkgui/sdchrome.py:154 pynicotine/gtkgui/sdhelp.py:307
+#: pynicotine/gtkgui/sdchrome.py:155 pynicotine/gtkgui/sdhelp.py:307
 #: pynicotine/gtkgui/sdsettings.py:305 pynicotine/gtkgui/sdtour.py:42
 #: pynicotine/gtkgui/ui/settings/plugin.ui:136
 msgid "Settings"
 msgstr "Configuració"
 
-#: pynicotine/gtkgui/sdchrome.py:158
+#: pynicotine/gtkgui/sdchrome.py:159
 msgid "Help and Shortcuts"
 msgstr "Ajuda i dreceres"
 
-#: pynicotine/gtkgui/sdchrome.py:159
+#: pynicotine/gtkgui/sdchrome.py:160
 msgid "Guided Tour"
 msgstr "Visita guiada"
 
-#: pynicotine/gtkgui/sdchrome.py:160
+#: pynicotine/gtkgui/sdchrome.py:161
 msgid "About Souldigger"
 msgstr "Quant a Souldigger"
 
-#: pynicotine/gtkgui/sdchrome.py:162 pynicotine/gtkgui/wishes.py:116
+#: pynicotine/gtkgui/sdchrome.py:163 pynicotine/gtkgui/wishes.py:116
 msgid "More"
 msgstr "Més"
 
-#: pynicotine/gtkgui/sdchrome.py:223
+#: pynicotine/gtkgui/sdchrome.py:242
 msgid "Light Mode"
 msgstr "Mode clar"
 
-#: pynicotine/gtkgui/sdchrome.py:223
+#: pynicotine/gtkgui/sdchrome.py:242
 msgid "Dark Mode"
 msgstr "Mode fosc"
 
-#: pynicotine/gtkgui/sdchrome.py:328
+#: pynicotine/gtkgui/sdchrome.py:333
+msgid "You haven't downloaded anything yet"
+msgstr "Encara no has baixat res"
+
+#: pynicotine/gtkgui/sdchrome.py:334
+msgid ""
+"Search for an artist or a record. What you download will show up here, "
+"grouped by album, and will move to your downloads folder when it's complete."
+msgstr ""
+"Busca un artista o un disc. El que baixis apareixerà aquí, agrupat per àlbum,"
+" i es mourà a la carpeta de baixades quan estigui sencer."
+
+#: pynicotine/gtkgui/sdchrome.py:337
+msgid "Nobody has downloaded anything from you yet"
+msgstr "Encara no t'ha baixat res ningú"
+
+#: pynicotine/gtkgui/sdchrome.py:338
+msgid ""
+"Your files are already visible on the network. When someone downloads "
+"something from you, you'll see who, what and when here."
+msgstr ""
+"Els teus fitxers ja són visibles a la xarxa. Quan algú et baixi alguna cosa, "
+"aquí veuràs qui, què i quan."
+
+#: pynicotine/gtkgui/sdchrome.py:341
+msgid "Browse someone's folders"
+msgstr "Navega per les carpetes d'algú"
+
+#: pynicotine/gtkgui/sdchrome.py:342
+msgid ""
+"Write a username above, or open their folders from a search result, the chat "
+"or their profile."
+msgstr ""
+"Escriu un nom d'usuari a dalt, o obre les seves carpetes des d'un resultat de"
+" cerca, del xat o del seu perfil."
+
+#: pynicotine/gtkgui/sdchrome.py:345
+msgid "No profile is open"
+msgstr "No hi ha cap perfil obert"
+
+#: pynicotine/gtkgui/sdchrome.py:346
+msgid ""
+"Open someone's profile from a search result, the chat or the people you "
+"follow."
+msgstr ""
+"Obre el perfil d'algú des d'un resultat de cerca, del xat o de la gent que "
+"segueixes."
+
+#: pynicotine/gtkgui/sdchrome.py:348
+msgid "No private conversations"
+msgstr "No tens cap conversa privada"
+
+#: pynicotine/gtkgui/sdchrome.py:349
+msgid ""
+"Start one from a search result, someone's profile or the people you follow."
+msgstr ""
+"Comença'n una des d'un resultat de cerca, del perfil d'algú o de la gent que "
+"segueixes."
+
+#: pynicotine/gtkgui/sdchrome.py:351
+msgid "You don't follow anyone yet"
+msgstr "Encara no segueixes ningú"
+
+#: pynicotine/gtkgui/sdchrome.py:352
+msgid ""
+"You can follow someone from the chat, from search results or from their "
+"profile."
+msgstr ""
+"Pots seguir algú des del xat, des dels resultats de cerca o des del seu "
+"perfil."
+
+#: pynicotine/gtkgui/sdchrome.py:354
+msgid "You're not in any room"
+msgstr "No ets a cap sala"
+
+#: pynicotine/gtkgui/sdchrome.py:355
+msgid "Join one from «All Rooms» on the left, or create a private room."
+msgstr ""
+"Entra en una des de «Totes les sales», a l'esquerra, o crea'n una de privada."
+
+#: pynicotine/gtkgui/sdchrome.py:434
 #, python-format
 msgid "You share %(num)s files"
 msgstr "Comparteixes %(num)s fitxers"
 
-#: pynicotine/gtkgui/sdchrome.py:331
+#: pynicotine/gtkgui/sdchrome.py:437
 #, python-format
 msgid "You share %(num)s files (%(locked)s locked)"
 msgstr "Comparteixes %(num)s fitxers (%(locked)s amb candau)"
 
-#: pynicotine/gtkgui/sdchrome.py:337
+#: pynicotine/gtkgui/sdchrome.py:443
 #, python-format
 msgid "minimum to download from you: %s files"
 msgstr "mínim per baixar-te: %s fitxers"
@@ -10932,7 +11012,7 @@ msgstr "No es pot restaurar el fitxer anterior %(path)s: %(error)s"
 
 #: pynicotine/gtkgui/ui/buddies.ui:36 pynicotine/gtkgui/ui/mainwindow.ui:1161
 msgid "Add buddy…"
-msgstr "Afegeix amic…"
+msgstr "Segueix algú…"
 
 #: pynicotine/gtkgui/ui/chatrooms.ui:91
 msgid "Chat Room Command Help"

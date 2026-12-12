@@ -62,6 +62,7 @@ class SouldiggerChrome:
         self._create_tab_row()
         self._create_sub_switchers()
         self._arrange_status_bar()
+        self._arrange_empty_states()
 
         from pynicotine.gtkgui.sdchat import ChatSidebar
         self.chat_sidebar = ChatSidebar(window)
@@ -322,6 +323,93 @@ class SouldiggerChrome:
 
             if icon is not None:
                 icon.set_from_icon_name(icon_name)
+
+    def _arrange_empty_states(self):
+        """W-Buides (D-299): Nicotine+'s empty pages (128 px grey icon and a big title) become
+        the mockup's: 44 px icon in --t3, 14 px title and a short explanation."""
+
+        empty_states = {
+            "downloads": (
+                "sd-arrow-download-symbolic", _("You haven't downloaded anything yet"),
+                _("Search for an artist or a record. What you download will show up here, grouped by album, "
+                  "and will move to your downloads folder when it's complete.")),
+            "uploads": (
+                "sd-arrow-upload-symbolic", _("Nobody has downloaded anything from you yet"),
+                _("Your files are already visible on the network. When someone downloads something from you, "
+                  "you'll see who, what and when here.")),
+            "userbrowse": (
+                "sd-browse-symbolic", _("Browse someone's folders"),
+                _("Write a username above, or open their folders from a search result, the chat or their "
+                  "profile.")),
+            "userinfo": (
+                "sd-users-symbolic", _("No profile is open"),
+                _("Open someone's profile from a search result, the chat or the people you follow.")),
+            "private": (
+                "sd-chat-symbolic", _("No private conversations"),
+                _("Start one from a search result, someone's profile or the people you follow.")),
+            "userlist": (
+                "sd-users-symbolic", _("You don't follow anyone yet"),
+                _("You can follow someone from the chat, from search results or from their profile.")),
+            "chatrooms": (
+                "sd-chat-symbolic", _("You're not in any room"),
+                _("Join one from «All Rooms» on the left, or create a private room."))
+        }
+
+        for page_id, (icon_name, title, text) in empty_states.items():
+            tab = self.window.tabs.get(page_id)
+
+            if tab is None:
+                continue
+
+            image = self._find_empty_state_image(tab.page)
+
+            if image is None:
+                continue
+
+            image.set_from_icon_name(icon_name)
+            image.set_pixel_size(44)
+            image.remove_css_class("dim-label")
+            add_css_class(image, "sd-empty-icon")
+
+            outer_box = image.get_parent()
+            outer_box.set_spacing(8)
+            add_css_class(outer_box, "sd-empty-state")
+            text_box = image.get_next_sibling()
+
+            if text_box is None:
+                continue
+
+            text_box.set_spacing(8)
+            text_box.set_halign(Gtk.Align.CENTER)
+            title_label = text_box.get_first_child()
+            text_label = title_label.get_next_sibling() if title_label is not None else None
+
+            if title_label is not None:
+                title_label.remove_css_class("title-1")
+                add_css_class(title_label, "sd-empty-title")
+                title_label.set_text(title)
+
+            if text_label is not None:
+                text_label.set_text(text)
+                text_label.set_max_width_chars(60)
+                add_css_class(text_label, "sd-empty-text")
+
+    def _find_empty_state_image(self, widget):
+
+        child = widget.get_first_child()
+
+        while child is not None:
+            if isinstance(child, Gtk.Image) and child.get_pixel_size() == 128:
+                return child
+
+            found = self._find_empty_state_image(child)
+
+            if found is not None:
+                return found
+
+            child = child.get_next_sibling()
+
+        return None
 
     def _hide_log_pane_button(self, widget):
 

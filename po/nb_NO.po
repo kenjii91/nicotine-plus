@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:13+0000\n"
+"POT-Creation-Date: 2026-12-12 02:15+0000\n"
 "PO-Revision-Date: 2025-08-01 11:02+0000\n"
 "Last-Translator: whywhy123456789whylol <whywhy123456789whylol@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -65,7 +65,7 @@ msgstr "Søk etter filer"
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:34
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:50
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
-#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1205
+#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1209
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:678
 #: pynicotine/gtkgui/sdwizard.py:307 pynicotine/gtkgui/sdwizard.py:452
 #: pynicotine/gtkgui/widgets/trayicon.py:74
@@ -264,7 +264,7 @@ msgstr "Konfigurasjon sikkerhetskopiert til: %s"
 msgid "Starting %(program)s %(version)s"
 msgstr "Laster %(program)s %(version)s"
 
-#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1207
+#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1214
 #, fuzzy, python-format
 msgid "Loaded %(program)s %(version)s"
 msgstr "Laster %(program)s %(version)s"
@@ -396,153 +396,153 @@ msgstr ""
 msgid "Cannot find %s, please install it"
 msgstr "Finner ikke %s. Installer det først."
 
-#: pynicotine/gtkgui/application.py:328
+#: pynicotine/gtkgui/application.py:335
 #: pynicotine/gtkgui/widgets/trayicon.py:86
 msgid "_Connect"
 msgstr "_Koble til"
 
-#: pynicotine/gtkgui/application.py:329
+#: pynicotine/gtkgui/application.py:336
 #: pynicotine/gtkgui/widgets/trayicon.py:87
 msgid "_Disconnect"
 msgstr "_Koble fra"
 
-#: pynicotine/gtkgui/application.py:330
+#: pynicotine/gtkgui/application.py:337
 #, fuzzy
 msgid "Soulseek Pri_vileges"
 msgstr "Soulseek_privilegier"
 
-#: pynicotine/gtkgui/application.py:336
+#: pynicotine/gtkgui/application.py:343
 msgid "_Preferences"
 msgstr "_Innstillinger"
 
-#: pynicotine/gtkgui/application.py:342 pynicotine/gtkgui/application.py:585
+#: pynicotine/gtkgui/application.py:349 pynicotine/gtkgui/application.py:592
 #: pynicotine/gtkgui/widgets/trayicon.py:92
 msgid "_Quit"
 msgstr "_Avslutt"
 
-#: pynicotine/gtkgui/application.py:359
+#: pynicotine/gtkgui/application.py:366
 #, fuzzy
 msgid "Browse _Public Shares"
 msgstr "Bla i _offentlige delinger"
 
-#: pynicotine/gtkgui/application.py:360
+#: pynicotine/gtkgui/application.py:367
 #, fuzzy
 msgid "Browse _Buddy Shares"
 msgstr "Bla gjennom _Buddy Deler"
 
-#: pynicotine/gtkgui/application.py:361
+#: pynicotine/gtkgui/application.py:368
 #, fuzzy
 msgid "Browse _Trusted Shares"
 msgstr "Bla gjennom _Pålitelige Delinger"
 
-#: pynicotine/gtkgui/application.py:370 pynicotine/gtkgui/application.py:443
+#: pynicotine/gtkgui/application.py:377 pynicotine/gtkgui/application.py:450
 #, fuzzy
 msgid "_Rescan Shares"
 msgstr "_Skanne Shares på nytt"
 
-#: pynicotine/gtkgui/application.py:371 pynicotine/gtkgui/application.py:445
+#: pynicotine/gtkgui/application.py:378 pynicotine/gtkgui/application.py:452
 #, fuzzy
 msgid "Configure _Shares"
 msgstr "Konfigurer _Delinger"
 
-#: pynicotine/gtkgui/application.py:400
+#: pynicotine/gtkgui/application.py:407
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastatursnarveier"
 
-#: pynicotine/gtkgui/application.py:401
+#: pynicotine/gtkgui/application.py:408
 msgid "_Setup Assistant"
 msgstr "_Oppsettsassistant"
 
-#: pynicotine/gtkgui/application.py:402
+#: pynicotine/gtkgui/application.py:409
 msgid "_Transfer Statistics"
 msgstr "_Overføringsstatistikk"
 
-#: pynicotine/gtkgui/application.py:407
+#: pynicotine/gtkgui/application.py:414
 msgid "Report a _Bug"
 msgstr "Innrapporter en _feil"
 
-#: pynicotine/gtkgui/application.py:408
+#: pynicotine/gtkgui/application.py:415
 msgid "Improve T_ranslations"
 msgstr "Bistå _oversettelsen"
 
-#: pynicotine/gtkgui/application.py:412
+#: pynicotine/gtkgui/application.py:419
 msgid "_About Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:423
+#: pynicotine/gtkgui/application.py:430
 msgid "_File"
 msgstr "_Fil"
 
-#: pynicotine/gtkgui/application.py:424
+#: pynicotine/gtkgui/application.py:431
 msgid "_Shares"
 msgstr "_Delinger"
 
-#: pynicotine/gtkgui/application.py:429
+#: pynicotine/gtkgui/application.py:436
 #: pynicotine/gtkgui/widgets/popupmenu.py:185
 #, fuzzy
 msgid "_Window"
 msgstr "Vindu"
 
-#: pynicotine/gtkgui/application.py:431 pynicotine/gtkgui/application.py:447
+#: pynicotine/gtkgui/application.py:438 pynicotine/gtkgui/application.py:454
 msgid "_Help"
 msgstr "_Hjelp"
 
-#: pynicotine/gtkgui/application.py:444
+#: pynicotine/gtkgui/application.py:451
 #, fuzzy
 msgid "_Browse Shares"
 msgstr "_Bla gjennom Delinger"
 
-#: pynicotine/gtkgui/application.py:503
+#: pynicotine/gtkgui/application.py:510
 #, fuzzy, python-format
 msgid "Unable to show notification: %s"
 msgstr "Kan ikke vise varsling: %s"
 
-#: pynicotine/gtkgui/application.py:577
+#: pynicotine/gtkgui/application.py:584
 #, fuzzy
 msgid "You are still uploading files. Do you really want to exit?"
 msgstr "Du laster fortsatt opp filer. Vil du virkelig avslutte?"
 
-#: pynicotine/gtkgui/application.py:578
+#: pynicotine/gtkgui/application.py:585
 #, fuzzy
 msgid "Wait for uploads to finish"
 msgstr "Vent til uploadene er ferdige"
 
-#: pynicotine/gtkgui/application.py:580
+#: pynicotine/gtkgui/application.py:587
 #, fuzzy
 msgid "Do you really want to exit?"
 msgstr "Vil du virkelig avslutte?"
 
-#: pynicotine/gtkgui/application.py:584
+#: pynicotine/gtkgui/application.py:591
 #: pynicotine/gtkgui/widgets/dialogs.py:531
 #, fuzzy
 msgid "_No"
 msgstr "_Nei"
 
-#: pynicotine/gtkgui/application.py:586
+#: pynicotine/gtkgui/application.py:593
 #, fuzzy
 msgid "_Run in Background"
 msgstr "_Kjør i bakgrunnen"
 
-#: pynicotine/gtkgui/application.py:591
+#: pynicotine/gtkgui/application.py:598
 #: pynicotine/gtkgui/dialogs/preferences.py:2300
-#: pynicotine/gtkgui/sdchrome.py:161 pynicotine/gtkgui/sdhelp.py:315
+#: pynicotine/gtkgui/sdchrome.py:162 pynicotine/gtkgui/sdhelp.py:315
 #: pynicotine/plugins/core_commands/__init__.py:51
 msgid "Quit Souldigger"
 msgstr "Avslutt Souldigger"
 
-#: pynicotine/gtkgui/application.py:612
+#: pynicotine/gtkgui/application.py:619
 #, fuzzy
 msgid "Shares Not Available"
 msgstr "Shares ikke tilgjengelig"
 
-#: pynicotine/gtkgui/application.py:613 pynicotine/headless/application.py:125
+#: pynicotine/gtkgui/application.py:620 pynicotine/headless/application.py:125
 #, fuzzy
 msgid ""
 "Verify that external disks are mounted and folder permissions are correct."
 msgstr ""
 "Sjekk at eksterne disker er montert og at mappe tillatelser er korrekte."
 
-#: pynicotine/gtkgui/application.py:616 pynicotine/gtkgui/application.py:643
+#: pynicotine/gtkgui/application.py:623 pynicotine/gtkgui/application.py:650
 #: pynicotine/gtkgui/chatrooms.py:233 pynicotine/gtkgui/chatrooms.py:1435
 #: pynicotine/gtkgui/dialogs/chathistory.py:304
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:134
@@ -565,99 +565,99 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Avbryt"
 
-#: pynicotine/gtkgui/application.py:617 pynicotine/gtkgui/uploads.py:33
+#: pynicotine/gtkgui/application.py:624 pynicotine/gtkgui/uploads.py:33
 msgid "_Retry"
 msgstr "_Prøv igjen"
 
-#: pynicotine/gtkgui/application.py:618
+#: pynicotine/gtkgui/application.py:625
 #, fuzzy
 msgid "_Force Rescan"
 msgstr "_Tving ny skanning"
 
-#: pynicotine/gtkgui/application.py:639
+#: pynicotine/gtkgui/application.py:646
 msgid "Room Invitation Rejected"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:640
+#: pynicotine/gtkgui/application.py:647
 #, python-format
 msgid ""
 "User %(user)s has not enabled private room invitations. Message them and ask "
 "them to do so before inviting them again."
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:644
+#: pynicotine/gtkgui/application.py:651
 #, fuzzy
 msgid "Open _Private Chat"
 msgstr "Åpne privat chat"
 
-#: pynicotine/gtkgui/application.py:935
+#: pynicotine/gtkgui/application.py:942
 #, fuzzy
 msgid "Message Downloading Users"
 msgstr "Meld nedlastende brukere"
 
-#: pynicotine/gtkgui/application.py:936
+#: pynicotine/gtkgui/application.py:943
 #, fuzzy
 msgid "Send private message to all users who are downloading from you:"
 msgstr "Send privat melding til alle brukere som laster ned fra deg:"
 
-#: pynicotine/gtkgui/application.py:937 pynicotine/gtkgui/application.py:951
+#: pynicotine/gtkgui/application.py:944 pynicotine/gtkgui/application.py:958
 #: pynicotine/gtkgui/userinfo.py:852
 msgid "_Send"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:949
+#: pynicotine/gtkgui/application.py:956
 #, fuzzy
 msgid "Message Buddies"
 msgstr "Melding til venner"
 
-#: pynicotine/gtkgui/application.py:950
+#: pynicotine/gtkgui/application.py:957
 #, fuzzy
 msgid "Send private message to all online buddies:"
 msgstr "Send privat melding til alle påloggede venner:"
 
-#: pynicotine/gtkgui/application.py:982
+#: pynicotine/gtkgui/application.py:989
 #, fuzzy
 msgid "Select a Saved Shares List File"
 msgstr "Velg en lagret Shares-listefil"
 
-#: pynicotine/gtkgui/application.py:1061
+#: pynicotine/gtkgui/application.py:1068
 msgid "Souldigger Has to Close"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1062
+#: pynicotine/gtkgui/application.py:1069
 msgid ""
 "Something went wrong and Souldigger needs to close. If you tell us, we can "
 "fix it: «Report the Error» shows you exactly what would be sent."
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1066
+#: pynicotine/gtkgui/application.py:1073
 msgid "_Close Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1067
+#: pynicotine/gtkgui/application.py:1074
 msgid "_Report the Error…"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1076
+#: pynicotine/gtkgui/application.py:1083
 msgid "Critical Error"
 msgstr "Kritisk feil"
 
-#: pynicotine/gtkgui/application.py:1077
+#: pynicotine/gtkgui/application.py:1084
 msgid ""
 "Souldigger has encountered a critical error and needs to exit. Please copy "
 "the following message and include it in a bug report:"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1081
+#: pynicotine/gtkgui/application.py:1088
 msgid "_Quit Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1082
+#: pynicotine/gtkgui/application.py:1089
 #, fuzzy
 msgid "_Copy & Report Bug"
 msgstr "_Kopier & Rapporter feil"
 
-#: pynicotine/gtkgui/application.py:1250
+#: pynicotine/gtkgui/application.py:1257
 #, fuzzy
 msgid "Saving configuration…"
 msgstr "Test konfigurasjon"
@@ -977,7 +977,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/chatrooms.py:1313
 #: pynicotine/gtkgui/dialogs/preferences.py:2472
-#: pynicotine/gtkgui/mainwindow.py:1074
+#: pynicotine/gtkgui/mainwindow.py:1078
 #: pynicotine/gtkgui/widgets/iconnotebook.py:629
 #: pynicotine/gtkgui/widgets/theme.py:458 pynicotine/gtkgui/ui/chatrooms.ui:170
 msgid "Online"
@@ -1635,7 +1635,7 @@ msgstr "Åpne i Filbehandler"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:359
 #: pynicotine/gtkgui/dialogs/preferences.py:1169
-#: pynicotine/gtkgui/mainwindow.py:1207 pynicotine/gtkgui/sdchrome.py:34
+#: pynicotine/gtkgui/mainwindow.py:1211 pynicotine/gtkgui/sdchrome.py:34
 #: pynicotine/gtkgui/sdsettings.py:680 pynicotine/gtkgui/sdtour.py:30
 #: pynicotine/gtkgui/search.py:133
 #, fuzzy
@@ -1870,7 +1870,7 @@ msgid "Abort"
 msgstr "Avbryt"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1172
-#: pynicotine/gtkgui/mainwindow.py:1359
+#: pynicotine/gtkgui/mainwindow.py:1363
 #: pynicotine/gtkgui/ui/dialogs/download.ui:55
 #: pynicotine/gtkgui/ui/search.ui:10 pynicotine/gtkgui/ui/userbrowse.ui:10
 #: pynicotine/gtkgui/ui/userinfo.ui:10
@@ -2103,7 +2103,7 @@ msgstr "Høyre"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1071 pynicotine/gtkgui/sdsettings.py:516
+#: pynicotine/gtkgui/mainwindow.py:1075 pynicotine/gtkgui/sdsettings.py:516
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:459
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -2111,7 +2111,7 @@ msgid "Away"
 msgstr "Borte"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2474
-#: pynicotine/gtkgui/mainwindow.py:1078
+#: pynicotine/gtkgui/mainwindow.py:1082
 #: pynicotine/gtkgui/widgets/iconnotebook.py:632
 #: pynicotine/gtkgui/widgets/theme.py:460
 #: pynicotine/gtkgui/ui/mainwindow.ui:1789
@@ -2381,7 +2381,7 @@ msgid "Shares"
 msgstr "Delinger"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3817
-#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1206
+#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1210
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:679
 #: pynicotine/gtkgui/widgets/trayicon.py:75
 #: pynicotine/gtkgui/ui/mainwindow.ui:655
@@ -3273,100 +3273,100 @@ msgstr "Interesser"
 msgid "My Shares"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:1082
+#: pynicotine/gtkgui/mainwindow.py:1086
 msgid "Connected"
 msgstr "Tilkoblet"
 
-#: pynicotine/gtkgui/mainwindow.py:1082 pynicotine/gtkgui/sdchrome.py:294
+#: pynicotine/gtkgui/mainwindow.py:1086 pynicotine/gtkgui/sdchrome.py:313
 msgid "Disconnected"
 msgstr "Frakoblet"
 
-#: pynicotine/gtkgui/mainwindow.py:1122 pynicotine/gtkgui/sdsettings.py:508
+#: pynicotine/gtkgui/mainwindow.py:1126 pynicotine/gtkgui/sdsettings.py:508
 msgid "Clear"
 msgstr "Tøm"
 
-#: pynicotine/gtkgui/mainwindow.py:1208 pynicotine/gtkgui/sdchrome.py:37
+#: pynicotine/gtkgui/mainwindow.py:1212 pynicotine/gtkgui/sdchrome.py:37
 #: pynicotine/gtkgui/sdsettings.py:681
 #: pynicotine/plugins/core_commands/__init__.py:12
 #, fuzzy
 msgid "Chat"
 msgstr "Chat"
 
-#: pynicotine/gtkgui/mainwindow.py:1210
+#: pynicotine/gtkgui/mainwindow.py:1214
 #, fuzzy
 msgid "[Debug] [SLOW] Connections"
 msgstr "[Avlus] Tilkoblinger"
 
-#: pynicotine/gtkgui/mainwindow.py:1211
+#: pynicotine/gtkgui/mainwindow.py:1215
 #, fuzzy
 msgid "[Debug] [SLOW] Messages"
 msgstr "[Avlus] Meldinger"
 
-#: pynicotine/gtkgui/mainwindow.py:1212
+#: pynicotine/gtkgui/mainwindow.py:1216
 #, fuzzy
 msgid "[Debug] [SLOW] Transfers"
 msgstr "[Avlus] Overføringer"
 
-#: pynicotine/gtkgui/mainwindow.py:1213
+#: pynicotine/gtkgui/mainwindow.py:1217
 #, fuzzy
 msgid "[Debug] Miscellaneous"
 msgstr "[Avlus] Diverse"
 
-#: pynicotine/gtkgui/mainwindow.py:1218
+#: pynicotine/gtkgui/mainwindow.py:1222
 #, fuzzy
 msgid "_Find…"
 msgstr "_Finn…"
 
-#: pynicotine/gtkgui/mainwindow.py:1220 pynicotine/gtkgui/mainwindow.py:1254
+#: pynicotine/gtkgui/mainwindow.py:1224 pynicotine/gtkgui/mainwindow.py:1258
 #: pynicotine/gtkgui/search.py:862
 #, fuzzy
 msgid "_Copy"
 msgstr "_Kopier"
 
-#: pynicotine/gtkgui/mainwindow.py:1221
+#: pynicotine/gtkgui/mainwindow.py:1225
 #, fuzzy
 msgid "Copy _All"
 msgstr "Kopier _Alle"
 
-#: pynicotine/gtkgui/mainwindow.py:1226
+#: pynicotine/gtkgui/mainwindow.py:1230
 #, fuzzy
 msgid "View _Debug Logs"
 msgstr "Vis _Avluslogger"
 
-#: pynicotine/gtkgui/mainwindow.py:1227
+#: pynicotine/gtkgui/mainwindow.py:1231
 #, fuzzy
 msgid "View _Transfer Logs"
 msgstr "Vis _Overføringslogger"
 
-#: pynicotine/gtkgui/mainwindow.py:1231
+#: pynicotine/gtkgui/mainwindow.py:1235
 #, fuzzy
 msgid "_Log Categories"
 msgstr "_Loggkategorier"
 
-#: pynicotine/gtkgui/mainwindow.py:1233
+#: pynicotine/gtkgui/mainwindow.py:1237
 msgid "Clear Log View"
 msgstr "Tøm loggvisning"
 
-#: pynicotine/gtkgui/mainwindow.py:1305
+#: pynicotine/gtkgui/mainwindow.py:1309
 #, fuzzy
 msgid "Scanning Shares"
 msgstr "Skanner Shares"
 
-#: pynicotine/gtkgui/mainwindow.py:1311
+#: pynicotine/gtkgui/mainwindow.py:1315
 #, fuzzy, python-format
 msgid "Scanned Folders: %s"
 msgstr "Delte mapper"
 
-#: pynicotine/gtkgui/mainwindow.py:1314
+#: pynicotine/gtkgui/mainwindow.py:1318
 #, fuzzy
 msgid "Preparing Shares"
 msgstr "Forbereder Deler"
 
-#: pynicotine/gtkgui/mainwindow.py:1331
+#: pynicotine/gtkgui/mainwindow.py:1335
 msgid "Stop Scanning"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:1343
+#: pynicotine/gtkgui/mainwindow.py:1347
 #, fuzzy
 msgid "Rescan Failed"
 msgstr "Skann Shares på nytt"
@@ -4076,48 +4076,115 @@ msgstr ""
 msgid "Profiles"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:154 pynicotine/gtkgui/sdhelp.py:307
+#: pynicotine/gtkgui/sdchrome.py:155 pynicotine/gtkgui/sdhelp.py:307
 #: pynicotine/gtkgui/sdsettings.py:305 pynicotine/gtkgui/sdtour.py:42
 #: pynicotine/gtkgui/ui/settings/plugin.ui:136
 #, fuzzy
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: pynicotine/gtkgui/sdchrome.py:158
+#: pynicotine/gtkgui/sdchrome.py:159
 msgid "Help and Shortcuts"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:159
+#: pynicotine/gtkgui/sdchrome.py:160
 msgid "Guided Tour"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:160
+#: pynicotine/gtkgui/sdchrome.py:161
 msgid "About Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:162 pynicotine/gtkgui/wishes.py:116
+#: pynicotine/gtkgui/sdchrome.py:163 pynicotine/gtkgui/wishes.py:116
 msgid "More"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:223
+#: pynicotine/gtkgui/sdchrome.py:242
 msgid "Light Mode"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:223
+#: pynicotine/gtkgui/sdchrome.py:242
 msgid "Dark Mode"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:328
+#: pynicotine/gtkgui/sdchrome.py:333
+msgid "You haven't downloaded anything yet"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:334
+msgid ""
+"Search for an artist or a record. What you download will show up here, "
+"grouped by album, and will move to your downloads folder when it's complete."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:337
+msgid "Nobody has downloaded anything from you yet"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:338
+msgid ""
+"Your files are already visible on the network. When someone downloads "
+"something from you, you'll see who, what and when here."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:341
+msgid "Browse someone's folders"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:342
+msgid ""
+"Write a username above, or open their folders from a search result, the chat "
+"or their profile."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:345
+msgid "No profile is open"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:346
+msgid ""
+"Open someone's profile from a search result, the chat or the people you "
+"follow."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:348
+msgid "No private conversations"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:349
+msgid ""
+"Start one from a search result, someone's profile or the people you follow."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:351
+msgid "You don't follow anyone yet"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:352
+msgid ""
+"You can follow someone from the chat, from search results or from their "
+"profile."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:354
+msgid "You're not in any room"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:355
+msgid "Join one from «All Rooms» on the left, or create a private room."
+msgstr ""
+
+#: pynicotine/gtkgui/sdchrome.py:434
 #, python-format
 msgid "You share %(num)s files"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:331
+#: pynicotine/gtkgui/sdchrome.py:437
 #, python-format
 msgid "You share %(num)s files (%(locked)s locked)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:337
+#: pynicotine/gtkgui/sdchrome.py:443
 #, python-format
 msgid "minimum to download from you: %s files"
 msgstr ""
