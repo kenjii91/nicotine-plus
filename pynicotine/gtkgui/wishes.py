@@ -102,14 +102,16 @@ class WishesPage:
         # (in one row, they made the window 1182 px wide)
         rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=12, margin_end=12,
                        margin_top=8, margin_bottom=8)
-        add_row = Gtk.Box(spacing=8)
+        add_row = self.add_row = Gtk.Box(spacing=8)
         toolbar = Gtk.Box(spacing=8)
         add_css_class(toolbar, "sd-show-bar")
         rows.append(add_row)
         rows.append(toolbar)
 
+        # The star says it's not the search field (D-322)
         self.add_entry = Gtk.Entry(
-            placeholder_text=_("New wish: artist, album or song"), hexpand=True, valign=Gtk.Align.CENTER)
+            placeholder_text=_("New wish: artist, album or song"), hexpand=True, valign=Gtk.Align.CENTER,
+            primary_icon_name="sd-star-symbolic")
         self.add_entry.connect("activate", self.on_add)
         add_row.append(self.add_entry)
 
@@ -353,7 +355,8 @@ class WishesPage:
             sources = core.wishes.get_sources(row["query"])
 
             if not sources:
-                return _("Found")
+                # Not «Found» again next to the «Found» pill (D-322)
+                return _("Search again to see who has it")
 
             if all(source.locked for source in sources):
                 return _("Has a lock")
@@ -508,6 +511,7 @@ class WishesPage:
 
     def update_tab_label(self, num_found):
 
+        self.searches.sd_update_mode_switchers(num_found)
         tab_label = self.searches.tab_labels.get(self.container)
 
         if tab_label is None:

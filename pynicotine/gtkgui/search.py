@@ -153,6 +153,7 @@ class Searches(IconNotebook):
             self._sd_arrange_search_field()
 
         self.wishes_page = None
+        self.sd_num_found_wishes = 0
 
         if get_list_view_class() is ColumnTreeView:
             # Souldigger: «Wishes», a fixed tab before the searches (D-068)
@@ -164,10 +165,11 @@ class Searches(IconNotebook):
             self.tab_labels[self.wishes_page.container].set_close_button_visibility(False)
             self.wishes_page.content.set_visible(True)
 
-            # The old «Wishlist» button: the «Wishes» tab replaces it
+            # The old «Wishlist» button: «Searches | Wishes» replaces it
             self.window.search_end.get_first_child().set_visible(False)
             self.tab_labels[self.wishes_page.container].set_start_icon_name("sd-star-symbolic")
             self._sd_set_up_tab_row()
+            self._sd_set_up_mode_switchers()
 
         for event_name, callback in (
             ("add-search", self.add_search),
@@ -248,6 +250,90 @@ class Searches(IconNotebook):
         # Ctrl+T opens a new search, as in a web browser (PC review E1)
         Accelerator("<Primary>t", self.window.search_page, self.on_new_search_tab)
 
+    def _sd_update_modes_idle(self):
+        self.sd_update_mode_switchers()
+        return False
+
+    def _sd_set_up_mode_switchers(self):
+        """D-322: «Searches | Wishes N» at the left of the search bar and of the wishes bar, like
+        «Downloads | Uploads». The row of tabs only has searches; on Wishes it hides."""
+
+        self.sd_mode_buttons = []
+        self.sd_last_search_page = None
+
+        # The «Wishes» tab itself is not shown
+        tab_label = self.tab_labels[self.wishes_page.container]
+        tab_widget = tab_label.container.get_parent()
+
+        if tab_widget is not None:
+            tab_widget.set_visible(False)
+
+        search_bar = self.window.search_toolbar.get_first_child()
+        search_bar.prepend(self._sd_create_mode_switcher())
+        self.wishes_page.add_row.prepend(self._sd_create_mode_switcher())
+        self.sd_update_mode_switchers()
+
+    def _sd_create_mode_switcher(self):
+
+        switcher = Gtk.Box(valign=Gtk.Align.CENTER, visible=True)
+        add_css_class(switcher, "sd-subtabs")
+        add_css_class(switcher, "sd-search-modes")
+        buttons = {}
+
+        for mode, label in (("searches", _("Searches")), ("wishes", _("Wishes"))):
+            content = Gtk.Box(spacing=4, visible=True)
+            content.append(Gtk.Label(label=label, visible=True))
+            count_label = Gtk.Label(visible=False)
+            add_css_class(count_label, "sd-subtab-count")
+            content.append(count_label)
+
+            button = Gtk.ToggleButton(child=content, visible=True)
+            add_css_class(button, "sd-view-tab")
+            button.connect("clicked", self.on_sd_mode_clicked, mode)
+            switcher.append(button)
+            buttons[mode] = (button, count_label)
+
+        self.sd_mode_buttons.append(buttons)
+        return switcher
+
+    def sd_update_mode_switchers(self, num_found=None):
+
+        if not getattr(self, "sd_mode_buttons", None):
+            return
+
+        on_wishes = self.get_current_page() is self.wishes_page.container
+
+        if num_found is not None:
+            self.sd_num_found_wishes = num_found
+
+        num_found = self.sd_num_found_wishes
+
+        for buttons in self.sd_mode_buttons:
+            for mode, (button, count_label) in buttons.items():
+                button.set_active((mode == "wishes") == on_wishes)
+
+                if mode == "wishes":
+                    count_label.set_text(humanize(num_found))
+                    count_label.set_visible(bool(num_found))
+
+        if self.widget.get_show_tabs() == on_wishes:
+            self.widget.set_show_tabs(not on_wishes)
+
+    def on_sd_mode_clicked(self, _button, mode):
+
+        if mode == "wishes":
+            self.show_wishes()
+
+        else:
+            page = self.sd_last_search_page
+
+            if page is None or self.widget.page_num(page) < 0:
+                self.on_new_search_tab()
+            else:
+                self.set_current_page(page)
+
+        self.sd_update_mode_switchers()
+
     def on_new_search_tab(self, *_args):
 
         if self.sd_new_search_page is None:
@@ -305,6 +391,7 @@ class Searches(IconNotebook):
 
         entry = window.search_entry
         entry.set_tooltip_text(None)
+        entry.set_placeholder_text(_("Search term…"))  # the one in mainwindow.ui showed up in English
         entry.props.secondary_icon_name = "sd-info-symbolic"
         entry.props.secondary_icon_tooltip_text = _(
             "How to search: \"exact phrase\" for words together, -word to leave a word out, *ord for part of a "
@@ -413,6 +500,11 @@ class Searches(IconNotebook):
 
         if self.wishes_page is not None:
             self._sd_move_bar(page)
+
+            if page is not self.wishes_page.container:
+                self.sd_last_search_page = page
+
+            GLib.idle_add(self._sd_update_modes_idle)
 
         if self.window.current_page_id != self.window.search_page.id:
             return

@@ -1499,3 +1499,4 @@ box.sd-chat-notice label { font-size: var(--sd-fs-list); color: var(--sd-t0); }
 box.sd-chat-notice image { color: var(--sd-accent); margin-top: 2px; }
 box.sd-chat-notice button { min-height: 24px; padding: 0 12px; }
 menubutton.sd-chat-more > button { min-height: 24px; min-width: 24px; padding: 0; }
+.sd-search-modes { margin-right: 8px; }
