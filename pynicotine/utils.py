@@ -19,7 +19,12 @@ P = ParamSpec("P")
 
 UINT32_LIMIT = 4294967295
 UINT64_LIMIT = 18446744073709551615
-FILE_SIZE_SUFFIXES = ["B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB"]
+# Souldigger (D-295): «4,1 MB» and «310 kB/s» as in the mockup and in Windows (still 1024-based)
+FILE_SIZE_SUFFIXES = ["B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"]
+DECIMAL_COMMA_LANGUAGES = {
+    "ca", "cs", "da", "de", "es", "eu", "fi", "fr", "gl", "hu", "it", "lt", "lv", "nb", "nl", "pl", "pt", "ro",
+    "ru", "sk", "sl", "sv", "tr", "uk"
+}
 PUNCTUATION = [  # ASCII and Unicode punctuation
     "!", '"', "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", ":", ";",
     "<", "=", ">", "?", "@", "[", "\\", "]", "^", "_", "`", "{", "|", "}", "~",
@@ -236,13 +241,23 @@ def _human_speed_or_size(number: int, unit: Literal["B"] | None = None) -> str:
     for suffix in FILE_SIZE_SUFFIXES:
         if number < 1024:
             if number > 999:
-                return f"{number:.4g} {suffix}"
+                text = f"{number:.4g}"
+            else:
+                text = f"{number:.3g}"
 
-            return f"{number:.3g} {suffix}"
+            return f"{text.replace('.', get_decimal_separator())} {suffix}"
 
         number /= 1024
 
     return str(number)
+
+
+def get_decimal_separator() -> str:
+
+    language = (os.environ.get("LANGUAGE") or os.environ.get("LC_ALL") or os.environ.get("LANG") or "")
+    language = language.split(":", maxsplit=1)[0][:2].lower()
+
+    return "," if language in DECIMAL_COMMA_LANGUAGES else "."
 
 
 def human_speed(speed: int) -> str:

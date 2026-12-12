@@ -28,3 +28,17 @@ class I18nTest(TestCase):
                 self.assertFalse(error_output)
 
         self.assertTrue(po_file_found)
+
+    def test_complete_languages(self):
+        """Souldigger (D-296): a language we offer must never mix in English. Every text in these
+        files has to be translated and checked (no empty or fuzzy entries)."""
+
+        complete_languages = ("ca",)
+
+        for language in complete_languages:
+            po_path = os.path.join(BASE_PATH, "po", f"{language}.po")
+            output = subprocess.check_output(
+                ["msgfmt", "--statistics", po_path, "-o", "/dev/null"], stderr=subprocess.STDOUT, text=True)
+
+            self.assertNotIn("untranslated", output, f"{language}.po: {output}")
+            self.assertNotIn("fuzzy", output, f"{language}.po: {output}")

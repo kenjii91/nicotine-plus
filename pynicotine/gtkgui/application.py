@@ -409,7 +409,7 @@ class Application:
                 ("", None)
             )
         menu.add_items(
-            ("^" + _("_About Nicotine+"), "app.about")
+            ("^" + _("_About Souldigger"), "app.about")
         )
 
         return menu
@@ -588,7 +588,7 @@ class Application:
 
         OptionDialog(
             application=self,
-            title=_("Quit Nicotine+"),
+            title=_("Quit Souldigger"),
             message=message,
             buttons=buttons,
             option_label=option_label,
@@ -1074,11 +1074,11 @@ class Application:
         OptionDialog(
             application=self,
             title=_("Critical Error"),
-            message=_("Nicotine+ has encountered a critical error and needs to exit. "
+            message=_("Souldigger has encountered a critical error and needs to exit. "
                       "Please copy the following message and include it in a bug report:"),
             long_message=error,
             buttons=[
-                ("quit", _("_Quit Nicotine+")),
+                ("quit", _("_Quit Souldigger")),
                 ("copy_report_bug", _("_Copy & Report Bug"))
             ],
             callback=self._show_critical_error_dialog_response,

@@ -96,7 +96,7 @@ class BaseImplementation:
         if self.application.window is None:
             return
 
-        label = _("Hide Nicotine+") if self.application.window.is_visible() else _("Show Nicotine+")
+        label = _("Hide Souldigger") if self.application.window.is_visible() else _("Show Souldigger")
 
         if self.show_hide_item.get("text") != label:
             self._set_item_text(self.show_hide_item, label)

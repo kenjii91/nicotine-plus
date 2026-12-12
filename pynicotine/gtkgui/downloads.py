@@ -31,6 +31,16 @@ from pynicotine.utils import open_folder_path
 
 class Downloads(Transfers):
 
+    @staticmethod
+    def _sd_day_month(when):
+        """«11 January», in the user's language (strftime would use the system's)."""
+
+        months = (
+            _("%s January"), _("%s February"), _("%s March"), _("%s April"), _("%s May"), _("%s June"),
+            _("%s July"), _("%s August"), _("%s September"), _("%s October"), _("%s November"), _("%s December")
+        )
+        return months[when.tm_mon - 1] % when.tm_mday
+
     def __init__(self, window):
 
         self.retry_label = _("_Resume")
@@ -321,7 +331,7 @@ class Downloads(Transfers):
 
         if days_left > 0:
             end_time = time.localtime(time.time() + days_left * 24 * 60 * 60)
-            end_date = f"{end_time.tm_mday} {time.strftime('%B', end_time)}"
+            end_date = self._sd_day_month(end_time)
 
             self.own_minimum_banner.remove_css_class("sd-blocked")
             self.own_minimum_icon.set_from_icon_name("alarm-symbolic")

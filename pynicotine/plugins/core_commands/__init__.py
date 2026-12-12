@@ -48,7 +48,7 @@ class Plugin(BasePlugin):
             "quit": {
                 "aliases": ["q", "exit"],
                 "callback": self.quit_command,
-                "description": _("Quit Nicotine+"),
+                "description": _("Quit Souldigger"),
                 "parameters": ["[force]"]
             },
             "clear": {

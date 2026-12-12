@@ -28,6 +28,7 @@ from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_ui_scale
 from pynicotine.gtkgui.widgets.treeview import TreeView
+from pynicotine.utils import get_decimal_separator
 
 
 class Row(GObject.Object):
@@ -1075,7 +1076,6 @@ class ColumnTreeView:
     def on_secondary_click(self, controller, _num_p, pos_x, pos_y):
 
         widget = self.widget.pick(pos_x, pos_y, Gtk.PickFlags.DEFAULT)
-        cell = None
 
         # On the column titles: the menu to show and hide columns, not the row menu
         header_widget = widget
@@ -1170,7 +1170,8 @@ def format_quality(basename, attributes, markup=False):
         if attributes.bit_depth and attributes.sample_rate:
             high_resolution = attributes.bit_depth >= 24
             quality = _("%(bits)s bits · %(rate)s kHz") % {
-                "bits": attributes.bit_depth, "rate": f"{attributes.sample_rate / 1000:g}"}
+                "bits": attributes.bit_depth,
+                "rate": f"{attributes.sample_rate / 1000:g}".replace(".", get_decimal_separator())}
 
         elif attributes.bitrate:
             if attributes.vbr:

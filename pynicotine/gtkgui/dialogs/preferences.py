@@ -2297,7 +2297,7 @@ class UserInterfacePage:
         self.close_action_combobox = ComboBox(
             container=self.close_action_label.get_parent(), label=self.close_action_label,
             items=(
-                (_("Quit Nicotine+"), 0),
+                (_("Quit Souldigger"), 0),
                 (_("Show confirmation dialog"), 1),
                 (_("Run in the background"), 2)
             )
@@ -3605,7 +3605,7 @@ class PluginsPage:
 
         if iterator is not None and not core.pluginhandler.is_internal_plugin(self.selected_plugin):
             self.info_bar.show_warning_message(
-                _("Plugin is not provided by Nicotine+, and is not guaranteed to be safe. "
+                _("Plugin is not provided by Souldigger, and is not guaranteed to be safe. "
                   "Only enable plugins you trust.")
             )
         else:
