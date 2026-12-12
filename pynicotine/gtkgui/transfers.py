@@ -546,8 +546,11 @@ class Transfers:
         add_css_class(self.sd_undo_progress, "sd-undo-progress")
         undo_box.append(self.sd_undo_progress)
 
+        # The 12 px below go on the bar, not on the revealer: closed, it took 12 px and the list ended
+        # 24 px above the status bar instead of 12 like the other sections (D-342)
+        undo_box.set_margin_bottom(12)
         self.sd_undo_revealer = Gtk.Revealer(
-            child=undo_box, reveal_child=False, margin_start=12, margin_end=12, margin_bottom=12,
+            child=undo_box, reveal_child=False, margin_start=12, margin_end=12,
             transition_type=Gtk.RevealerTransitionType.SLIDE_UP)
         self.container.append(self.sd_undo_revealer)
 
