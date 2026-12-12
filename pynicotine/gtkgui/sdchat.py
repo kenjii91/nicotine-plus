@@ -42,7 +42,8 @@ class ChatSidebar:
         actions = Gio.SimpleActionGroup()
         for action_name, callback in (("leave-room", self.on_leave_room_action),
                                       ("close-chat", self.on_close_chat_action),
-                                      ("toggle-mute", self.on_toggle_mute_action)):
+                                      ("toggle-mute", self.on_toggle_mute_action),
+                                      ("browse-user", self.on_browse_user_action)):
             action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType("s"))
             action.connect("activate", callback)
             actions.add_action(action)
@@ -472,6 +473,9 @@ class ChatSidebar:
             menu = create_room_menu(name)
         else:
             menu = Gio.Menu()
+            item = Gio.MenuItem.new(_("Browse Files"), None)
+            item.set_action_and_target_value("sdchat.browse-user", GLib.Variant("s", name))
+            menu.append_item(item)
             item = Gio.MenuItem.new(_("Close Conversation"), None)
             item.set_action_and_target_value("sdchat.close-chat", GLib.Variant("s", name))
             menu.append_item(item)
@@ -491,6 +495,10 @@ class ChatSidebar:
     @staticmethod
     def on_leave_room_action(_action, parameter):
         core.chatrooms.remove_room(parameter.get_string())
+
+    @staticmethod
+    def on_browse_user_action(_action, parameter):
+        core.userbrowse.browse_user(parameter.get_string())
 
     @staticmethod
     def on_close_chat_action(_action, parameter):

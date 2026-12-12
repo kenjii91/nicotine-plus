@@ -16,6 +16,7 @@ kept in step with Nicotine+'s buddy list, which still sends the connection alert
 from collections import Counter
 
 from gi.repository import Gdk
+from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Gtk
 from gi.repository import Pango
@@ -130,6 +131,7 @@ class UsersView:
         self.pictures = {}          # username: picture bytes
         self.profile_requested = set()
         self.rows = {}              # username: list row
+        self._person_actions_installed = False
         self._refresh_timer_id = None
         self._menu_user_popup = None
 
@@ -476,8 +478,54 @@ class UsersView:
         content.append(files_label)
 
         row.set_child(content)
+
+        # Right click: the usual things to do with the person (PC review M-b)
+        right_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        right_click.connect("pressed", self.on_person_right_click, row)
+        row.add_controller(right_click)
+
         self.list_box.append(row)
         self.rows[username] = row
+
+    def _install_person_actions(self):
+
+        if self._person_actions_installed:
+            return
+
+        actions = Gio.SimpleActionGroup()
+
+        for action_name, callback in (("message", self.on_message), ("browse", self.on_browse),
+                                      ("follow", self.on_follow), ("unfollow", self.on_unfollow)):
+            action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType("s"))
+            action.connect("activate", lambda _action, parameter, callback=callback: callback(
+                None, parameter.get_string()))
+            actions.add_action(action)
+
+        self.widget.insert_action_group("sdusers", actions)
+        self._person_actions_installed = True
+
+    def on_person_right_click(self, gesture, _num_press, pos_x, pos_y, row):
+
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+        self._install_person_actions()
+        username = row.sd_username
+        target = GLib.Variant("s", username)
+        menu = Gio.Menu()
+
+        for label, action_name in ((_("Send Message"), "message"), (_("Browse Files"), "browse"),
+                                   (_("Stop Following") if is_following(username) else _("Follow"),
+                                    "unfollow" if is_following(username) else "follow")):
+            item = Gio.MenuItem.new(label, None)
+            item.set_action_and_target_value(f"sdusers.{action_name}", target)
+            menu.append_item(item)
+
+        popover = Gtk.PopoverMenu(menu_model=menu, has_arrow=False, halign=Gtk.Align.START)
+        popover.set_parent(row)
+        rectangle = Gdk.Rectangle()
+        rectangle.x, rectangle.y, rectangle.width, rectangle.height = int(pos_x), int(pos_y), 1, 1
+        popover.set_pointing_to(rectangle)
+        popover.connect("closed", lambda popover: GLib.idle_add(popover.unparent))
+        popover.popup()
 
     def _select_row(self, username):
         self._mark_selected_row()
