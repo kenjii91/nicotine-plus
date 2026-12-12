@@ -258,6 +258,8 @@ class Transfers:
         )
 
         self.sd_summary_label = None
+        self.sd_selection_buttons = []
+        self.sd_search_overlay = None
         self.sd_show_bar = self.sd_toolbar_actions = None
         self.sd_summary_timer_id = None
         self.sd_show = "all"
@@ -449,9 +451,8 @@ class Transfers:
         for counter in (self.user_counter, self.file_counter):
             counter.get_parent().get_parent().set_visible(False)
 
-        self.sd_summary_label = Gtk.Label(valign=Gtk.Align.CENTER, margin_start=12)
-        add_css_class(self.sd_summary_label, "sd-toolbar-summary")
-        self.toolbar_start_content.append(self.sd_summary_label)  # pylint: disable=no-member
+        # «9 albums» goes to the status bar (D-334); this label only keeps the text
+        self.sd_summary_label = Gtk.Label()
 
         # Expand and grouping buttons: albums are opened and closed one by one
         self.expand_button.get_parent().set_visible(False)
@@ -483,18 +484,30 @@ class Transfers:
                 actions.append(separator)
                 continue
 
+            # As in the File Explorer command bar: the actions on what you select are icons with a
+            # tooltip, and stay greyed out until something is selected; «Clear Finished» keeps its text
+            # because it doesn't need a selection (D-334)
             icon_name, label, callback = button_data
+            is_bulk = callback == self.on_clear_finished  # pylint: disable=comparison-with-callable,no-member
             content = Gtk.Box(spacing=6)
             content.append(Gtk.Image(icon_name=icon_name))
-            content.append(Gtk.Label(label=label, use_underline=True))
-            button = Gtk.Button(child=content)
+
+            if is_bulk:
+                content.append(Gtk.Label(label=label, use_underline=True))
+
+            button = Gtk.Button(child=content, tooltip_text=None if is_bulk else label.replace("_", ""))
             add_css_class(button, "flat")
             add_css_class(button, "sd-toolbar-button")
             button.connect("clicked", callback)
             actions.append(button)
 
+            if not is_bulk:
+                self.sd_selection_buttons.append(button)
+
         self.toolbar_end_content.append(actions)  # pylint: disable=no-member
         self.sd_toolbar_actions = actions
+        self.tree_view.selection.connect("selection-changed", self._on_sd_selection_changed)
+        self._on_sd_selection_changed()
 
         # The old action bar at the bottom of the list
         self.container.get_last_child().set_visible(False)
@@ -644,13 +657,13 @@ class Transfers:
 
     def create_show_bar(self):
 
-        # «Show» 24 px from the window edge, as in the mockup (PC review M7)
-        show_bar = Gtk.Box(spacing=8, margin_start=19, margin_end=12, margin_top=8, margin_bottom=8)
+        # The filters go in the top bar, after «Downloads | Uploads», and the search field before
+        # the buttons: one line less (D-334)
+        show_bar = Gtk.Box(spacing=8, margin_start=12, valign=Gtk.Align.CENTER)
         add_css_class(show_bar, "sd-show-bar")
-
-        show_label = Gtk.Label(label=_("Show"), valign=Gtk.Align.CENTER)
-        add_css_class(show_label, "sd-show-label")
-        show_bar.append(show_label)
+        separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL)
+        add_css_class(separator, "sd-tab-sep")
+        show_bar.append(separator)
 
         group = None
 
@@ -668,26 +681,24 @@ class Transfers:
             self.sd_show_chips[show_id] = chip
 
         self.sd_search_entry = Gtk.SearchEntry(
-            placeholder_text=_("Search downloads"), hexpand=True, halign=Gtk.Align.END, width_chars=26,
-            valign=Gtk.Align.CENTER)
+            placeholder_text=_("Search downloads"), width_chars=22, valign=Gtk.Align.CENTER)
         add_css_class(self.sd_search_entry, "sd-show-search")
         self.sd_search_entry.connect("search-changed", self.on_show_search_changed)
 
         # «Ctrl+F» in grey inside the field, as in the mockup; it hides while you type
-        search_overlay = Gtk.Overlay(child=self.sd_search_entry, hexpand=True, halign=Gtk.Align.END)
+        search_overlay = Gtk.Overlay(child=self.sd_search_entry, valign=Gtk.Align.CENTER, margin_end=8)
         shortcut_hint = Gtk.Label(label=_("Ctrl+F"), halign=Gtk.Align.END, valign=Gtk.Align.CENTER,
                                   margin_end=12, can_target=False)
         add_css_class(shortcut_hint, "sd-shortcut-hint")
         search_overlay.add_overlay(shortcut_hint)
         self.sd_search_entry.connect(
             "changed", lambda entry: shortcut_hint.set_visible(not entry.get_text()))
-        show_bar.append(search_overlay)
-
         Accelerator("<Primary>f", self.container, self.on_show_search_accelerator)
 
         self.sd_show_bar = show_bar
-        list_box = self.tree_container.get_parent()
-        list_box.get_parent().insert_child_after(show_bar, list_box.get_prev_sibling())
+        self.sd_search_overlay = search_overlay
+        self.toolbar_start_content.append(show_bar)  # pylint: disable=no-member
+        self.toolbar_end_content.prepend(search_overlay)  # pylint: disable=no-member
         self.tree_view.set_root_filter(self.is_album_shown)
         self.update_show_chips()
 
@@ -853,6 +864,13 @@ class Transfers:
         if self._count_missing(transfers):
             self.find_missing(transfers)
 
+    def _on_sd_selection_changed(self, *_args):
+
+        has_selection = self.tree_view.get_num_selected_rows() > 0
+
+        for button in self.sd_selection_buttons:
+            button.set_sensitive(has_selection)
+
     def update_album_summary(self):
 
         if self.sd_summary_label is None:
@@ -862,8 +880,6 @@ class Transfers:
             return True
 
         num_albums = len(self.paths)
-        speed = sum(transfer.speed for transfer in self.transfer_list
-                    if transfer.status == TransferStatus.TRANSFERRING)
         text = _("%(num)s albums") % {"num": humanize(num_albums)} if num_albums != 1 else _("1 album")
 
         if not num_albums:
@@ -871,15 +887,17 @@ class Transfers:
             # stray text, Víctor 12-12)
             text = ""
 
-        for widget in (self.sd_show_bar, self.sd_toolbar_actions):
+        for widget in (self.sd_show_bar, self.sd_toolbar_actions, self.sd_search_overlay):
             if widget is not None:
                 widget.set_visible(bool(num_albums))
 
-        if speed > 0:
-            text += " · " + human_speed(speed)
-
         if self.sd_summary_label.get_text() != text:
             self.sd_summary_label.set_text(text)
+
+        sd_chrome = getattr(self.window, "sd_chrome", None)
+
+        if sd_chrome is not None:
+            sd_chrome.set_page_summary(text)
 
         self.update_show_chips()
         return True
