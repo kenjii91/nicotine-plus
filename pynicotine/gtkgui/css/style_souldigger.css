@@ -1420,8 +1420,8 @@ label.sd-request-title { font-size: var(--sd-fs-body); font-weight: 600; color: 
 label.sd-request-item { font-size: var(--sd-fs-body); font-weight: 600; }
 label.sd-request-library-title { font-weight: 600; color: var(--sd-t00); }
 image.sd-accent-icon { color: var(--sd-accent); }
-label.sd-star-on { color: var(--sd-accent); font-size: 14px; }
-label.sd-star-off { color: var(--sd-l3); font-size: 14px; }
+label.sd-star-on, image.sd-star-on { color: var(--sd-accent); font-size: 14px; }
+label.sd-star-off, image.sd-star-off { color: var(--sd-t2); font-size: 14px; }
 list.sd-request-folders { background-color: transparent; }
 .sd-request-wishes { padding: 8px 12px; border-radius: 4px; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 100%; background-position: left; background-repeat: no-repeat; }
 .sd-request-library-footer { border-top: 1px solid var(--sd-l1); padding-top: 8px; }

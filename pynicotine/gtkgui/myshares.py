@@ -21,6 +21,7 @@ from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Gtk
+from gi.repository import Pango
 
 from pynicotine.accessrequests import GrantDuration
 from pynicotine.config import config
@@ -64,7 +65,6 @@ def _label(text="", css_classes=(), xalign=0, ellipsize=True, wrap=False):
     label = Gtk.Label(label=text, xalign=xalign, wrap=wrap)
 
     if ellipsize and not wrap:
-        from gi.repository import Pango  # pylint: disable=import-outside-toplevel
         label.set_ellipsize(Pango.EllipsizeMode.END)
 
     for css_class in css_classes:
@@ -1903,8 +1903,11 @@ class MyShares:
 
         buttons = Gtk.Box(spacing=12, margin_top=4)
         buttons.append(split_button)
-        buttons.append(_label(_("We remember the last duration"), css_classes=("dim-label",)))
-        buttons.append(Gtk.Box(hexpand=True))
+        remember_label = _label(_("We remember the last duration"), css_classes=("dim-label",))
+        remember_label.set_ellipsize(Pango.EllipsizeMode.NONE)  # It was cut: in two lines when narrow
+        remember_label.set_wrap(True)
+        remember_label.set_hexpand(True)
+        buttons.append(remember_label)
         buttons.append(deny_button)
         self.request_detail.append(buttons)
 
@@ -1953,8 +1956,10 @@ class MyShares:
         box = Gtk.Box(spacing=2, tooltip_text=_("Not rated") if stars is None else None)
 
         for index in range(5):
-            star = Gtk.Label(label="★")
-            add_css_class(star, "sd-star-on" if stars is not None and index < stars else "sd-star-off")
+            # The same star icons as the rating in Users, not a ★ character (it was smaller and grey)
+            is_on = stars is not None and index < stars
+            star = Gtk.Image(icon_name="sd-star-filled-symbolic" if is_on else "sd-star-symbolic")
+            add_css_class(star, "sd-star-on" if is_on else "sd-star-off")
             box.append(star)
 
         return box
