@@ -439,18 +439,18 @@ class MyShares:
 
         # D-257: no «Nobody» lock (it did the same as «With Permission» without access);
         # to close something again after giving access, remove all its access
-        self.revoke_all_button = Gtk.Button(label=_("Remove All Access"))
+        # Not in the mockup: small icon buttons, so that the bar fits at 1100 px
+        self.revoke_all_button = Gtk.Button(child=Gtk.Image(icon_name="sd-remove-symbolic"),
+                                            tooltip_text=_("Remove All Access"), css_classes=["flat"])
         self.revoke_all_button.connect("clicked", self.on_revoke_all_access)
 
         invisible_label = _label(_("Invisible"), ellipsize=False)
         self.invisible_switch = Gtk.Switch(valign=Gtk.Align.CENTER)
         self.invisible_handler = self.invisible_switch.connect("notify::active", self.on_invisible_toggled)
 
-        note_box = Gtk.Box(spacing=6)
-        note_box.append(Gtk.Image(icon_name="sd-edit-symbolic"))
-        note_box.append(Gtk.Label(label=_("Public Note…")))
-        self.note_button = Gtk.Button(child=note_box)
-        self.note_button.set_tooltip_text(_("Only people who use Souldigger see it"))
+        self.note_button = Gtk.Button(
+            child=Gtk.Image(icon_name="sd-edit-symbolic"), css_classes=["flat"],
+            tooltip_text=_("Public Note…") + "\n" + _("Only people who use Souldigger see it"))
         self.note_button.connect("clicked", self.on_note_clicked)
         self.note_popover = Gtk.Popover(position=Gtk.PositionType.TOP)
         self.note_popover.set_parent(self.note_button)
@@ -460,16 +460,6 @@ class MyShares:
 
         # As in the mockup: «N selected · Lock: [With Permission] [A Group…] | Invisible ◯ | 🔓». The
         # note and «Remove All Access» are flat, after them.
-        # Not in the mockup: small icon buttons, so that the bar fits at 1100 px
-        self.revoke_all_button.set_child(Gtk.Image(icon_name="sd-remove-symbolic"))
-        self.revoke_all_button.set_tooltip_text(_("Remove All Access"))
-        self.note_button.set_child(Gtk.Image(icon_name="sd-edit-symbolic"))
-        self.note_button.set_tooltip_text(
-            _("Public Note…") + "\n" + _("Only people who use Souldigger see it"))
-
-        for button in (self.revoke_all_button, self.note_button):
-            button.add_css_class("flat")
-
         self.action_bar = Gtk.Box(spacing=6)
         self.action_bar.add_css_class("toolbar")
         self.action_bar.add_css_class("sd-lock-bar")

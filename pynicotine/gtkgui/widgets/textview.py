@@ -423,8 +423,11 @@ class ChatView(TextView):
         from pynicotine.gtkgui.widgets.theme import get_ui_scale
 
         scale = get_ui_scale()
-        name_end = round(160 * scale)
-        text_start = round(170 * scale)
+
+        # The «Public» feed also shows the room before the name: a wider column (PC test)
+        name_width = 300 if self.room_name_event is not None else 160
+        name_end = round(name_width * scale)
+        text_start = round((name_width + 10) * scale)
 
         tabs = Pango.TabArray.new(2, True)
         tabs.set_tab(0, Pango.TabAlign.RIGHT, name_end)
@@ -508,14 +511,16 @@ class ChatView(TextView):
         yield ("\t", tag)
 
         if room_name:
-            yield (room_name, self.get_room_tag(room_name))
+            # Long room names are cut with «…», so the column always ends in the same place (PC test)
+            yield (room_name if len(room_name) <= 20 else room_name[:19] + "…", self.get_room_tag(room_name))
             yield (" · ", tag)
 
         if username:
             if message_type == MessageType.ACTION:
                 yield ("* ", tag)
 
-            yield (username, self.get_user_tag(username))
+            yield (username if not room_name or len(username) <= 18 else username[:17] + "…",
+                   self.get_user_tag(username))
 
         yield ("\t", tag)
         yield from self._generate_hypertext(message, tag=tag)

@@ -726,8 +726,9 @@ class SouldiggerSettings:
                 advanced_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_top=24)
                 separator = Gtk.Separator(margin_bottom=12)
                 advanced_box.append(separator)
+                # A small heading (14), not a big title, as in mockup 23 (PC review M11)
                 advanced_title = Gtk.Label(label=_("Advanced Options"), xalign=0)
-                add_css_class(advanced_title, "sd-subtitle")
+                add_css_class(advanced_title, "sd-advanced-title")
                 advanced_box.append(advanced_title)
                 advanced_note = Gtk.Label(
                     label=_("For those who want to control everything. If you don't touch anything, it already "
@@ -742,6 +743,22 @@ class SouldiggerSettings:
                 continue
 
             parent = advanced_box if advanced_box is not None else box
+
+            if row.kind == "group" and advanced_box is not None:
+                # The advanced options all in one card, with small headings between lines (PC review M11)
+                if card is None:
+                    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+                    add_css_class(card, "sd-card")
+                    add_css_class(card, "sd-settings-card")
+                    parent.append(card)
+
+                if card.get_first_child() is not None:
+                    card.append(Gtk.Separator())
+
+                label = Gtk.Label(label=row.title, xalign=0, margin_start=16, margin_top=8, margin_bottom=4)
+                add_css_class(label, "sd-advanced-group")
+                card.append(label)
+                continue
 
             if row.kind == "group":
                 label = Gtk.Label(label=row.title, xalign=0, margin_top=12, margin_bottom=4)
@@ -792,7 +809,9 @@ class SouldiggerSettings:
         texts.append(title)
 
         if row.subtitle:
-            subtitle = Gtk.Label(label=row.subtitle, xalign=0, wrap=True, max_width_chars=70)
+            # The accent colour's explanation in two short lines, as in mockup 23 (PC review M12)
+            subtitle = Gtk.Label(label=row.subtitle, xalign=0, wrap=True,
+                                 max_width_chars=40 if row.key == "sd_accent" else 70)
             add_css_class(subtitle, "sd-t2")
             add_css_class(subtitle, "sd-small")
             texts.append(subtitle)
@@ -826,7 +845,8 @@ class SouldiggerSettings:
             if row.key == "sd_accent":
                 return self._create_swatches(row, values, current)
 
-            if len(row.options) <= 3:
+            # Side by side only when the choices are short; long ones squeezed the title (PC test)
+            if len(row.options) <= 3 and sum(len(str(label)) for _value, label in row.options) <= 40:
                 return self._create_segmented(row, values, current)
 
             row.widget = Gtk.DropDown.new_from_strings([label for _value, label in row.options])

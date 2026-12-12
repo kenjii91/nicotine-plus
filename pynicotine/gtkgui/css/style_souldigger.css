@@ -1478,3 +1478,8 @@ button.sd-text-preview:hover { background-color: var(--sd-hover); }
 /* PC review M2: the search fields of the panels (Chat, Users, Shared Folders) are 24 px with a 12 px icon */
 searchentry.sd-panel-search { min-height: 24px; padding-top: 0; padding-bottom: 0; }
 searchentry.sd-panel-search > image { -gtk-icon-size: 12px; }
+/* PC review M10: the chosen section of Settings in semibold, as in the mockup */
+list.sd-settings-sidebar > row:selected label { font-weight: 600; }
+/* PC review M11: «Advanced Options» as a small heading, and the group names inside its card */
+label.sd-advanced-title { font-size: var(--sd-fs-body); font-weight: 600; color: var(--sd-t00); }
+label.sd-advanced-group { font-size: var(--sd-fs-small); font-weight: 600; color: var(--sd-t2); }

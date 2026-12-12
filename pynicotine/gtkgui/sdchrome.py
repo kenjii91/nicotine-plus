@@ -344,7 +344,8 @@ class SouldiggerChrome:
                 if tab is None:
                     continue
 
-                switcher = Gtk.Box(valign=Gtk.Align.CENTER)
+                # 24 px from the window edge, as in the mockup (PC review M7)
+                switcher = Gtk.Box(valign=Gtk.Align.CENTER, margin_start=14)
                 add_css_class(switcher, "sd-subtabs")
                 buttons = {}
 
