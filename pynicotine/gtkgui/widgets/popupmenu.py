@@ -475,6 +475,9 @@ class UserPopupMenu(PopupMenu):
         if self.tab_name != "userbrowse":
             self.add_items(("#" + _("_Browse Files"), self.on_browse_user))
 
+        # Souldigger (D-093, D-286)
+        self.add_items(("#" + _("Send Them a _Folder…"), self.on_send_folder))
+
         if self.tab_name != "userlist":
             self.add_items(("$" + _("_Add Buddy"), self.on_add_to_list))
 
@@ -588,6 +591,48 @@ class UserPopupMenu(PopupMenu):
 
     def on_browse_user(self, *_args):
         core.userbrowse.browse_user(self.username)
+
+    def on_send_folder_selected(self, selected, username):
+
+        from pynicotine.gtkgui.widgets.dialogs import MessageDialog
+        from pynicotine.sdsend import send_folder
+
+        for folder_path in selected:
+            num_sent, num_locked, is_shared = send_folder(username, folder_path)
+
+            if not is_shared:
+                message = _("You can only send folders you share. Add it in My Shares first.")
+
+            elif not num_sent:
+                message = _("Everything in this folder is locked, and %s has no access to it. Give them "
+                            "access first in My Shares.") % username
+
+            else:
+                message = _("%(num)s files are in %(user)s's queue. They'll get them if their program lets you "
+                            "send them files: in Souldigger, if you're in one of their groups.") % {
+                    "num": humanize(num_sent), "user": username}
+
+                if num_locked:
+                    message += " " + _("%s locked files stay out because they have no access.") % humanize(
+                        num_locked)
+
+            MessageDialog(application=self.application, title=_("Send Them a Folder"), message=message).present()
+            return
+
+    def on_send_folder(self, *_args):
+
+        from pynicotine.gtkgui.widgets.filechooser import FolderChooser
+
+        shared_folders = config.sections["transfers"]["shared"] + config.sections["transfers"]["buddyshared"]
+        initial_folder = shared_folders[0][1] if shared_folders else None
+
+        FolderChooser(
+            application=self.application,
+            title=_("Send a Folder to %s") % self.username,
+            callback=self.on_send_folder_selected,
+            callback_data=self.username,
+            initial_folder=initial_folder
+        ).present()
 
     def on_add_room_member(self, _action, _parameter, room_name):
         core.chatrooms.request_add_room_member(room_name, self.username)
