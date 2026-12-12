@@ -296,6 +296,9 @@ class ColumnTreeView:
 
         if multi_select:
             self.selection = Gtk.MultiSelection(model=self.view_model)
+
+            # Drag the mouse over the rows to select several, as in SoulseekQt (Víctor, 12-12)
+            self.widget.set_enable_rubberband(True)
         else:
             self.selection = Gtk.SingleSelection(model=self.view_model, autoselect=False, can_unselect=True)
 

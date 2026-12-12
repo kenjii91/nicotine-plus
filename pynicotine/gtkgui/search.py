@@ -255,7 +255,7 @@ class Searches(IconNotebook):
             add_css_class(content, "sd-empty-card")
             empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER,
                             vexpand=True, visible=True)
-            icon = Gtk.Image(icon_name="sd-search-symbolic", pixel_size=36, visible=True)
+            icon = Gtk.Image(icon_name="sd-search-symbolic", visible=True)
             add_css_class(icon, "sd-empty-icon")
             empty.append(icon)
             title = Gtk.Label(label=_("Search for an artist, a record or a song"), visible=True)
@@ -295,6 +295,7 @@ class Searches(IconNotebook):
         scope_box = window.search_mode_label.get_parent()
         globe = Gtk.Image(icon_name="sd-globe-symbolic")
         add_css_class(globe, "sd-scope-icon")
+        add_css_class(globe, "sd-scope-narrow")
         scope_box.prepend(globe)
         self.sd_scope_icon = globe
 
@@ -429,18 +430,15 @@ class Searches(IconNotebook):
         scope_icon = getattr(self, "sd_scope_icon", None)
 
         if scope_icon is not None:
-            # The small icon says where you search (Víctor, 12-12), in the accent colour when it isn't
-            # everyone, as in W-Cerca
+            # The small icon says where you search (Víctor, 12-12)
             scope_icon.set_from_icon_name({
                 SearchMode.BUDDIES: "sd-users-symbolic",
                 SearchMode.ROOMS: "sd-chat-symbolic",
                 SearchMode.USER: "sd-person-symbolic"
             }.get(search_mode, "sd-globe-symbolic"))
 
-            if search_mode == SearchMode.GLOBAL:
-                remove_css_class(scope_icon, "sd-scope-narrow")
-            else:
-                add_css_class(scope_icon, "sd-scope-narrow")
+            # Always in the accent colour, «Everyone» too (Víctor, 12-12)
+            add_css_class(scope_icon, "sd-scope-narrow")
 
         self.user_search_combobox.set_visible(search_mode == SearchMode.USER)
         self.room_search_combobox.set_visible(search_mode == SearchMode.ROOMS)

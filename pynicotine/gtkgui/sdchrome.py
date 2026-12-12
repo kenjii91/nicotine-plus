@@ -414,7 +414,7 @@ class SouldiggerChrome:
                 continue
 
             image.set_from_icon_name(icon_name)
-            image.set_pixel_size(36)
+            image.set_pixel_size(-1)  # 36 px from the CSS, which follows the Windows scale
             image.remove_css_class("dim-label")
             add_css_class(image, "sd-empty-icon")
 
@@ -506,7 +506,8 @@ class SouldiggerChrome:
         child = widget.get_first_child()
 
         while child is not None:
-            if isinstance(child, Gtk.Image) and child.get_pixel_size() == 128:
+            # 128 px in the .ui file, or more at 125 % (the .ui sizes follow the Windows scale)
+            if isinstance(child, Gtk.Image) and child.get_pixel_size() >= 128:
                 return child
 
             found = self._find_empty_state_image(child)

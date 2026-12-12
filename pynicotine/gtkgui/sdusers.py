@@ -569,7 +569,7 @@ class UsersView:
 
         if username is None:
             empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER, vexpand=True)
-            icon = Gtk.Image(icon_name="sd-users-symbolic", pixel_size=36)
+            icon = Gtk.Image(icon_name="sd-users-symbolic")
             add_css_class(icon, "sd-empty-icon")
             empty.append(icon)
 
