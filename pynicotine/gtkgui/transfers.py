@@ -30,6 +30,7 @@ from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.popupmenu import PopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import FilePopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import get_souldigger_semantic_color
@@ -315,11 +316,56 @@ class Transfers:
         self.popup_menu = FilePopupMenu(
             window.application, parent=self.tree_view.widget, callback=self.on_popup_menu
         )
-        if not self.window.application.isolated_mode:
+        if SOULDIGGER_THEME_ENABLED:
+            self._sd_add_popup_items()
+
+        elif not self.window.application.isolated_mode:
             self.popup_menu.add_items(
                 ("#" + "open_file", self.on_open_file),
                 ("#" + _("Open in File _Manager"), self.on_open_file_manager)
             )
+        if not SOULDIGGER_THEME_ENABLED:
+            self._add_nicotine_popup_items()
+
+    def _sd_add_popup_items(self):
+        """The file menu of the B-Win11 mockup (D-297)."""
+
+        if not self.window.application.isolated_mode:
+            self.popup_menu.add_items(
+                ("#" + "open_file", self.on_open_file),
+                ("#" + _("Open Folder"), self.on_open_file_manager),
+                ("", None)
+            )
+
+        self.popup_menu.add_items(
+            ("#" + self.retry_label, self.on_retry_transfer),
+            ("#" + self.abort_label, self.on_abort_transfer)
+        )
+
+        if type(self).__name__ == "Downloads":
+            self.popup_menu.add_items(("#" + _("Find Another Source"), self._on_sd_find_another_source))
+
+        self.popup_menu.add_items(
+            ("#" + _("Remove From List"), self.on_remove_transfer),
+            ("", None),
+            ("#" + _("Copy Link"), self.on_copy_file_url),
+            (">" + "user_actions", self.popup_menu_users)
+        )
+        self.popup_menu.update_model()
+        self.popup_menu.set_accel_label(_("Remove From List"), "Delete")
+
+        if not self.window.application.isolated_mode:
+            self.popup_menu.set_accel_label("open_file", "Return")
+
+    def _on_sd_find_another_source(self, *_args):
+
+        transfers = list(self.selected_transfers)
+
+        if transfers:
+            self.search_album(transfers[0].virtual_path.rpartition("\\")[0], transfers)
+
+    def _add_nicotine_popup_items(self):
+
         self.popup_menu.add_items(
             ("#" + _("F_ile Properties"), self.on_file_properties),
             ("", None),
@@ -1829,6 +1875,12 @@ class Transfers:
             menu.update_item_label("open_file", _("_Open File") if num_files == 1 else _("_Open Files"))
 
         self.populate_popup_menu_users()
+
+        if SOULDIGGER_THEME_ENABLED:
+            # The user's submenu has their name, as in the mockup
+            menu.update_item_label(
+                "user_actions", next(iter(self.selected_users)).replace("_", "__") if len(self.selected_users) == 1
+                else _("User Actions"))
 
     def on_username_tooltip(self, treeview, iterator):
 

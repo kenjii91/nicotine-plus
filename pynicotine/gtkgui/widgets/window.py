@@ -9,6 +9,7 @@ from gi.repository import Gtk
 
 from pynicotine.gtkgui.application import GTK_API_VERSION
 from pynicotine.gtkgui.application import LIBADWAITA_API_VERSION
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 
 
 class Window:
@@ -32,6 +33,9 @@ class Window:
 
         self.widget.connect("notify::focus-widget", self._on_focus_widget_changed)
 
+        if SOULDIGGER_THEME_ENABLED:
+            self._set_up_windows_focus_visuals()
+
         if sys.platform == "win32":
             widget.connect("realize", self._on_realize_win32)
             widget.connect("show", self._on_show_win32)
@@ -50,6 +54,39 @@ class Window:
         elif os.environ.get("GDK_BACKEND") == "broadway":
             # Workaround for GTK 4 bug where broadwayd uses a lot of CPU after hiding window
             self.widget.connect("hide", self._on_hide_broadway)
+
+    # Keys that move the focus. In Windows 11 only these show the focus frame; Esc, Enter or a
+    # shortcut such as Ctrl+Q don't.
+    SD_FOCUS_KEYS = {
+        Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab, Gdk.KEY_Up, Gdk.KEY_Down, Gdk.KEY_Left, Gdk.KEY_Right,
+        Gdk.KEY_Home, Gdk.KEY_End, Gdk.KEY_Page_Up, Gdk.KEY_Page_Down, Gdk.KEY_F6
+    }
+
+    def _set_up_windows_focus_visuals(self):
+        """Souldigger (D-297): the focus frame only appears after moving with the keyboard, as in
+        Windows 11. GTK shows it when a window opens and after any key."""
+
+        self._sd_last_key_moves_focus = False
+
+        key_controller = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        key_controller.connect("key-pressed", self._on_sd_key_pressed)
+        self.widget.add_controller(key_controller)
+
+        self.widget.connect("notify::focus-visible", self._on_sd_focus_visible_changed)
+        self.widget.connect("map", self._on_sd_hide_focus_visuals)
+
+    def _on_sd_key_pressed(self, _controller, keyval, _keycode, state):
+        self._sd_last_key_moves_focus = (
+            keyval in self.SD_FOCUS_KEYS and not state & Gdk.ModifierType.CONTROL_MASK)
+        return False
+
+    def _on_sd_focus_visible_changed(self, *_args):
+        if self.widget.get_focus_visible() and not self._sd_last_key_moves_focus:
+            self.widget.set_focus_visible(False)
+
+    def _on_sd_hide_focus_visuals(self, *_args):
+        self._sd_last_key_moves_focus = False
+        self.widget.set_focus_visible(False)
 
     def _on_focus_widget_changed(self, *_args):
 

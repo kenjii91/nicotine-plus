@@ -20,6 +20,7 @@ from pynicotine.gtkgui.application import GTK_MINOR_VERSION
 from pynicotine.gtkgui.widgets import clipboard
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.dialogs import OptionDialog
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.utils import TRANSLATE_PUNCTUATION
 from pynicotine.utils import humanize
 
@@ -432,12 +433,34 @@ class FilePopupMenu(PopupMenu):
 
     def _setup_file_menu(self):
 
+        if SOULDIGGER_THEME_ENABLED:
+            # Windows menus don't have a grey title line («N files selected») (D-297)
+            return
+
         self.add_items(
             ("#" + "selected_files", None),
             ("", None)
         )
 
+    def set_accel_label(self, item_id, accel):
+        """Shortcut shown in grey on the right of a menu item, as in Windows 11 (D-297)."""
+
+        item = self.items.get(item_id)
+
+        if item is None:
+            return
+
+        item.set_attribute_value("accel", GLib.Variant.new_string(accel))
+        label = item.get_attribute_value(Gio.MENU_ATTRIBUTE_LABEL, GLib.VariantType("s"))
+
+        if label is not None:
+            # Insert the item again, so that the menu model gets the shortcut
+            self.update_item_label(item_id, label.get_string())
+
     def set_num_selected_files(self, num_files):
+
+        if "selected_files" not in self.actions:
+            return
 
         self.actions["selected_files"].set_enabled(False)
         self.update_item_label(

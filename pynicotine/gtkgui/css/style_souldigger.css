@@ -210,6 +210,15 @@ gridview > child:focus-visible {
     outline-offset: -2px;
 }
 
+/* Windows 11: el marc té les cantonades arrodonides; a les files de llista va per dins (D-297) */
+button:focus-visible, menubutton > button:focus-visible, dropdown > button:focus-visible,
+switch:focus-visible, tabbar tab:focus-visible, notebook > header > tabs > tab:focus-visible,
+stackswitcher > button:focus-visible { outline-offset: 1px; }
+listview > row:focus-visible,
+columnview > listview > row:focus-visible,
+listbox > row:focus-visible,
+gridview > child:focus-visible { border-radius: 4px; outline-offset: -3px; }
+
 /* Als menús, el focus és el fons de pas per sobre, com a Windows */
 popover.menu modelbutton:focus-visible,
 popover.menu row:focus-visible { outline: none; background-color: var(--sd-hover); }
@@ -392,7 +401,7 @@ button.sd-menuitem {
     min-height: 32px;
     padding: 0 12px;
     border-radius: 4px;
-    font-size: var(--sd-fs-body);
+    font-size: var(--sd-fs-list);
     background-color: transparent;
     box-shadow: none;
 }
@@ -713,6 +722,15 @@ window.dialog.csd, window.messagedialog.csd, .sd-dialog {
     box-shadow: var(--sd-e2);
 }
 .sd-dialog { border: 1px solid var(--sd-l2); }
+
+/* Diàlegs de confirmació com el ContentDialog de Windows 11 (D-297): títol de 20 px a
+ * l'esquerra, text a l'esquerra, botons a la franja de sota, el principal d'accent */
+window.sd-content-dialog { min-width: 400px; }
+window.sd-content-dialog .dialog-vbox { padding-top: 8px; }
+label.sd-dialog-title { font-size: var(--sd-fs-subtitle); font-weight: 600; color: var(--sd-t00); margin-bottom: 4px; }
+window.sd-content-dialog .dialog-action-box.sd-dialog-footer { margin-top: 24px; }
+window.sd-content-dialog .sd-dialog-footer > box { border-spacing: 8px; }
+window.sd-content-dialog .sd-dialog-footer button { min-height: 32px; min-width: 120px; }
 .sd-dialog-footer {
     padding: 24px;
     background-color: var(--sd-win);

@@ -13,6 +13,7 @@ from pynicotine.gtkgui.application import GTK_API_VERSION
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.combobox import ComboBox
 from pynicotine.gtkgui.widgets.textview import TextView
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.window import Window
 
@@ -303,6 +304,7 @@ class MessageDialog(Window):
         self.parent = None
         self.message_label = None
         self.default_focus_widget = None
+        self.sd_primary_response_id = None
 
         if not buttons:
             buttons = [("cancel", _("_Dismiss"))]
@@ -390,6 +392,9 @@ class MessageDialog(Window):
 
             action_box.add(action_area)                               # pylint: disable=no-member
 
+        if SOULDIGGER_THEME_ENABLED:
+            buttons = self._sd_arrange_content_dialog(widget, title_label, action_box, buttons)
+
         for response_type, button_label in buttons:
             button = Gtk.Button(use_underline=True, hexpand=True, visible=True)
             button.connect("clicked", self._on_button_pressed, response_type)
@@ -415,11 +420,37 @@ class MessageDialog(Window):
                 self.message_label.set_mnemonic_widget(button)
                 self.default_focus_widget = button
 
+            if SOULDIGGER_THEME_ENABLED and response_type == self.sd_primary_response_id:
+                # Windows 11 (ContentDialog): the main answer is the accent button, first on the left
+                add_css_class(button, "suggested-action")
+                add_css_class(button, "sd-primary")
+
             # Set mnemonic widget before button label in order for screen reader to
             # read both labels
             button.set_label(button_label)
 
         return widget
+
+    def _sd_arrange_content_dialog(self, widget, title_label, action_box, buttons):
+        """Souldigger (D-297): dialogs look like the Windows 11 ContentDialog. Title and text
+        aligned to the left, buttons in a footer band, the main answer first and in the accent
+        color, «cancel» last."""
+
+        add_css_class(widget, "sd-content-dialog")
+        add_css_class(action_box, "sd-dialog-footer")
+
+        for label in (title_label, self.message_label):
+            label.set_halign(Gtk.Align.START)
+            label.set_xalign(0)
+
+        title_label.remove_css_class("title-2")
+        add_css_class(title_label, "sd-dialog-title")
+
+        cancel_buttons = [button for button in buttons if button[0] in {"cancel", "no"}]
+        other_buttons = [button for button in buttons if button[0] not in {"cancel", "no"}]
+        self.sd_primary_response_id = other_buttons[0][0] if other_buttons else None
+
+        return other_buttons + cancel_buttons
 
     def _add_long_message(self, text):
 
