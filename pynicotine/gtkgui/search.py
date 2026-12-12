@@ -1055,7 +1055,7 @@ class Search:
                 ("", None),
                 ("#" + _("Browse Their Folders"), self.on_browse_folder),
                 ("#" + _("Copy Link"), self.on_copy_file_url),
-                # The person's menu, the same everywhere, straight in this one (D-332)
+                # The person's menu, the same everywhere (D-332), in «name ›» (see populate_popup_menu_users)
                 ("@", self.popup_menu_users)
             )
             self.popup_menu.update_model()
@@ -2395,7 +2395,8 @@ class Search:
 
         popup.add_items(
             ("", None),
-            ("#" + _("Select User's Results"), self.on_select_user_results, username)
+            ("#" + (_("Select All Their Results")
+             if SOULDIGGER_THEME_ENABLED else _("Select User's Results")), self.on_select_user_results, username)
         )
         popup.update_model()
         popup.toggle_user_items()
@@ -2407,8 +2408,9 @@ class Search:
         if not self.selected_users:
             return
 
-        # Multiple users, create submenus for some of them
-        if len(self.selected_users) > 1:
+        # Multiple users, create submenus for some of them. In Souldigger, one person too: the file's
+        # actions above, and the person's in «name ›» (Víctor, 12-12, on D-332)
+        if len(self.selected_users) > 1 or SOULDIGGER_THEME_ENABLED:
             for username in islice(self.selected_users, 20):
                 popup = UserPopupMenu(self.window.application, username=username, tab_name="search")
                 self.add_popup_menu_user(popup, username)

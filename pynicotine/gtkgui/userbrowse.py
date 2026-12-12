@@ -552,7 +552,7 @@ class UserBrowse:
                 ("#" + _("Copy _Folder Path"), self.on_copy_folder_path),
                 ("#" + _("Copy Folder _URL"), self.on_copy_folder_url),
                 ("", None),
-                user_actions_item(self.user_popup_menu)
+                user_actions_item(self.user_popup_menu, self.username)
             )
         else:
             self.folder_popup_menu.add_items(
@@ -564,7 +564,7 @@ class UserBrowse:
                 ("#" + _("Copy _Folder Path"), self.on_copy_folder_path),
                 ("#" + _("Copy Folder _URL"), self.on_copy_folder_url),
                 ("", None),
-                user_actions_item(self.user_popup_menu)
+                user_actions_item(self.user_popup_menu, self.username)
             )
 
         # Setup file_list_view
@@ -639,7 +639,7 @@ class UserBrowse:
                 ("#" + _("Copy _File Path"), self.on_copy_file_path),
                 ("#" + _("Copy File _URL"), self.on_copy_file_url),
                 ("", None),
-                user_actions_item(self.user_popup_menu)
+                user_actions_item(self.user_popup_menu, self.username)
             )
         else:
             self.file_popup_menu.add_items(
@@ -651,7 +651,7 @@ class UserBrowse:
                 ("#" + _("Copy _File Path"), self.on_copy_file_path),
                 ("#" + _("Copy File _URL"), self.on_copy_file_url),
                 ("", None),
-                user_actions_item(self.user_popup_menu)
+                user_actions_item(self.user_popup_menu, self.username)
             )
 
         # Key Bindings (folder_tree_view)

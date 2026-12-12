@@ -478,11 +478,12 @@ class FilePopupMenu(PopupMenu):
         )
 
 
-def user_actions_item(user_menu):
-    """«User Actions ›» in Nicotine+; in Souldigger, the person's items straight in the menu (D-332)."""
+def user_actions_item(user_menu, username=None):
+    """«User Actions ›» in Nicotine+. In Souldigger, in a menu about files, «name ›» with the person's
+    items (Víctor, 12-12, on D-332); where the menu is already about the person, straight in it."""
 
     if SOULDIGGER_THEME_ENABLED:
-        return ("@", user_menu)
+        return (">" + username, user_menu) if username else ("@", user_menu)
 
     return (">" + _("User Actions"), user_menu)
 
