@@ -3,6 +3,7 @@
 
 import os
 import random
+import re
 import shutil
 import sys
 
@@ -103,6 +104,71 @@ SOULDIGGER_THEME_ENABLED = (
 SOULDIGGER_ACCENT_PROVIDER = Gtk.CssProvider()
 SOULDIGGER_CSS_PROVIDERS.append(SOULDIGGER_ACCENT_PROVIDER)
 _windows_accent_state = {"color": None, "timer_id": None}
+_ui_scale_state = {"scale": None}
+
+
+def get_ui_scale():
+    """Factor per a les mides en px del tema (D-295).
+
+    GTK a Windows només fa servir escales senceres: amb l'escala del 125 % dibuixa a 100 % i les mides en px
+    del tema queden petites. Aquí es calcula la part que GTK no aplica (PPP del sistema / escala de GTK).
+    SOULDIGGER_UI_SCALE mana, per a les proves."""
+
+    if _ui_scale_state["scale"] is not None:
+        return _ui_scale_state["scale"]
+
+    scale = 1.0
+
+    try:
+        scale = float(os.environ["SOULDIGGER_UI_SCALE"])
+
+    except (KeyError, ValueError):
+        if sys.platform == "win32":
+            try:
+                import ctypes
+                system_dpi = ctypes.windll.user32.GetDpiForSystem()
+                gdk_scale = 1.0
+                display = Gdk.Display.get_default()
+                monitors = display.get_monitors() if display is not None else None
+
+                if monitors is not None and monitors.get_n_items():
+                    monitor = monitors.get_item(0)
+                    gdk_scale = monitor.get_scale() if hasattr(monitor, "get_scale") else monitor.get_scale_factor()
+
+                if system_dpi and gdk_scale:
+                    scale = (system_dpi / 96) / gdk_scale
+
+            except Exception as error:  # pylint: disable=broad-except
+                log.add_debug("Could not read the Windows display scale: %s", error)
+
+    scale = min(max(scale, 1.0), 3.0)
+
+    if scale < 1.01:
+        scale = 1.0
+
+    _ui_scale_state["scale"] = scale
+    return scale
+
+
+def scale_css_px(css, scale=None):
+    """Multiplica les mides en px (les de més d'1 px: les línies d'1 px es queden fines)."""
+
+    if scale is None:
+        scale = get_ui_scale()
+
+    if scale == 1.0:
+        return css
+
+    def replace(match):
+        value = float(match.group(1))
+
+        if abs(value) <= 1:
+            return match.group(0)
+
+        new_value = round(value * scale, 1)
+        return f"{new_value:g}px"
+
+    return re.sub(r"(?<![\w.#-])(-?\d+(?:\.\d+)?)px", replace, css)
 
 
 def update_souldigger_css():
@@ -114,7 +180,7 @@ def update_souldigger_css():
     font_size = os.environ.get(
         "SOULDIGGER_FONT_SIZE", config.sections["ui"]["sd_font_size"] or sdtheme.DEFAULT_FONT_SIZE)
 
-    load_css(SOULDIGGER_ACCENT_PROVIDER, sdtheme.get_css(accent=accent, font_size=font_size).encode())
+    load_css(SOULDIGGER_ACCENT_PROVIDER, scale_css_px(sdtheme.get_css(accent=accent, font_size=font_size)).encode())
 
     # «El de Windows»: canvia quan el canvies a Windows (es mira cada 5 segons)
     timer_id = _windows_accent_state["timer_id"]
@@ -331,7 +397,7 @@ def set_global_css():
             # Tema de Souldigger (necessita variables CSS i @media, GTK 4.20+).
             # L'accent i la mida de lletra van en un proveïdor a part (update_souldigger_css)
             with open(encode_path(os.path.join(css_folder_path, "style_souldigger.css")), "rb") as file_handle:
-                css += file_handle.read()
+                css += scale_css_px(file_handle.read().decode()).encode()
 
         load_css(global_css_provider, css)
 

@@ -44,6 +44,7 @@ from pynicotine.gtkgui.widgets.textview import TextView
 from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import USER_STATUS_ICON_NAMES
 from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.gtkgui.widgets.theme import get_ui_scale
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.theme import set_global_style
 from pynicotine.gtkgui.widgets.theme import set_use_header_bar
@@ -342,6 +343,15 @@ class MainWindow(Window):
         # Set main window title and icon
         self.set_title(pynicotine.__application_name__)
         self.widget.set_default_icon_name(pynicotine.__application_id__)
+
+        # Mida de la maqueta en obrir el primer cop (D-295): 1100 × 720, sense maximitzar, a l'escala de Windows.
+        # També un sol cop per a qui ja tenia la mida de Nicotine+ (maximitzada) desada
+        if not config.sections["souldigger"]["window_size_set"]:
+            ui_scale = get_ui_scale()
+            config.sections["ui"]["width"] = round(1100 * ui_scale)
+            config.sections["ui"]["height"] = round(720 * ui_scale)
+            config.sections["ui"]["maximized"] = False
+            config.sections["souldigger"]["window_size_set"] = True
 
         # Set main window size
         self.widget.set_default_size(

@@ -266,6 +266,7 @@ class Config:
                 "picture_visible": True
             },
             "souldigger": {
+                "window_size_set": False,
                 "backup_weekly": True,
                 "backup_folder": "",
                 "backup_keep": 4,
@@ -460,11 +461,11 @@ class Config:
                 "speechprivate": "User %(user)s told you: %(message)s",              # TODO: remove in 3.4.0
                 "speechrooms": "In room %(room)s, user %(user)s said: %(message)s",  # TODO: remove in 3.4.0
                 "speechcommand": "flite -t $",                                       # TODO: remove in 3.4.0
-                "width": 800,
-                "height": 600,
+                "width": 1100,
+                "height": 720,
                 "xposition": -1,
                 "yposition": -1,
-                "maximized": True,
+                "maximized": False,
                 "reverse_file_paths": True,
                 "file_size_unit": ""
             },

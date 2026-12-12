@@ -26,6 +26,7 @@ from pynicotine.config import config
 from pynicotine.gtkgui.widgets import clipboard
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.gtkgui.widgets.theme import get_ui_scale
 from pynicotine.gtkgui.widgets.treeview import TreeView
 
 
@@ -351,6 +352,10 @@ class ColumnTreeView:
             column = Gtk.ColumnViewColumn(title="" if column_data.get("hide_header") else title, factory=factory)
             properties = column_config.get(column_id, {}) if isinstance(column_config, dict) else {}
             width = column_data.get("width")
+
+            if isinstance(width, int) and width > 0:
+                # Amplades de la maqueta, a l'escala de Windows (D-295). Les desades ja hi són
+                width = round(width * get_ui_scale())
 
             if self._persistent_widths and column_type != "icon":
                 width = properties.get("width", width)
