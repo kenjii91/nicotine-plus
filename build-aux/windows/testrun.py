@@ -12,7 +12,7 @@ CURRENT_PATH = os.path.dirname(os.path.abspath(__file__))
 
 if sys.platform == "win32":
     EXECUTABLE_PATH = os.path.join(
-        CURRENT_PATH, "build", "package", "Nicotine+", "Nicotine+-debug.exe"
+        CURRENT_PATH, "build", "package", "Souldigger", "Souldigger-debug.exe"
     )
 elif sys.platform == "darwin":
     EXECUTABLE_PATH = os.path.join(

@@ -148,6 +148,17 @@ class Config:
         data_home_env = "${NICOTINE_DATA_HOME}"
         log_folder_path = os.path.join(data_home_env, "logs")
 
+        # Souldigger (D-271): music goes outside the data folder, so that deleting your
+        # data never touches it. The portable version keeps everything in its folder.
+        is_portable = os.path.basename(os.path.dirname(self.data_folder_path or "")) == "portable"
+
+        if is_portable or isolated_mode:
+            download_folder_path = os.path.join(data_home_env, "downloads")
+            received_folder_path = os.path.join(data_home_env, "received")
+        else:
+            download_folder_path = os.path.join(os.path.expanduser("~"), "Downloads", "Souldigger")
+            received_folder_path = os.path.join(download_folder_path, "Received")
+
         # Resume/retry (6) action in isolated_mode mode, open in file manager (2) action otherwise
         transfer_double_click_action = 6 if isolated_mode else 2
 
@@ -178,8 +189,8 @@ class Config:
             },
             "transfers": {
                 "incompletedir": os.path.join(data_home_env, "incomplete"),
-                "downloaddir": os.path.join(data_home_env, "downloads"),
-                "uploaddir": os.path.join(data_home_env, "received"),
+                "downloaddir": download_folder_path,
+                "uploaddir": received_folder_path,
                 "usernamesubfolders": False,
                 "shared": [],
                 "buddyshared": [],

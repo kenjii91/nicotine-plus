@@ -1,0 +1,125 @@
+# SPDX-FileCopyrightText: 2026 Souldigger Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Souldigger for Windows: the installer and the portable .zip (D-170).
+# Runs by hand (Actions › Souldigger for Windows › Run workflow) or when a tag like
+# v0.1.0b1 is pushed. A tag also creates the GitHub release with both files; test
+# versions (a, b, rc) are published as pre-releases (D-280).
+
+name: Souldigger for Windows
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      ARCH: x86_64
+    defaults:
+      run:
+        shell: msys2 {0}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup msys2
+        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+        with:
+          msystem: ucrt64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-ca-certificates
+            mingw-w64-ucrt-x86_64-gettext-tools
+            mingw-w64-ucrt-x86_64-gobject-introspection
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-python-build
+            mingw-w64-ucrt-x86_64-python-cx-freeze
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-setuptools
+            mingw-w64-ucrt-x86_64-python-wheel
+            mingw-w64-ucrt-x86_64-webp-pixbuf-loader
+
+      - name: Install additional dependencies
+        run: python3 build-aux/windows/dependencies.py
+
+      - name: Read the version
+        id: version
+        run: echo "version=$(python3 -m pynicotine --ci-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Freeze application
+        run: python3 build-aux/windows/setup.py build_exe
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      # Before the portable folder is added: the installed version keeps its data in %APPDATA%
+      - name: Make the installer
+        shell: pwsh
+        run: >-
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          "/DAppVersion=${{ steps.version.outputs.version }}" "/DArch=x86_64"
+          build-aux\windows\souldigger.iss
+
+      - name: Make the portable version
+        shell: pwsh
+        run: |
+          $package = "build-aux\windows\build\package\Souldigger"
+          New-Item -ItemType Directory -Force "$package\portable" | Out-Null
+          Copy-Item build-aux\windows\readme-portable.txt "$package\portable\README.txt"
+          Compress-Archive -Path $package -DestinationPath "build-aux\windows\build\Souldigger-${{ steps.version.outputs.version }}-x86_64-portable.zip"
+
+      - name: Test application startup
+        shell: cmd  # Exclude msys2 dependencies
+        run: python3 build-aux/windows/testrun.py
+
+      - name: Archive the installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: souldigger-windows-installer
+          path: build-aux/windows/build/*-setup.exe
+          if-no-files-found: error
+
+      - name: Archive the portable version
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: souldigger-windows-portable
+          path: build-aux/windows/build/*-portable.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download the files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.windows.outputs.version }}
+        run: |
+          PRERELEASE=""
+          if echo "$VERSION" | grep -Eq '(a|b|rc)[0-9]*$'; then PRERELEASE="--prerelease"; fi
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Souldigger $VERSION" \
+            --notes "Souldigger $VERSION for Windows: the installer (-setup.exe) and the portable version (.zip)." \
+            $PRERELEASE

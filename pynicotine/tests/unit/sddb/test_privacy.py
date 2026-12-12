@@ -90,14 +90,26 @@ class DataTest(TestCase):
     def test_music_is_never_deleted(self):
 
         music = os.path.join(self.temp_path, "Music")
+        data = os.path.join(self.temp_path, "data")
+        downloads = os.path.join(data, "downloads")   # A download folder chosen inside the data
         config.sections["transfers"]["shared"] = [("Music", music)]
-        config.sections["transfers"]["downloaddir"] = os.path.join(self.temp_path, "Downloads")
+        config.sections["transfers"]["downloaddir"] = downloads
+
+        for folder_path in (music, downloads, os.path.join(data, "logs")):
+            os.makedirs(folder_path, exist_ok=True)
+
+        with open(os.path.join(downloads, "song.flac"), "w", encoding="utf-8") as file_handle:
+            file_handle.write("music")
+
         deleted = []
+        safe = delete_data([music, data], deleted.append, register=lambda delete: delete())
+        self.assertEqual(safe, [data])
 
-        safe = delete_data([music, self.temp_path, os.path.join(self.temp_path, "data")], deleted.append)
-
-        # Not the music folder, nor a folder that holds it
-        self.assertEqual(safe, [os.path.join(self.temp_path, "data")])
+        # The data folder is emptied around the music, which stays
+        self.assertIn(os.path.join(data, "logs"), deleted)
+        self.assertNotIn(music, deleted)
+        self.assertNotIn(downloads, deleted)
+        self.assertNotIn(data, deleted)
 
     def test_error_log_keeps_7_days_and_no_chats(self):
 

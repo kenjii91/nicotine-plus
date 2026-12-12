@@ -5,6 +5,7 @@
 import glob
 import os
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -37,7 +38,7 @@ if sys.platform == "win32":
         "fcntl", "grp", "posix", "pwd", "readline", "resource", "syslog", "termios"
     ]
     ZIP_INCLUDE_PACKAGES = ["*"]
-    ICON_NAME = "icon.ico"
+    ICON_NAME = "souldigger.ico"  # Souldigger: provisional icon, until there's a logo
 
 elif sys.platform == "darwin":
     SYS_BASE_PATH = sys.prefix
@@ -61,10 +62,12 @@ sys.path.insert(0, PROJECT_PATH)
 
 import pynicotine  # noqa: E402  # pylint: disable=import-error,wrong-import-position
 
-PACKAGE_NAME = "nicotine-plus"
+PACKAGE_NAME = "souldigger"
 SCRIPT_NAME = "nicotine"
 MODULE_NAME = "pynicotine"
 FULL_NAME = f"{pynicotine.__application_name__}-{pynicotine.__version__}-{platform.machine().lower()}"
+# Windows file versions are numbers only: 0.1.0b1 → 0.1.0
+NUMERIC_VERSION = re.match(r"\d+(\.\d+){0,2}", pynicotine.__version__).group()
 MANIFEST_NAME = os.path.join(CURRENT_PATH, f"{SCRIPT_NAME}.manifest") if sys.platform == "win32" else None
 
 # Include (almost) all standard library modules for plugins
@@ -294,7 +297,7 @@ setup(
     name=PACKAGE_NAME,
     description=pynicotine.__application_name__,
     author=pynicotine.__author__,
-    version=pynicotine.__version__,
+    version=NUMERIC_VERSION,
     options={
         "build": {
             "build_base": BUILD_PATH
@@ -335,7 +338,7 @@ setup(
                     )
                 ]
             },
-            "upgrade_code": "{8ffb9dbb-7106-41fc-9e8a-b2469aa1fe9f}"
+            "upgrade_code": "{5d0f3c1e-2b6a-4a7e-9c41-7e3a5b2d9f60}"  # Souldigger's own, not Nicotine+'s
         },
         "bdist_mac": {
             "bundle_name": pynicotine.__application_name__,

@@ -3,8 +3,7 @@
 
 name: Packaging
 on:
-  push:
-  pull_request:
+  # Souldigger: only by hand. Souldigger's own build is souldigger-windows.yml
   workflow_dispatch:
     inputs:
       create_release:

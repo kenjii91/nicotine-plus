@@ -270,6 +270,23 @@ def get_protected_paths():
     return paths
 
 
+def _is_protected(path, protected_paths):
+    """The path is a music folder, or inside one."""
+
+    path = os.path.normpath(os.path.abspath(path))
+
+    if path in (os.path.abspath(os.sep), os.path.expanduser("~")):
+        return True
+
+    for protected in protected_paths:
+        protected = os.path.normpath(os.path.abspath(protected))
+
+        if path == protected or path.startswith(protected.rstrip(os.sep) + os.sep):
+            return True
+
+    return False
+
+
 def _is_safe_to_delete(path, protected_paths):
 
     path = os.path.normpath(os.path.abspath(path))
@@ -311,25 +328,38 @@ def get_data_items():
     return items
 
 
-def delete_data(paths, delete_function=shutil.rmtree):
+def delete_data(paths, delete_function=shutil.rmtree, register=atexit.register):
     """Deletes the folders when the program has closed, so that it doesn't write them again.
-    Returns the folders that will be deleted (the ones that are safe)."""
+    A folder that holds music is emptied of everything else. Returns the folders that will be
+    deleted, whole or in part."""
 
     protected_paths = get_protected_paths()
-    safe_paths = [path for path in paths if _is_safe_to_delete(path, protected_paths)]
+    safe_paths = [path for path in paths if not _is_protected(path, protected_paths)]
+
+    def delete_path(path):
+
+        if not _is_safe_to_delete(path, protected_paths):
+            if os.path.isdir(path) and not _is_protected(path, protected_paths):
+                # A data folder with music inside (a download folder chosen there): delete
+                # everything else in it
+                for name in os.listdir(path):
+                    delete_path(os.path.join(path, name))
+            return
+
+        try:
+            if os.path.isfile(path) or os.path.islink(path):
+                os.remove(path)
+            else:
+                delete_function(path)
+
+        except OSError:
+            pass
 
     def delete():
-        for path in safe_paths:
-            try:
-                if os.path.isfile(path):
-                    os.remove(path)
-                else:
-                    delete_function(path)
+        for path in paths:
+            delete_path(path)
 
-            except OSError:
-                pass
-
-    atexit.register(delete)
+    register(delete)
     return safe_paths
 
 
