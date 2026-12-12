@@ -508,7 +508,7 @@ class UsersView:
         from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 
         EntryDialog(
-            parent=self.window,
+            application=self.window.application,
             title=_("Follow Someone"),
             message=_("Write the username of the person you want to follow."),
             action_button_label=_("_Follow"),

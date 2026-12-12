@@ -554,7 +554,7 @@ class ChatSidebar:
         from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 
         EntryDialog(
-            parent=self.window,
+            application=self.window.application,
             title=_("New Private Room"),
             message=_("Only the people you add can enter a private room. Give it a name:"),
             action_button_label=_("_Create"),

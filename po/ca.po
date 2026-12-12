@@ -11699,9 +11699,7 @@ msgstr "Avís del servidor"
 msgid ""
 "You have no Soulseek privileges. While privileges are active, your downloads "
 "will be queued ahead of those of non-privileged users."
-msgstr ""
-"No tens privilegis de Soulseek. Mentre els privilegis estiguin actius, les "
-"baixades es posaran a la cua abans que les dels usuaris sense privilegis."
+msgstr "No tens privilegis de Soulseek."
 
 #: pynicotine/users.py:504
 #, python-format
