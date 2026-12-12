@@ -278,6 +278,7 @@ class Config:
                 "check_updates": True,  # D-150, D-269: once a day, on Souldigger's GitHub releases
                 "beta_updates": False,  # D-280: only offered to who already has a test version
                 "notified_version": "",
+                "last_import": "",  # «When|From what» of the last «Bring Your Data» (W-Importa)
                 "min_shared_files": 10,
                 "own_minimum_grace_days": 30,
                 "leecher_message": ("Hey, Soulseek works because we all share. Share at least %files% files "

@@ -197,6 +197,23 @@ class SouldiggerWizard(Dialog):
         page.append(_label(_("In a few minutes you'll have everything ready to share music and discover new "
                              "music.")))
 
+        # W-Importa: an offer to bring the data of Nicotine+, if it's on this computer
+        self.import_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        add_css_class(self.import_card, "sd-wizard-note")
+        self.import_card.append(_label(_("Coming from Nicotine+?"), "sd-wizard-field-title"))
+        self.import_card.append(_label(_("We found it on this computer. We can bring the people, the bans, the "
+                                         "folders and the wishes.")))
+        import_button = Gtk.Button(label=_("Bring It…"), halign=Gtk.Align.START)
+        add_css_class(import_button, "suggested-action")
+        import_button.connect("clicked", self.on_import)
+        self.import_card.append(import_button)
+        page.append(self.import_card)
+
+        other_button = Gtk.Button(label=_("Coming from SoulseekQt or another folder?"), halign=Gtk.Align.START)
+        add_css_class(other_button, "flat")
+        other_button.connect("clicked", self.on_import)
+        page.append(other_button)
+
         self.languages = [("", _("Same as the system")), *LANGUAGES]
         self.language_dropdown = Gtk.DropDown.new_from_strings([name for _code, name in self.languages])
         self.language_dropdown.set_halign(Gtk.Align.START)
@@ -221,6 +238,18 @@ class SouldiggerWizard(Dialog):
         page.append(self._field(_("Username"), self.username_entry))
         page.append(self._field(_("Password"), self.password_entry))
         return page
+
+    def on_import(self, *_args):
+        self.application.show_import(done_callback=self.on_imported)
+
+    def on_imported(self):
+
+        self.username_entry.set_text(config.sections["server"]["login"])
+        self.password_entry.set_text(config.sections["server"]["passw"])
+        self.import_card.set_visible(False)
+        self.update_shares()
+        self.update_download_folder()
+        self.update_buttons()
 
     def on_language_changed(self, *_args):
 
@@ -849,6 +878,10 @@ class SouldiggerWizard(Dialog):
         self.username_entry.set_text(config.sections["server"]["login"])
         self.password_entry.set_text(config.sections["server"]["passw"])
         self.share_downloads_switch.set_active(config.sections["transfers"]["sd_share_downloads"])
+
+        from pynicotine.sdimport import find_nicotine
+        self.import_card.set_visible(not config.sections["souldigger"]["last_import"]
+                                     and find_nicotine(config.defaults) is not None)
         self.locks_switch.set_active(False)
         self.port_result = None
 

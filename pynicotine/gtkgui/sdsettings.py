@@ -19,6 +19,7 @@ import pynicotine
 
 from pynicotine.config import config
 from pynicotine.core import core
+from pynicotine.gtkgui.sdimportdialog import last_import_text
 from pynicotine.gtkgui.widgets.dialogs import Dialog
 from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
@@ -611,6 +612,11 @@ class SouldiggerSettings(Dialog):
                 _("Only what the program does, never chats. 7 days, and only on this computer. If something "
                   "fails, «Report an Error» can add it"), "logging", "sd_error_log"),
             group(_("Your Data")),
+            Row("button", _("Bring data from another program"),
+                " · ".join(text for text in (
+                    _("From Nicotine+ or SoulseekQt: the people you follow, bans, folders and wishes. Only "
+                      "what's missing is added"), last_import_text()) if text),
+                button=_("Bring It…"), callback=self.on_import),
             Row("button", _("Delete my data"),
                 _("Settings, database, backups and logs of this computer. Your music is never touched"),
                 button=_("Delete My Data…"), callback=self.on_delete_data),
@@ -1045,6 +1051,9 @@ class SouldiggerSettings(Dialog):
 
     def on_help(self):
         self.application.show_help()
+
+    def on_import(self):
+        self.application.show_import()
 
     def on_delete_data(self):
         self.application.show_delete_data()

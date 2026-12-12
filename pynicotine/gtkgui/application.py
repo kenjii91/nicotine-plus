@@ -804,6 +804,12 @@ class Application:
         from pynicotine.gtkgui.sddata import ReportErrorDialog
         ReportErrorDialog(self, extra=extra).present()
 
+    def show_import(self, done_callback=None):
+        """Souldigger: «Bring Your Data» from Nicotine+ or SoulseekQt (W-Importa)."""
+
+        from pynicotine.gtkgui.sdimportdialog import ImportDialog
+        ImportDialog(self, done_callback=done_callback).present()
+
     def show_delete_data(self):
         """Souldigger: «Delete My Data» (D-271)."""
 
