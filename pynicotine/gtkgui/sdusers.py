@@ -958,7 +958,7 @@ class UsersView:
 
         change_button = Gtk.Button(label=_("Change…"), valign=Gtk.Align.CENTER)
         change_button.connect("clicked", self.on_change_access)
-        box.append(self._relationship_row("sd-lock-symbolic", _("Access to Locked Files"), access_text,
+        box.append(self._relationship_row("sd-key-symbolic", _("Access to Locked Files"), access_text,
                                           change_button))
 
         # Ban
