@@ -1385,7 +1385,7 @@ button.sd-ban-button { color: var(--sd-red); }
 entry.sd-show-search { min-height: 26px; }
 entry.sd-show-search > image { -gtk-icon-size: 12px; }
 listview.sd-folder-tree > row { min-height: 24px; }
-notebook.sd-search-tabs > header > tabs > tab { min-height: 24px; padding-top: 0; padding-bottom: 0; margin: 8px 4px 4px 4px; }
+notebook.sd-search-tabs > header > tabs > tab { min-height: 24px; padding-top: 0; padding-bottom: 0; margin: 8px 4px 10px 4px; }
 /* Same height for «Wishes» (no close button) and the searches (PC review: 2 px apart on Windows) */
 notebook.sd-search-tabs > header > tabs > tab > box { min-height: 24px; }
 notebook.sd-search-tabs > header > tabs > tab label { min-height: 0; padding: 0; margin: 0; }
@@ -1586,3 +1586,7 @@ label.sd-users-me-name { font-weight: 600; color: var(--sd-t00); }
 .sd-own-profile-bar .sd-segmented > button { padding: 0 12px; }
 /* Víctor, 12-12: the controls of a bar in a row are all 32 px, top and bottom edges aligned */
 .sd-main menubutton.popup > button, .sd-main button.sd-search-button, .sd-main button.sd-filters-proxy { min-height: 32px; padding-top: 0; padding-bottom: 0; }
+/* D-342: under the search and browse tabs, the window background and no line across, as in every
+   other section; only the cards are lighter */
+notebook.sd-search-tabs > stack { background-color: transparent; }
+notebook.sd-search-tabs > header.top { border-bottom: none; box-shadow: none; background-color: transparent; }

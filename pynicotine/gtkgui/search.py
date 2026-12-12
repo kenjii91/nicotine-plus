@@ -405,6 +405,7 @@ class Searches(IconNotebook):
         search_bar = window.search_toolbar.get_first_child()
         search_bar.set_margin_start(12)
         search_bar.set_margin_end(12)
+        search_bar.set_margin_top(11)  # 12 px from the card's top edge, counting its 1 px border (D-342)
 
         # The field takes all the room up to «Filters» and «Search», as in the mockup
         widget = entry
