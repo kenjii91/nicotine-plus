@@ -561,6 +561,8 @@ class SouldiggerSettings:
         ]
 
         uploads = [
+            # A page whose later cards have a group title starts with one too (D-342)
+            group(_("Speed and Queue")),
             Row("choice", _("Upload limit"),
                 _("The maximum speed. To slow them down at certain hours, in full screen or on battery, see "
                   "«Slow Down Uploads» below"), get=lambda: _get_limit("upload"),
@@ -669,6 +671,7 @@ class SouldiggerSettings:
         ]
 
         notifications = [
+            group(_("In General")),
             Row("switch", _("Do not disturb"),
                 _("Silences all notifications until you turn it off. They wait in the bell"), "notifications",
                 "sd_dnd"),
@@ -765,6 +768,7 @@ class SouldiggerSettings:
         ]
 
         about = [
+            group(_("Version")),
             Row("label", _("Souldigger"), _("A Soulseek client to discover music"),
                 get=_get_version),
             Row("button", _("Updates"), "", button=_("Check for New Versions"), callback=self.on_check_updates),
