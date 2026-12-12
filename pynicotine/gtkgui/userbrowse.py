@@ -32,6 +32,7 @@ from pynicotine.gtkgui.widgets.infobar import InfoBar
 from pynicotine.gtkgui.widgets.popupmenu import PopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import FilePopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
+from pynicotine.gtkgui.widgets.popupmenu import user_actions_item
 from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
@@ -595,7 +596,7 @@ class UserBrowse:
                 ("#" + _("Copy _Folder Path"), self.on_copy_folder_path),
                 ("#" + _("Copy Folder _URL"), self.on_copy_folder_url),
                 ("", None),
-                (">" + _("User Actions"), self.user_popup_menu)
+                user_actions_item(self.user_popup_menu)
             )
         else:
             self.folder_popup_menu.add_items(
@@ -607,7 +608,7 @@ class UserBrowse:
                 ("#" + _("Copy _Folder Path"), self.on_copy_folder_path),
                 ("#" + _("Copy Folder _URL"), self.on_copy_folder_url),
                 ("", None),
-                (">" + _("User Actions"), self.user_popup_menu)
+                user_actions_item(self.user_popup_menu)
             )
 
         # Setup file_list_view
@@ -682,7 +683,7 @@ class UserBrowse:
                 ("#" + _("Copy _File Path"), self.on_copy_file_path),
                 ("#" + _("Copy File _URL"), self.on_copy_file_url),
                 ("", None),
-                (">" + _("User Actions"), self.user_popup_menu)
+                user_actions_item(self.user_popup_menu)
             )
         else:
             self.file_popup_menu.add_items(
@@ -694,7 +695,7 @@ class UserBrowse:
                 ("#" + _("Copy _File Path"), self.on_copy_file_path),
                 ("#" + _("Copy File _URL"), self.on_copy_file_url),
                 ("", None),
-                (">" + _("User Actions"), self.user_popup_menu)
+                user_actions_item(self.user_popup_menu)
             )
 
         # Key Bindings (folder_tree_view)

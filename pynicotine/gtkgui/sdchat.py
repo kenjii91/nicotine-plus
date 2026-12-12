@@ -31,6 +31,7 @@ class ChatSidebar:
         self.window = window
         self._rows = {}             # (kind, name): (row, count label)
         self._refresh_timer_id = None
+        self.person_menu = None
         self._filter_text = ""
         self._requests_expanded = False
         self._request_names = set()
@@ -42,9 +43,7 @@ class ChatSidebar:
         actions = Gio.SimpleActionGroup()
         for action_name, callback in (("leave-room", self.on_leave_room_action),
                                       ("close-chat", self.on_close_chat_action),
-                                      ("toggle-mute", self.on_toggle_mute_action),
-                                      ("browse-user", self.on_browse_user_action),
-                                      ("view-profile", self.on_view_profile_action)):
+                                      ("toggle-mute", self.on_toggle_mute_action)):
             action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType("s"))
             action.connect("activate", callback)
             actions.add_action(action)
@@ -473,16 +472,22 @@ class ChatSidebar:
         if kind == "room":
             menu = create_room_menu(name)
         else:
+            # The person's menu, the same everywhere (D-332), and «Close Conversation»
+            if self.person_menu is None:
+                from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu  # pylint: disable=import-outside-toplevel
+                self.person_menu = UserPopupMenu(self.window.application, tab_name="privatechat")
+
+            self.person_menu.update_model()
+            self.person_menu.set_user(name)
+            self.person_menu.toggle_user_items()
+
             menu = Gio.Menu()
-            item = Gio.MenuItem.new(_("View Profile"), None)
-            item.set_action_and_target_value("sdchat.view-profile", GLib.Variant("s", name))
-            menu.append_item(item)
-            item = Gio.MenuItem.new(_("Browse Files"), None)
-            item.set_action_and_target_value("sdchat.browse-user", GLib.Variant("s", name))
-            menu.append_item(item)
+            menu.append_section(None, self.person_menu.model)
+            close_section = Gio.Menu()
             item = Gio.MenuItem.new(_("Close Conversation"), None)
             item.set_action_and_target_value("sdchat.close-chat", GLib.Variant("s", name))
-            menu.append_item(item)
+            close_section.append_item(item)
+            menu.append_section(None, close_section)
 
         popover = Gtk.PopoverMenu(menu_model=menu, has_arrow=False, halign=Gtk.Align.START)
         popover.set_parent(row)
@@ -499,14 +504,6 @@ class ChatSidebar:
     @staticmethod
     def on_leave_room_action(_action, parameter):
         core.chatrooms.remove_room(parameter.get_string())
-
-    @staticmethod
-    def on_browse_user_action(_action, parameter):
-        core.userbrowse.browse_user(parameter.get_string())
-
-    @staticmethod
-    def on_view_profile_action(_action, parameter):
-        core.userinfo.show_user(parameter.get_string())
 
     @staticmethod
     def on_close_chat_action(_action, parameter):

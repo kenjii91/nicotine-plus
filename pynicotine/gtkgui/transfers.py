@@ -362,8 +362,9 @@ class Transfers:
             ("#" + _("Remove From List"), self.on_remove_transfer),
             ("", None),
             ("#" + _("Copy Link"), self.on_copy_file_url),
-            (">" + "user_actions", self.popup_menu_users),
-            (">" + _("Clear"), self.sd_popup_menu_clear)
+            (">" + _("Clear"), self.sd_popup_menu_clear),
+            # The person's menu, the same everywhere, straight in this one (D-332)
+            ("@", self.popup_menu_users)
         )
         self.popup_menu.update_model()
         self.popup_menu.set_accel_label(_("Remove From List"), "Delete")
@@ -1890,11 +1891,6 @@ class Transfers:
 
         if SOULDIGGER_THEME_ENABLED:
             self._sd_update_popup_sensitivity(menu)
-
-            # The user's submenu has their name, as in the mockup
-            menu.update_item_label(
-                "user_actions", next(iter(self.selected_users)).replace("_", "__") if len(self.selected_users) == 1
-                else _("User Actions"))
 
     def _sd_update_popup_sensitivity(self, menu):
         """Windows 11 menus (D-297): what would do nothing is greyed out (PC test F4)."""

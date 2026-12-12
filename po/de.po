@@ -5,11 +5,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:32+0000\n"
+"POT-Creation-Date: 2026-12-12 06:37+0000\n"
 "PO-Revision-Date: 2026-09-14 15:27+0000\n"
 "Last-Translator: Felix Hansen <gore-snagged-happy@duck.com>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/nicotine-plus/"
-"nicotine-plus/de/>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -47,8 +46,8 @@ msgstr ""
 msgid ""
 "Share files, chat, and find people with similar interests. Nicotine+ is user-"
 "friendly, fast, free, and open source. It provides features and refinements "
-"that focus on usability, while remaining fully compatible with other "
-"Soulseek clients."
+"that focus on usability, while remaining fully compatible with other Soulseek"
+" clients."
 msgstr ""
 "Teile Dateien, chatte und finde Nutzer mit ähnlichen Interessen. Nicotine+ "
 "ist benutzerfreundlich, schnell, kostenlos und Open Source. Es bietet "
@@ -471,7 +470,7 @@ msgid "_Shares"
 msgstr "_Freigaben"
 
 #: pynicotine/gtkgui/application.py:436
-#: pynicotine/gtkgui/widgets/popupmenu.py:185
+#: pynicotine/gtkgui/widgets/popupmenu.py:186
 msgid "_Window"
 msgstr "_Fenster"
 
@@ -539,13 +538,13 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
-#: pynicotine/gtkgui/myshares.py:816 pynicotine/gtkgui/privatechat.py:528
+#: pynicotine/gtkgui/myshares.py:816 pynicotine/gtkgui/privatechat.py:529
 #: pynicotine/gtkgui/sdgroups.py:237 pynicotine/gtkgui/sdsettings.py:1376
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:581
 #: pynicotine/gtkgui/widgets/iconnotebook.py:456
-#: pynicotine/gtkgui/widgets/popupmenu.py:737 pynicotine/gtkgui/wishes.py:789
+#: pynicotine/gtkgui/widgets/popupmenu.py:820 pynicotine/gtkgui/wishes.py:789
 #: pynicotine/gtkgui/ui/dialogs/download.ui:9
 #: pynicotine/gtkgui/ui/dialogs/preferences.ui:9
 msgid "_Cancel"
@@ -730,7 +729,7 @@ msgstr "Benutzer_Notiz hinzufügen…"
 #: pynicotine/gtkgui/dialogs/preferences.py:1849
 #: pynicotine/gtkgui/dialogs/preferences.py:3121
 #: pynicotine/gtkgui/dialogs/wishlist.py:119 pynicotine/gtkgui/interests.py:190
-#: pynicotine/gtkgui/interests.py:199 pynicotine/gtkgui/transfers.py:394
+#: pynicotine/gtkgui/interests.py:199 pynicotine/gtkgui/transfers.py:395
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:538
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:554
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:126
@@ -824,25 +823,25 @@ msgstr "Er_stellen"
 msgid "Search activity log…"
 msgstr "Aktivitätsprotokoll durchsuchen…"
 
-#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:356
+#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:357
 msgid "Search chat log…"
 msgstr "Chatprotokoll durchsuchen…"
 
 #: pynicotine/gtkgui/chatrooms.py:671 pynicotine/gtkgui/chatrooms.py:681
-#: pynicotine/gtkgui/privatechat.py:398
+#: pynicotine/gtkgui/privatechat.py:399
 msgid "Find…"
 msgstr "Finden …"
 
 #: pynicotine/gtkgui/chatrooms.py:673 pynicotine/gtkgui/chatrooms.py:683
 #: pynicotine/gtkgui/chatrooms.py:886 pynicotine/gtkgui/chatrooms.py:889
 #: pynicotine/gtkgui/dialogs/shortcuts.py:68
-#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/privatechat.py:485
+#: pynicotine/gtkgui/privatechat.py:401 pynicotine/gtkgui/privatechat.py:486
 #: pynicotine/gtkgui/sddata.py:165
 msgid "Copy"
 msgstr "Kopieren"
 
 #: pynicotine/gtkgui/chatrooms.py:674 pynicotine/gtkgui/chatrooms.py:685
-#: pynicotine/gtkgui/privatechat.py:402
+#: pynicotine/gtkgui/privatechat.py:403
 msgid "Copy All"
 msgstr "Alles kopieren"
 
@@ -851,8 +850,8 @@ msgid "Clear Activity View"
 msgstr "Aktivitätsansicht bereinigen"
 
 #: pynicotine/gtkgui/chatrooms.py:684 pynicotine/gtkgui/chatrooms.py:890
-#: pynicotine/gtkgui/privatechat.py:401 pynicotine/gtkgui/privatechat.py:486
-#: pynicotine/gtkgui/search.py:1060 pynicotine/gtkgui/transfers.py:364
+#: pynicotine/gtkgui/privatechat.py:402 pynicotine/gtkgui/privatechat.py:487
+#: pynicotine/gtkgui/search.py:1057 pynicotine/gtkgui/transfers.py:364
 msgid "Copy Link"
 msgstr "Link kopieren"
 
@@ -864,7 +863,7 @@ msgstr "Raumprotokoll anzeigen"
 msgid "Delete Room Log…"
 msgstr "Raumprotokoll löschen…"
 
-#: pynicotine/gtkgui/chatrooms.py:695 pynicotine/gtkgui/privatechat.py:412
+#: pynicotine/gtkgui/chatrooms.py:695 pynicotine/gtkgui/privatechat.py:413
 msgid "Clear Message View"
 msgstr "Nachrichtenansicht leeren"
 
@@ -933,12 +932,12 @@ msgstr "%s ist dem Raum beigetreten"
 msgid "%s left the room"
 msgstr "%s hat den Raum verlassen"
 
-#: pynicotine/gtkgui/chatrooms.py:1156 pynicotine/gtkgui/sdchat.py:402
+#: pynicotine/gtkgui/chatrooms.py:1156 pynicotine/gtkgui/sdchat.py:401
 msgid "All Public Rooms"
 msgstr "Alle öffentlichen Räume"
 
 #: pynicotine/gtkgui/chatrooms.py:1160 pynicotine/gtkgui/sdchrome.py:272
-#: pynicotine/gtkgui/sdusers.py:712 pynicotine/gtkgui/wishes.py:128
+#: pynicotine/gtkgui/sdusers.py:691 pynicotine/gtkgui/wishes.py:128
 msgid "More"
 msgstr "Mehr"
 
@@ -953,11 +952,11 @@ msgstr ""
 
 #: pynicotine/gtkgui/chatrooms.py:1214
 msgid ""
-"While you're in this room you'll get all its messages, even if you're "
-"looking at something else. When you leave it, you'll stop getting them."
+"While you're in this room you'll get all its messages, even if you're looking"
+" at something else. When you leave it, you'll stop getting them."
 msgstr ""
-"Solange du in diesem Raum bist, bekommst du alle seine Nachrichten, auch "
-"wenn du etwas anderes ansiehst. Wenn du ihn verlässt, bekommst du keine mehr."
+"Solange du in diesem Raum bist, bekommst du alle seine Nachrichten, auch wenn"
+" du etwas anderes ansiehst. Wenn du ihn verlässt, bekommst du keine mehr."
 
 #: pynicotine/gtkgui/chatrooms.py:1217
 msgid "Got It"
@@ -1015,7 +1014,7 @@ msgstr "Geschwindigkeit: %(speed)s"
 #: pynicotine/gtkgui/chatrooms.py:1471
 #: pynicotine/gtkgui/dialogs/preferences.py:145
 #: pynicotine/gtkgui/userinfo.py:680 pynicotine/gtkgui/userinfo.py:698
-#: pynicotine/gtkgui/userinfo.py:844 pynicotine/gtkgui/widgets/popupmenu.py:683
+#: pynicotine/gtkgui/userinfo.py:844 pynicotine/gtkgui/widgets/popupmenu.py:766
 #: pynicotine/gtkgui/widgets/treeview.py:726 pynicotine/users.py:356
 #: pynicotine/gtkgui/ui/settings/network.ui:264
 #: pynicotine/gtkgui/ui/userinfo.ui:186 pynicotine/gtkgui/ui/userinfo.ui:216
@@ -1036,7 +1035,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/chatrooms.py:1541
 #: pynicotine/gtkgui/dialogs/chathistory.py:301
-#: pynicotine/gtkgui/privatechat.py:525
+#: pynicotine/gtkgui/privatechat.py:526
 msgid "Delete Logged Messages?"
 msgstr "Protokollierte Nachrichten löschen?"
 
@@ -1050,7 +1049,7 @@ msgstr ""
 #: pynicotine/gtkgui/chatrooms.py:1545
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
 #: pynicotine/gtkgui/dialogs/roomlist.py:333
-#: pynicotine/gtkgui/privatechat.py:529 pynicotine/gtkgui/sdgroups.py:105
+#: pynicotine/gtkgui/privatechat.py:530 pynicotine/gtkgui/sdgroups.py:105
 #: pynicotine/gtkgui/sdgroups.py:237 pynicotine/gtkgui/sdsettings.py:565
 msgid "Delete"
 msgstr "Löschen"
@@ -1189,7 +1188,7 @@ msgstr ""
 "wird sie an diesem Tag automatisch aufgehoben."
 
 #: pynicotine/gtkgui/dialogs/ban.py:121 pynicotine/gtkgui/sdhelp.py:340
-#: pynicotine/gtkgui/sdusers.py:947
+#: pynicotine/gtkgui/sdusers.py:926
 msgid "Ban"
 msgstr "Sperren"
 
@@ -1198,7 +1197,7 @@ msgstr "Sperren"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:130
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:129
 msgid "Chat History"
 msgstr "Chat-Verlauf"
 
@@ -1211,7 +1210,7 @@ msgid "_Open Chat"
 msgstr "_Chat öffnen"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:79
-#: pynicotine/gtkgui/privatechat.py:410
+#: pynicotine/gtkgui/privatechat.py:411
 msgid "Delete Chat Log…"
 msgstr "Chatprotokoll löschen …"
 
@@ -1225,7 +1224,7 @@ msgid "Enter the name of the user you want to message:"
 msgstr "Gib den Namen des Benutzers ein, den du anschreiben möchtest:"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:302
-#: pynicotine/gtkgui/privatechat.py:526
+#: pynicotine/gtkgui/privatechat.py:527
 msgid ""
 "Do you really want to permanently delete all logged messages for this user?"
 msgstr ""
@@ -1246,7 +1245,7 @@ msgstr "Unvollständig"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:427
 #: pynicotine/gtkgui/search.py:963 pynicotine/gtkgui/transfers.py:215
-#: pynicotine/gtkgui/userbrowse.py:636
+#: pynicotine/gtkgui/userbrowse.py:637
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
 msgstr "Größe"
@@ -1272,10 +1271,10 @@ msgstr "_Abwählen"
 msgid "_Rename…"
 msgstr "_Umbenennen …"
 
-#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:1070
-#: pynicotine/gtkgui/transfers.py:390 pynicotine/gtkgui/userbrowse.py:593
-#: pynicotine/gtkgui/userbrowse.py:605 pynicotine/gtkgui/userbrowse.py:680
-#: pynicotine/gtkgui/userbrowse.py:692
+#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:1069
+#: pynicotine/gtkgui/transfers.py:391 pynicotine/gtkgui/userbrowse.py:594
+#: pynicotine/gtkgui/userbrowse.py:606 pynicotine/gtkgui/userbrowse.py:681
+#: pynicotine/gtkgui/userbrowse.py:693
 msgid "F_ile Properties"
 msgstr "_Dateieigenschaften"
 
@@ -1321,15 +1320,15 @@ msgstr "Gib einen neuen Ordnernamen für '%s' ein:"
 msgid "_Rename"
 msgstr "_Umbenennen"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2894
-#: pynicotine/gtkgui/transfers.py:1797 pynicotine/gtkgui/userbrowse.py:2085
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2880
+#: pynicotine/gtkgui/transfers.py:1798 pynicotine/gtkgui/userbrowse.py:2086
 msgid "Collapse All"
 msgstr "Alle einklappen"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2901
-#: pynicotine/gtkgui/search.py:2909 pynicotine/gtkgui/transfers.py:1804
-#: pynicotine/gtkgui/transfers.py:1812 pynicotine/gtkgui/userbrowse.py:2089
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2887
+#: pynicotine/gtkgui/search.py:2895 pynicotine/gtkgui/transfers.py:1805
+#: pynicotine/gtkgui/transfers.py:1813 pynicotine/gtkgui/userbrowse.py:2090
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -1348,7 +1347,7 @@ msgstr "Virtueller Ordner"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
 #: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:933
-#: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:550
+#: pynicotine/gtkgui/transfers.py:168 pynicotine/gtkgui/userbrowse.py:551
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 msgid "Folder"
 msgstr "Ordner"
@@ -1424,9 +1423,9 @@ msgid ""
 "User %s already exists, and the password you entered is invalid. Please "
 "choose a different username if this is your first time logging in."
 msgstr ""
-"Der Benutzer %s existiert bereits, und das eingegebene Passwort ist "
-"ungültig. Bitte wähle einen anderen Benutzernamen, wenn du dich zum ersten "
-"Mal anmeldest."
+"Der Benutzer %s existiert bereits, und das eingegebene Passwort ist ungültig."
+" Bitte wähle einen anderen Benutzernamen, wenn du dich zum ersten Mal "
+"anmeldest."
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:320
 #: pynicotine/headless/application.py:82
@@ -1435,8 +1434,8 @@ msgid ""
 "Username %s is invalid, please choose a different one. Usernames can only "
 "contain letters (A-Z), numbers and spaces."
 msgstr ""
-"Benutzername %s ist ungültig, bitte wähle einen anderen. Benutzernamen "
-"dürfen nur Buchstaben (A–Z), Zahlen und Leerzeichen enthalten."
+"Benutzername %s ist ungültig, bitte wähle einen anderen. Benutzernamen dürfen"
+" nur Buchstaben (A–Z), Zahlen und Leerzeichen enthalten."
 
 #: pynicotine/gtkgui/dialogs/fileproperties.py:51
 #: pynicotine/gtkgui/dialogs/shortcuts.py:78
@@ -1478,7 +1477,7 @@ msgid "_Add…"
 msgstr "_Hinzufügen…"
 
 #: pynicotine/gtkgui/dialogs/pluginsettings.py:260
-#: pynicotine/gtkgui/search.py:1081
+#: pynicotine/gtkgui/search.py:1080
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:507
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:95
 #: pynicotine/gtkgui/ui/settings/chats.ui:116
@@ -1565,8 +1564,8 @@ msgstr ""
 
 #: pynicotine/gtkgui/dialogs/preferences.py:258
 msgid ""
-"Enter a username and password to log in as. If the user does not exist, a "
-"new account will be registered."
+"Enter a username and password to log in as. If the user does not exist, a new"
+" account will be registered."
 msgstr ""
 "Gib einen Benutzernamen und ein Passwort ein, um dich anzumelden. Wenn der "
 "Benutzer nicht existiert, wird ein neues Konto registriert."
@@ -1596,7 +1595,7 @@ msgid "Change Password"
 msgstr "Passwort ändern"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:303
-#: pynicotine/gtkgui/widgets/popupmenu.py:738
+#: pynicotine/gtkgui/widgets/popupmenu.py:821
 msgid "Ch_ange"
 msgstr "Ä_ndern"
 
@@ -1634,7 +1633,7 @@ msgid "Search"
 msgstr "Suchen"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:360
-#: pynicotine/gtkgui/transfers.py:344 pynicotine/gtkgui/transfers.py:1909
+#: pynicotine/gtkgui/transfers.py:344 pynicotine/gtkgui/transfers.py:1905
 #: pynicotine/gtkgui/ui/downloads.ui:76
 msgid "Pause"
 msgstr "Anhalten"
@@ -1651,8 +1650,8 @@ msgstr "Ordner durchsuchen"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:386
 msgid ""
-"Syntax: Case-insensitive. If enabled, Python regular expressions can be "
-"used, otherwise only wildcard * matches are supported."
+"Syntax: Case-insensitive. If enabled, Python regular expressions can be used,"
+" otherwise only wildcard * matches are supported."
 msgstr ""
 "Syntax: Groß-/Kleinschreibung wird nicht berücksichtigt. Wenn aktiviert, "
 "können Python‑reguläre Ausdrücke verwendet werden, andernfalls werden nur "
@@ -1701,7 +1700,7 @@ msgstr "Diesen Download‑Filter bearbeiten:"
 #: pynicotine/gtkgui/dialogs/preferences.py:830
 #: pynicotine/gtkgui/dialogs/preferences.py:944
 #: pynicotine/gtkgui/dialogs/preferences.py:970
-#: pynicotine/gtkgui/search.py:1298
+#: pynicotine/gtkgui/search.py:1297
 msgid "Public"
 msgstr "Öffentlich"
 
@@ -1747,8 +1746,8 @@ msgstr "Zugänglich für"
 #: pynicotine/gtkgui/dialogs/preferences.py:745
 #: pynicotine/gtkgui/dialogs/preferences.py:3509
 #: pynicotine/gtkgui/dialogs/preferences.py:3579
-#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:590
-#: pynicotine/gtkgui/userbrowse.py:677
+#: pynicotine/gtkgui/transfers.py:326 pynicotine/gtkgui/userbrowse.py:591
+#: pynicotine/gtkgui/userbrowse.py:678
 msgid "Open in File _Manager"
 msgstr "Im Datei-Manager öffnen"
 
@@ -1758,8 +1757,8 @@ msgid ""
 "supported. Wildcard * matches are supported."
 msgstr ""
 "Syntax: Groß-/Kleinschreibung wird nicht berücksichtigt. Virtuelle Pfade mit "
-"dem Trennzeichen\\ werden unterstützt. Platzhalter *-Übereinstimmungen "
-"werden unterstützt."
+"dem Trennzeichen\\ werden unterstützt. Platzhalter *-Übereinstimmungen werden"
+" unterstützt."
 
 #: pynicotine/gtkgui/dialogs/preferences.py:766
 msgid "Applies To"
@@ -1806,8 +1805,8 @@ msgstr "Sichtbarkeit der Freundesfreigaben"
 msgid ""
 "Make buddy/trusted shares visible to everyone, but require users to request "
 "access by messaging you. Such files are displayed with an indicator next to "
-"them, and users can choose whether or not they want to see the files in "
-"their search results."
+"them, and users can choose whether or not they want to see the files in their"
+" search results."
 msgstr ""
 "Mach Freundes‑ und Vertrauensfreigaben für alle sichtbar, verlange jedoch, "
 "dass Benutzer per Nachricht Zugriff anfordern. Solche Dateien werden mit "
@@ -1822,9 +1821,9 @@ msgid ""
 "your user profile is recommended."
 msgstr ""
 "Diese Option wird in den meisten Fällen nicht empfohlen. Sie ist ein letzter "
-"Ausweg, wenn die Gewährung uneingeschränkter Zugriffsrechte nicht "
-"praktikabel ist, du aber darauf hinweisen möchtest, dass Dateien auf Anfrage "
-"verfügbar sind. Es wird empfohlen, in deinem Benutzerprofil einen Hinweis zu "
+"Ausweg, wenn die Gewährung uneingeschränkter Zugriffsrechte nicht praktikabel"
+" ist, du aber darauf hinweisen möchtest, dass Dateien auf Anfrage verfügbar "
+"sind. Es wird empfohlen, in deinem Benutzerprofil einen Hinweis zu "
 "Zugriffsanfragen aufzunehmen."
 
 #: pynicotine/gtkgui/dialogs/preferences.py:927
@@ -1849,14 +1848,14 @@ msgid "Modify the following share filter:"
 msgstr "Diesen Freigabe‑Filter bearbeiten:"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1170
-#: pynicotine/gtkgui/transfers.py:344 pynicotine/gtkgui/transfers.py:1909
+#: pynicotine/gtkgui/transfers.py:344 pynicotine/gtkgui/transfers.py:1905
 #: pynicotine/gtkgui/ui/uploads.ui:45
 msgid "Abort"
 msgstr "Abbrechen"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1172
 #: pynicotine/gtkgui/mainwindow.py:1374 pynicotine/gtkgui/transfers.py:345
-#: pynicotine/gtkgui/transfers.py:1910
+#: pynicotine/gtkgui/transfers.py:1906
 #: pynicotine/gtkgui/ui/dialogs/download.ui:55
 #: pynicotine/gtkgui/ui/search.ui:10 pynicotine/gtkgui/ui/userbrowse.ui:10
 #: pynicotine/gtkgui/ui/userinfo.ui:10
@@ -2063,8 +2062,8 @@ msgstr "Rechts"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1081 pynicotine/gtkgui/privatechat.py:458
-#: pynicotine/gtkgui/sdsettings.py:573 pynicotine/gtkgui/sdusers.py:678
+#: pynicotine/gtkgui/mainwindow.py:1081 pynicotine/gtkgui/privatechat.py:459
+#: pynicotine/gtkgui/sdsettings.py:573 pynicotine/gtkgui/sdusers.py:657
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:548
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -2072,7 +2071,7 @@ msgid "Away"
 msgstr "Abwesend"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2474
-#: pynicotine/gtkgui/mainwindow.py:1088 pynicotine/gtkgui/sdusers.py:679
+#: pynicotine/gtkgui/mainwindow.py:1088 pynicotine/gtkgui/sdusers.py:658
 #: pynicotine/gtkgui/widgets/iconnotebook.py:632
 #: pynicotine/gtkgui/widgets/theme.py:549
 #: pynicotine/gtkgui/ui/mainwindow.ui:1789
@@ -2169,7 +2168,7 @@ msgid "Artist"
 msgstr "Künstler"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:649
+#: pynicotine/gtkgui/search.py:978 pynicotine/gtkgui/userbrowse.py:650
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 msgid "Duration"
@@ -2283,8 +2282,8 @@ msgstr "Plugin‑Einstellungen zurücksetzen?"
 #, python-format
 msgid "Do you really want to restore the default settings for plugin %s?"
 msgstr ""
-"Sollen wirklich die Standardeinstellungen für das Plugin %s "
-"wiederhergestellt werden?"
+"Sollen wirklich die Standardeinstellungen für das Plugin %s wiederhergestellt"
+" werden?"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3736
 msgid "Uninstall Plugin?"
@@ -2389,8 +2388,8 @@ msgstr "Plugins"
 msgid "Pick a File Name for Config Backup"
 msgstr "Wähle einen Dateinamen für das Konfigurations-Backup"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:96
-#: pynicotine/gtkgui/sdchat.py:99 pynicotine/gtkgui/sdchrome.py:625
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:95
+#: pynicotine/gtkgui/sdchat.py:98 pynicotine/gtkgui/sdchrome.py:625
 msgid "All Rooms"
 msgstr "Alle Räume"
 
@@ -2834,7 +2833,7 @@ msgid "Do you really want to clear your wishlist?"
 msgstr "Möchtest du wirklich deine Wunschliste löschen?"
 
 #: pynicotine/gtkgui/dialogs/wishlist.py:377 pynicotine/gtkgui/downloads.py:417
-#: pynicotine/gtkgui/downloads.py:434 pynicotine/gtkgui/transfers.py:400
+#: pynicotine/gtkgui/downloads.py:434 pynicotine/gtkgui/transfers.py:401
 #: pynicotine/gtkgui/uploads.py:154 pynicotine/gtkgui/uploads.py:171
 msgid "Clear All"
 msgstr "Alles löschen"
@@ -2951,7 +2950,7 @@ msgid "Share a Folder"
 msgstr "Ordner teilen"
 
 #: pynicotine/gtkgui/downloads.py:166 pynicotine/gtkgui/transfers.py:349
-#: pynicotine/gtkgui/transfers.py:1911
+#: pynicotine/gtkgui/transfers.py:1907
 msgid "Find Another Source"
 msgstr "Andere Quelle suchen"
 
@@ -2978,11 +2977,11 @@ msgstr "Dein Platz in der Warteschlange von %(user)s hat sich nicht bewegt."
 
 #: pynicotine/gtkgui/downloads.py:245
 msgid ""
-"We can look for the same album, in the same quality, from someone with a "
-"free slot."
+"We can look for the same album, in the same quality, from someone with a free"
+" slot."
 msgstr ""
-"Wir können dasselbe Album in derselben Qualität bei jemandem mit einem "
-"freien Slot suchen."
+"Wir können dasselbe Album in derselben Qualität bei jemandem mit einem freien"
+" Slot suchen."
 
 #: pynicotine/gtkgui/downloads.py:248
 #, python-format
@@ -3018,9 +3017,9 @@ msgid ""
 "in Settings › Shared Folders (0 = like the Soulseek of always)."
 msgstr ""
 "Du teilst jetzt %(num)s und der Schonmonat ist vorbei. Du verlangst von "
-"anderen %(minimum)s Dateien und musst dieses Minimum auch selbst erfüllen. "
-"Du kannst es unter Einstellungen › Geteilte Ordner ändern (0 = wie das "
-"Soulseek von immer)."
+"anderen %(minimum)s Dateien und musst dieses Minimum auch selbst erfüllen. Du"
+" kannst es unter Einstellungen › Geteilte Ordner ändern (0 = wie das Soulseek"
+" von immer)."
 
 #: pynicotine/gtkgui/downloads.py:403
 #, python-format
@@ -3062,8 +3061,8 @@ msgstr[0] ""
 "Willst du wirklich %(num)s Datei aus dem Ordner %(folder)s von %(user)s "
 "herunterladen?"
 msgstr[1] ""
-"Willst du wirklich die %(num)s Dateien aus dem Ordner %(folder)s von "
-"%(user)s herunterladen?"
+"Willst du wirklich die %(num)s Dateien aus dem Ordner %(folder)s von %(user)s"
+" herunterladen?"
 
 #: pynicotine/gtkgui/downloads.py:464
 #: pynicotine/gtkgui/ui/dialogs/download.ui:15
@@ -3129,22 +3128,22 @@ msgstr "Nutzer, die %(item)s mögen"
 msgid "Search log…"
 msgstr "Suchprotokoll …"
 
-#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:566
+#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:567
 #, python-format
 msgid "Mentioned by %(user)s in Private"
 msgstr "Von %(user)s privat erwähnt"
 
-#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:573
+#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:574
 #, python-format
 msgid "Keyword %(keyword)s Mentioned by %(user)s in Private"
 msgstr "Stichwort %(keyword)s – private Erwähnung durch %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:583
+#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:584
 #, python-format
 msgid "Private Message from %(user)s"
 msgstr "Private Nachricht von %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1742
+#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1741
 msgid "Wishlist Results Found"
 msgstr "Ergebnis für die Wunschliste gefunden"
 
@@ -3181,7 +3180,7 @@ msgstr "Verbunden"
 msgid "Disconnected"
 msgstr "Nicht verbunden"
 
-#: pynicotine/gtkgui/mainwindow.py:1136 pynicotine/gtkgui/transfers.py:366
+#: pynicotine/gtkgui/mainwindow.py:1136 pynicotine/gtkgui/transfers.py:365
 msgid "Clear"
 msgstr "Entfernen"
 
@@ -3212,7 +3211,7 @@ msgid "_Find…"
 msgstr "_Finden …"
 
 #: pynicotine/gtkgui/mainwindow.py:1235 pynicotine/gtkgui/mainwindow.py:1269
-#: pynicotine/gtkgui/search.py:1075
+#: pynicotine/gtkgui/search.py:1074
 msgid "_Copy"
 msgstr "_Kopieren"
 
@@ -3388,8 +3387,8 @@ msgstr ""
 msgid "Search your shared folders"
 msgstr "In geteilten Ordnern suchen"
 
-#: pynicotine/gtkgui/myshares.py:374 pynicotine/gtkgui/sdusers.py:247
-#: pynicotine/gtkgui/transfers.py:690 pynicotine/gtkgui/userbrowse.py:786
+#: pynicotine/gtkgui/myshares.py:374 pynicotine/gtkgui/sdusers.py:246
+#: pynicotine/gtkgui/transfers.py:691 pynicotine/gtkgui/userbrowse.py:787
 msgid "Ctrl+F"
 msgstr "Strg+F"
 
@@ -3486,8 +3485,8 @@ msgstr "Diesen Ordner nicht mehr freigeben?"
 #: pynicotine/gtkgui/myshares.py:814
 #, python-format
 msgid ""
-"People won't see «%s» any more. Nothing is deleted from your computer, and "
-"if you share it again, its locks and accesses will still be there."
+"People won't see «%s» any more. Nothing is deleted from your computer, and if"
+" you share it again, its locks and accesses will still be there."
 msgstr ""
 "Andere sehen „%s“ nicht mehr. Nichts wird von deinem Computer gelöscht, und "
 "wenn du ihn wieder freigibst, sind Schlösser und Zugriffe noch da."
@@ -3549,8 +3548,8 @@ msgstr "Öffentliche Notiz zu „%(item)s“"
 
 #: pynicotine/gtkgui/myshares.py:1075
 msgid ""
-"Shown next to the name to people who browse your folders. Only people who "
-"use Souldigger see it. Up to 80 characters."
+"Shown next to the name to people who browse your folders. Only people who use"
+" Souldigger see it. Up to 80 characters."
 msgstr ""
 "Wird neben dem Namen angezeigt, wenn jemand deine Ordner durchsucht. Nur wer "
 "Souldigger nutzt, sieht es. Bis zu 80 Zeichen."
@@ -3694,8 +3693,8 @@ msgid ""
 "Your answers stay here, so you can see who you gave access to and who you "
 "said no to."
 msgstr ""
-"Deine Antworten bleiben hier, damit du siehst, wem du Zugang gegeben hast "
-"und wem nicht."
+"Deine Antworten bleiben hier, damit du siehst, wem du Zugang gegeben hast und"
+" wem nicht."
 
 #: pynicotine/gtkgui/myshares.py:1637
 msgid "Automatically accept people in your groups"
@@ -3759,18 +3758,23 @@ msgstr "Du folgst der Person nicht"
 msgid "uses Souldigger"
 msgstr "Nutzt Souldigger"
 
-#: pynicotine/gtkgui/myshares.py:1797 pynicotine/gtkgui/sdusers.py:686
-#: pynicotine/gtkgui/userbrowse.py:141
+#: pynicotine/gtkgui/myshares.py:1797 pynicotine/gtkgui/sdusers.py:665
+#: pynicotine/gtkgui/userbrowse.py:142
+#: pynicotine/gtkgui/widgets/popupmenu.py:555
 msgid "Profile"
 msgstr "Profil"
 
-#: pynicotine/gtkgui/myshares.py:1801 pynicotine/gtkgui/sdusers.py:484
-#: pynicotine/gtkgui/sdusers.py:703 pynicotine/gtkgui/userbrowse.py:142
+#: pynicotine/gtkgui/myshares.py:1801 pynicotine/gtkgui/sdusers.py:682
+#: pynicotine/gtkgui/userbrowse.py:143
+#: pynicotine/gtkgui/widgets/popupmenu.py:564
+#: pynicotine/gtkgui/widgets/popupmenu.py:578
+#: pynicotine/gtkgui/widgets/popupmenu.py:579
 msgid "Follow"
 msgstr "Folgen"
 
-#: pynicotine/gtkgui/myshares.py:1804 pynicotine/gtkgui/sdusers.py:708
-#: pynicotine/gtkgui/userbrowse.py:143
+#: pynicotine/gtkgui/myshares.py:1804 pynicotine/gtkgui/sdusers.py:687
+#: pynicotine/gtkgui/userbrowse.py:144
+#: pynicotine/gtkgui/widgets/popupmenu.py:558
 msgid "Message"
 msgstr "Nachricht"
 
@@ -3827,8 +3831,8 @@ msgstr "Du hast bei ihr heruntergeladen"
 msgid "Your Rating"
 msgstr "Deine Bewertung"
 
-#: pynicotine/gtkgui/myshares.py:1941 pynicotine/gtkgui/sdusers.py:427
-#: pynicotine/gtkgui/sdusers.py:669 pynicotine/gtkgui/userbrowse.py:215
+#: pynicotine/gtkgui/myshares.py:1941 pynicotine/gtkgui/sdusers.py:426
+#: pynicotine/gtkgui/sdusers.py:648 pynicotine/gtkgui/userbrowse.py:216
 msgid "Uses Souldigger"
 msgstr "Nutzt Souldigger"
 
@@ -3837,7 +3841,7 @@ msgid "Not rated"
 msgstr "nicht bewertet"
 
 #: pynicotine/gtkgui/myshares.py:1960 pynicotine/gtkgui/myshares.py:1982
-#: pynicotine/gtkgui/sdusers.py:789 pynicotine/gtkgui/userbrowse.py:223
+#: pynicotine/gtkgui/sdusers.py:768 pynicotine/gtkgui/userbrowse.py:224
 #, python-format
 msgid "%(num)s file"
 msgid_plural "%(num)s files"
@@ -3902,47 +3906,40 @@ msgstr ""
 msgid "Remove Message"
 msgstr "Nachricht entfernen"
 
-#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:1085
-#: pynicotine/gtkgui/userbrowse.py:572 pynicotine/gtkgui/userinfo.py:348
+#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:1084
+#: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "Alle Tabs schließen …"
 
-#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:1086
-#: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:349
+#: pynicotine/gtkgui/privatechat.py:394 pynicotine/gtkgui/search.py:1085
+#: pynicotine/gtkgui/userbrowse.py:574 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "_Tab schließen"
 
-#: pynicotine/gtkgui/privatechat.py:407
+#: pynicotine/gtkgui/privatechat.py:408
 msgid "View Chat Log"
 msgstr "Chat-Protokoll anzeigen"
 
-#: pynicotine/gtkgui/privatechat.py:414 pynicotine/gtkgui/search.py:1076
-#: pynicotine/gtkgui/transfers.py:401 pynicotine/gtkgui/transfers.py:1897
-#: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
-#: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
-msgid "User Actions"
-msgstr "Benutzeraktionen"
-
-#: pynicotine/gtkgui/privatechat.py:457 pynicotine/gtkgui/sdusers.py:677
+#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdusers.py:656
 msgid "Online now"
 msgstr "Jetzt online"
 
-#: pynicotine/gtkgui/privatechat.py:459 pynicotine/gtkgui/sdusers.py:441
+#: pynicotine/gtkgui/privatechat.py:460 pynicotine/gtkgui/sdusers.py:440
 msgid "offline"
 msgstr "offline"
 
-#: pynicotine/gtkgui/privatechat.py:546
+#: pynicotine/gtkgui/privatechat.py:547
 #, python-format
 msgid "%(user)s mentioned you in a private message"
 msgstr "%(user)s hat dich in einer privaten Nachricht erwähnt"
 
-#: pynicotine/gtkgui/privatechat.py:549
+#: pynicotine/gtkgui/privatechat.py:550
 #, python-format
 msgid "Keyword %(keyword)s mentioned by %(user)s in private"
 msgstr "Stichwort %(keyword)s wurde von %(user)s privat erwähnt"
 
-#: pynicotine/gtkgui/privatechat.py:607
+#: pynicotine/gtkgui/privatechat.py:608
 msgid "* Messages sent while you were offline"
 msgstr "* Nachrichten, die gesendet wurden, während du offline warst"
 
@@ -3988,8 +3985,8 @@ msgid ""
 "Here you'll see requests, wishes found, finished albums and messages from "
 "while you were away, for 30 days."
 msgstr ""
-"Hier siehst du Anfragen, gefundene Wünsche, fertige Alben und Nachrichten "
-"aus deiner Abwesenheit, 30 Tage lang."
+"Hier siehst du Anfragen, gefundene Wünsche, fertige Alben und Nachrichten aus"
+" deiner Abwesenheit, 30 Tage lang."
 
 #: pynicotine/gtkgui/sdbell.py:240
 #, python-format
@@ -4081,83 +4078,79 @@ msgstr "%s · Downloadseite öffnen"
 msgid "%(user)s shares %(num)s files: uploads denied"
 msgstr "%(user)s teilt %(num)s Dateien: Uploads verweigert"
 
-#: pynicotine/gtkgui/sdchat.py:60 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:59 pynicotine/gtkgui/sdchrome.py:39
 msgid "Messages"
 msgstr "Nachrichten"
 
-#: pynicotine/gtkgui/sdchat.py:60 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:59 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr "Räume"
 
-#: pynicotine/gtkgui/sdchat.py:95
+#: pynicotine/gtkgui/sdchat.py:94
 msgid "Rooms You're In"
 msgstr "Räume, in denen du bist"
 
-#: pynicotine/gtkgui/sdchat.py:118 pynicotine/gtkgui/sdchat.py:574
+#: pynicotine/gtkgui/sdchat.py:117 pynicotine/gtkgui/sdchat.py:571
 msgid "New Private Room"
 msgstr "Neuer privater Raum"
 
-#: pynicotine/gtkgui/sdchat.py:129
+#: pynicotine/gtkgui/sdchat.py:128
 msgid "Conversations"
 msgstr "Unterhaltungen"
 
-#: pynicotine/gtkgui/sdchat.py:133
+#: pynicotine/gtkgui/sdchat.py:132
 msgid "History"
 msgstr "Verlauf"
 
-#: pynicotine/gtkgui/sdchat.py:198
+#: pynicotine/gtkgui/sdchat.py:197
 msgid "Search people"
 msgstr "Personen suchen"
 
-#: pynicotine/gtkgui/sdchat.py:198
+#: pynicotine/gtkgui/sdchat.py:197
 msgid "Search rooms"
 msgstr "Räume suchen"
 
-#: pynicotine/gtkgui/sdchat.py:385
+#: pynicotine/gtkgui/sdchat.py:384
 msgid "Message Requests"
 msgstr "Nachrichtenanfragen"
 
-#: pynicotine/gtkgui/sdchat.py:408
+#: pynicotine/gtkgui/sdchat.py:407
 msgid "Muted Room"
 msgstr "Stummgeschalteter Raum"
 
-#: pynicotine/gtkgui/sdchat.py:411
+#: pynicotine/gtkgui/sdchat.py:410
 msgid "Someone wrote your name"
 msgstr "Jemand hat deinen Namen geschrieben"
 
-#: pynicotine/gtkgui/sdchat.py:435 pynicotine/gtkgui/sdchat.py:651
+#: pynicotine/gtkgui/sdchat.py:434 pynicotine/gtkgui/sdchat.py:648
 msgid "Leave Room"
 msgstr "Raum verlassen"
 
-#: pynicotine/gtkgui/sdchat.py:438 pynicotine/gtkgui/sdchat.py:483
+#: pynicotine/gtkgui/sdchat.py:437 pynicotine/gtkgui/sdchat.py:487
 msgid "Close Conversation"
 msgstr "Unterhaltung schließen"
 
-#: pynicotine/gtkgui/sdchat.py:477 pynicotine/gtkgui/sdchat.py:601
-msgid "View Profile"
-msgstr "Profil anzeigen"
-
-#: pynicotine/gtkgui/sdchat.py:480 pynicotine/gtkgui/sdusers.py:483
-msgid "Browse Files"
-msgstr "Dateien durchsuchen"
-
-#: pynicotine/gtkgui/sdchat.py:575
+#: pynicotine/gtkgui/sdchat.py:572
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:576 pynicotine/gtkgui/sdgroups.py:182
+#: pynicotine/gtkgui/sdchat.py:573 pynicotine/gtkgui/sdgroups.py:182
 msgid "_Create"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:639
+#: pynicotine/gtkgui/sdchat.py:598
+msgid "View Profile"
+msgstr "Profil anzeigen"
+
+#: pynicotine/gtkgui/sdchat.py:636
 msgid "Unmute Room"
 msgstr "Stummschaltung aufheben"
 
-#: pynicotine/gtkgui/sdchat.py:639
+#: pynicotine/gtkgui/sdchat.py:636
 msgid "Mute Room"
 msgstr "Raum stummschalten"
 
-#: pynicotine/gtkgui/sdchat.py:649
+#: pynicotine/gtkgui/sdchat.py:646
 msgid "Join Again When Opening"
 msgstr "Beim Öffnen wieder betreten"
 
@@ -4165,8 +4158,8 @@ msgstr "Beim Öffnen wieder betreten"
 msgid "Transfers"
 msgstr "Übertragungen"
 
-#: pynicotine/gtkgui/sdchrome.py:40 pynicotine/gtkgui/sdusers.py:691
-#: pynicotine/gtkgui/userbrowse.py:115
+#: pynicotine/gtkgui/sdchrome.py:40 pynicotine/gtkgui/sdusers.py:670
+#: pynicotine/gtkgui/userbrowse.py:116
 msgid "Browse"
 msgstr "Durchsuchen"
 
@@ -4269,7 +4262,7 @@ msgid ""
 "Start one from a search result, someone's profile or the people you follow."
 msgstr ""
 
-#: pynicotine/gtkgui/sdchrome.py:557 pynicotine/gtkgui/sdusers.py:596
+#: pynicotine/gtkgui/sdchrome.py:557 pynicotine/gtkgui/sdusers.py:575
 msgid "You don't follow anyone yet"
 msgstr ""
 
@@ -4307,8 +4300,8 @@ msgid ""
 "Your %s files are already visible on the network. When someone downloads "
 "something from you, you'll see who, what and when here."
 msgstr ""
-"Deine %s Dateien sind bereits im Netzwerk sichtbar. Wenn jemand etwas von "
-"dir herunterlädt, siehst du hier wer, was und wann."
+"Deine %s Dateien sind bereits im Netzwerk sichtbar. Wenn jemand etwas von dir"
+" herunterlädt, siehst du hier wer, was und wann."
 
 #: pynicotine/gtkgui/sdchrome.py:700
 #, python-format
@@ -4420,12 +4413,12 @@ msgstr ""
 #: pynicotine/gtkgui/sddata.py:158
 msgid ""
 "Nothing is sent automatically. We copy the report and GitHub opens in the "
-"browser so that you publish it (you need a GitHub account). If you don't "
-"have one, copy it and send it however you like."
+"browser so that you publish it (you need a GitHub account). If you don't have"
+" one, copy it and send it however you like."
 msgstr ""
 "Nichts wird automatisch gesendet. Wir kopieren den Bericht und GitHub öffnet "
-"sich im Browser, damit du ihn veröffentlichst (du brauchst ein GitHub-"
-"Konto). Wenn du keins hast, kopiere ihn und schick ihn, wie du möchtest."
+"sich im Browser, damit du ihn veröffentlichst (du brauchst ein GitHub-Konto)."
+" Wenn du keins hast, kopiere ihn und schick ihn, wie du möchtest."
 
 #: pynicotine/gtkgui/sddata.py:162
 msgid "Copy and Open GitHub"
@@ -4441,8 +4434,8 @@ msgstr "Du hast noch keine Gruppen"
 
 #: pynicotine/gtkgui/sdgroups.py:56
 msgid ""
-"A group opens your locked things to several people at once. Make one here, "
-"or when you lock something for a group."
+"A group opens your locked things to several people at once. Make one here, or"
+" when you lock something for a group."
 msgstr ""
 "Eine Gruppe öffnet deine gesperrten Dinge für mehrere Personen auf einmal. "
 "Erstelle hier eine oder beim Sperren für eine Gruppe."
@@ -4518,8 +4511,8 @@ msgstr "Schreib den Benutzernamen:"
 #, python-format
 msgid ""
 "By default, Souldigger asks you to share at least %s files to download from "
-"you, and you can change it. It's the original idea of Soulseek: everyone "
-"puts something in."
+"you, and you can change it. It's the original idea of Soulseek: everyone puts"
+" something in."
 msgstr ""
 "Standardmäßig verlangt Souldigger, dass man mindestens %s Dateien teilt, um "
 "bei dir herunterzuladen, und du kannst es ändern. Das ist die ursprüngliche "
@@ -4545,8 +4538,8 @@ msgstr "An den Soulseek-Server"
 
 #: pynicotine/gtkgui/sdhelp.py:48
 msgid ""
-"Your username and password, your IP address, what you search for, private "
-"and room messages, whether you're connected or away, and how many files you "
+"Your username and password, your IP address, what you search for, private and"
+" room messages, whether you're connected or away, and how many files you "
 "share. It's the same any Soulseek program sends."
 msgstr ""
 "Dein Benutzername und Passwort, deine IP-Adresse, wonach du suchst, private "
@@ -4564,9 +4557,9 @@ msgid ""
 "Searches also go through other users: that's how Soulseek shares the work."
 msgstr ""
 "Deine IP-Adresse (der Server gibt sie jedem, der fragt, damit man sich mit "
-"dir verbinden kann), die Liste dessen, was du teilst (außer Verstecktem), "
-"und dein Profil. Suchen laufen auch über andere Benutzer: So verteilt "
-"Soulseek die Arbeit."
+"dir verbinden kann), die Liste dessen, was du teilst (außer Verstecktem), und"
+" dein Profil. Suchen laufen auch über andere Benutzer: So verteilt Soulseek "
+"die Arbeit."
 
 #: pynicotine/gtkgui/sdhelp.py:55
 msgid "Soulseek is not encrypted"
@@ -4582,8 +4575,8 @@ msgstr ""
 "Es ist ein System von 2001. Wer das Netz kontrolliert, über das du dich "
 "verbindest (zum Beispiel ein öffentliches WLAN), könnte sehen, was du "
 "sendest, auch das Passwort und die Nachrichten. Nutze ein Passwort, das du "
-"nirgendwo sonst verwendest. Wenn du deine IP-Adresse verbergen willst, "
-"kannst du ein VPN nutzen (Einstellungen › Verbindung)."
+"nirgendwo sonst verwendest. Wenn du deine IP-Adresse verbergen willst, kannst"
+" du ein VPN nutzen (Einstellungen › Verbindung)."
 
 #: pynicotine/gtkgui/sdhelp.py:61
 msgid "Only between Souldigger users"
@@ -4599,8 +4592,8 @@ msgid ""
 "icon shows next to your name. The mark never gives access to anything."
 msgstr ""
 "Eine versteckte Markierung zeigt anderen Souldiggern, dass du Souldigger "
-"nutzt, sodass ein kleines Symbol neben deinem Namen erscheint. Die "
-"Markierung gibt nie Zugriff auf irgendetwas."
+"nutzt, sodass ein kleines Symbol neben deinem Namen erscheint. Die Markierung"
+" gibt nie Zugriff auf irgendetwas."
 
 #: pynicotine/gtkgui/sdhelp.py:66
 msgid "Other connections, few and in sight"
@@ -4615,9 +4608,9 @@ msgid ""
 "Once a day we ask GitHub which is the latest version. GitHub sees your IP "
 "address and nothing else. You can turn it off in Settings › General."
 msgstr ""
-"Einmal am Tag fragen wir GitHub nach der neuesten Version. GitHub sieht "
-"deine IP-Adresse und sonst nichts. Du kannst es unter Einstellungen › "
-"Allgemein ausschalten."
+"Einmal am Tag fragen wir GitHub nach der neuesten Version. GitHub sieht deine"
+" IP-Adresse und sonst nichts. Du kannst es unter Einstellungen › Allgemein "
+"ausschalten."
 
 #: pynicotine/gtkgui/sdhelp.py:70
 msgid "Check the connection"
@@ -4727,11 +4720,11 @@ msgstr "Schlösser und Tausch"
 
 #: pynicotine/gtkgui/sdhelp.py:100
 msgid ""
-"What has a lock can be seen but not downloaded. Ask for access with a "
-"message and, if you want, offer a trade."
+"What has a lock can be seen but not downloaded. Ask for access with a message"
+" and, if you want, offer a trade."
 msgstr ""
-"Verschlossenes ist sichtbar, kann aber nicht heruntergeladen werden. Frag "
-"mit einer Nachricht um Zugriff und biete, wenn du willst, einen Tausch an."
+"Verschlossenes ist sichtbar, kann aber nicht heruntergeladen werden. Frag mit"
+" einer Nachricht um Zugriff und biete, wenn du willst, einen Tausch an."
 
 #: pynicotine/gtkgui/sdhelp.py:102 pynicotine/gtkgui/sdimportdialog.py:284
 msgid "Chat rooms"
@@ -4739,8 +4732,8 @@ msgstr "Chat-Räume"
 
 #: pynicotine/gtkgui/sdhelp.py:103
 msgid ""
-"While you're in a room you'll get all its messages, even if you're looking "
-"at something else. When you leave it, you'll stop getting them. To leave, "
+"While you're in a room you'll get all its messages, even if you're looking at"
+" something else. When you leave it, you'll stop getting them. To leave, "
 "right-click the room in the list on the left, or use the ✕ that appears when "
 "you point at it. If a room is too busy, you can mute it: you stay in it, but "
 "it only tells you when someone writes your name."
@@ -4806,8 +4799,8 @@ msgid ""
 "Many people explain what they ask for there: sharing a minimum, saying hello "
 "first, not downloading from some folders…"
 msgstr ""
-"Viele erklären dort, was sie erwarten: ein Minimum teilen, zuerst grüßen, "
-"aus bestimmten Ordnern nicht herunterladen…"
+"Viele erklären dort, was sie erwarten: ein Minimum teilen, zuerst grüßen, aus"
+" bestimmten Ordnern nicht herunterladen…"
 
 #: pynicotine/gtkgui/sdhelp.py:118
 msgid "Say hello and thank you"
@@ -4909,8 +4902,8 @@ msgid ""
 "In My Shares › Who Has Access you see all the permissions you've given and "
 "you can take them away whenever you want."
 msgstr ""
-"Unter Meine Freigaben › Wer Zugriff hat siehst du alle Berechtigungen, die "
-"du gegeben hast, und kannst sie jederzeit entziehen."
+"Unter Meine Freigaben › Wer Zugriff hat siehst du alle Berechtigungen, die du"
+" gegeben hast, und kannst sie jederzeit entziehen."
 
 #: pynicotine/gtkgui/sdhelp.py:144
 msgid "If you say no"
@@ -4918,11 +4911,11 @@ msgstr "Wenn du Nein sagst"
 
 #: pynicotine/gtkgui/sdhelp.py:145
 msgid ""
-"You can give access to only part of what they ask for. What you deny can't "
-"be asked for again for 7 days."
+"You can give access to only part of what they ask for. What you deny can't be"
+" asked for again for 7 days."
 msgstr ""
-"Du kannst Zugriff auf nur einen Teil dessen geben, worum gebeten wird. Was "
-"du ablehnst, kann 7 Tage lang nicht erneut angefragt werden."
+"Du kannst Zugriff auf nur einen Teil dessen geben, worum gebeten wird. Was du"
+" ablehnst, kann 7 Tage lang nicht erneut angefragt werden."
 
 #: pynicotine/gtkgui/sdhelp.py:148
 msgid "How to Search"
@@ -4935,8 +4928,8 @@ msgstr "Ein paar Tricks, um genau das zu finden, was du suchst:"
 #: pynicotine/gtkgui/sdhelp.py:150
 msgid "Separate words: finds the files that have all the words, in any order."
 msgstr ""
-"Einzelne Wörter: findet die Dateien, die alle Wörter enthalten, in "
-"beliebiger Reihenfolge."
+"Einzelne Wörter: findet die Dateien, die alle Wörter enthalten, in beliebiger"
+" Reihenfolge."
 
 #: pynicotine/gtkgui/sdhelp.py:151
 msgid "Exact phrase: between quotes, the words together and in this order."
@@ -4977,8 +4970,8 @@ msgstr "Audioformate"
 
 #: pynicotine/gtkgui/sdhelp.py:160
 msgid ""
-"«Lossy» means the format throws away part of the sound to take less space; "
-"it can't be recovered. «Lossless» means that, when played, the sound is "
+"«Lossy» means the format throws away part of the sound to take less space; it"
+" can't be recovered. «Lossless» means that, when played, the sound is "
 "identical to the original. Sizes are per minute of stereo."
 msgstr ""
 "„Verlustbehaftet“ heißt, dass das Format einen Teil des Klangs wegwirft, um "
@@ -5006,8 +4999,8 @@ msgstr "AAC · .m4a, .aac · verlustbehaftet · 1,9 MB/min bei 256 kbit/s"
 
 #: pynicotine/gtkgui/sdhelp.py:169
 msgid ""
-"Sounds a bit better than MP3 at the same size. It's the format of Apple "
-"Music and YouTube. The successor of MP3, a standard since 1997."
+"Sounds a bit better than MP3 at the same size. It's the format of Apple Music"
+" and YouTube. The successor of MP3, a standard since 1997."
 msgstr ""
 "Klingt bei gleicher Größe etwas besser als MP3. Es ist das Format von Apple "
 "Music und YouTube. Nachfolger von MP3, Standard seit 1997."
@@ -5042,9 +5035,9 @@ msgstr "FLAC · .flac · verlustfrei · 5 bis 7 MB/min (CD-Qualität)"
 
 #: pynicotine/gtkgui/sdhelp.py:178
 msgid ""
-"To archive and collect: identical to the original and half the size of a "
-"WAV. It supports tags and covers. Created by Josh Coalson; version 1.0 in "
-"2001. Free and open."
+"To archive and collect: identical to the original and half the size of a WAV."
+" It supports tags and covers. Created by Josh Coalson; version 1.0 in 2001. "
+"Free and open."
 msgstr ""
 "Zum Archivieren und Sammeln: identisch mit dem Original und halb so groß wie "
 "eine WAV-Datei. Unterstützt Tags und Cover. Entwickelt von Josh Coalson; "
@@ -5056,8 +5049,8 @@ msgstr "ALAC · .m4a · verlustfrei · ähnlich wie FLAC"
 
 #: pynicotine/gtkgui/sdhelp.py:181
 msgid ""
-"Like FLAC, but for Apple's world. Careful: it uses the same extension as "
-"AAC. From Apple, 2004; its code has been open since 2011."
+"Like FLAC, but for Apple's world. Careful: it uses the same extension as AAC."
+" From Apple, 2004; its code has been open since 2011."
 msgstr ""
 "Wie FLAC, aber für die Apple-Welt. Vorsicht: Es nutzt dieselbe Endung wie "
 "AAC. Von Apple, 2004; der Code ist seit 2011 offen."
@@ -5086,8 +5079,8 @@ msgid ""
 "The WAV of Apple's world. Very common in DJ and production programs. From "
 "Apple, 1988."
 msgstr ""
-"Das WAV der Apple-Welt. Sehr verbreitet in DJ- und Produktionsprogrammen. "
-"Von Apple, 1988."
+"Das WAV der Apple-Welt. Sehr verbreitet in DJ- und Produktionsprogrammen. Von"
+" Apple, 1988."
 
 #: pynicotine/gtkgui/sdhelp.py:189
 msgid "When converting makes sense"
@@ -5121,8 +5114,8 @@ msgstr "Verlustbehaftet → verlustbehaftet (MP3 → AAC, MP3 → Opus…)"
 
 #: pynicotine/gtkgui/sdhelp.py:196
 msgid ""
-"Better not. Each conversion loses a bit more. Only if a device can't play "
-"the original."
+"Better not. Each conversion loses a bit more. Only if a device can't play the"
+" original."
 msgstr ""
 "Lieber nicht. Jede Umwandlung verliert ein bisschen mehr. Nur wenn ein Gerät "
 "das Original nicht abspielt."
@@ -5133,9 +5126,9 @@ msgstr "Verlustbehaftet → verlustfrei (MP3 → FLAC oder WAV)"
 
 #: pynicotine/gtkgui/sdhelp.py:198
 msgid ""
-"Never. The file takes more space, but it sounds the same as the MP3: what "
-"was lost doesn't come back. That's where the fake FLACs we warn you about "
-"come from."
+"Never. The file takes more space, but it sounds the same as the MP3: what was"
+" lost doesn't come back. That's where the fake FLACs we warn you about come "
+"from."
 msgstr ""
 "Nie. Die Datei wird größer, klingt aber wie das MP3: Was verloren ist, kommt "
 "nicht zurück. Daher stammen die falschen FLACs, vor denen wir dich warnen."
@@ -5200,8 +5193,8 @@ msgstr "V0 (VBR)"
 #: pynicotine/gtkgui/sdhelp.py:214
 msgid ""
 "Variable bitrate: the encoder uses more in complicated passages and less in "
-"simple ones. On average it's around 220–260 kbps, and it's usually "
-"considered as good as 320 while taking less space."
+"simple ones. On average it's around 220–260 kbps, and it's usually considered"
+" as good as 320 while taking less space."
 msgstr ""
 "Variable Bitrate: Der Encoder nutzt bei komplizierten Passagen mehr und bei "
 "einfachen weniger. Im Schnitt sind es etwa 220–260 kbit/s, und es gilt meist "
@@ -5236,8 +5229,8 @@ msgid ""
 "The bitrate only says how much space it takes: it doesn't mean more or less "
 "quality."
 msgstr ""
-"Die Bitrate sagt nur, wie viel Platz es braucht: Sie bedeutet nicht mehr "
-"oder weniger Qualität."
+"Die Bitrate sagt nur, wie viel Platz es braucht: Sie bedeutet nicht mehr oder"
+" weniger Qualität."
 
 #: pynicotine/gtkgui/sdhelp.py:224
 msgid "How to Spot a Fake FLAC"
@@ -5345,8 +5338,8 @@ msgstr "Tags und Cover"
 
 #: pynicotine/gtkgui/sdhelp.py:252
 msgid ""
-"Tags are data saved inside the file: artist, album, year, track number, "
-"genre and, often, the cover."
+"Tags are data saved inside the file: artist, album, year, track number, genre"
+" and, often, the cover."
 msgstr ""
 "Tags sind Daten, die in der Datei gespeichert sind: Künstler, Album, Jahr, "
 "Titelnummer, Genre und oft das Cover."
@@ -5381,11 +5374,11 @@ msgstr "Cover"
 
 #: pynicotine/gtkgui/sdhelp.py:262
 msgid ""
-"They can go inside each file or as an image in the folder (often cover.jpg "
-"or folder.jpg). If you share them, better with a good resolution."
+"They can go inside each file or as an image in the folder (often cover.jpg or"
+" folder.jpg). If you share them, better with a good resolution."
 msgstr ""
-"Sie können in jeder Datei stecken oder als Bild im Ordner liegen (oft cover."
-"jpg oder folder.jpg). Wenn du sie teilst, am besten in guter Auflösung."
+"Sie können in jeder Datei stecken oder als Bild im Ordner liegen (oft "
+"cover.jpg oder folder.jpg). Wenn du sie teilst, am besten in guter Auflösung."
 
 #: pynicotine/gtkgui/sdhelp.py:265
 msgid "Programs to fix them"
@@ -5455,8 +5448,8 @@ msgid ""
 "open."
 msgstr ""
 "Du kannst noch bei denen herunterladen, die ihn offen haben, aber dich nicht "
-"mit denen verbinden, bei denen er ebenfalls geschlossen ist. Für das Netz "
-"ist es besser, ihn offen zu haben."
+"mit denen verbinden, bei denen er ebenfalls geschlossen ist. Für das Netz ist"
+" es besser, ihn offen zu haben."
 
 #: pynicotine/gtkgui/sdhelp.py:281
 msgid "UPnP: automatic"
@@ -5464,8 +5457,8 @@ msgstr "UPnP: automatisch"
 
 #: pynicotine/gtkgui/sdhelp.py:282
 msgid ""
-"Souldigger asks the router to open the port automatically. It works with "
-"most home routers and it's on by default."
+"Souldigger asks the router to open the port automatically. It works with most"
+" home routers and it's on by default."
 msgstr ""
 "Souldigger bittet den Router, den Port automatisch zu öffnen. Das klappt mit "
 "den meisten Heimroutern und ist standardmäßig eingeschaltet."
@@ -5476,9 +5469,9 @@ msgstr "Wenn es nicht klappt"
 
 #: pynicotine/gtkgui/sdhelp.py:285
 msgid ""
-"You have to open the port by hand in the router settings («port "
-"forwarding»). The number is in Settings › Connection. There you can also "
-"check if it's open."
+"You have to open the port by hand in the router settings («port forwarding»)."
+" The number is in Settings › Connection. There you can also check if it's "
+"open."
 msgstr ""
 "Du musst den Port von Hand in den Router-Einstellungen öffnen "
 "(„Portweiterleitung“). Die Nummer steht unter Einstellungen › Verbindung. "
@@ -5491,8 +5484,8 @@ msgstr "Datenschutz und Daten"
 #: pynicotine/gtkgui/sdhelp.py:289
 msgid ""
 "Souldigger doesn't collect anything about you: no usage statistics, no ads, "
-"no account with us. What leaves your computer is what Soulseek needs to "
-"work, or what you ask for."
+"no account with us. What leaves your computer is what Soulseek needs to work,"
+" or what you ask for."
 msgstr ""
 "Souldigger sammelt nichts über dich: keine Nutzungsstatistiken, keine "
 "Werbung, kein Konto bei uns. Was deinen Computer verlässt, ist das, was "
@@ -5504,9 +5497,9 @@ msgstr "Künstler unterstützen"
 
 #: pynicotine/gtkgui/sdhelp.py:292
 msgid ""
-"Sharing files is the heart of Soulseek, and we celebrate it. But artists "
-"live from music, and what you download someone made with a lot of work. If "
-"you really like a record, here are ways to give something back:"
+"Sharing files is the heart of Soulseek, and we celebrate it. But artists live"
+" from music, and what you download someone made with a lot of work. If you "
+"really like a record, here are ways to give something back:"
 msgstr ""
 "Dateien zu teilen ist das Herz von Soulseek, und das feiern wir. Aber "
 "Künstler leben von der Musik, und was du herunterlädst, hat jemand mit viel "
@@ -5534,8 +5527,8 @@ msgid ""
 "The big second-hand market for records, vinyl and CDs from all over the "
 "world. Ideal to find that edition you've been looking for for years."
 msgstr ""
-"Der große Gebrauchtmarkt für Platten, Vinyl und CDs aus aller Welt. Ideal, "
-"um die Ausgabe zu finden, die du seit Jahren suchst."
+"Der große Gebrauchtmarkt für Platten, Vinyl und CDs aus aller Welt. Ideal, um"
+" die Ausgabe zu finden, die du seit Jahren suchst."
 
 #: pynicotine/gtkgui/sdhelp.py:301
 msgid "Your local record shops"
@@ -5703,8 +5696,8 @@ msgstr "Privilegien"
 
 #: pynicotine/gtkgui/sdhelp.py:335
 msgid ""
-"An advantage Soulseek gives to those who donate: they go first in queues. "
-"You can gift days of it to someone."
+"An advantage Soulseek gives to those who donate: they go first in queues. You"
+" can gift days of it to someone."
 msgstr ""
 "Ein Vorteil, den Soulseek Spendern gibt: Sie kommen in Warteschlangen zuerst "
 "dran. Man kann jemandem Tage davon schenken."
@@ -5731,8 +5724,8 @@ msgstr "Ein System, mit dem das Programm den Port des Routers selbst öffnet."
 
 #: pynicotine/gtkgui/sdhelp.py:340
 msgid ""
-"A block on a user: you don't see their messages, they can't download "
-"anything from you, or both. It can have an end date."
+"A block on a user: you don't see their messages, they can't download anything"
+" from you, or both. It can have an end date."
 msgstr ""
 "Eine Sperre gegen einen Benutzer: Du siehst seine Nachrichten nicht, er kann "
 "nichts bei dir herunterladen, oder beides. Sie kann ein Enddatum haben."
@@ -5756,8 +5749,8 @@ msgstr "Soulseek unterstützen"
 #: pynicotine/gtkgui/sdhelp.py:457
 msgid ""
 "Soulseek is free and lives on donations. If you make one, you get "
-"«privileges» for a while: you go first in everyone's queues. It's done on "
-"the official website and Souldigger gets nothing from it."
+"«privileges» for a while: you go first in everyone's queues. It's done on the"
+" official website and Souldigger gets nothing from it."
 msgstr ""
 "Soulseek ist kostenlos und lebt von Spenden. Wenn du spendest, bekommst du "
 "eine Zeit lang „Privilegien“: Du kommst in allen Warteschlangen zuerst dran. "
@@ -5843,8 +5836,8 @@ msgstr "Datei wählen…"
 
 #: pynicotine/gtkgui/sdimportdialog.py:143
 msgid ""
-"First export your data there: in SoulseekQt, Options › Extras › Export "
-"Client Configuration Data. Then choose here the file it saved."
+"First export your data there: in SoulseekQt, Options › Extras › Export Client"
+" Configuration Data. Then choose here the file it saved."
 msgstr ""
 "Exportiere zuerst dort deine Daten: in SoulseekQt unter Options › Extras › "
 "Export Client Configuration Data. Wähle dann hier die gespeicherte Datei."
@@ -5866,8 +5859,8 @@ msgid ""
 "Nicotine+ portable, a folder from another computer or a backup of its "
 "settings (.tar.bz2)"
 msgstr ""
-"Nicotine+ portable, ein Ordner von einem anderen Computer oder eine "
-"Sicherung seiner Einstellungen (.tar.bz2)"
+"Nicotine+ portable, ein Ordner von einem anderen Computer oder eine Sicherung"
+" seiner Einstellungen (.tar.bz2)"
 
 #: pynicotine/gtkgui/sdimportdialog.py:172
 msgid "Nicotine+ Folder"
@@ -5947,8 +5940,8 @@ msgid ""
 "Banned forever. Banned = «Can't download anything from me»; ignored = «I "
 "don't want to see their messages»"
 msgstr ""
-"Für immer gesperrt. Gesperrt = „Kann nichts bei mir herunterladen“; "
-"ignoriert = „Ich will seine Nachrichten nicht sehen“"
+"Für immer gesperrt. Gesperrt = „Kann nichts bei mir herunterladen“; ignoriert"
+" = „Ich will seine Nachrichten nicht sehen“"
 
 #: pynicotine/gtkgui/sdimportdialog.py:254
 msgid "Ignored"
@@ -6005,8 +5998,8 @@ msgid ""
 "They go back to the queue. If you also bring «Where you download», half-"
 "finished ones continue where they were"
 msgstr ""
-"Sie kommen zurück in die Warteschlange. Wenn du auch „Wohin du "
-"herunterlädst“ übernimmst, machen halbfertige dort weiter, wo sie waren"
+"Sie kommen zurück in die Warteschlange. Wenn du auch „Wohin du herunterlädst“"
+" übernimmst, machen halbfertige dort weiter, wo sie waren"
 
 #: pynicotine/gtkgui/sdimportdialog.py:280
 msgid "They go to Wishes as «Pending», with «Download automatically» off"
@@ -6062,13 +6055,13 @@ msgstr "Schließ zuerst Nicotine+"
 
 #: pynicotine/gtkgui/sdimportdialog.py:325
 msgid ""
-"Nicotine+ is open. Close it before you go on: this way it saves its last "
-"data and you don't disconnect each other (Soulseek only lets you in once "
-"with the same username)."
+"Nicotine+ is open. Close it before you go on: this way it saves its last data"
+" and you don't disconnect each other (Soulseek only lets you in once with the"
+" same username)."
 msgstr ""
 "Nicotine+ ist geöffnet. Schließe es, bevor du weitermachst: So speichert es "
-"seine letzten Daten und ihr trennt euch nicht gegenseitig (Soulseek lässt "
-"mit demselben Benutzernamen nur einmal rein)."
+"seine letzten Daten und ihr trennt euch nicht gegenseitig (Soulseek lässt mit"
+" demselben Benutzernamen nur einmal rein)."
 
 #: pynicotine/gtkgui/sdimportdialog.py:327
 msgid "Check Again"
@@ -6089,8 +6082,8 @@ msgid ""
 "choose them in Settings. Chats and user groups can't be read yet."
 msgstr ""
 "SoulseekQt legt deine Ordner, dein Konto und deine Optionen nicht in diese "
-"Datei: Die wählst du in den Einstellungen. Unterhaltungen und "
-"Benutzergruppen können wir noch nicht lesen."
+"Datei: Die wählst du in den Einstellungen. Unterhaltungen und Benutzergruppen"
+" können wir noch nicht lesen."
 
 #: pynicotine/gtkgui/sdimportdialog.py:379
 #, python-format
@@ -6225,7 +6218,7 @@ msgstr "Gestern"
 msgid "%s days ago"
 msgstr "vor %s Tagen"
 
-#: pynicotine/gtkgui/sdrequestlib.py:106 pynicotine/gtkgui/transfers.py:789
+#: pynicotine/gtkgui/sdrequestlib.py:106 pynicotine/gtkgui/transfers.py:790
 msgid "All"
 msgstr "Alle"
 
@@ -6473,8 +6466,8 @@ msgstr "Akzentfarbe"
 
 #: pynicotine/gtkgui/sdsettings.py:391
 msgid ""
-"Used on the active tab, the progress bars and the lock. We make it lighter "
-"or darker by ourselves, so that text can always be read"
+"Used on the active tab, the progress bars and the lock. We make it lighter or"
+" darker by ourselves, so that text can always be read"
 msgstr ""
 "Wird für den aktiven Tab, die Fortschrittsbalken und das Schloss verwendet. "
 "Wir machen sie selbst heller oder dunkler, damit der Text immer lesbar ist"
@@ -6513,8 +6506,8 @@ msgstr "Design-Schaltfläche in der oberen Leiste"
 
 #: pynicotine/gtkgui/sdsettings.py:401
 msgid ""
-"Shows the sun and moon icon next to the gear to switch between light and "
-"dark with one click"
+"Shows the sun and moon icon next to the gear to switch between light and dark"
+" with one click"
 msgstr ""
 "Zeigt das Sonne-und-Mond-Symbol neben dem Zahnrad, um mit einem Klick "
 "zwischen hell und dunkel zu wechseln"
@@ -6559,8 +6552,8 @@ msgstr "Schonfrist zum Start"
 
 #: pynicotine/gtkgui/sdsettings.py:416
 msgid ""
-"The first days after installing Souldigger you can download even if you "
-"share less than the minimum. It only affects you"
+"The first days after installing Souldigger you can download even if you share"
+" less than the minimum. It only affects you"
 msgstr ""
 "In den ersten Tagen nach der Installation von Souldigger kannst du "
 "herunterladen, auch wenn du weniger als das Minimum teilst. Das betrifft nur "
@@ -6779,8 +6772,8 @@ msgid ""
 "To leave part of the connection free. Without a limit, they download as fast "
 "as they can"
 msgstr ""
-"Um einen Teil der Verbindung frei zu lassen. Ohne Grenze laden sie so "
-"schnell wie möglich herunter"
+"Um einen Teil der Verbindung frei zu lassen. Ohne Grenze laden sie so schnell"
+" wie möglich herunter"
 
 #: pynicotine/gtkgui/sdsettings.py:488
 msgid "Ask before downloading a big folder"
@@ -6788,11 +6781,11 @@ msgstr "Vor dem Herunterladen eines großen Ordners fragen"
 
 #: pynicotine/gtkgui/sdsettings.py:489
 msgid ""
-"If a folder has more files than this, we ask you before starting and tell "
-"you its size"
+"If a folder has more files than this, we ask you before starting and tell you"
+" its size"
 msgstr ""
-"Wenn ein Ordner mehr Dateien hat, fragen wir dich vor dem Start und sagen "
-"dir seine Größe"
+"Wenn ein Ordner mehr Dateien hat, fragen wir dich vor dem Start und sagen dir"
+" seine Größe"
 
 #: pynicotine/gtkgui/sdsettings.py:491 pynicotine/gtkgui/sdsettings.py:495
 #: pynicotine/gtkgui/sdsettings.py:576 pynicotine/gtkgui/sdsettings.py:623
@@ -6810,8 +6803,8 @@ msgstr "Mir Bescheid sagen, wenn ich zu lange in einer Warteschlange warte"
 
 #: pynicotine/gtkgui/sdsettings.py:493
 msgid ""
-"We suggest looking for another source. We never change the source on our "
-"own: you decide"
+"We suggest looking for another source. We never change the source on our own:"
+" you decide"
 msgstr ""
 "Wir schlagen vor, eine andere Quelle zu suchen. Wir wechseln die Quelle nie "
 "von selbst: Du entscheidest"
@@ -6827,8 +6820,8 @@ msgstr "Beim Herunterladen eines Ordners Müll-Dateien überspringen"
 
 #: pynicotine/gtkgui/sdsettings.py:497
 msgid ""
-"Links and files made by Windows or the Mac that are no use. Covers, .cue "
-"and .log files are downloaded"
+"Links and files made by Windows or the Mac that are no use. Covers, .cue and "
+".log files are downloaded"
 msgstr ""
 "Verknüpfungen und Dateien von Windows oder dem Mac, die nutzlos sind. Cover "
 "sowie .cue- und .log-Dateien werden heruntergeladen"
@@ -6878,8 +6871,8 @@ msgstr "Reihenfolge der Warteschlange:"
 
 #: pynicotine/gtkgui/sdsettings.py:515
 msgid ""
-"Who goes first when people are waiting. Soulseek's privileged users always "
-"go first"
+"Who goes first when people are waiting. Soulseek's privileged users always go"
+" first"
 msgstr ""
 "Wer zuerst drankommt, wenn Leute warten. Privilegierte Soulseek-Benutzer "
 "kommen immer zuerst"
@@ -6978,8 +6971,8 @@ msgid ""
 "On a laptop that isn't plugged in. When you plug it in, everything goes back "
 "to normal"
 msgstr ""
-"Auf einem Laptop, der nicht am Strom hängt. Wenn du ihn einsteckst, ist "
-"alles wieder normal"
+"Auf einem Laptop, der nicht am Strom hängt. Wenn du ihn einsteckst, ist alles"
+" wieder normal"
 
 #: pynicotine/gtkgui/sdsettings.py:544
 msgid "Limit on battery"
@@ -7023,8 +7016,8 @@ msgstr "Deine Gruppen haben kein Warteschlangen-Limit"
 
 #: pynicotine/gtkgui/sdsettings.py:557
 msgid ""
-"People in your groups can queue as much as they want, without the maximum "
-"per user"
+"People in your groups can queue as much as they want, without the maximum per"
+" user"
 msgstr ""
 "Personen aus deinen Gruppen können so viel anstellen, wie sie wollen, ohne "
 "das Maximum pro Benutzer"
@@ -7126,8 +7119,8 @@ msgstr "Alle öffentlichen Räume gleichzeitig lesen"
 
 #: pynicotine/gtkgui/sdsettings.py:597
 msgid ""
-"Adds «All Public Rooms» to your rooms: the messages of every room, as "
-"they're written. You can only read them"
+"Adds «All Public Rooms» to your rooms: the messages of every room, as they're"
+" written. You can only read them"
 msgstr ""
 "Fügt «Alle öffentlichen Räume» zu deinen Räumen hinzu: die Nachrichten aller "
 "Räume, während sie geschrieben werden. Sie können nur gelesen werden"
@@ -7138,10 +7131,10 @@ msgstr "Was Souldigger sendet"
 
 #: pynicotine/gtkgui/sdsettings.py:603
 msgid ""
-"We don't collect anything about you. No usage statistics, no ads. What "
-"leaves the computer is what Soulseek needs, or what you ask for. Soulseek is "
-"not encrypted: the server and other users can see your username, your IP "
-"address and what you share."
+"We don't collect anything about you. No usage statistics, no ads. What leaves"
+" the computer is what Soulseek needs, or what you ask for. Soulseek is not "
+"encrypted: the server and other users can see your username, your IP address "
+"and what you share."
 msgstr ""
 "Wir sammeln nichts über dich. Keine Nutzungsstatistiken, keine Werbung. Was "
 "den Computer verlässt, ist das, was Soulseek braucht, oder das, worum du "
@@ -7179,8 +7172,8 @@ msgstr "Bitte nicht stören"
 #: pynicotine/gtkgui/sdsettings.py:615
 msgid "Silences all notifications until you turn it off. They wait in the bell"
 msgstr ""
-"Schaltet alle Benachrichtigungen stumm, bis du es ausschaltest. Sie warten "
-"in der Glocke"
+"Schaltet alle Benachrichtigungen stumm, bis du es ausschaltest. Sie warten in"
+" der Glocke"
 
 #: pynicotine/gtkgui/sdsettings.py:617
 msgid "Sounds"
@@ -7274,9 +7267,9 @@ msgid ""
 "with a lock, there's only a discreet note in the bell, without a sound or a "
 "Windows notification."
 msgstr ""
-"Alles kommt auch 30 Tage lang in die Glocke. Wenn jemand etwas "
-"Verschlossenes holt, gibt es nur einen dezenten Hinweis in der Glocke, ohne "
-"Ton und ohne Windows-Benachrichtigung."
+"Alles kommt auch 30 Tage lang in die Glocke. Wenn jemand etwas Verschlossenes"
+" holt, gibt es nur einen dezenten Hinweis in der Glocke, ohne Ton und ohne "
+"Windows-Benachrichtigung."
 
 #: pynicotine/gtkgui/sdsettings.py:651 pynicotine/gtkgui/sdwizard.py:142
 msgid "Your Account"
@@ -7287,8 +7280,8 @@ msgid ""
 "Your Soulseek username. It can't be changed: if you want another one, you "
 "have to create a new account"
 msgstr ""
-"Dein Soulseek-Benutzername. Er lässt sich nicht ändern: Wenn du einen "
-"anderen willst, musst du ein neues Konto anlegen"
+"Dein Soulseek-Benutzername. Er lässt sich nicht ändern: Wenn du einen anderen"
+" willst, musst du ein neues Konto anlegen"
 
 #: pynicotine/gtkgui/sdsettings.py:655 pynicotine/gtkgui/sdwizard.py:226
 msgid "Password"
@@ -7364,8 +7357,8 @@ msgstr "Jede Woche eine Sicherung machen"
 
 #: pynicotine/gtkgui/sdsettings.py:675
 msgid ""
-"Saves your groups, the permissions you've given, wishes, bans and notes "
-"about users. Files and shares are not included"
+"Saves your groups, the permissions you've given, wishes, bans and notes about"
+" users. Files and shares are not included"
 msgstr ""
 "Speichert deine Gruppen, die Berechtigungen, die du gegeben hast, Wünsche, "
 "Sperren und Notizen zu Benutzern. Dateien und Freigaben sind nicht enthalten"
@@ -7451,8 +7444,8 @@ msgid ""
 "From Nicotine+ or SoulseekQt: the people you follow, bans, folders and "
 "wishes. Only what's missing is added"
 msgstr ""
-"Aus Nicotine+ oder SoulseekQt: die Personen, denen du folgst, Sperren, "
-"Ordner und Wünsche. Nur Fehlendes wird hinzugefügt"
+"Aus Nicotine+ oder SoulseekQt: die Personen, denen du folgst, Sperren, Ordner"
+" und Wünsche. Nur Fehlendes wird hinzugefügt"
 
 #: pynicotine/gtkgui/sdsettings.py:698 pynicotine/gtkgui/sdwizard.py:236
 msgid "Bring It…"
@@ -7500,8 +7493,8 @@ msgstr "Mitwirkende"
 #: pynicotine/gtkgui/sdsettings.py:713
 msgid ""
 "Souldigger wouldn't exist without the work of the people who made Nicotine+, "
-"and before it Nicotine and PySoulSeek, since 2002. The network was created "
-"by Nir Arbel in 2001. Souldigger is an independent fork of Nicotine+, not "
+"and before it Nicotine and PySoulSeek, since 2002. The network was created by"
+" Nir Arbel in 2001. Souldigger is an independent fork of Nicotine+, not "
 "related to the Nicotine+ team or to Soulseek, and neither of them endorses "
 "it."
 msgstr ""
@@ -7516,8 +7509,8 @@ msgstr "Freie Software · GPL 3.0 oder neuer"
 
 #: pynicotine/gtkgui/sdsettings.py:719
 msgid ""
-"You can use it, study it, change it and share it under this license. It "
-"comes as it is, without any warranty"
+"You can use it, study it, change it and share it under this license. It comes"
+" as it is, without any warranty"
 msgstr ""
 
 #: pynicotine/gtkgui/sdsettings.py:720
@@ -7551,8 +7544,8 @@ msgstr "Privilegiert werden"
 #: pynicotine/gtkgui/sdsettings.py:730
 msgid ""
 "The Soulseek network lives on donations. If you make one, you get "
-"«privileges» for a while: you go first in everyone's queues. It's done on "
-"the official Soulseek website and Souldigger gets nothing from it"
+"«privileges» for a while: you go first in everyone's queues. It's done on the"
+" official Soulseek website and Souldigger gets nothing from it"
 msgstr ""
 
 #: pynicotine/gtkgui/sdsettings.py:736
@@ -7640,7 +7633,7 @@ msgstr "Diesen Abschnitt zurücksetzen"
 msgid "Restore Text"
 msgstr "Text wiederherstellen"
 
-#: pynicotine/gtkgui/sdsettings.py:975 pynicotine/gtkgui/sdusers.py:916
+#: pynicotine/gtkgui/sdsettings.py:975 pynicotine/gtkgui/sdusers.py:895
 msgid "Change…"
 msgstr "Ändern…"
 
@@ -7752,9 +7745,9 @@ msgstr "Die Statusleiste"
 
 #: pynicotine/gtkgui/sdtour.py:46
 msgid ""
-"On the left, your status: click it to set yourself away. Next to it, how "
-"many files you share and the minimum you ask for. You can take this tour "
-"again from the menu ··· › Guided Tour."
+"On the left, your status: click it to set yourself away. Next to it, how many"
+" files you share and the minimum you ask for. You can take this tour again "
+"from the menu ··· › Guided Tour."
 msgstr ""
 
 #: pynicotine/gtkgui/sdtour.py:73 pynicotine/gtkgui/sdtour.py:93
@@ -7766,89 +7759,81 @@ msgstr "Tour überspringen"
 msgid "Guided tour · %(num)s of %(total)s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:156 pynicotine/gtkgui/widgets/textentry.py:95
+#: pynicotine/gtkgui/sdusers.py:155 pynicotine/gtkgui/widgets/textentry.py:95
 msgid "Send Them a Folder…"
 msgstr "Ordner senden…"
 
-#: pynicotine/gtkgui/sdusers.py:157
+#: pynicotine/gtkgui/sdusers.py:156
 msgid "Copy Username"
 msgstr "Namen kopieren"
 
-#: pynicotine/gtkgui/sdusers.py:158
+#: pynicotine/gtkgui/sdusers.py:157
 msgid "Gift Privileges…"
 msgstr "Privilegien schenken…"
 
-#: pynicotine/gtkgui/sdusers.py:228
+#: pynicotine/gtkgui/sdusers.py:227
 msgid "I Follow"
 msgstr "Ich folge"
 
-#: pynicotine/gtkgui/sdusers.py:229
+#: pynicotine/gtkgui/sdusers.py:228
 msgid "Suggestions"
 msgstr "Vorschläge"
 
-#: pynicotine/gtkgui/sdusers.py:230
+#: pynicotine/gtkgui/sdusers.py:229
 msgid "Banned People"
 msgstr "Gesperrte"
 
-#: pynicotine/gtkgui/sdusers.py:242 pynicotine/gtkgui/sdusers.py:290
+#: pynicotine/gtkgui/sdusers.py:241 pynicotine/gtkgui/sdusers.py:289
 msgid "Search the people you follow"
 msgstr "Unter Gefolgten suchen"
 
-#: pynicotine/gtkgui/sdusers.py:272 pynicotine/gtkgui/sdusers.py:528
-#: pynicotine/gtkgui/sdusers.py:603
+#: pynicotine/gtkgui/sdusers.py:271 pynicotine/gtkgui/sdusers.py:507
+#: pynicotine/gtkgui/sdusers.py:582
 msgid "Follow Someone"
 msgstr "Jemandem folgen"
 
-#: pynicotine/gtkgui/sdusers.py:291
+#: pynicotine/gtkgui/sdusers.py:290
 msgid "Search suggestions"
 msgstr "In Vorschlägen suchen"
 
-#: pynicotine/gtkgui/sdusers.py:292
+#: pynicotine/gtkgui/sdusers.py:291
 msgid "Search the people you banned"
 msgstr "Unter Gesperrten suchen"
 
-#: pynicotine/gtkgui/sdusers.py:374
+#: pynicotine/gtkgui/sdusers.py:373
 msgid "The people you follow will show up here, and whether they're online."
 msgstr "Hier erscheinen die Leute, denen du folgst, und ob sie online sind."
 
-#: pynicotine/gtkgui/sdusers.py:375
+#: pynicotine/gtkgui/sdusers.py:374
 msgid "Here you'll see the people who download the most from you."
 msgstr "Hier siehst du, wer am meisten von dir herunterlädt."
 
-#: pynicotine/gtkgui/sdusers.py:376
+#: pynicotine/gtkgui/sdusers.py:375
 msgid "You haven't banned anyone."
 msgstr "Du hast niemanden gesperrt."
 
-#: pynicotine/gtkgui/sdusers.py:380
+#: pynicotine/gtkgui/sdusers.py:379
 #, python-format
 msgid "Nobody matches «%s»."
 msgstr "Niemand passt zu „%s“."
 
-#: pynicotine/gtkgui/sdusers.py:433
+#: pynicotine/gtkgui/sdusers.py:432
 msgid "Alerts when they connect"
 msgstr "Meldet, wenn die Person online kommt"
 
-#: pynicotine/gtkgui/sdusers.py:438
+#: pynicotine/gtkgui/sdusers.py:437
 msgid "away"
 msgstr "abwesend"
 
-#: pynicotine/gtkgui/sdusers.py:483
-msgid "Send Message"
-msgstr "Nachricht senden"
-
-#: pynicotine/gtkgui/sdusers.py:484
-msgid "Stop Following"
-msgstr "Nicht mehr folgen"
-
-#: pynicotine/gtkgui/sdusers.py:529
+#: pynicotine/gtkgui/sdusers.py:508
 msgid "Write the username of the person you want to follow."
 msgstr "Gib den Benutzernamen der Person ein, der du folgen willst."
 
-#: pynicotine/gtkgui/sdusers.py:530
+#: pynicotine/gtkgui/sdusers.py:509
 msgid "_Follow"
 msgstr "_Folgen"
 
-#: pynicotine/gtkgui/sdusers.py:597
+#: pynicotine/gtkgui/sdusers.py:576
 msgid ""
 "You can follow someone from the chat, from search results or from their "
 "profile. When someone downloads a lot from you, we'll suggest them in "
@@ -7857,11 +7842,11 @@ msgstr ""
 "Du kannst jemandem im Chat, in Suchergebnissen oder in seinem Profil folgen. "
 "Wenn jemand viel von dir herunterlädt, schlagen wir ihn unter Vorschläge vor."
 
-#: pynicotine/gtkgui/sdusers.py:610
+#: pynicotine/gtkgui/sdusers.py:589
 msgid "Choose someone from the list"
 msgstr "Wähle jemanden aus der Liste"
 
-#: pynicotine/gtkgui/sdusers.py:611
+#: pynicotine/gtkgui/sdusers.py:590
 msgid ""
 "You'll see what they share, what you've downloaded from each other, and your "
 "private note."
@@ -7869,145 +7854,145 @@ msgstr ""
 "Du siehst, was die Person teilt, was ihr voneinander geladen habt, und deine "
 "private Notiz."
 
-#: pynicotine/gtkgui/sdusers.py:633
+#: pynicotine/gtkgui/sdusers.py:612
 msgid "Artists They Share Most"
 msgstr "Am meisten geteilte Künstler"
 
-#: pynicotine/gtkgui/sdusers.py:648
+#: pynicotine/gtkgui/sdusers.py:627
 msgid "What Their Profile Says"
 msgstr "Was im Profil steht"
 
-#: pynicotine/gtkgui/sdusers.py:699
+#: pynicotine/gtkgui/sdusers.py:678
 msgid "Following"
 msgstr "Folge ich"
 
-#: pynicotine/gtkgui/sdusers.py:700
+#: pynicotine/gtkgui/sdusers.py:679
 msgid "Click to stop following them"
 msgstr "Klicken, um nicht mehr zu folgen"
 
-#: pynicotine/gtkgui/sdusers.py:719
+#: pynicotine/gtkgui/sdusers.py:698
 msgid "Alert me when they connect"
 msgstr "Benachrichtigen, wenn online"
 
-#: pynicotine/gtkgui/sdusers.py:761
+#: pynicotine/gtkgui/sdusers.py:740
 msgid "Their profile is empty."
 msgstr "Das Profil ist leer."
 
-#: pynicotine/gtkgui/sdusers.py:763
+#: pynicotine/gtkgui/sdusers.py:742
 msgid "Connect to see their profile."
 msgstr "Verbinde dich, um das Profil zu sehen."
 
-#: pynicotine/gtkgui/sdusers.py:765
+#: pynicotine/gtkgui/sdusers.py:744
 msgid "Asking for their profile…"
 msgstr "Profil wird angefragt…"
 
-#: pynicotine/gtkgui/sdusers.py:778
+#: pynicotine/gtkgui/sdusers.py:757
 msgid "They Share"
 msgstr "Teilt"
 
-#: pynicotine/gtkgui/sdusers.py:786
+#: pynicotine/gtkgui/sdusers.py:765
 msgid "You Downloaded"
 msgstr "Du hast geladen"
 
-#: pynicotine/gtkgui/sdusers.py:787
+#: pynicotine/gtkgui/sdusers.py:766
 #, python-format
 msgid "%(num)s album"
 msgid_plural "%(num)s albums"
 msgstr[0] "%(num)s Album"
 msgstr[1] "%(num)s Alben"
 
-#: pynicotine/gtkgui/sdusers.py:788
+#: pynicotine/gtkgui/sdusers.py:767
 msgid "They Downloaded"
 msgstr "Von dir geladen"
 
-#: pynicotine/gtkgui/sdusers.py:791
+#: pynicotine/gtkgui/sdusers.py:770
 msgid "Average Speed"
 msgstr "Durchschnittstempo"
 
-#: pynicotine/gtkgui/sdusers.py:829
+#: pynicotine/gtkgui/sdusers.py:808
 msgid "Your Rating (Private)"
 msgstr "Deine Bewertung (privat)"
 
-#: pynicotine/gtkgui/sdusers.py:835
+#: pynicotine/gtkgui/sdusers.py:814
 #, python-format
 msgid "%(num)s star"
 msgid_plural "%(num)s stars"
 msgstr[0] "%(num)s Stern"
 msgstr[1] "%(num)s Sterne"
 
-#: pynicotine/gtkgui/sdusers.py:852
+#: pynicotine/gtkgui/sdusers.py:831
 msgid "Your Note (Private)"
 msgstr "Deine Notiz (privat)"
 
-#: pynicotine/gtkgui/sdusers.py:854
+#: pynicotine/gtkgui/sdusers.py:833
 msgid "Only you see it"
 msgstr "Nur du siehst sie"
 
-#: pynicotine/gtkgui/sdusers.py:870
+#: pynicotine/gtkgui/sdusers.py:849
 msgid "Your Relationship"
 msgstr "Eure Beziehung"
 
-#: pynicotine/gtkgui/sdusers.py:873
+#: pynicotine/gtkgui/sdusers.py:852
 msgid "They have no access to your locked files."
 msgstr "Kein Zugriff auf deine gesperrten Dateien."
 
-#: pynicotine/gtkgui/sdusers.py:903
+#: pynicotine/gtkgui/sdusers.py:882
 #, python-format
 msgid "They have access because they're in the group «%s»."
 msgstr "Hat Zugriff, weil in der Gruppe „%s“."
 
-#: pynicotine/gtkgui/sdusers.py:905
+#: pynicotine/gtkgui/sdusers.py:884
 msgid "You gave them access yourself."
 msgstr "Du hast Zugriff gegeben."
 
-#: pynicotine/gtkgui/sdusers.py:908 pynicotine/gtkgui/sdusers.py:936
+#: pynicotine/gtkgui/sdusers.py:887 pynicotine/gtkgui/sdusers.py:915
 #, python-format
 msgid "Until %s."
 msgstr "Bis %s."
 
-#: pynicotine/gtkgui/sdusers.py:910
+#: pynicotine/gtkgui/sdusers.py:889
 msgid "No expiry."
 msgstr "Unbefristet."
 
-#: pynicotine/gtkgui/sdusers.py:913
+#: pynicotine/gtkgui/sdusers.py:892
 #, python-format
 msgid "They're in the group «%s», which doesn't open anything yet."
 msgstr "In der Gruppe «%s», die noch nichts öffnet."
 
-#: pynicotine/gtkgui/sdusers.py:918
+#: pynicotine/gtkgui/sdusers.py:897
 msgid "Access to Locked Files"
 msgstr "Zugriff auf gesperrte Dateien"
 
-#: pynicotine/gtkgui/sdusers.py:928
+#: pynicotine/gtkgui/sdusers.py:907
 msgid "can't download from you"
 msgstr "kann nichts von dir laden"
 
-#: pynicotine/gtkgui/sdusers.py:931
+#: pynicotine/gtkgui/sdusers.py:910
 msgid "you don't see their messages"
 msgstr "du siehst die Nachrichten nicht"
 
-#: pynicotine/gtkgui/sdusers.py:933
+#: pynicotine/gtkgui/sdusers.py:912
 #, python-format
 msgid "Banned: %s."
 msgstr "Gesperrt: %s."
 
-#: pynicotine/gtkgui/sdusers.py:938
+#: pynicotine/gtkgui/sdusers.py:917
 msgid "Remove Ban"
 msgstr "Sperre aufheben"
 
-#: pynicotine/gtkgui/sdusers.py:940 pynicotine/gtkgui/transfers.py:81
+#: pynicotine/gtkgui/sdusers.py:919 pynicotine/gtkgui/transfers.py:81
 msgid "Banned"
 msgstr "Gesperrt"
 
-#: pynicotine/gtkgui/sdusers.py:942
+#: pynicotine/gtkgui/sdusers.py:921
 msgid ""
-"If you ban them, you choose whether they can't download from you, whether "
-"you don't want to see their messages, or both. It can be temporary."
+"If you ban them, you choose whether they can't download from you, whether you"
+" don't want to see their messages, or both. It can be temporary."
 msgstr ""
 "Wenn du sperrst, wählst du, ob nichts mehr geladen werden kann, ob du keine "
 "Nachrichten sehen willst, oder beides. Auch befristet."
 
-#: pynicotine/gtkgui/sdusers.py:944
+#: pynicotine/gtkgui/sdusers.py:923 pynicotine/gtkgui/widgets/popupmenu.py:570
 msgid "Ban…"
 msgstr "Sperren…"
 
@@ -8033,8 +8018,8 @@ msgstr "Hallo!"
 
 #: pynicotine/gtkgui/sdwizard.py:198
 msgid ""
-"In a few minutes you'll have everything ready to share music and discover "
-"new music."
+"In a few minutes you'll have everything ready to share music and discover new"
+" music."
 msgstr ""
 
 #: pynicotine/gtkgui/sdwizard.py:207
@@ -8145,9 +8130,8 @@ msgstr "Am Ende öffnen wir dir Meine Freigaben."
 #: pynicotine/gtkgui/sdwizard.py:506
 #, python-format
 msgid ""
-"By default, people who share fewer than %(min)s files can't download "
-"anything from you. You can change it in Settings (with 0 it works like "
-"Soulseek)."
+"By default, people who share fewer than %(min)s files can't download anything"
+" from you. You can change it in Settings (with 0 it works like Soulseek)."
 msgstr ""
 
 #: pynicotine/gtkgui/sdwizard.py:510
@@ -8243,8 +8227,8 @@ msgstr "Port geschlossen: Es können weniger Leute bei dir herunterladen."
 
 #: pynicotine/gtkgui/sdwizard.py:700
 msgid ""
-"You can download anyway. In Settings › Connection you can try again or "
-"change it"
+"You can download anyway. In Settings › Connection you can try again or change"
+" it"
 msgstr ""
 
 #: pynicotine/gtkgui/sdwizard.py:734 pynicotine/gtkgui/sdwizard.py:755
@@ -8278,7 +8262,7 @@ msgid ""
 "and spaces."
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1820
+#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1821
 msgid "_Everyone"
 msgstr "_Alle"
 
@@ -8334,7 +8318,7 @@ msgid "Private"
 msgstr "Privat"
 
 #: pynicotine/gtkgui/search.py:941 pynicotine/gtkgui/transfers.py:176
-#: pynicotine/gtkgui/userbrowse.py:622
+#: pynicotine/gtkgui/userbrowse.py:623
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 msgid "File Type"
 msgstr "Dateityp"
@@ -8349,7 +8333,7 @@ msgid "Downloading"
 msgstr "Herunterladen"
 
 #: pynicotine/gtkgui/search.py:970 pynicotine/gtkgui/transfers.py:191
-#: pynicotine/gtkgui/userbrowse.py:642
+#: pynicotine/gtkgui/userbrowse.py:643
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 msgid "Quality"
 msgstr "Qualität"
@@ -8366,234 +8350,230 @@ msgstr "Datei-URL kopieren"
 msgid "Copy Folder URL"
 msgstr "Ordner‑URL kopieren"
 
-#: pynicotine/gtkgui/search.py:1057
+#: pynicotine/gtkgui/search.py:1056
 msgid "Browse Their Folders"
 msgstr "Ordner durchsuchen"
 
-#: pynicotine/gtkgui/search.py:1058
-msgid "Private Message"
-msgstr "Private Nachricht"
-
-#: pynicotine/gtkgui/search.py:1072 pynicotine/gtkgui/transfers.py:396
-#: pynicotine/gtkgui/widgets/popupmenu.py:498
+#: pynicotine/gtkgui/search.py:1071 pynicotine/gtkgui/transfers.py:397
+#: pynicotine/gtkgui/widgets/popupmenu.py:520
 msgid "View User _Profile"
 msgstr "Benutzer _Profil anzeigen"
 
-#: pynicotine/gtkgui/search.py:1073 pynicotine/gtkgui/transfers.py:397
+#: pynicotine/gtkgui/search.py:1072 pynicotine/gtkgui/transfers.py:398
 msgid "_Browse Folder"
 msgstr "_Ordner durchsuchen"
 
-#: pynicotine/gtkgui/search.py:1082
+#: pynicotine/gtkgui/search.py:1075 pynicotine/gtkgui/transfers.py:402
+#: pynicotine/gtkgui/widgets/popupmenu.py:487
+msgid "User Actions"
+msgstr "Benutzeraktionen"
+
+#: pynicotine/gtkgui/search.py:1081
 msgid "Search _Again"
 msgstr "_Erneut suchen"
 
-#: pynicotine/gtkgui/search.py:1083
+#: pynicotine/gtkgui/search.py:1082
 msgid "Copy Search Term"
 msgstr "Suchbegriff kopieren"
 
-#: pynicotine/gtkgui/search.py:1166 pynicotine/gtkgui/wishes.py:38
+#: pynicotine/gtkgui/search.py:1165 pynicotine/gtkgui/wishes.py:38
 msgid "FLAC"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1167 pynicotine/gtkgui/search.py:1274
+#: pynicotine/gtkgui/search.py:1166 pynicotine/gtkgui/search.py:1273
 msgid "MP3 320"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/search.py:1297
+#: pynicotine/gtkgui/search.py:1167 pynicotine/gtkgui/search.py:1296
 msgid "Free Slot"
 msgstr "Freier Slot"
 
-#: pynicotine/gtkgui/search.py:1169 pynicotine/gtkgui/userbrowse.py:807
+#: pynicotine/gtkgui/search.py:1168 pynicotine/gtkgui/userbrowse.py:808
 msgid "Hide What I Have"
 msgstr "Ausblenden, was ich schon habe"
 
-#: pynicotine/gtkgui/search.py:1170
+#: pynicotine/gtkgui/search.py:1169
 msgid "FLAC 24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1188
+#: pynicotine/gtkgui/search.py:1187
 msgid "Save as Quick Filter"
 msgstr "Als Schnellfilter speichern"
 
-#: pynicotine/gtkgui/search.py:1188
+#: pynicotine/gtkgui/search.py:1187
 msgid "Add a chip with these filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1281
+#: pynicotine/gtkgui/search.py:1280
 msgid "24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1284
+#: pynicotine/gtkgui/search.py:1283
 #, python-format
 msgid "%s kbps"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1299
+#: pynicotine/gtkgui/search.py:1298
 msgid "Not Mine"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1317
+#: pynicotine/gtkgui/search.py:1316
 msgid "Right-click to remove"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1374 pynicotine/gtkgui/transfers.py:420
-#: pynicotine/gtkgui/userbrowse.py:1646
+#: pynicotine/gtkgui/search.py:1373 pynicotine/gtkgui/transfers.py:421
+#: pynicotine/gtkgui/userbrowse.py:1647
 msgid "File"
 msgstr "Datei"
 
-#: pynicotine/gtkgui/search.py:1380
+#: pynicotine/gtkgui/search.py:1379
 msgid "Queue · Speed"
 msgstr "Warteschlange · Geschwindigkeit"
 
-#: pynicotine/gtkgui/search.py:1436 pynicotine/gtkgui/wishes.py:632
+#: pynicotine/gtkgui/search.py:1435 pynicotine/gtkgui/wishes.py:632
 msgid "Request Access"
 msgstr "Zugriff anfragen"
 
-#: pynicotine/gtkgui/search.py:1438 pynicotine/gtkgui/userbrowse.py:1697
+#: pynicotine/gtkgui/search.py:1437 pynicotine/gtkgui/userbrowse.py:1698
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr "Herunterladen"
 
-#: pynicotine/gtkgui/search.py:1470
+#: pynicotine/gtkgui/search.py:1469
 #, python-format
 msgid "shares %(num)s file"
 msgid_plural "shares %(num)s files"
 msgstr[0] "teilt %(num)s Datei"
 msgstr[1] "teilt %(num)s Dateien"
 
-#: pynicotine/gtkgui/search.py:1475
+#: pynicotine/gtkgui/search.py:1474
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1475
+#: pynicotine/gtkgui/search.py:1474
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1505
+#: pynicotine/gtkgui/search.py:1504
 msgid "Clear Filters"
 msgstr "Filter löschen"
 
-#: pynicotine/gtkgui/search.py:1508
+#: pynicotine/gtkgui/search.py:1507
 msgid "Restore Filters"
 msgstr "Filter wiederherstellen"
 
-#: pynicotine/gtkgui/search.py:1597
+#: pynicotine/gtkgui/search.py:1596
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr ""
-"Kann nicht nach geteilten Dateien von anderen Benutzern suchen, da du "
-"offline bist"
+"Kann nicht nach geteilten Dateien von anderen Benutzern suchen, da du offline"
+" bist"
 
-#: pynicotine/gtkgui/search.py:1857
+#: pynicotine/gtkgui/search.py:1856
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1858
+#: pynicotine/gtkgui/search.py:1857
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2242 pynicotine/gtkgui/userbrowse.py:1683
+#: pynicotine/gtkgui/search.py:2241 pynicotine/gtkgui/userbrowse.py:1684
 msgid "you have it"
 msgstr "hast du schon"
 
-#: pynicotine/gtkgui/search.py:2245
+#: pynicotine/gtkgui/search.py:2244
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2262
+#: pynicotine/gtkgui/search.py:2261
 msgid "_Filters"
 msgstr "_Filter"
 
-#: pynicotine/gtkgui/search.py:2268
+#: pynicotine/gtkgui/search.py:2267
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "_Ergebnisfilter [%d]"
 
-#: pynicotine/gtkgui/search.py:2270 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2269 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "_Ergebnisfilter"
 
-#: pynicotine/gtkgui/search.py:2281
+#: pynicotine/gtkgui/search.py:2280
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%(num)s Datei ausgewählt"
 msgstr[1] "%(num)s Dateien ausgewählt"
 
-#: pynicotine/gtkgui/search.py:2343
+#: pynicotine/gtkgui/search.py:2342
 msgid "Add Wi_sh"
 msgstr "_Wunsch hinzufügen"
 
-#: pynicotine/gtkgui/search.py:2349
+#: pynicotine/gtkgui/search.py:2348
 msgid "Remove Wi_sh"
 msgstr "_Wunsch entfernen"
 
-#: pynicotine/gtkgui/search.py:2357
+#: pynicotine/gtkgui/search.py:2356
 msgid "In Wishes"
 msgstr "In Wünschen"
 
-#: pynicotine/gtkgui/search.py:2357
+#: pynicotine/gtkgui/search.py:2356
 msgid "Save as Wish"
 msgstr "Als Wunsch speichern"
 
-#: pynicotine/gtkgui/search.py:2399
+#: pynicotine/gtkgui/search.py:2398
 msgid "Select User's Results"
 msgstr "Ergebnisse des Benutzers auswählen"
 
-#: pynicotine/gtkgui/search.py:2526
+#: pynicotine/gtkgui/search.py:2525
 #, python-format
 msgid "Total: %s"
 msgstr "Insgesamt %s"
 
-#: pynicotine/gtkgui/search.py:2529 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2528 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "Ergebnisse"
 
-#: pynicotine/gtkgui/search.py:2542
+#: pynicotine/gtkgui/search.py:2541
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2545
+#: pynicotine/gtkgui/search.py:2544
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2610
+#: pynicotine/gtkgui/search.py:2609
 msgid "Download _File"
 msgstr "_Datei herunterladen"
 
-#: pynicotine/gtkgui/search.py:2610
+#: pynicotine/gtkgui/search.py:2609
 msgid "Download _Files"
 msgstr "_Dateien herunterladen"
 
-#: pynicotine/gtkgui/search.py:2614 pynicotine/gtkgui/userbrowse.py:1739
+#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1740
 msgid "Download File _To…"
 msgstr "Datei herunterladen _nach…"
 
-#: pynicotine/gtkgui/search.py:2614 pynicotine/gtkgui/userbrowse.py:1739
+#: pynicotine/gtkgui/search.py:2613 pynicotine/gtkgui/userbrowse.py:1740
 msgid "Download Files _To…"
 msgstr "Dateien herunterladen _nach …"
 
-#: pynicotine/gtkgui/search.py:2626
+#: pynicotine/gtkgui/search.py:2625
 msgid "_Download Folder…"
 msgstr "_Ordner herunterladen …"
 
-#: pynicotine/gtkgui/search.py:2626
+#: pynicotine/gtkgui/search.py:2625
 msgid "_Download Folders…"
 msgstr "Mehrere Ordner _herunterladen…"
 
-#: pynicotine/gtkgui/search.py:2632
-#, python-format
-msgid "Profile of %s"
-msgstr "Profil von %s"
-
-#: pynicotine/gtkgui/search.py:2731 pynicotine/gtkgui/userbrowse.py:1778
+#: pynicotine/gtkgui/search.py:2717 pynicotine/gtkgui/userbrowse.py:1779
 msgid "Select Destination Folder for Files"
 msgstr "Zielordner für Dateien auswählen"
 
@@ -8625,7 +8605,7 @@ msgstr "Verbindung getrennt"
 msgid "Connection timeout"
 msgstr "Verbindungszeitüberschreitung"
 
-#: pynicotine/gtkgui/transfers.py:73 pynicotine/gtkgui/transfers.py:1427
+#: pynicotine/gtkgui/transfers.py:73 pynicotine/gtkgui/transfers.py:1428
 msgid "User logged off"
 msgstr "Benutzer hat sich abgemeldet"
 
@@ -8681,7 +8661,7 @@ msgstr "Dateiname suchen"
 msgid "Open Folder"
 msgstr "Ordner öffnen"
 
-#: pynicotine/gtkgui/transfers.py:345 pynicotine/gtkgui/transfers.py:1910
+#: pynicotine/gtkgui/transfers.py:345 pynicotine/gtkgui/transfers.py:1906
 msgid "Try Again"
 msgstr "Erneut versuchen"
 
@@ -8697,118 +8677,118 @@ msgstr "Die fehlgeschlagenen"
 msgid "The Paused Ones"
 msgstr "Die pausierten"
 
-#: pynicotine/gtkgui/transfers.py:362 pynicotine/gtkgui/transfers.py:369
+#: pynicotine/gtkgui/transfers.py:362 pynicotine/gtkgui/transfers.py:370
 msgid "Remove From List"
 msgstr "Aus Liste entfernen"
 
-#: pynicotine/gtkgui/transfers.py:399
+#: pynicotine/gtkgui/transfers.py:400
 msgid "_Copy & Search"
 msgstr "_Kopieren & Suchen"
 
-#: pynicotine/gtkgui/transfers.py:424
+#: pynicotine/gtkgui/transfers.py:425
 msgid "Progress"
 msgstr "Fortschritt"
 
-#: pynicotine/gtkgui/transfers.py:469
+#: pynicotine/gtkgui/transfers.py:470
 msgid "_Try Again"
 msgstr "_Erneut versuchen"
 
-#: pynicotine/gtkgui/transfers.py:472
+#: pynicotine/gtkgui/transfers.py:473
 msgid "_Open Folder"
 msgstr "_Ordner öffnen"
 
-#: pynicotine/gtkgui/transfers.py:476
+#: pynicotine/gtkgui/transfers.py:477
 msgid "_Remove"
 msgstr "_Entfernen"
 
-#: pynicotine/gtkgui/transfers.py:477
+#: pynicotine/gtkgui/transfers.py:478
 msgid "Clear _Finished"
 msgstr "Fertige aufräumen"
 
-#: pynicotine/gtkgui/transfers.py:536
+#: pynicotine/gtkgui/transfers.py:537
 msgid "_Undo"
 msgstr "_Rückgängig"
 
-#: pynicotine/gtkgui/transfers.py:606
+#: pynicotine/gtkgui/transfers.py:607
 msgid "1 file removed"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:606
+#: pynicotine/gtkgui/transfers.py:607
 #, python-format
 msgid "%(num)s files removed"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:684
+#: pynicotine/gtkgui/transfers.py:685
 msgid "Search downloads"
 msgstr "In Downloads suchen"
 
-#: pynicotine/gtkgui/transfers.py:789
+#: pynicotine/gtkgui/transfers.py:790
 msgid "Incomplete Albums"
 msgstr "Unvollständige Alben"
 
-#: pynicotine/gtkgui/transfers.py:824
+#: pynicotine/gtkgui/transfers.py:825
 msgid "Find Missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:883
+#: pynicotine/gtkgui/transfers.py:884
 #, python-format
 msgid "%(num)s albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:883
+#: pynicotine/gtkgui/transfers.py:884
 msgid "1 album"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1022
+#: pynicotine/gtkgui/transfers.py:1023
 #, python-format
 msgid "Queue full · back at %s"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1030
+#: pynicotine/gtkgui/transfers.py:1031
 msgid "FLAC suspect"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1033
+#: pynicotine/gtkgui/transfers.py:1034
 msgid "Broken file"
 msgstr "Defekte Datei"
 
-#: pynicotine/gtkgui/transfers.py:1036
+#: pynicotine/gtkgui/transfers.py:1037
 msgid "Finished · FLAC checked"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1218
+#: pynicotine/gtkgui/transfers.py:1219
 #, python-format
 msgid "%(finished)s of %(total)s · %(missing)s missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1221
+#: pynicotine/gtkgui/transfers.py:1222
 #, python-format
 msgid "%(finished)s of %(total)s · %(percent)s %%"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1229
+#: pynicotine/gtkgui/transfers.py:1230
 #, python-format
 msgid "about %s left"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1762
+#: pynicotine/gtkgui/transfers.py:1763
 msgid "Select User's Transfers"
 msgstr "Benutzerübertragungen auswählen"
 
-#: pynicotine/gtkgui/transfers.py:1887 pynicotine/gtkgui/userbrowse.py:676
+#: pynicotine/gtkgui/transfers.py:1888 pynicotine/gtkgui/userbrowse.py:677
 msgid "_Open File"
 msgstr "Datei _öffnen"
 
-#: pynicotine/gtkgui/transfers.py:1887
+#: pynicotine/gtkgui/transfers.py:1888
 msgid "_Open Files"
 msgstr "Dateien _öffnen"
 
-#: pynicotine/gtkgui/transfers.py:1926
+#: pynicotine/gtkgui/transfers.py:1922
 #, python-format
 msgid "%(username)s (%(status)s)"
 msgstr "%(username)s (%(status)s)"
 
-#: pynicotine/gtkgui/transfers.py:1926
+#: pynicotine/gtkgui/transfers.py:1922
 msgid "Buddy"
 msgstr "Freund"
 
@@ -8857,83 +8837,83 @@ msgstr "Alle Uploads löschen"
 msgid "Do you really want to clear all uploads?"
 msgstr "Willst du wirklich alle Uploads löschen?"
 
-#: pynicotine/gtkgui/userbrowse.py:121
+#: pynicotine/gtkgui/userbrowse.py:122
 msgid "Open Lists"
 msgstr "Geöffnete Listen"
 
-#: pynicotine/gtkgui/userbrowse.py:227
+#: pynicotine/gtkgui/userbrowse.py:228
 #, python-format
 msgid "%(num)s locked"
 msgstr "%(num)s gesperrt"
 
-#: pynicotine/gtkgui/userbrowse.py:254
+#: pynicotine/gtkgui/userbrowse.py:255
 #, python-format
 msgid "You downloaded %(num)s album from them"
 msgid_plural "You downloaded %(num)s albums from them"
 msgstr[0] "Du hast %(num)s Album von dieser Person geladen"
 msgstr[1] "Du hast %(num)s Alben von dieser Person geladen"
 
-#: pynicotine/gtkgui/userbrowse.py:297 pynicotine/gtkgui/userbrowse.py:571
+#: pynicotine/gtkgui/userbrowse.py:298 pynicotine/gtkgui/userbrowse.py:572
 msgid "_Save Shares List to Disk"
 msgstr "_Speichere Freigabeliste auf Festplatte"
 
-#: pynicotine/gtkgui/userbrowse.py:298
+#: pynicotine/gtkgui/userbrowse.py:299
 msgid "_Close This List"
 msgstr "Diese Liste _schließen"
 
-#: pynicotine/gtkgui/userbrowse.py:301 pynicotine/gtkgui/ui/mainwindow.ui:745
+#: pynicotine/gtkgui/userbrowse.py:302 pynicotine/gtkgui/ui/mainwindow.ui:745
 msgid "_Open List"
 msgstr "_Liste öffnen"
 
-#: pynicotine/gtkgui/userbrowse.py:585 pynicotine/gtkgui/userbrowse.py:671
+#: pynicotine/gtkgui/userbrowse.py:586 pynicotine/gtkgui/userbrowse.py:672
 msgid "_Lock"
 msgstr "_Abschließen:"
 
-#: pynicotine/gtkgui/userbrowse.py:595 pynicotine/gtkgui/userbrowse.py:607
+#: pynicotine/gtkgui/userbrowse.py:596 pynicotine/gtkgui/userbrowse.py:608
 msgid "Copy _Folder Path"
 msgstr "_Ordnerpfad kopieren"
 
-#: pynicotine/gtkgui/userbrowse.py:596 pynicotine/gtkgui/userbrowse.py:608
+#: pynicotine/gtkgui/userbrowse.py:597 pynicotine/gtkgui/userbrowse.py:609
 msgid "Copy Folder _URL"
 msgstr "Ordner-URL kopieren"
 
-#: pynicotine/gtkgui/userbrowse.py:628
+#: pynicotine/gtkgui/userbrowse.py:629
 msgid "File Name"
 msgstr "Dateiname"
 
-#: pynicotine/gtkgui/userbrowse.py:682 pynicotine/gtkgui/userbrowse.py:694
+#: pynicotine/gtkgui/userbrowse.py:683 pynicotine/gtkgui/userbrowse.py:695
 msgid "Copy _File Path"
 msgstr "Kopiere _Dateipfad"
 
-#: pynicotine/gtkgui/userbrowse.py:683 pynicotine/gtkgui/userbrowse.py:695
+#: pynicotine/gtkgui/userbrowse.py:684 pynicotine/gtkgui/userbrowse.py:696
 msgid "Copy File _URL"
 msgstr "Kopiere Datei_URL"
 
-#: pynicotine/gtkgui/userbrowse.py:778
+#: pynicotine/gtkgui/userbrowse.py:779
 #, python-format
 msgid "Search in %s's list"
 msgstr "In der Liste von %s suchen"
 
-#: pynicotine/gtkgui/userbrowse.py:814
+#: pynicotine/gtkgui/userbrowse.py:815
 msgid "Download Folder"
 msgstr "Ordner herunterladen"
 
-#: pynicotine/gtkgui/userbrowse.py:913
+#: pynicotine/gtkgui/userbrowse.py:914
 #, python-format
 msgid "[PRIVATE]  %s"
 msgstr "[PRIVAT]  %s"
 
-#: pynicotine/gtkgui/userbrowse.py:917
+#: pynicotine/gtkgui/userbrowse.py:918
 #, python-format
 msgid "%s (locked)"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:918
+#: pynicotine/gtkgui/userbrowse.py:919
 #, python-format
 msgid "%s  ·"
 msgstr "%s  ·"
 
-#: pynicotine/gtkgui/userbrowse.py:1021
+#: pynicotine/gtkgui/userbrowse.py:1022
 msgid ""
 "User's list of shared files is empty. Either the user is not sharing "
 "anything, or they are sharing files privately."
@@ -8941,17 +8921,17 @@ msgstr ""
 "Die Liste der vom Benutzer freigegebenen Dateien ist leer. Entweder wurden "
 "keine Dateien freigegeben oder die Dateien sind nur privat sichtbar."
 
-#: pynicotine/gtkgui/userbrowse.py:1035
+#: pynicotine/gtkgui/userbrowse.py:1036
 #, fuzzy, python-format
 msgid "Failed to load shares from disk: %(error)s"
 msgstr ""
 "Das Laden der Freigaben von der Festplatte ist fehlgeschlagen: %(error)s"
 
-#: pynicotine/gtkgui/userbrowse.py:1039 pynicotine/gtkgui/userinfo.py:547
+#: pynicotine/gtkgui/userbrowse.py:1040 pynicotine/gtkgui/userinfo.py:547
 msgid "Cannot request information from the user, since they are offline"
 msgstr "Kann keine Informationen von Benutzer anfordern, da er offline ist"
 
-#: pynicotine/gtkgui/userbrowse.py:1042 pynicotine/gtkgui/userinfo.py:549
+#: pynicotine/gtkgui/userbrowse.py:1043 pynicotine/gtkgui/userinfo.py:549
 msgid ""
 "Cannot request information from the user, possibly due to a closed listening "
 "port or temporary connectivity issue"
@@ -8960,95 +8940,95 @@ msgstr ""
 "Möglicherweise ist ein Empfangs-Port geschlossen oder es besteht ein "
 "temporäres Verbindungsproblem"
 
-#: pynicotine/gtkgui/userbrowse.py:1183
+#: pynicotine/gtkgui/userbrowse.py:1184
 msgid "Folder Actions"
 msgstr "Aktionen für Ordner"
 
-#: pynicotine/gtkgui/userbrowse.py:1438
+#: pynicotine/gtkgui/userbrowse.py:1439
 msgid "Upload _Folder…"
 msgstr "_Ordner hochladen…"
 
-#: pynicotine/gtkgui/userbrowse.py:1438
+#: pynicotine/gtkgui/userbrowse.py:1439
 msgid "Upload _Folders…"
 msgstr "_Ordner hochladen…"
 
-#: pynicotine/gtkgui/userbrowse.py:1442
+#: pynicotine/gtkgui/userbrowse.py:1443
 msgid "Upload Folder & _Subfolders…"
 msgstr "Ordner & _Unterordner hochladen…"
 
-#: pynicotine/gtkgui/userbrowse.py:1442
+#: pynicotine/gtkgui/userbrowse.py:1443
 msgid "Upload Folders & _Subfolders…"
 msgstr "Ordner & _Unterordner hochladen …"
 
-#: pynicotine/gtkgui/userbrowse.py:1448
+#: pynicotine/gtkgui/userbrowse.py:1449
 msgid "Download _Folder"
 msgstr "Download _Ordner"
 
-#: pynicotine/gtkgui/userbrowse.py:1448
+#: pynicotine/gtkgui/userbrowse.py:1449
 msgid "Download _Folders"
 msgstr "_Ordner herunterladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1452
+#: pynicotine/gtkgui/userbrowse.py:1453
 msgid "Download Folder & _Subfolders…"
 msgstr "Ordner & _Unterordner herunterladen…"
 
-#: pynicotine/gtkgui/userbrowse.py:1452
+#: pynicotine/gtkgui/userbrowse.py:1453
 msgid "Download Folders & _Subfolders…"
 msgstr "Ordner & _Unterordner herunterladen…"
 
-#: pynicotine/gtkgui/userbrowse.py:1532
+#: pynicotine/gtkgui/userbrowse.py:1533
 msgid "Upload Folder (with Subfolders) To User"
 msgstr "Ordner (mit Unterordnern) zum Benutzer hochladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1533
+#: pynicotine/gtkgui/userbrowse.py:1534
 msgid "Upload Folders (with Subfolders) To User"
 msgstr "Ordner (inkl. Unterordner) zum Benutzer hochladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1535
+#: pynicotine/gtkgui/userbrowse.py:1536
 msgid "Upload Folder To User"
 msgstr "Ordner zum Benutzer hochladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1535
+#: pynicotine/gtkgui/userbrowse.py:1536
 msgid "Upload Folders To User"
 msgstr "Mehrere Ordner zum Benutzer hochladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1540 pynicotine/gtkgui/userbrowse.py:1808
+#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
 msgid "Enter the name of the user you want to upload to:"
 msgstr "Gib den Namen des Benutzers ein, zu dem du hochladen möchtest:"
 
-#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
+#: pynicotine/gtkgui/userbrowse.py:1542 pynicotine/gtkgui/userbrowse.py:1810
 msgid "_Upload"
 msgstr "_Hochladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1729
+#: pynicotine/gtkgui/userbrowse.py:1730
 msgid "Up_load File…"
 msgstr "Datei hoch_laden…"
 
-#: pynicotine/gtkgui/userbrowse.py:1729
+#: pynicotine/gtkgui/userbrowse.py:1730
 msgid "Up_load Files…"
 msgstr "Dateien hoch_laden…"
 
-#: pynicotine/gtkgui/userbrowse.py:1735
+#: pynicotine/gtkgui/userbrowse.py:1736
 msgid "_Download File"
 msgstr "Datei _herunterladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1735
+#: pynicotine/gtkgui/userbrowse.py:1736
 msgid "_Download Files"
 msgstr "Dateien _herunterladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1807
+#: pynicotine/gtkgui/userbrowse.py:1808
 msgid "Upload File To User"
 msgstr "Datei zum Benutzer hochladen"
 
-#: pynicotine/gtkgui/userbrowse.py:1821
+#: pynicotine/gtkgui/userbrowse.py:1822
 msgid "_Locked"
 msgstr "_Verschlossen"
 
-#: pynicotine/gtkgui/userbrowse.py:1822
+#: pynicotine/gtkgui/userbrowse.py:1823
 msgid "_Invisible"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1824
+#: pynicotine/gtkgui/userbrowse.py:1825
 msgid "_Same as Parent Folder"
 msgstr ""
 
@@ -9089,8 +9069,8 @@ msgstr "_Freund hinzufügen"
 msgid "Unban User"
 msgstr "Benutzer Blockierung aufheben"
 
-#: pynicotine/gtkgui/userinfo.py:620 pynicotine/gtkgui/widgets/popupmenu.py:517
-#: pynicotine/gtkgui/widgets/popupmenu.py:553
+#: pynicotine/gtkgui/userinfo.py:620 pynicotine/gtkgui/widgets/popupmenu.py:539
+#: pynicotine/gtkgui/widgets/popupmenu.py:636
 msgid "Ban User"
 msgstr "Benutzer blockieren"
 
@@ -9098,8 +9078,8 @@ msgstr "Benutzer blockieren"
 msgid "Unignore User"
 msgstr "Benutzer nicht mehr ignorieren"
 
-#: pynicotine/gtkgui/userinfo.py:624 pynicotine/gtkgui/widgets/popupmenu.py:518
-#: pynicotine/gtkgui/widgets/popupmenu.py:554
+#: pynicotine/gtkgui/userinfo.py:624 pynicotine/gtkgui/widgets/popupmenu.py:540
+#: pynicotine/gtkgui/widgets/popupmenu.py:637
 msgid "Ignore User"
 msgstr "Benutzer ignorieren"
 
@@ -9226,142 +9206,161 @@ msgstr "Alle Tabs"
 msgid "Re_open Closed Tab"
 msgstr "Geschlossenen Tab _wieder öffnen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:468
+#: pynicotine/gtkgui/widgets/popupmenu.py:477
 #, python-format
 msgid "%(num)s File Selected"
 msgid_plural "%(num)s Files Selected"
 msgstr[0] "%(num)s Datei ausgewählt"
 msgstr[1] "%(num)s Dateien ausgewählt"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:501
+#: pynicotine/gtkgui/widgets/popupmenu.py:523
 #: pynicotine/gtkgui/ui/userinfo.ui:504
 msgid "_Send Message"
 msgstr "_Nachricht senden"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:504
+#: pynicotine/gtkgui/widgets/popupmenu.py:526
 #: pynicotine/gtkgui/ui/userinfo.ui:538
 msgid "_Browse Files"
 msgstr "_Dateien durchsuchen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:508
+#: pynicotine/gtkgui/widgets/popupmenu.py:530
+#: pynicotine/gtkgui/widgets/popupmenu.py:566
 msgid "Send Them a _Folder…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:509
+#: pynicotine/gtkgui/widgets/popupmenu.py:531
+#: pynicotine/gtkgui/widgets/popupmenu.py:567
 msgid "_Gift Privilege Days…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:513
-#: pynicotine/gtkgui/widgets/popupmenu.py:547
+#: pynicotine/gtkgui/widgets/popupmenu.py:535
+#: pynicotine/gtkgui/widgets/popupmenu.py:630
 msgid "_Add Buddy"
 msgstr "Freund _hinzufügen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:520
-#: pynicotine/gtkgui/widgets/popupmenu.py:555
+#: pynicotine/gtkgui/widgets/popupmenu.py:542
+#: pynicotine/gtkgui/widgets/popupmenu.py:638
 msgid "Ban IP Address"
 msgstr "IP-Adresse blockieren"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:521
-#: pynicotine/gtkgui/widgets/popupmenu.py:556
+#: pynicotine/gtkgui/widgets/popupmenu.py:543
+#: pynicotine/gtkgui/widgets/popupmenu.py:639
 msgid "Ignore IP Address"
 msgstr "IP-Adresse ignorieren"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:522
+#: pynicotine/gtkgui/widgets/popupmenu.py:544
 msgid "Show IP A_ddress"
 msgstr "IP-A_dresse anzeigen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:524
-#: pynicotine/gtkgui/widgets/popupmenu.py:565
+#: pynicotine/gtkgui/widgets/popupmenu.py:546
+#: pynicotine/gtkgui/widgets/popupmenu.py:648
 msgid "Private Rooms"
 msgstr "Private Räume"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:572
+#: pynicotine/gtkgui/widgets/popupmenu.py:561
+msgid "Browse Files"
+msgstr "Dateien durchsuchen"
+
+#: pynicotine/gtkgui/widgets/popupmenu.py:568
+msgid "Copy Name"
+msgstr "Namen kopieren"
+
+#: pynicotine/gtkgui/widgets/popupmenu.py:571
+#: pynicotine/gtkgui/widgets/popupmenu.py:584
+msgid "Invite to Private Room"
+msgstr "In privaten Raum einladen"
+
+#: pynicotine/gtkgui/widgets/popupmenu.py:579
+msgid "Stop Following"
+msgstr "Nicht mehr folgen"
+
+#: pynicotine/gtkgui/widgets/popupmenu.py:655
 #, python-format
 msgid "Make Owner of %s"
 msgstr "Zum Besitzer von %s machen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:590
+#: pynicotine/gtkgui/widgets/popupmenu.py:673
 #, python-format
 msgid "Remove from Private Room %s"
 msgstr "Aus dem privaten Raum entfernen %s"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:593
+#: pynicotine/gtkgui/widgets/popupmenu.py:676
 #, python-format
 msgid "Add to Private Room %s"
 msgstr "Zum privaten Raum hinzufügen %s"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:600
+#: pynicotine/gtkgui/widgets/popupmenu.py:683
 #, python-format
 msgid "Remove as Operator of %s"
 msgstr "Als Operator von %s entfernen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:604
+#: pynicotine/gtkgui/widgets/popupmenu.py:687
 #, python-format
 msgid "Add as Operator of %s"
 msgstr "Als Operator von %s hinzufügen"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:635
+#: pynicotine/gtkgui/widgets/popupmenu.py:718
 msgid "You can only send folders you share. Add it in My Shares first."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:638
+#: pynicotine/gtkgui/widgets/popupmenu.py:721
 #, python-format
 msgid ""
 "Everything in this folder is locked, and %s has no access to it. Give them "
 "access first in My Shares."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:642
+#: pynicotine/gtkgui/widgets/popupmenu.py:725
 #, python-format
 msgid ""
-"%(num)s files are in %(user)s's queue. They'll get them if their program "
-"lets you send them files: in Souldigger, if you're in one of their groups."
+"%(num)s files are in %(user)s's queue. They'll get them if their program lets"
+" you send them files: in Souldigger, if you're in one of their groups."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:647
+#: pynicotine/gtkgui/widgets/popupmenu.py:730
 #, python-format
 msgid "%s locked files stay out because they have no access."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:650
+#: pynicotine/gtkgui/widgets/popupmenu.py:733
 msgid "Send Them a Folder"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:662
+#: pynicotine/gtkgui/widgets/popupmenu.py:745
 msgid "Write a number of days."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:677
-#: pynicotine/gtkgui/widgets/popupmenu.py:692
+#: pynicotine/gtkgui/widgets/popupmenu.py:760
+#: pynicotine/gtkgui/widgets/popupmenu.py:775
 msgid "Gift Privilege Days"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:678
+#: pynicotine/gtkgui/widgets/popupmenu.py:761
 msgid ""
 "You have no privilege days to gift. You get them by making a donation to "
 "Soulseek: Settings › About › Become privileged."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:684
+#: pynicotine/gtkgui/widgets/popupmenu.py:767
 #, python-format
 msgid ""
 "Gift %(user)s some of your Soulseek privilege days. You have %(days)s left."
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:694
+#: pynicotine/gtkgui/widgets/popupmenu.py:777
 msgid "_Gift"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:708
+#: pynicotine/gtkgui/widgets/popupmenu.py:791
 #, python-format
 msgid "Send a Folder to %s"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:731
+#: pynicotine/gtkgui/widgets/popupmenu.py:814
 msgid "Change Room Owner?"
 msgstr "Besitzer des Raums ändern?"
 
-#: pynicotine/gtkgui/widgets/popupmenu.py:732
+#: pynicotine/gtkgui/widgets/popupmenu.py:815
 #, python-format
 msgid ""
 "Do you really want to make %(user)s the new owner of your private room "
@@ -9566,8 +9565,8 @@ msgstr "Automatisch herunterladen"
 
 #: pynicotine/gtkgui/wishes.py:196
 msgid ""
-"We search your wishes again every few minutes, even when you're away from "
-"the computer. The ones we haven't found in 3 months, once a day."
+"We search your wishes again every few minutes, even when you're away from the"
+" computer. The ones we haven't found in 3 months, once a day."
 msgstr ""
 "Wir suchen deine Wünsche alle paar Minuten erneut, auch wenn du nicht am "
 "Computer bist. Die, die wir seit 3 Monaten nicht finden, einmal am Tag."
@@ -9679,8 +9678,8 @@ msgstr ""
 
 #: pynicotine/gtkgui/wishes.py:408
 msgid ""
-"It's already downloaded. If you remove it from the list, we won't look for "
-"it again."
+"It's already downloaded. If you remove it from the list, we won't look for it"
+" again."
 msgstr ""
 
 #: pynicotine/gtkgui/wishes.py:410
@@ -9711,9 +9710,8 @@ msgstr "Die Wunschliste ist leer"
 
 #: pynicotine/gtkgui/wishes.py:495
 msgid ""
-"Write down the records you can't find. We'll look for them every few "
-"minutes, even when you're away from the computer, and let you know when they "
-"show up."
+"Write down the records you can't find. We'll look for them every few minutes,"
+" even when you're away from the computer, and let you know when they show up."
 msgstr ""
 
 #: pynicotine/gtkgui/wishes.py:501
@@ -9784,8 +9782,8 @@ msgstr[1] ""
 msgid ""
 "We don't connect to Discogs: we only read the CSV file you exported from it."
 msgstr ""
-"Wir verbinden uns nicht mit Discogs: Wir lesen nur die CSV-Datei, die du "
-"dort exportiert hast."
+"Wir verbinden uns nicht mit Discogs: Wir lesen nur die CSV-Datei, die du dort"
+" exportiert hast."
 
 #: pynicotine/gtkgui/wishes.py:787
 msgid "«Download Automatically» for all the imported ones"
@@ -9848,9 +9846,8 @@ msgstr "Passwort: "
 #: pynicotine/headless/application.py:103
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:189
 msgid ""
-"To create a new Soulseek account, fill in your desired username and "
-"password. If you already have an account, fill in your existing login "
-"details."
+"To create a new Soulseek account, fill in your desired username and password."
+" If you already have an account, fill in your existing login details."
 msgstr ""
 "Um ein neues Soulseek-Konto zu erstellen, gib deinen gewünschten "
 "Benutzernamen und dein Passwort ein. Wenn du schon ein Konto hast, benutze "
@@ -10901,8 +10898,8 @@ msgstr ""
 #, python-format
 msgid "Last.fm: Could not get recent track from Audioscrobbler: %(error)s"
 msgstr ""
-"Last.fm: Der aktuelle Titel konnte nicht von Audioscrobbler abgerufen "
-"werden: %(error)s"
+"Last.fm: Der aktuelle Titel konnte nicht von Audioscrobbler abgerufen werden:"
+" %(error)s"
 
 #: pynicotine/nowplaying.py:185
 #, python-format
@@ -11388,8 +11385,8 @@ msgstr ""
 #: pynicotine/portmapper.py:666
 #, python-format
 msgid ""
-"%(protocol)s: External port %(external_port)s successfully forwarded to "
-"local IP address %(ip_address)s port %(local_port)s"
+"%(protocol)s: External port %(external_port)s successfully forwarded to local"
+" IP address %(ip_address)s port %(local_port)s"
 msgstr ""
 "%(protocol)s: Externer Port %(external_port)s erfolgreich an lokale IP-"
 "Adresse %(ip_address)s Port %(local_port)s weitergeleitet"
@@ -11433,8 +11430,8 @@ msgstr ""
 #, python-format
 msgid ""
 "The room you are trying to enter (%(room)s) is moderated. Please contact one "
-"of these moderators if you are interested in being added to the room's "
-"member list:"
+"of these moderators if you are interested in being added to the room's member"
+" list:"
 msgstr ""
 "Der Raum (%(room)s), den du betreten möchtest, wird moderiert. Bitte wende "
 "dich an einen dieser Moderatoren, wenn du in die Mitgliederliste des Raums "
@@ -11585,12 +11582,9 @@ msgstr[1] ""
 #: pynicotine/search.py:1173
 #, python-format
 msgid "User %(user)s is searching for \"%(query)s\", found %(num)s result"
-msgid_plural ""
-"User %(user)s is searching for \"%(query)s\", found %(num)s results"
-msgstr[0] ""
-"Benutzer %(user)s sucht nach \"%(query)s\", %(num)s Ergebnis gefunden"
-msgstr[1] ""
-"Benutzer %(user)s sucht nach \"%(query)s\", %(num)s Ergebnisse gefunden"
+msgid_plural "User %(user)s is searching for \"%(query)s\", found %(num)s results"
+msgstr[0] "Benutzer %(user)s sucht nach \"%(query)s\", %(num)s Ergebnis gefunden"
+msgstr[1] "Benutzer %(user)s sucht nach \"%(query)s\", %(num)s Ergebnisse gefunden"
 
 #: pynicotine/shares.py:358
 #, python-format
@@ -11839,9 +11833,9 @@ msgid ""
 "You have no Soulseek privileges. While privileges are active, your downloads "
 "will be queued ahead of those of non-privileged users."
 msgstr ""
-"Du hast keine Soulseek Privilegien. Nur mit aktiven Privilegien, werden "
-"deine Downloads vor denen von nicht-privilegierten Nutzern in die "
-"Warteschlange eingereiht."
+"Du hast keine Soulseek Privilegien. Nur mit aktiven Privilegien, werden deine"
+" Downloads vor denen von nicht-privilegierten Nutzern in die Warteschlange "
+"eingereiht."
 
 #: pynicotine/users.py:504
 #, python-format
@@ -12062,8 +12056,8 @@ msgid ""
 "If necessary, choose a different listening port below. This can also be done "
 "later in the preferences."
 msgstr ""
-"Falls erforderlich, wähle unten einen anderen eingehenden Port aus. Dies "
-"kann später auch in den Einstellungen geändert werden."
+"Falls erforderlich, wähle unten einen anderen eingehenden Port aus. Dies kann"
+" später auch in den Einstellungen geändert werden."
 
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:356
 msgid "The following listening port has been set by your environment:"
@@ -12362,8 +12356,8 @@ msgid ""
 "Join a room to chat with other online users, or create a private room with "
 "restricted access"
 msgstr ""
-"Tritt einem Raum bei, um mit anderen Online‑Nutzern zu chatten, oder "
-"erstelle einen privaten Raum mit eingeschränktem Zugriff"
+"Tritt einem Raum bei, um mit anderen Online‑Nutzern zu chatten, oder erstelle"
+" einen privaten Raum mit eingeschränktem Zugriff"
 
 #: pynicotine/gtkgui/ui/mainwindow.ui:1673
 #: pynicotine/gtkgui/ui/settings/network.ui:383
@@ -12473,8 +12467,7 @@ msgid ""
 "Use | (or pipes) to separate several exact phrases. Example:\n"
 "    Remix|Dub Mix|Instrumental"
 msgstr ""
-"Verwende | (senkrechter Strich), um mehrere exakte Ausdrücke voneinander zu "
-"trennen. Beispiel:\n"
+"Verwende | (senkrechter Strich), um mehrere exakte Ausdrücke voneinander zu trennen. Beispiel:\n"
 "    Remix|Dub Mix|Instrumental"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:122
@@ -12495,23 +12488,18 @@ msgstr "Filtert Dateien anhand ihrer Dateierweiterung."
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:164
 msgid ""
-"Multiple file extensions can be specified, which in turn will reveal more "
-"from the list of results. Example:\n"
+"Multiple file extensions can be specified, which in turn will reveal more from the list of results. Example:\n"
 "    flac wav ape"
 msgstr ""
-"Es können mehrere Dateierweiterungen angegeben werden, wodurch mehr "
-"Ergebnisse in der Liste sichtbar werden. Beispiel:\n"
+"Es können mehrere Dateierweiterungen angegeben werden, wodurch mehr Ergebnisse in der Liste sichtbar werden. Beispiel:\n"
 "    flac wav ape"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:175
 msgid ""
-"It is also possible to invert the filter, specifying file extensions you "
-"don't want in your results with an exclamation mark! Example:\n"
+"It is also possible to invert the filter, specifying file extensions you don't want in your results with an exclamation mark! Example:\n"
 "    !mp3 !jpg"
 msgstr ""
-"Es ist auch möglich, den Filter umzukehren, indem du Dateiendungen mit einem "
-"Ausrufezeichen angibst, die nicht in den Ergebnissen erscheinen sollen. "
-"Beispiel:\n"
+"Es ist auch möglich, den Filter umzukehren, indem du Dateiendungen mit einem Ausrufezeichen angibst, die nicht in den Ergebnissen erscheinen sollen. Beispiel:\n"
 "    !mp3 !jpg"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:186
@@ -12532,12 +12520,10 @@ msgstr ""
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:222
 msgid ""
-"Append b, k, m, or g (alternatively kib, mib, or gib) to specify byte, "
-"kibibyte, mebibyte, or gibibyte units:\n"
+"Append b, k, m, or g (alternatively kib, mib, or gib) to specify byte, kibibyte, mebibyte, or gibibyte units:\n"
 "    20m to show files larger than 20 MiB (mebibytes)."
 msgstr ""
-"Hänge b, k, m oder g (alternativ kib, mib oder gib) an, um die Einheiten "
-"Byte, Kibibyte, Mebibyte oder Gibibyte anzugeben:\n"
+"Hänge b, k, m oder g (alternativ kib, mib oder gib) an, um die Einheiten Byte, Kibibyte, Mebibyte oder Gibibyte anzugeben:\n"
 "    20m zeigt Dateien an, die größer als 20 MiB (Mebibyte) sind."
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:233
@@ -12553,21 +12539,16 @@ msgid ""
 "Prepend ! to a value to exclude files of a specific size:\n"
 "    !30.5m to hide files that are 30.5 MiB (mebibytes)."
 msgstr ""
-"Füge ein \"!\" vor einen Wert, um Dateien einer bestimmten Größe "
-"auszuschließen:\n"
+"Füge ein \"!\" vor einen Wert, um Dateien einer bestimmten Größe auszuschließen:\n"
 "    !30.5m blendet Dateien aus, die 30.5 MiB (Mebibyte) groß sind."
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:255
 msgid ""
-"Prepend < or > to find files smaller/larger than the given value. Use a "
-"space between each condition to include a range:\n"
+"Prepend < or > to find files smaller/larger than the given value. Use a space between each condition to include a range:\n"
 "    >10.5m <1g to show files larger than 10.5 MiB, but smaller than 1 GiB."
 msgstr ""
-"Füge < oder > vor einen Wert, um Dateien zu finden, die kleiner bzw. größer "
-"als der angegebene Wert sind. Verwende ein Leerzeichen zwischen den "
-"Bedingungen, um einen Bereich festzulegen:\n"
-"    >10.5m <1g zeigt Dateien an, die größer als 10.5 MiB, aber kleiner als 1 "
-"GiB sind."
+"Füge < oder > vor einen Wert, um Dateien zu finden, die kleiner bzw. größer als der angegebene Wert sind. Verwende ein Leerzeichen zwischen den Bedingungen, um einen Bereich festzulegen:\n"
+"    >10.5m <1g zeigt Dateien an, die größer als 10.5 MiB, aber kleiner als 1 GiB sind."
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:266
 msgid ""
@@ -12591,15 +12572,10 @@ msgstr ""
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:314
 msgid ""
-"Like File Size (above), operators =, !, <, >, <= or >= can be used, and "
-"multiple conditions can be specified, for example to show files with a "
-"bitrate of at least 256 Kb/s with a maximum bitrate of 1411 Kb/s:\n"
+"Like File Size (above), operators =, !, <, >, <= or >= can be used, and multiple conditions can be specified, for example to show files with a bitrate of at least 256 Kb/s with a maximum bitrate of 1411 Kb/s:\n"
 "    256 <=1411"
 msgstr ""
-"Wie bei der Dateigröße (siehe oben) können die Operatoren =, !, <, >, <= "
-"oder >= verwendet werden. Es können auch mehrere Bedingungen kombiniert "
-"werden, zum Beispiel um Dateien mit einer Bitrate von mindestens 256 Kb/s "
-"und höchstens 1411 Kb/s anzuzeigen::\n"
+"Wie bei der Dateigröße (siehe oben) können die Operatoren =, !, <, >, <= oder >= verwendet werden. Es können auch mehrere Bedingungen kombiniert werden, zum Beispiel um Dateien mit einer Bitrate von mindestens 256 Kb/s und höchstens 1411 Kb/s anzuzeigen::\n"
 "    256 <= 1411"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:343
@@ -12622,8 +12598,7 @@ msgid ""
 "    >5:30 to show files more than 5 and a half minutes long.\n"
 "    <5:30:00 shows files less than 5 and a half hours long."
 msgstr ""
-"Gib entweder einen Rohwert in Sekunden ein oder verwende die Zeitformate MM:"
-"SS und HH:MM:SS:\n"
+"Gib entweder einen Rohwert in Sekunden ein oder verwende die Zeitformate MM:SS und HH:MM:SS:\n"
 "    =53 zeigt Dateien an, die ungefähr 53 Sekunden lang sind.\n"
 "    >5:30 zeigt Dateien an, die länger als 5 Minuten und 30 Sekunden sind.\n"
 "    <5:30:00 zeigt Dateien an, die kürzer als 5 Stunden und 30 Minuten sind."
@@ -12642,16 +12617,12 @@ msgstr ""
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:402
 msgid ""
-"Filters files based upon users' geographical location according to country "
-"codes defined by ISO 3166-2:\n"
-"    US will only show results from users with IP addresses in the United "
-"States.\n"
+"Filters files based upon users' geographical location according to country codes defined by ISO 3166-2:\n"
+"    US will only show results from users with IP addresses in the United States.\n"
 "    !GB will hide results that come from users in Great Britain."
 msgstr ""
-"Filtert Dateien anhand des geografischen Standorts der Benutzer, basierend "
-"auf den in ISO 3166‑2 definierten Ländercodes:\n"
-"    US zeigt nur Ergebnisse von Benutzern an, deren IP-Adressen in den "
-"Vereinigten Staaten liegen.\n"
+"Filtert Dateien anhand des geografischen Standorts der Benutzer, basierend auf den in ISO 3166‑2 definierten Ländercodes:\n"
+"    US zeigt nur Ergebnisse von Benutzern an, deren IP-Adressen in den Vereinigten Staaten liegen.\n"
 "    !GB blendet Ergebnisse aus, die von Benutzern aus Großbritannien stammen."
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:414
@@ -12660,8 +12631,8 @@ msgstr "Mehrere Länder können mit Kommas oder Leerzeichen angegeben werden."
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:435
 msgid ""
-"Only show results from users who have at least one upload slot available, i."
-"e. files that are available immediately."
+"Only show results from users who have at least one upload slot available, "
+"i.e. files that are available immediately."
 msgstr ""
 "Zeigt nur Ergebnisse von Benutzern an, die mindestens einen freien "
 "Upload‑Slot haben, d. h. Dateien, die sofort verfügbar sind."
@@ -12706,8 +12677,8 @@ msgstr "Text einbeziehen …"
 #: pynicotine/gtkgui/ui/search.ui:20
 #: pynicotine/gtkgui/ui/settings/search.ui:222
 msgid ""
-"Add a filter to only show results whose file paths have the given text. Use "
-"a '|' to specify multiple words or phrases, for example: long trail|till we "
+"Add a filter to only show results whose file paths have the given text. Use a"
+" '|' to specify multiple words or phrases, for example: long trail|till we "
 "meet again"
 msgstr ""
 "Fügt einen Filter hinzu, der nur Ergebnisse anzeigt, deren Dateipfade den "
@@ -13068,8 +13039,8 @@ msgid ""
 "interface. Usually left empty to use all the interfaces available."
 msgstr ""
 "Stellt sicher, dass ein VPN verwendet wird, indem Verbindungen an eine "
-"bestimmte Netzwerkschnittstelle gebunden werden. In der Regel leer lassen, "
-"um alle verfügbaren Schnittstellen zu nutzen."
+"bestimmte Netzwerkschnittstelle gebunden werden. In der Regel leer lassen, um"
+" alle verfügbaren Schnittstellen zu nutzen."
 
 #: pynicotine/gtkgui/ui/settings/network.ui:454
 msgid "Network interface:"
@@ -13113,12 +13084,12 @@ msgstr "Suchverlauf aktivieren"
 
 #: pynicotine/gtkgui/ui/settings/search.ui:75
 msgid ""
-"Privately shared files that have been made visible to everyone will display "
-"a lock icon next to them. These files cannot be downloaded until the "
-"uploader gives explicit permission. Ask them kindly."
+"Privately shared files that have been made visible to everyone will display a"
+" lock icon next to them. These files cannot be downloaded until the uploader "
+"gives explicit permission. Ask them kindly."
 msgstr ""
-"Privat freigegebene Dateien, die für alle sichtbar gemacht wurden, zeigen "
-"ein Schlosssymbol neben sich an. Diese Dateien können erst heruntergeladen "
+"Privat freigegebene Dateien, die für alle sichtbar gemacht wurden, zeigen ein"
+" Schlosssymbol neben sich an. Diese Dateien können erst heruntergeladen "
 "werden, wenn der Uploader ausdrücklich die Erlaubnis erteilt. Bitte "
 "freundlich nachfragen."
 
@@ -13229,14 +13200,11 @@ msgstr "Upload-Slots"
 
 #: pynicotine/gtkgui/ui/settings/uploads.ui:236
 msgid ""
-"Round Robin: Files will be uploaded in cyclical fashion to the users waiting "
-"in queue.\n"
+"Round Robin: Files will be uploaded in cyclical fashion to the users waiting in queue.\n"
 "First In, First Out: Files will be uploaded in the order they were queued."
 msgstr ""
-"Round Robin: Dateien werden zyklisch an die in der Warteschlange wartenden "
-"Nutzer hochgeladen.\n"
-"First In, First Out: Dateien werden in der Reihenfolge hochgeladen, in der "
-"sie in die Warteschlange eingereiht wurden."
+"Round Robin: Dateien werden zyklisch an die in der Warteschlange wartenden Nutzer hochgeladen.\n"
+"First In, First Out: Dateien werden in der Reihenfolge hochgeladen, in der sie in die Warteschlange eingereiht wurden."
 
 #: pynicotine/gtkgui/ui/settings/uploads.ui:241
 msgid "Upload queue type:"
@@ -13578,6 +13546,16 @@ msgstr "_Privilegien verschenken …"
 msgid "_Refresh Profile"
 msgstr "Profil _Aktualisieren"
 
+#~ msgid "Send Message"
+#~ msgstr "Nachricht senden"
+
+#~ msgid "Private Message"
+#~ msgstr "Private Nachricht"
+
+#, python-format
+#~ msgid "Profile of %s"
+#~ msgstr "Profil von %s"
+
 #~ msgid "Show"
 #~ msgstr "Anzeigen"
 
@@ -13603,8 +13581,8 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "In deinen Gruppen suchen"
 
 #~ msgid ""
-#~ "You don't have any groups yet. You make them when you lock something for "
-#~ "a group, in My Shares."
+#~ "You don't have any groups yet. You make them when you lock something for a "
+#~ "group, in My Shares."
 #~ msgstr ""
 #~ "Du hast noch keine Gruppen. Du erstellst sie, wenn du in Meine Freigaben "
 #~ "etwas für eine Gruppe sperrst."
@@ -13638,13 +13616,13 @@ msgstr "Profil _Aktualisieren"
 #, python-format
 #~ msgid ""
 #~ "You share %(num)s now and the month of grace is over. You ask others for "
-#~ "%(minimum)s files, and you have to meet that minimum too. You can change "
-#~ "it in Settings › Shares and Locks (0 = like the Soulseek of always)."
+#~ "%(minimum)s files, and you have to meet that minimum too. You can change it "
+#~ "in Settings › Shares and Locks (0 = like the Soulseek of always)."
 #~ msgstr ""
-#~ "Du teilst jetzt %(num)s und der Schonmonat ist vorbei. Von anderen "
-#~ "verlangst du %(minimum)s Dateien, und dieses Minimum musst auch du "
-#~ "erfüllen. Du kannst es unter Einstellungen › Freigaben und Schlösser "
-#~ "ändern (0 = wie das Soulseek von früher)."
+#~ "Du teilst jetzt %(num)s und der Schonmonat ist vorbei. Von anderen verlangst "
+#~ "du %(minimum)s Dateien, und dieses Minimum musst auch du erfüllen. Du kannst "
+#~ "es unter Einstellungen › Freigaben und Schlösser ändern (0 = wie das Soulseek"
+#~ " von früher)."
 
 #~ msgid "Shares and Locks"
 #~ msgstr "Freigaben und Schlösser"
@@ -13665,8 +13643,8 @@ msgstr "Profil _Aktualisieren"
 #~ "You don't follow anyone yet. You can follow someone from the chat, from "
 #~ "search results or from their profile."
 #~ msgstr ""
-#~ "Du folgst noch niemandem. Du kannst jemandem im Chat, in Suchergebnissen "
-#~ "oder im Profil folgen."
+#~ "Du folgst noch niemandem. Du kannst jemandem im Chat, in Suchergebnissen oder"
+#~ " im Profil folgen."
 
 #~ msgid "Nicotine+ Commands"
 #~ msgstr "Nikotin+ Befehle"
@@ -13687,23 +13665,21 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Nicotine+ beenden"
 
 #~ msgid ""
-#~ "Nicotine+ has encountered a critical error and needs to exit. Please copy "
-#~ "the following message and include it in a bug report:"
+#~ "Nicotine+ has encountered a critical error and needs to exit. Please copy the"
+#~ " following message and include it in a bug report:"
 #~ msgstr ""
-#~ "Nicotine+ ist auf einen kritischen Fehler gestoßen und muss beendet "
-#~ "werden. Bitte kopiere die folgende Meldung und füge sie einem "
-#~ "Fehlerbericht hinzu:"
+#~ "Nicotine+ ist auf einen kritischen Fehler gestoßen und muss beendet werden. "
+#~ "Bitte kopiere die folgende Meldung und füge sie einem Fehlerbericht hinzu:"
 
 #~ msgid "_Quit Nicotine+"
 #~ msgstr "Nicotine+ _beenden"
 
 #~ msgid ""
-#~ "Plugin is not provided by Nicotine+, and is not guaranteed to be safe. "
-#~ "Only enable plugins you trust."
+#~ "Plugin is not provided by Nicotine+, and is not guaranteed to be safe. Only "
+#~ "enable plugins you trust."
 #~ msgstr ""
-#~ "Dieses Plugin wird nicht von Nicotine+ bereitgestellt und seine "
-#~ "Sicherheit ist nicht garantiert. Aktiviere nur Plugins, denen du "
-#~ "vertraust."
+#~ "Dieses Plugin wird nicht von Nicotine+ bereitgestellt und seine Sicherheit "
+#~ "ist nicht garantiert. Aktiviere nur Plugins, denen du vertraust."
 
 #~ msgid "Hide Nicotine+"
 #~ msgstr "Nicotine+ ausblenden"
@@ -13740,8 +13716,8 @@ msgstr "Profil _Aktualisieren"
 #, python-format
 #~ msgid "Unable to read shares database. Please rescan your shares. Error: %s"
 #~ msgstr ""
-#~ "Die Freigabedatenbank kann nicht gelesen werden. Bitte scanne deine "
-#~ "Freigaben erneut. Fehler: %s"
+#~ "Die Freigabedatenbank kann nicht gelesen werden. Bitte scanne deine Freigaben"
+#~ " erneut. Fehler: %s"
 
 #, python-format
 #~ msgid "Cannot save shares for user %(user)s: %(error)s"
@@ -13749,15 +13725,13 @@ msgstr "Profil _Aktualisieren"
 #~ "Freigaben für Benutzer %(user)s können nicht gespeichert werden: %(error)s"
 
 #~ msgid ""
-#~ "Failed to scan shares. Please close other Nicotine+ instances and try "
-#~ "again."
+#~ "Failed to scan shares. Please close other Nicotine+ instances and try again."
 #~ msgstr ""
 #~ "Freigaben konnten nicht eingelesen werden. Bitte schließe andere "
 #~ "Nicotine+-Instanzen und versuche es erneut."
 
 #~ msgid ""
-#~ "This is a third-party plugin. Safety is not guaranteed. Use at your own "
-#~ "risk."
+#~ "This is a third-party plugin. Safety is not guaranteed. Use at your own risk."
 #~ msgstr ""
 #~ "Dies ist ein Plugin eines Drittanbieters. Für die Sicherheit wird keine "
 #~ "Gewähr übernommen. Nutzung auf eigene Gefahr."
@@ -13802,8 +13776,7 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Enable CTCP-like private message responses (client version)"
 #~ msgstr ""
-#~ "CTCP‑ähnliche Antworten auf private Nachrichten aktivieren "
-#~ "(Client‑Version)"
+#~ "CTCP‑ähnliche Antworten auf private Nachrichten aktivieren (Client‑Version)"
 
 #, python-format
 #~ msgid "Error: Download Filter failed! Verify your filters. Reason: %s"
@@ -13839,8 +13812,8 @@ msgstr "Profil _Aktualisieren"
 #~ "comprehensive set of features."
 #~ msgstr ""
 #~ "Nicotine+ zielt darauf ab, eine leichte, angenehme und freie "
-#~ "Open‑Source‑Alternative (FOSS) zum offiziellen Soulseek‑Client zu sein "
-#~ "und gleichzeitig einen umfassenden Funktionsumfang zu bieten."
+#~ "Open‑Source‑Alternative (FOSS) zum offiziellen Soulseek‑Client zu sein und "
+#~ "gleichzeitig einen umfassenden Funktionsumfang zu bieten."
 
 #~ msgid "Update _Filters…"
 #~ msgstr "_Filter aktualisieren…"
@@ -13903,35 +13876,33 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Passwortänderung fehlgeschlagen"
 
 #~ msgid ""
-#~ "You are currently logged out of the Soulseek network. If you want to "
-#~ "change the password of an existing Soulseek account, you need to be "
-#~ "logged into that account."
+#~ "You are currently logged out of the Soulseek network. If you want to change "
+#~ "the password of an existing Soulseek account, you need to be logged into that"
+#~ " account."
 #~ msgstr ""
-#~ "Du bist momentan nicht im Soulseek‑Netzwerk angemeldet. Um das Passwort "
-#~ "eines bestehenden Kontos zu ändern, musst du in dieses Konto eingeloggt "
-#~ "sein."
+#~ "Du bist momentan nicht im Soulseek‑Netzwerk angemeldet. Um das Passwort eines"
+#~ " bestehenden Kontos zu ändern, musst du in dieses Konto eingeloggt sein."
 
 #~ msgid "Enter password to use when logging in:"
 #~ msgstr "Gib das Passwort ein, das beim Anmelden verwendet werden soll:"
 
 #~ msgid ""
-#~ "Enter a list of patterns you want to censor. Add spaces around the "
-#~ "pattern if you don't want to match strings inside words (may fail at the "
-#~ "beginning and end of lines)."
+#~ "Enter a list of patterns you want to censor. Add spaces around the pattern if"
+#~ " you don't want to match strings inside words (may fail at the beginning and "
+#~ "end of lines)."
 #~ msgstr ""
-#~ "Gib eine Liste von Mustern ein, die du zensieren möchtest. Füge "
-#~ "Leerzeichen um das Muster herum hinzu, wenn du keine Übereinstimmungen "
-#~ "innerhalb von Wörtern möchtest (kann am Zeilenanfang und ‑ende "
-#~ "fehlschlagen)."
+#~ "Gib eine Liste von Mustern ein, die du zensieren möchtest. Füge Leerzeichen "
+#~ "um das Muster herum hinzu, wenn du keine Übereinstimmungen innerhalb von "
+#~ "Wörtern möchtest (kann am Zeilenanfang und ‑ende fehlschlagen)."
 
 #~ msgid ""
 #~ "Enter a pattern you want to censor. Add spaces around the pattern if you "
-#~ "don't want to match strings inside words (may fail at the beginning and "
-#~ "end of lines)."
+#~ "don't want to match strings inside words (may fail at the beginning and end "
+#~ "of lines)."
 #~ msgstr ""
-#~ "Gib ein Muster ein, das du zensieren möchtest. Füge Leerzeichen um das "
-#~ "Muster herum hinzu, wenn du keine Treffer innerhalb von Wörtern möchtest "
-#~ "(kann am Zeilenanfang und ‑ende fehlschlagen)."
+#~ "Gib ein Muster ein, das du zensieren möchtest. Füge Leerzeichen um das Muster"
+#~ " herum hinzu, wenn du keine Treffer innerhalb von Wörtern möchtest (kann am "
+#~ "Zeilenanfang und ‑ende fehlschlagen)."
 
 #~ msgid "_Create Room"
 #~ msgstr "Raum _erstellen"
@@ -13949,8 +13920,7 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Privaten Raum aufgeben"
 
 #~ msgid "Cannot receive search results while offline."
-#~ msgstr ""
-#~ "Suchergebnisse können nicht erhalten werden, während du offline bist."
+#~ msgstr "Suchergebnisse können nicht erhalten werden, während du offline bist."
 
 #~ msgid "Select Initial"
 #~ msgstr "Erste auswählen"
@@ -13962,11 +13932,11 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Keine Räume"
 
 #~ msgid ""
-#~ "Join an existing chat room, or create a new room to chat with other users "
-#~ "on the Soulseek network"
+#~ "Join an existing chat room, or create a new room to chat with other users on "
+#~ "the Soulseek network"
 #~ msgstr ""
-#~ "Tritt einem bestehenden Chatraum bei oder erstelle einen neuen Raum, um "
-#~ "mit anderen Nutzern im Soulseek-Netzwerk zu chatten"
+#~ "Tritt einem bestehenden Chatraum bei oder erstelle einen neuen Raum, um mit "
+#~ "anderen Nutzern im Soulseek-Netzwerk zu chatten"
 
 #~ msgid "Add Wish…"
 #~ msgstr "Wunsch hinzufügen …"
@@ -14001,8 +13971,7 @@ msgstr "Profil _Aktualisieren"
 #, python-format
 #~ msgid "Can't create directory '%(folder)s', reported error: %(error)s"
 #~ msgstr ""
-#~ "Kann Verzeichnis '%(folder)s' nicht erstellen, gemeldeter Fehler: "
-#~ "%(error)s"
+#~ "Kann Verzeichnis '%(folder)s' nicht erstellen, gemeldeter Fehler: %(error)s"
 
 #, python-format
 #~ msgid "Can't save shares, '%(user)s', reported error: %(error)s"
@@ -14012,8 +13981,8 @@ msgstr "Profil _Aktualisieren"
 #, fuzzy
 #~ msgid "Store downloads in subfolders"
 #~ msgstr ""
-#~ "Abgeschlossene Downloads in Unterordnern, die nach dem Benutzernamen "
-#~ "benannt sind, speichern"
+#~ "Abgeschlossene Downloads in Unterordnern, die nach dem Benutzernamen benannt "
+#~ "sind, speichern"
 
 #, python-format
 #~ msgid "Downloads: %(speed)s"
@@ -14035,11 +14004,11 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid ""
-#~ "%(days)i days, %(hours)i hours, %(minutes)i minutes, %(seconds)i seconds "
-#~ "of Soulseek privileges left"
+#~ "%(days)i days, %(hours)i hours, %(minutes)i minutes, %(seconds)i seconds of "
+#~ "Soulseek privileges left"
 #~ msgstr ""
-#~ "%(days)i Tage, %(hours)i Stunden, %(minutes)i Minuten, %(seconds)i "
-#~ "Sekunden Soulseek-Privilegien verbleibend"
+#~ "%(days)i Tage, %(hours)i Stunden, %(minutes)i Minuten, %(seconds)i Sekunden "
+#~ "Soulseek-Privilegien verbleibend"
 
 #~ msgid "Menus"
 #~ msgstr "Menüs"
@@ -14105,8 +14074,7 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr ""
 #~ "Die freigegebene Dateien können nicht vom Benutzer angefordert werden. "
 #~ "Entweder ist der Benutzer offline, die zuhörenden Ports sind auf beiden "
-#~ "Seiten geschlossen oder es liegt ein vorübergehendes Verbindungsproblem "
-#~ "vor."
+#~ "Seiten geschlossen oder es liegt ein vorübergehendes Verbindungsproblem vor."
 
 #~ msgid "Select Destination for Downloading Multiple Folders"
 #~ msgstr "Wähle das Zielverzeichnis für den Download mehrerer Ordner aus"
@@ -14124,17 +14092,17 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid ""
 #~ "Filter in results whose file paths contain the specified text. Multiple "
-#~ "phrases and words can be specified, e.g. exact phrase|music|term|exact "
-#~ "phrase two"
+#~ "phrases and words can be specified, e.g. exact phrase|music|term|exact phrase"
+#~ " two"
 #~ msgstr ""
-#~ "Filtere Ergebnisse, deren Dateipfade den angegebenen Text enthalten. "
-#~ "Mehrere Phrasen und Wörter können angegeben werden, z. B. genauer "
+#~ "Filtere Ergebnisse, deren Dateipfade den angegebenen Text enthalten. Mehrere "
+#~ "Phrasen und Wörter können angegeben werden, z. B. genauer "
 #~ "Ausdruck|Musik|Begriff|genauer Ausdruck zwei"
 
 #~ msgid ""
 #~ "Filter out results whose file paths contain the specified text. Multiple "
-#~ "phrases and words can be specified, e.g. exact phrase|music|term|exact "
-#~ "phrase two"
+#~ "phrases and words can be specified, e.g. exact phrase|music|term|exact phrase"
+#~ " two"
 #~ msgstr ""
 #~ "Schließt Ergebnisse aus, deren Dateipfade den angegebenen Text enthalten. "
 #~ "Mehrere Phrasen und Wörter können angegeben werden, z. B. genauer "
@@ -14156,19 +14124,18 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Nachricht im Chatraum:"
 
 #~ msgid ""
-#~ "Binds connections to a specific network interface, useful for e.g. "
-#~ "ensuring a VPN is used at all times. Leave empty to use any available "
-#~ "interface. Only change this value if you know what you are doing."
+#~ "Binds connections to a specific network interface, useful for e.g. ensuring a"
+#~ " VPN is used at all times. Leave empty to use any available interface. Only "
+#~ "change this value if you know what you are doing."
 #~ msgstr ""
 #~ "Bindet Verbindungen an eine bestimmte Netzwerkschnittstelle – nützlich "
-#~ "beispielsweise, um sicherzustellen, dass stets ein VPN verwendet wird. "
-#~ "Lass dieses Feld leer, um jede verfügbare Schnittstelle zu nutzen. Ändere "
-#~ "diesen Wert nur, wenn du weißt, was du tust."
+#~ "beispielsweise, um sicherzustellen, dass stets ein VPN verwendet wird. Lass "
+#~ "dieses Feld leer, um jede verfügbare Schnittstelle zu nutzen. Ändere diesen "
+#~ "Wert nur, wenn du weißt, was du tust."
 
 #~ msgid ""
 #~ "Automatically rescans the contents of your shared folders on startup. If "
-#~ "disabled, your shares are only updated when you manually initiate a "
-#~ "rescan."
+#~ "disabled, your shares are only updated when you manually initiate a rescan."
 #~ msgstr ""
 #~ "Beim Start wird der Inhalt deiner freigegebenen Ordner automatisch neu "
 #~ "gescannt. Wenn diese Funktion deaktiviert ist, werden deine Freigaben nur "
@@ -14247,8 +14214,7 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "_Profil anzeigen"
 
 #~ msgid "Enter the name of the user whose shares you want to see:"
-#~ msgstr ""
-#~ "Gib den Namen des Benutzers ein, dessen Freigaben du sehen möchtest:"
+#~ msgstr "Gib den Namen des Benutzers ein, dessen Freigaben du sehen möchtest:"
 
 #~ msgid "_Browse"
 #~ msgstr "_Blättern"
@@ -14257,18 +14223,15 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Ähnliche Benutzer aktualisieren"
 
 #~ msgid "Enter the username of the person whose files you want to see"
-#~ msgstr ""
-#~ "Gib den Benutzernamen der Person ein, deren Dateien du sehen möchtest"
+#~ msgstr "Gib den Benutzernamen der Person ein, deren Dateien du sehen möchtest"
 
 #~ msgid "Enter the username of the person whose information you want to see"
 #~ msgstr ""
-#~ "Gib den Benutzernamen der Person ein, deren Informationen du sehen "
-#~ "möchtest"
+#~ "Gib den Benutzernamen der Person ein, deren Informationen du sehen möchtest"
 
 #~ msgid "Enter the username of the person you want to send a message to"
 #~ msgstr ""
-#~ "Gib den Benutzernamen der Person ein, der du eine Nachricht senden "
-#~ "möchtest"
+#~ "Gib den Benutzernamen der Person ein, der du eine Nachricht senden möchtest"
 
 #~ msgid "Enter the username of the person you want to add to your buddy list"
 #~ msgstr ""
@@ -14290,11 +14253,10 @@ msgstr "Profil _Aktualisieren"
 #~ "\"%(query)s\" herausgefiltert"
 
 #~ msgid ""
-#~ "Certain clients don't send search results if special characters are "
-#~ "included."
+#~ "Certain clients don't send search results if special characters are included."
 #~ msgstr ""
-#~ "Bestimmte Clients senden keine Suchergebnisse, wenn Sonderzeichen "
-#~ "enthalten sind."
+#~ "Bestimmte Clients senden keine Suchergebnisse, wenn Sonderzeichen enthalten "
+#~ "sind."
 
 #~ msgid "Remove special characters from search terms"
 #~ msgstr "Sonderzeichen aus Suchbegriffen entfernen"
@@ -14320,12 +14282,12 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Server erlaubt derzeit keine Wunschlistensuche"
 
 #~ msgid ""
-#~ "File transfer speeds depend on users you are downloading from. Certain "
-#~ "users will be faster, while others will be slow."
+#~ "File transfer speeds depend on users you are downloading from. Certain users "
+#~ "will be faster, while others will be slow."
 #~ msgstr ""
-#~ "Die Geschwindigkeit der Dateiübertragung hängt von den Nutzern ab, von "
-#~ "denen du die Dateien herunterladest. Bestimmte Nutzer sind schneller, "
-#~ "während andere langsam sind."
+#~ "Die Geschwindigkeit der Dateiübertragung hängt von den Nutzern ab, von denen "
+#~ "du die Dateien herunterladest. Bestimmte Nutzer sind schneller, während "
+#~ "andere langsam sind."
 
 #~ msgid "Started Downloads"
 #~ msgstr "Gestartete Downloads"
@@ -14346,9 +14308,8 @@ msgstr "Profil _Aktualisieren"
 #~ "If a user on the Soulseek network searches for a file that exists in your "
 #~ "shares, search results will be sent to the user."
 #~ msgstr ""
-#~ "Wenn ein Benutzer im Soulseek-Netzwerk nach einer Datei sucht, die in "
-#~ "deine Freigaben vorhanden ist, werden die Suchergebnisse dem Benutzer "
-#~ "gesendet."
+#~ "Wenn ein Benutzer im Soulseek-Netzwerk nach einer Datei sucht, die in deine "
+#~ "Freigaben vorhanden ist, werden die Suchergebnisse dem Benutzer gesendet."
 
 #~ msgid "Send to Player"
 #~ msgstr "An Spieler senden"
@@ -14367,8 +14328,8 @@ msgstr "Profil _Aktualisieren"
 #~ "Unable to save download to username subfolder, falling back to default "
 #~ "download folder. Error: %s"
 #~ msgstr ""
-#~ "Der Download kann nicht im Unterordner des Benutzernamens gespeichert "
-#~ "werden und fällt in den Standard-Download-Ordner zurück. Fehler: %s"
+#~ "Der Download kann nicht im Unterordner des Benutzernamens gespeichert werden "
+#~ "und fällt in den Standard-Download-Ordner zurück. Fehler: %s"
 
 #~ msgid "Buddy-only"
 #~ msgstr "Nur für Freunde"
@@ -14388,8 +14349,8 @@ msgstr "Profil _Aktualisieren"
 #, python-format
 #~ msgid "Cannot find %(option1)s or %(option2)s, please install either one."
 #~ msgstr ""
-#~ "Kann weder %(option1)s noch %(option2)s finden, bitte installiere einen "
-#~ "der beiden."
+#~ "Kann weder %(option1)s noch %(option2)s finden, bitte installiere einen der "
+#~ "beiden."
 
 #, python-format
 #~ msgid "%(num)s folders found before rescan"
@@ -14397,8 +14358,7 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid "Failed to process the following databases: %(names)s"
-#~ msgstr ""
-#~ "Die folgenden Datenbanken konnten nicht verarbeitet werden: %(names)s"
+#~ msgstr "Die folgenden Datenbanken konnten nicht verarbeitet werden: %(names)s"
 
 #, python-format
 #~ msgid "Failed to send number of shared files to the server: %s"
@@ -14472,8 +14432,7 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Each user may queue a maximum of either:"
 #~ msgstr ""
-#~ "Jeder Benutzer kann maximal eines des folgendes in die Warteschlange "
-#~ "stellen:"
+#~ "Jeder Benutzer kann maximal eines des folgendes in die Warteschlange stellen:"
 
 #~ msgid "Mebibytes (2^20 bytes)."
 #~ msgstr "Mebibytes (2^20 Bytes)."
@@ -14488,19 +14447,17 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Warteschlangenverhalten"
 
 #~ msgid ""
-#~ "If disabled, slots will automatically be determined by available "
-#~ "bandwidth limitations."
+#~ "If disabled, slots will automatically be determined by available bandwidth "
+#~ "limitations."
 #~ msgstr ""
 #~ "Wenn deaktiviert, wird die Anzahl freier Slots anhand der maximalen "
 #~ "zugestandenen Bandbreite ermittelt."
 
 #~ msgid "Note that the operating system's theme may take precedence."
-#~ msgstr ""
-#~ "Beachten Sie, dass das Thema des Betriebssystems Vorrang haben kann."
+#~ msgstr "Beachten Sie, dass das Thema des Betriebssystems Vorrang haben kann."
 
 #~ msgid "By default the leftmost tab is activated at startup"
-#~ msgstr ""
-#~ "Standardmäßig wird die Registerkarte ganz links beim Start aktiviert"
+#~ msgstr "Standardmäßig wird die Registerkarte ganz links beim Start aktiviert"
 
 #, python-format
 #~ msgid "Quit %(program)s %(version)s, %(status)s!"
@@ -14547,36 +14504,35 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Empfangsport nicht verfügbar"
 
 #, python-format
-#~ msgid ""
-#~ "The server seems to be down or not responding, retrying in %i seconds"
+#~ msgid "The server seems to be down or not responding, retrying in %i seconds"
 #~ msgstr ""
-#~ "Der Server scheint abgeschaltet zu sein oder nicht zu antworten. Versuche "
-#~ "es in %i Sekunden erneut"
+#~ "Der Server scheint abgeschaltet zu sein oder nicht zu antworten. Versuche es "
+#~ "in %i Sekunden erneut"
 
 #~ msgid "_Auto-join Room"
 #~ msgstr "_Raum automatisch beitreten"
 
 #~ msgid ""
-#~ "Nicotine+ uses peer-to-peer networking to connect to other users. In "
-#~ "order to allow users to connect to you without trouble, an open listening "
-#~ "port is crucial."
+#~ "Nicotine+ uses peer-to-peer networking to connect to other users. In order to"
+#~ " allow users to connect to you without trouble, an open listening port is "
+#~ "crucial."
 #~ msgstr ""
-#~ "Nicotine+ verwendet Peer-to-Peer-Netzwerke, um sich mit anderen Benutzern "
-#~ "zu verbinden. Damit die Benutzer ohne Probleme eine Verbindung zu Ihnen "
+#~ "Nicotine+ verwendet Peer-to-Peer-Netzwerke, um sich mit anderen Benutzern zu "
+#~ "verbinden. Damit die Benutzer ohne Probleme eine Verbindung zu Ihnen "
 #~ "herstellen können, ist ein offener Empfangsport entscheidend."
 
 #~ msgid "System Default"
 #~ msgstr "Systemvorgabe"
 
 #~ msgid ""
-#~ "<b>Syntax</b>: Letters are case-insensitive. All Python regular "
-#~ "expressions are supported if escaping is disabled. For simple filters, "
-#~ "keeping escaping enabled is recommended."
+#~ "<b>Syntax</b>: Letters are case-insensitive. All Python regular expressions "
+#~ "are supported if escaping is disabled. For simple filters, keeping escaping "
+#~ "enabled is recommended."
 #~ msgstr ""
-#~ "<b>Syntax</b>: Bei Buchstaben wird die Groß-/Kleinschreibung nicht "
-#~ "beachtet. Alle regulären Python-Ausdrücke werden unterstützt, wenn die "
-#~ "Escape-Funktion deaktiviert ist. Für einfache Filter wird empfohlen, die "
-#~ "Escape-Funktion aktiviert zu lassen."
+#~ "<b>Syntax</b>: Bei Buchstaben wird die Groß-/Kleinschreibung nicht beachtet. "
+#~ "Alle regulären Python-Ausdrücke werden unterstützt, wenn die Escape-Funktion "
+#~ "deaktiviert ist. Für einfache Filter wird empfohlen, die Escape-Funktion "
+#~ "aktiviert zu lassen."
 
 #~ msgid "Escaped"
 #~ msgstr "Escapet"
@@ -14592,8 +14548,8 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Kein Empfangsport ist im angegebenen Port-Bereich verfügbar %s–%s"
 
 #~ msgid ""
-#~ "Choose a range to select a listening port from. The first available port "
-#~ "in the range will be used."
+#~ "Choose a range to select a listening port from. The first available port in "
+#~ "the range will be used."
 #~ msgstr ""
 #~ "Wähle einen Bereich für den Empfangsport. Der erste verfügbare Port im "
 #~ "Bereich wird verwendet."
@@ -14611,8 +14567,7 @@ msgstr "Profil _Aktualisieren"
 #~ msgid "Cannot find %s or newer, please install it."
 #~ msgstr "Kann %s oder neuer nicht finden, bitte installiere es."
 
-#~ msgid ""
-#~ "Cannot import the Gtk module. Bad install of the python-gobject module?"
+#~ msgid "Cannot import the Gtk module. Bad install of the python-gobject module?"
 #~ msgstr ""
 #~ "Das Gtk-Modul kann nicht importiert werden. Schlechte Installation des "
 #~ "Python-Gobject-Moduls?"
@@ -14622,8 +14577,8 @@ msgstr "Profil _Aktualisieren"
 #~ "You are using an unsupported version of GTK %(major_version)s. You should "
 #~ "install GTK %(complete_version)s or newer."
 #~ msgstr ""
-#~ "Sie verwenden eine nicht unterstützte Version von GTK %(major_version)s. "
-#~ "Sie sollten GTK %(complete_version)s oder neuer installieren."
+#~ "Sie verwenden eine nicht unterstützte Version von GTK %(major_version)s. Sie "
+#~ "sollten GTK %(complete_version)s oder neuer installieren."
 
 #~ msgid "User Info"
 #~ msgstr "Benutzerinformationen"
@@ -14654,13 +14609,12 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Ungültige Soulseek-URL: %s"
 
 #~ msgid ""
-#~ "Users on the Soulseek network will be able to download files from folders "
-#~ "you share. Sharing files is crucial for the health of the Soulseek "
-#~ "network."
+#~ "Users on the Soulseek network will be able to download files from folders you"
+#~ " share. Sharing files is crucial for the health of the Soulseek network."
 #~ msgstr ""
-#~ "Benutzer im Soulseek-Netzwerk können Dateien aus Ordnern herunterladen, "
-#~ "die Sie freigeben. Das Teilen von Dateien ist entscheidend für die "
-#~ "Gesundheit des Soulseek-Netzwerks."
+#~ "Benutzer im Soulseek-Netzwerk können Dateien aus Ordnern herunterladen, die "
+#~ "Sie freigeben. Das Teilen von Dateien ist entscheidend für die Gesundheit des"
+#~ " Soulseek-Netzwerks."
 
 #~ msgid "Update I_nfo"
 #~ msgstr "I_nfo aktualisieren"
@@ -14774,21 +14728,17 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Benutzerfreigaben durchsuchen"
 
 #~ msgid ""
-#~ "For order-insensitive filtering, as well as filtering several exact "
-#~ "phrases, vertical bars can be used to separate phrases and words.\n"
+#~ "For order-insensitive filtering, as well as filtering several exact phrases, vertical bars can be used to separate phrases and words.\n"
 #~ "    Example: Remix|Instrumental|Dub Mix"
 #~ msgstr ""
-#~ "Für eine ordnungsunempfindliche Filterung sowie zum Filtern mehrerer "
-#~ "exakter Phrasen können vertikale Balken verwendet werden, um Phrasen und "
-#~ "Wörter zu trennen.\n"
+#~ "Für eine ordnungsunempfindliche Filterung sowie zum Filtern mehrerer exakter Phrasen können vertikale Balken verwendet werden, um Phrasen und Wörter zu trennen.\n"
 #~ "    Beispiel: Remix| Instrumental| Dub-Mix"
 
 #~ msgid "To exclude non-audio files use !0 in the duration filter."
 #~ msgstr "Verwende !0 im Dauerfilter, um Nicht-Audiodateien auszuschließen."
 
 #~ msgid "Filters files based upon users' geographical location."
-#~ msgstr ""
-#~ "Filtert Dateien basierend auf dem geografischen Standort der Benutzer."
+#~ msgstr "Filtert Dateien basierend auf dem geografischen Standort der Benutzer."
 
 #~ msgid "To view the full results again, simply clear all active filters."
 #~ msgstr ""
@@ -14804,15 +14754,13 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Dateigröße"
 
 #~ msgid "Cycle through completions when pressing tab-key"
-#~ msgstr ""
-#~ "Beim Drücken der Tabulatortaste durch die Vervollständigungen blättern"
+#~ msgstr "Beim Drücken der Tabulatortaste durch die Vervollständigungen blättern"
 
 #~ msgid "Hide drop-down when only one matches"
 #~ msgstr "Drop-Down-Liste nicht anzeigen, wenn nur ein Treffer vorliegt"
 
 #~ msgid "Download folders in reverse alphanumerical order"
-#~ msgstr ""
-#~ "Herunterladen von Ordnern in umgekehrter alphanumerischer Reihenfolge"
+#~ msgstr "Herunterladen von Ordnern in umgekehrter alphanumerischer Reihenfolge"
 
 #~ msgid "Incomplete file folder:"
 #~ msgstr "Unvollständiger Dateiordner:"
@@ -14827,12 +14775,12 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "UPnP verwenden zum Weiterleiten des Empfangsports"
 
 #~ msgid ""
-#~ "Share folders with every Soulseek user or buddies, allowing contents to "
-#~ "be downloaded directly from your device. Hidden files are never shared."
+#~ "Share folders with every Soulseek user or buddies, allowing contents to be "
+#~ "downloaded directly from your device. Hidden files are never shared."
 #~ msgstr ""
-#~ "Teilen Sie Ordner mit jedem Soulseek-Benutzer oder -Freunden, sodass "
-#~ "Inhalte direkt von Ihrem Gerät heruntergeladen werden können. Versteckte "
-#~ "Dateien werden niemals freigegeben."
+#~ "Teilen Sie Ordner mit jedem Soulseek-Benutzer oder -Freunden, sodass Inhalte "
+#~ "direkt von Ihrem Gerät heruntergeladen werden können. Versteckte Dateien "
+#~ "werden niemals freigegeben."
 
 #~ msgid "Chat room tab bar position:"
 #~ msgstr "Position der Chatraum-Tabsleiste:"
@@ -14950,8 +14898,8 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "use non-default user data directory for e.g. list of downloads"
 #~ msgstr ""
-#~ "Verwendung eines nicht standardmäßigen Benutzerdatenverzeichnisses, z. B. "
-#~ "für die Liste der Downloads"
+#~ "Verwendung eines nicht standardmäßigen Benutzerdatenverzeichnisses, z. B. für"
+#~ " die Liste der Downloads"
 
 #, python-format
 #~ msgid "Unknown config section '%s'"
@@ -15003,23 +14951,23 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid ""
-#~ "The network interface you specified, '%s', does not exist. Change or "
-#~ "remove the specified network interface and restart Nicotine+."
+#~ "The network interface you specified, '%s', does not exist. Change or remove "
+#~ "the specified network interface and restart Nicotine+."
 #~ msgstr ""
-#~ "Die von Ihnen angegebene Netzwerkschnittstelle '%s' existiert nicht. "
-#~ "Ändern oder entfernen Sie die angegebene Netzwerkschnittstelle und "
-#~ "starten Sie Nicotine+ neu."
+#~ "Die von Ihnen angegebene Netzwerkschnittstelle '%s' existiert nicht. Ändern "
+#~ "oder entfernen Sie die angegebene Netzwerkschnittstelle und starten Sie "
+#~ "Nicotine+ neu."
 
 #~ msgid ""
-#~ "The range you specified for client connection ports was {}-{}, but none "
-#~ "of these were usable. Increase and/or "
+#~ "The range you specified for client connection ports was {}-{}, but none of "
+#~ "these were usable. Increase and/or "
 #~ msgstr ""
-#~ "Der von Ihnen angegebene Bereich für Client-Verbindungsports war {}-{}, "
-#~ "aber keiner dieser Ports war verwendbar. Erhöhen Sie und/oder "
+#~ "Der von Ihnen angegebene Bereich für Client-Verbindungsports war {}-{}, aber "
+#~ "keiner dieser Ports war verwendbar. Erhöhen Sie und/oder "
 
 #~ msgid ""
-#~ "Note that part of your range lies below 1024, this is usually not allowed "
-#~ "on most operating systems with the exception of Windows."
+#~ "Note that part of your range lies below 1024, this is usually not allowed on "
+#~ "most operating systems with the exception of Windows."
 #~ msgstr ""
 #~ "Beachte dass dein Portbereich teilweise unter 1024 liegt und dies in der "
 #~ "Regel in den meisten Betriebssystemen nicht erlaubt ist."
@@ -15043,9 +14991,8 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Raumwand"
 
 #~ msgid ""
-#~ "The default listening port '2234' works fine in most cases. If you need "
-#~ "to use a different port, you will be able to modify it in the preferences "
-#~ "later."
+#~ "The default listening port '2234' works fine in most cases. If you need to "
+#~ "use a different port, you will be able to modify it in the preferences later."
 #~ msgstr ""
 #~ "Der Standard-Port '2234' funktioniert in den meisten Fällen gut. Wenn Sie "
 #~ "einen anderen Port verwenden möchten, können Sie diesen später in den "
@@ -15071,8 +15018,7 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Enable alternative download and upload speed limits"
 #~ msgstr ""
-#~ "Alternative Geschwindigkeitsbegrenzungen für Download und Upload "
-#~ "aktivieren"
+#~ "Alternative Geschwindigkeitsbegrenzungen für Download und Upload aktivieren"
 
 #~ msgid "Show log history"
 #~ msgstr "Protokollverlauf anzeigen"
@@ -15090,21 +15036,21 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "_Weg"
 
 #~ msgid ""
-#~ "Attempting to reset index of shared files due to an error. Please rescan "
-#~ "your shares."
+#~ "Attempting to reset index of shared files due to an error. Please rescan your"
+#~ " shares."
 #~ msgstr ""
 #~ "Der Versuch, den Index der freigegebenen Dateien aufgrund eines Fehlers "
 #~ "zurückzusetzen. Bitte scannen Sie Ihre Freigaben erneut."
 
 #~ msgid ""
 #~ "File index of shared files could not be accessed. This could occur due to "
-#~ "several instances of Nicotine+ being active simultaneously, file "
-#~ "permission issues, or another issue in Nicotine+."
+#~ "several instances of Nicotine+ being active simultaneously, file permission "
+#~ "issues, or another issue in Nicotine+."
 #~ msgstr ""
-#~ "Auf den Dateiindex der freigegebenen Dateien konnte nicht zugegriffen "
-#~ "werden. Dies könnte daran liegen, dass mehrere Instanzen von Nicotine+ "
-#~ "gleichzeitig aktiv sind, Probleme mit der Dateiberechtigung oder ein "
-#~ "anderes Problem in Nicotine+ auftreten ist."
+#~ "Auf den Dateiindex der freigegebenen Dateien konnte nicht zugegriffen werden."
+#~ " Dies könnte daran liegen, dass mehrere Instanzen von Nicotine+ gleichzeitig "
+#~ "aktiv sind, Probleme mit der Dateiberechtigung oder ein anderes Problem in "
+#~ "Nicotine+ auftreten ist."
 
 #~ msgid "Nicotine+ is a Soulseek client"
 #~ msgstr "Nicotine+ ist ein Soulseek-Kunde"
@@ -15120,8 +15066,8 @@ msgstr "Profil _Aktualisieren"
 #~ "Public IP address is <b>%(ip)s</b> and active listening port is "
 #~ "<b>%(port)s</b>"
 #~ msgstr ""
-#~ "Die öffentliche IP-Adresse ist <b>%(ip)s</b> und der aktive Abhörsport "
-#~ "ist <b>%(port)s</b>"
+#~ "Die öffentliche IP-Adresse ist <b>%(ip)s</b> und der aktive Abhörsport ist "
+#~ "<b>%(port)s</b>"
 
 #~ msgid "unknown"
 #~ msgstr "unbekannt"
@@ -15166,26 +15112,26 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Prepend < or > to find files less/greater than the given value."
 #~ msgstr ""
-#~ "Stellen Sie < oder > voran, um Dateien zu finden, die kleiner/größer als "
-#~ "der angegebene Wert sind."
+#~ "Stellen Sie < oder > voran, um Dateien zu finden, die kleiner/größer als der "
+#~ "angegebene Wert sind."
 
 #~ msgid ""
-#~ "VBR files display their average bitrate and are typically lower in "
-#~ "bitrate than a compressed 320 kbps CBR file of the same audio quality."
+#~ "VBR files display their average bitrate and are typically lower in bitrate "
+#~ "than a compressed 320 kbps CBR file of the same audio quality."
 #~ msgstr ""
-#~ "VBR-Dateien zeigen ihre durchschnittliche Bitrate an und haben in der "
-#~ "Regel eine niedrigere Bitrate als eine komprimierte 320-kbit/s-CBR-Datei "
-#~ "mit derselben Audioqualität."
+#~ "VBR-Dateien zeigen ihre durchschnittliche Bitrate an und haben in der Regel "
+#~ "eine niedrigere Bitrate als eine komprimierte 320-kbit/s-CBR-Datei mit "
+#~ "derselben Audioqualität."
 
 #~ msgid "Like Size above, =, <, and > can be used."
 #~ msgstr "Wie oben bei Größe können =, < und > verwendet werden."
 
 #~ msgid ""
-#~ "Prevent write access by other programs for files being downloaded (turn "
-#~ "off for NFS)"
+#~ "Prevent write access by other programs for files being downloaded (turn off "
+#~ "for NFS)"
 #~ msgstr ""
-#~ "Schreibzugriff durch andere Programme für heruntergeladene Dateien "
-#~ "verhindern (für NFS ausschalten)"
+#~ "Schreibzugriff durch andere Programme für heruntergeladene Dateien verhindern"
+#~ " (für NFS ausschalten)"
 
 #~ msgid "Where incomplete downloads are temporarily stored."
 #~ msgstr "Ort für temporäre Download-Dateien."
@@ -15194,8 +15140,8 @@ msgstr "Profil _Aktualisieren"
 #~ "Where buddies' uploads will be stored (with a subfolder created for each "
 #~ "buddy)."
 #~ msgstr ""
-#~ "Wo die Uploads der Freunde gespeichert werden (mit einem Unterordner, der "
-#~ "für jeden Freund erstellt wird)."
+#~ "Wo die Uploads der Freunde gespeichert werden (mit einem Unterordner, der für"
+#~ " jeden Freund erstellt wird)."
 
 #~ msgid "Toggle away status after minutes of inactivity:"
 #~ msgstr "Status wegschalten nach Minuten der Inaktivität:"
@@ -15231,8 +15177,8 @@ msgstr "Profil _Aktualisieren"
 #~ "Clear every download that has finished transferring or been caught by a "
 #~ "filter."
 #~ msgstr ""
-#~ "Löschen Sie jeden Download, der die Übertragung abgeschlossen hat oder "
-#~ "von einem Filter abgefangen wurde."
+#~ "Löschen Sie jeden Download, der die Übertragung abgeschlossen hat oder von "
+#~ "einem Filter abgefangen wurde."
 
 #~ msgid "Usernames"
 #~ msgstr "Benutzernamen"
@@ -15242,8 +15188,8 @@ msgstr "Profil _Aktualisieren"
 #~ "Protokollierte Nachrichten anzeigen, wenn ein Raum erneut betreten wird"
 
 #~ msgid ""
-#~ "Clear every upload that has either finished transferring, or been "
-#~ "cancelled by the remote user."
+#~ "Clear every upload that has either finished transferring, or been cancelled "
+#~ "by the remote user."
 #~ msgstr ""
 #~ "Löschen Sie jeden Upload, der entweder fertig übertragen oder vom Remote-"
 #~ "Benutzer abgebrochen wurde."
@@ -15267,21 +15213,17 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid ""
-#~ "We're sorry, but it seems your configuration file is corrupt. Please "
-#~ "reconfigure Nicotine+.\n"
+#~ "We're sorry, but it seems your configuration file is corrupt. Please reconfigure Nicotine+.\n"
 #~ "\n"
 #~ "We renamed your old configuration file to\n"
 #~ "%(corrupt)s\n"
-#~ "If you open this file with a text editor you might be able to rescue some "
-#~ "of your settings."
+#~ "If you open this file with a text editor you might be able to rescue some of your settings."
 #~ msgstr ""
-#~ "Es tut uns leid, aber es scheint, dass Ihre Konfigurationsdatei "
-#~ "beschädigt ist. Bitte konfigurieren Sie Nicotine+ neu.\n"
+#~ "Es tut uns leid, aber es scheint, dass Ihre Konfigurationsdatei beschädigt ist. Bitte konfigurieren Sie Nicotine+ neu.\n"
 #~ "\n"
 #~ "Wir haben Ihre alte Konfigurationsdatei umbenannt in\n"
 #~ "%(corrupt)s\n"
-#~ "Wenn Sie diese Datei mit einem Texteditor öffnen, können Sie vielleicht "
-#~ "einige Ihrer Einstellungen retten."
+#~ "Wenn Sie diese Datei mit einem Texteditor öffnen, können Sie vielleicht einige Ihrer Einstellungen retten."
 
 #~ msgid "User Description"
 #~ msgstr "Benutzer Beschreibung"
@@ -15317,8 +15259,7 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Allow regular expressions for the filter's include and exclude"
 #~ msgstr ""
-#~ "Reguläre Ausdrücke für das Einschließen und Ausschließen des Filters "
-#~ "zulassen"
+#~ "Reguläre Ausdrücke für das Einschließen und Ausschließen des Filters zulassen"
 
 #~ msgid "Remember previous primary tab on startup"
 #~ msgstr "Vorherige primäre Tab beim Starten anzeigen"
@@ -15352,8 +15293,7 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Enter the name of the user whose IP address you want to see:"
 #~ msgstr ""
-#~ "Geben Sie den Namen des Benutzers ein, dessen IP-Adresse Sie sehen "
-#~ "möchten:"
+#~ "Geben Sie den Namen des Benutzers ein, dessen IP-Adresse Sie sehen möchten:"
 
 #, python-format
 #~ msgid "Failed to add download %(filename)s to shared files: %(error)s"
@@ -15366,13 +15306,12 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid ""
 #~ "The equivalent of adding your download folder as a public share, however "
-#~ "files downloaded to this folder will be automatically accessible to "
-#~ "others (no rescan required)."
+#~ "files downloaded to this folder will be automatically accessible to others "
+#~ "(no rescan required)."
 #~ msgstr ""
 #~ "Das Äquivalent zum Hinzufügen Ihres Download-Ordners als öffentliche "
-#~ "Freigabe, jedoch sind Dateien, die in diesen Ordner heruntergeladen "
-#~ "wurden, automatisch für andere zugänglich (kein erneuter Scan "
-#~ "erforderlich)."
+#~ "Freigabe, jedoch sind Dateien, die in diesen Ordner heruntergeladen wurden, "
+#~ "automatisch für andere zugänglich (kein erneuter Scan erforderlich)."
 
 #~ msgid "The chosen virtual name is empty"
 #~ msgstr "Der gewählte virtuelle Name ist leer"
@@ -15391,8 +15330,7 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Virtuellen Namen für '%(dir)s' eingeben:"
 
 #~ msgid "The chosen virtual name is either empty or already exists"
-#~ msgstr ""
-#~ "Der gewählte virtuelle Name ist entweder leer oder existiert bereits"
+#~ msgstr "Der gewählte virtuelle Name ist entweder leer oder existiert bereits"
 
 #~ msgid "The chosen folder is already shared."
 #~ msgstr "Der gewählte Ordner ist bereits freigegeben."
@@ -15458,8 +15396,8 @@ msgstr "Profil _Aktualisieren"
 #~ "Error while attempting to display folder '%(folder)s', reported error: "
 #~ "%(error)s"
 #~ msgstr ""
-#~ "Fehler beim Versuch, den Ordner '%(folder)s' anzuzeigen, gemeldeter "
-#~ "Fehler: %(error)s"
+#~ "Fehler beim Versuch, den Ordner '%(folder)s' anzuzeigen, gemeldeter Fehler: "
+#~ "%(error)s"
 
 #~ msgid "Select Destination for Downloading a Folder from User"
 #~ msgstr "Ziel für das Herunterladen eines Ordners vom Benutzer auswählen"
@@ -15510,8 +15448,7 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Show notification popup when a folder has finished downloading"
 #~ msgstr ""
-#~ "Popup-Benachrichtigung anzeigen, wenn ein Ordner fertig heruntergeladen "
-#~ "ist"
+#~ "Popup-Benachrichtigung anzeigen, wenn ein Ordner fertig heruntergeladen ist"
 
 #~ msgid "Show notification popup when you receive a private message"
 #~ msgstr ""
@@ -15524,15 +15461,14 @@ msgstr "Profil _Aktualisieren"
 
 #~ msgid "Show notification popup when you are mentioned in a chat room"
 #~ msgstr ""
-#~ "Benachrichtigungs-Popup anzeigen, wenn Sie in einem Chat-Raum erwähnt "
-#~ "werden"
+#~ "Benachrichtigungs-Popup anzeigen, wenn Sie in einem Chat-Raum erwähnt werden"
 
 #~ msgid "Tray"
 #~ msgstr "Taskleiste"
 
 #~ msgid ""
-#~ "Instances of $ will be replaced by the link. The default web browser of "
-#~ "the system will be used in cases where a protocol has not been configured."
+#~ "Instances of $ will be replaced by the link. The default web browser of the "
+#~ "system will be used in cases where a protocol has not been configured."
 #~ msgstr ""
 #~ "Instanzen von $ werden durch den Link ersetzt. In Fällen, in denen kein "
 #~ "Protokoll konfiguriert wurde, wird der Standard-Webbrowser des Systems "
@@ -15545,16 +15481,15 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Primäre Tabs"
 
 #~ msgid "Enable file path tooltips in search and transfer views"
-#~ msgstr ""
-#~ "Aktivieren von Dateipfad-Tooltips in Such- und Übertragungsansichten"
+#~ msgstr "Aktivieren von Dateipfad-Tooltips in Such- und Übertragungsansichten"
 
 #~ msgid ""
-#~ "Displays the complete file path of a search result or file transfer when "
-#~ "you hover a folder path or file name with your cursor."
+#~ "Displays the complete file path of a search result or file transfer when you "
+#~ "hover a folder path or file name with your cursor."
 #~ msgstr ""
 #~ "Zeigt den vollständigen Dateipfad eines Suchergebnisses oder einer "
-#~ "Dateiübertragung an, wenn Sie mit dem Mauszeiger über einen Ordnerpfad "
-#~ "oder einen Dateinamen fahren."
+#~ "Dateiübertragung an, wenn Sie mit dem Mauszeiger über einen Ordnerpfad oder "
+#~ "einen Dateinamen fahren."
 
 #~ msgid "Show privately shared files in user shares"
 #~ msgstr "Privat freigegebene Dateien in Benutzerfreigaben anzeigen"
@@ -15566,10 +15501,10 @@ msgstr "Profil _Aktualisieren"
 #~ "explicit permission."
 #~ msgstr ""
 #~ "Andere Clients bieten möglicherweise eine Option zum Senden privat "
-#~ "freigegebener Dateien an, wenn Sie ihre Freigaben durchsuchen. Ordner, "
-#~ "die solche Dateien enthalten, sind mit dem Präfix '[PRIVATE FOLDER]' "
-#~ "versehen und können nicht heruntergeladen werden, es sei denn, der "
-#~ "Hochladende gibt seine ausdrückliche Erlaubnis."
+#~ "freigegebener Dateien an, wenn Sie ihre Freigaben durchsuchen. Ordner, die "
+#~ "solche Dateien enthalten, sind mit dem Präfix '[PRIVATE FOLDER]' versehen und"
+#~ " können nicht heruntergeladen werden, es sei denn, der Hochladende gibt seine"
+#~ " ausdrückliche Erlaubnis."
 
 #~ msgid "Chat Censor & Replace"
 #~ msgstr "Chat Zensieren & Ersetzen"
@@ -15620,11 +15555,11 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid ""
-#~ "%s is not allowed to send you file(s), but is attempting to, anyway. "
-#~ "Warning Sent."
+#~ "%s is not allowed to send you file(s), but is attempting to, anyway. Warning "
+#~ "Sent."
 #~ msgstr ""
-#~ "%s hat versucht, dir Dateien zu senden, ist aber nicht berechtigt. "
-#~ "Warnung gesendet."
+#~ "%s hat versucht, dir Dateien zu senden, ist aber nicht berechtigt. Warnung "
+#~ "gesendet."
 
 #~ msgid "Version: "
 #~ msgstr "Version: "
@@ -15638,8 +15573,7 @@ msgstr "Profil _Aktualisieren"
 #, python-format
 #~ msgid "How many days of privileges should user %s be gifted?"
 #~ msgstr ""
-#~ "Für wie viele Tage sollen dem Benutzer %s Berechtigungen eingeräumt "
-#~ "werden?"
+#~ "Für wie viele Tage sollen dem Benutzer %s Berechtigungen eingeräumt werden?"
 
 #~ msgid ""
 #~ "Buddies will have higher priority in the queue, the same as globally "
@@ -15658,8 +15592,8 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "_Kommentare bearbeiten…"
 
 #~ msgid ""
-#~ "Creates subfolders based on the user you are downloading from, and stores "
-#~ "the downloaded file / folder there."
+#~ "Creates subfolders based on the user you are downloading from, and stores the"
+#~ " downloaded file / folder there."
 #~ msgstr ""
 #~ "Erstellt Unterordner auf der Grundlage des Benutzers, von dem Sie "
 #~ "herunterladen, und speichert die heruntergeladene Datei/Ordner dort."
@@ -15718,26 +15652,25 @@ msgstr "Profil _Aktualisieren"
 #~ "vorübergehend den öffentlichen Zugriff auf Freigaben verhindern müssen."
 
 #~ msgid ""
-#~ "Only users marked as trusted on your buddy list can access your buddy-"
-#~ "only shares."
+#~ "Only users marked as trusted on your buddy list can access your buddy-only "
+#~ "shares."
 #~ msgstr ""
-#~ "Nur Benutzer, die in Ihrer Freudenliste als vertrauenswürdig markiert "
-#~ "sind, können auf Ihre Freundenfreigaben zugreifen."
+#~ "Nur Benutzer, die in Ihrer Freudenliste als vertrauenswürdig markiert sind, "
+#~ "können auf Ihre Freundenfreigaben zugreifen."
 
 #~ msgid ""
-#~ "Nicotine+ allows you to share folders directly from your computer. All "
-#~ "the contents of these folders (with the exception of dotfiles) can be "
-#~ "downloaded by other users on the Soulseek network. Public shares are "
-#~ "available for every user, while users in your buddy list can access buddy-"
-#~ "only shares in addition to public shares."
+#~ "Nicotine+ allows you to share folders directly from your computer. All the "
+#~ "contents of these folders (with the exception of dotfiles) can be downloaded "
+#~ "by other users on the Soulseek network. Public shares are available for every"
+#~ " user, while users in your buddy list can access buddy-only shares in "
+#~ "addition to public shares."
 #~ msgstr ""
-#~ "Mit Nicotine+ können Sie Ordner direkt von Ihrem Computer aus freigeben. "
-#~ "Der gesamte Inhalt dieser Ordner (mit Ausnahme von Punktdateien) können "
-#~ "von anderen Benutzern im Soulseek-Netzwerk heruntergeladen werden. "
-#~ "Öffentliche Freigaben sind für jeden Benutzer verfügbar, während Benutzer "
-#~ "in Ihrer Freunden-Liste zusätzlich zu den öffentlichen Freigaben auch "
-#~ "Zugriff auf Freigaben haben, die nur für Freunden-Mitglieder bestimmt "
-#~ "sind."
+#~ "Mit Nicotine+ können Sie Ordner direkt von Ihrem Computer aus freigeben. Der "
+#~ "gesamte Inhalt dieser Ordner (mit Ausnahme von Punktdateien) können von "
+#~ "anderen Benutzern im Soulseek-Netzwerk heruntergeladen werden. Öffentliche "
+#~ "Freigaben sind für jeden Benutzer verfügbar, während Benutzer in Ihrer "
+#~ "Freunden-Liste zusätzlich zu den öffentlichen Freigaben auch Zugriff auf "
+#~ "Freigaben haben, die nur für Freunden-Mitglieder bestimmt sind."
 
 #~ msgid "Filtered out excluded search result "
 #~ msgstr "Ausgeschlossenes Suchergebnis herausgefiltert "
@@ -15746,21 +15679,18 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Ungenaue oder falsche Suchergebnisse werden herausgefiltert "
 
 #, python-format
-#~ msgid ""
-#~ "Stored setting '%(key)s' is no longer present in the '%(name)s' plugin"
+#~ msgid "Stored setting '%(key)s' is no longer present in the '%(name)s' plugin"
 #~ msgstr ""
-#~ "Die gespeicherte Einstellung '%(key)s' ist im Plugin '%(name)s' nicht "
-#~ "mehr vorhanden"
+#~ "Die gespeicherte Einstellung '%(key)s' ist im Plugin '%(name)s' nicht mehr "
+#~ "vorhanden"
 
 #, python-format
 #~ msgid "Plugin %(module)s returned something weird, '%(value)s', ignoring"
-#~ msgstr ""
-#~ "Plugin %(module)s gab etwas Seltsames zurück, '%(value)s', ignoriert"
+#~ msgstr "Plugin %(module)s gab etwas Seltsames zurück, '%(value)s', ignoriert"
 
 #, python-format
 #~ msgid "Inconsistent cache for '%(vdir)s', rebuilding '%(dir)s'"
-#~ msgstr ""
-#~ "Inkonsistenter Cache für '%(vdir)s', Wiederherstellung von '%(dir)s'"
+#~ msgstr "Inkonsistenter Cache für '%(vdir)s', Wiederherstellung von '%(dir)s'"
 
 #, python-format
 #~ msgid "Dropping missing folder %(dir)s"
@@ -15777,11 +15707,11 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Alle Ticker anzeigen"
 
 #~ msgid ""
-#~ "Failed to scan shares. If Nicotine+ is currently running, please close "
-#~ "the program before scanning."
+#~ "Failed to scan shares. If Nicotine+ is currently running, please close the "
+#~ "program before scanning."
 #~ msgstr ""
-#~ "Fehler beim Scannen von Freigaben. Wenn Nicotine+ gerade läuft, schließen "
-#~ "Sie bitte das Programm vor dem Scannen."
+#~ "Fehler beim Scannen von Freigaben. Wenn Nicotine+ gerade läuft, schließen Sie"
+#~ " bitte das Programm vor dem Scannen."
 
 #~ msgid "Are you sure you wish to exit Nicotine+ at this time?"
 #~ msgstr "Möchten Sie Nicotine+ wirklich beenden?"
@@ -15797,21 +15727,20 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid ""
-#~ "Your shares database is corrupted. Please rescan your shares and report "
-#~ "any potential scanning issues to the developers. Error: %s"
+#~ "Your shares database is corrupted. Please rescan your shares and report any "
+#~ "potential scanning issues to the developers. Error: %s"
 #~ msgstr ""
 #~ "Die Datenbank Ihrer Freigaben ist beschädigt. Bitte scannen Sie Ihre "
-#~ "Freigaben erneut und melden Sie eventuelle Scan-Probleme an die "
-#~ "Entwickler. Fehler: %s"
+#~ "Freigaben erneut und melden Sie eventuelle Scan-Probleme an die Entwickler. "
+#~ "Fehler: %s"
 
 #~ msgid ""
-#~ "Please keep in mind that certain usernames may be taken. If this is the "
-#~ "case, you will be prompted to change your username when connecting to the "
-#~ "network."
+#~ "Please keep in mind that certain usernames may be taken. If this is the case,"
+#~ " you will be prompted to change your username when connecting to the network."
 #~ msgstr ""
-#~ "Bitte denken Sie daran, dass ein Benutzername bereits vergeben sein "
-#~ "könnte. Wenn dies der Fall ist, werden Sie aufgefordert, Ihren "
-#~ "Benutzernamen zu ändern, wenn Sie sich mit dem Netz verbinden."
+#~ "Bitte denken Sie daran, dass ein Benutzername bereits vergeben sein könnte. "
+#~ "Wenn dies der Fall ist, werden Sie aufgefordert, Ihren Benutzernamen zu "
+#~ "ändern, wenn Sie sich mit dem Netz verbinden."
 
 #~ msgid "Enter the username of the person you to receive information about"
 #~ msgstr ""
@@ -15837,15 +15766,13 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr ""
 #~ "Suchanfragen mit weniger als diese Anzahl von Zeichen werden ignoriert:"
 
-#~ msgid ""
-#~ "Queued users will be uploaded one file at a time in a cyclical fashion."
+#~ msgid "Queued users will be uploaded one file at a time in a cyclical fashion."
 #~ msgstr ""
 #~ "Benutzer in der Warteschlange werden zyklisch eine Datei nach der anderen "
 #~ "hochgeladen."
 
 #~ msgid ""
-#~ "Could not execute now playing code. Are you sure you picked the right "
-#~ "player?"
+#~ "Could not execute now playing code. Are you sure you picked the right player?"
 #~ msgstr ""
 #~ "Der Befehl konnte nicht ausgeführt werden. Bist du sicher, dass du den "
 #~ "richtigen Spieler ausgewählt hast?"
@@ -15924,14 +15851,11 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Verbindung von Gegenseite getrennt: %s"
 
 #, python-format
-#~ msgid ""
-#~ "Server reported port 0 for the 10th time for user %(user)s, giving up"
-#~ msgstr ""
-#~ "Server nannte zum zehnten Mal Port 0 für Benutzer %(user)s, gebe auf."
+#~ msgid "Server reported port 0 for the 10th time for user %(user)s, giving up"
+#~ msgstr "Server nannte zum zehnten Mal Port 0 für Benutzer %(user)s, gebe auf."
 
 #, python-format
-#~ msgid ""
-#~ "Server reported non-zero port for user %(user)s after %(tries)i retries"
+#~ msgid "Server reported non-zero port for user %(user)s after %(tries)i retries"
 #~ msgstr ""
 #~ "Server nennt einen Port ungleich 0 für Benutzer %(user)s nach %(tries)i "
 #~ "Wiederholungen."
@@ -15947,32 +15871,31 @@ msgstr "Profil _Aktualisieren"
 #~ msgid ""
 #~ "Someone else is logging in with the same nickname, server is going to "
 #~ "disconnect us"
-#~ msgstr ""
-#~ "Jemand anderes meldet sich mit demselben Nick an, Server trennt uns."
+#~ msgstr "Jemand anderes meldet sich mit demselben Nick an, Server trennt uns."
 
 #, python-format
 #~ msgid ""
-#~ "IP %(ip)s:%(port)s is spoofing user %(user)s with a peer request, "
-#~ "blocking because it does not match IP: %(real_ip)s"
+#~ "IP %(ip)s:%(port)s is spoofing user %(user)s with a peer request, blocking "
+#~ "because it does not match IP: %(real_ip)s"
 #~ msgstr ""
 #~ "IP %(ip)s:%(port)s spooft Benutzer %(user)s mit einem Peer-Request. "
 #~ "Blockiert, da nicht die richtige IP: %(real_ip)s."
 
 #, python-format
 #~ msgid ""
-#~ "Blocking %(user)s from making a UserInfo request, possible spoofing "
-#~ "attempt from IP %(ip)s port %(port)s"
+#~ "Blocking %(user)s from making a UserInfo request, possible spoofing attempt "
+#~ "from IP %(ip)s port %(port)s"
 #~ msgstr ""
-#~ "Blocke Benutzerinfo-Anfrage von %(user)s, möglicherweise ein "
-#~ "Spoofingversuch von IP %(ip)s Port %(port)s."
+#~ "Blocke Benutzerinfo-Anfrage von %(user)s, möglicherweise ein Spoofingversuch "
+#~ "von IP %(ip)s Port %(port)s."
 
 #, python-format
 #~ msgid ""
-#~ "Blocking %s from making a UserInfo request, possible spoofing attempt "
-#~ "from an unknown IP & port"
+#~ "Blocking %s from making a UserInfo request, possible spoofing attempt from an"
+#~ " unknown IP & port"
 #~ msgstr ""
-#~ "Blocke Benutzerinfo Anfrage von %s, möglicherweise ein Spoofingversuch "
-#~ "von einer unbekannten IP."
+#~ "Blocke Benutzerinfo Anfrage von %s, möglicherweise ein Spoofingversuch von "
+#~ "einer unbekannten IP."
 
 #, python-format
 #~ msgid "%(user)s is banned, but is making a UserInfo request"
@@ -15980,19 +15903,19 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid ""
-#~ "%(user)s is making a BrowseShares request, blocking possible spoofing "
-#~ "attempt from IP %(ip)s port %(port)s"
+#~ "%(user)s is making a BrowseShares request, blocking possible spoofing attempt"
+#~ " from IP %(ip)s port %(port)s"
 #~ msgstr ""
-#~ "%(user)s fordert deine Freigaben an, blockiere möglichen Spoofingversuch "
-#~ "von IP %(ip)s Port %(port)s."
+#~ "%(user)s fordert deine Freigaben an, blockiere möglichen Spoofingversuch von "
+#~ "IP %(ip)s Port %(port)s."
 
 #, python-format
 #~ msgid ""
-#~ "%(user)s is making a BrowseShares request, blocking possible spoofing "
-#~ "attempt from an unknown IP & port"
+#~ "%(user)s is making a BrowseShares request, blocking possible spoofing attempt"
+#~ " from an unknown IP & port"
 #~ msgstr ""
-#~ "%(user)s fordert deine Freigaben an, blockiere möglichen Spoofingversuch "
-#~ "von unbekannter IP."
+#~ "%(user)s fordert deine Freigaben an, blockiere möglichen Spoofingversuch von "
+#~ "unbekannter IP."
 
 #, python-format
 #~ msgid "%(user)s is making a BrowseShares request"
@@ -16014,15 +15937,13 @@ msgstr "Profil _Aktualisieren"
 
 #, python-format
 #~ msgid "Error packaging message: %(type)s %(msg_obj)s, %(error)s"
-#~ msgstr ""
-#~ "Fehler beim Verpacken einer Nachricht: %(type)s %(msg_obj)s, %(error)s"
+#~ msgstr "Fehler beim Verpacken einer Nachricht: %(type)s %(msg_obj)s, %(error)s"
 
 #, python-format
-#~ msgid ""
-#~ "Can't send the message over the closed connection: %(type)s %(msg_obj)s"
+#~ msgid "Can't send the message over the closed connection: %(type)s %(msg_obj)s"
 #~ msgstr ""
-#~ "Kann die Nachricht nicht über eine geschlossene Verbindung senden: "
-#~ "%(type)s %(msg_obj)s"
+#~ "Kann die Nachricht nicht über eine geschlossene Verbindung senden: %(type)s "
+#~ "%(msg_obj)s"
 
 #, python-format
 #~ msgid "Major Socket Error: Networking terminated! %s"
@@ -16231,11 +16152,10 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Alle offenen Suchen schließen"
 
 #~ msgid ""
-#~ "Send the private message directly to the user (not supported on most "
-#~ "clients)"
+#~ "Send the private message directly to the user (not supported on most clients)"
 #~ msgstr ""
-#~ "Nachrichten direkt an Gegenstelle senden (Wird von den meisten Clients "
-#~ "nicht unterstützt.)"
+#~ "Nachrichten direkt an Gegenstelle senden (Wird von den meisten Clients nicht "
+#~ "unterstützt.)"
 
 #~ msgid "Stop new search results from being displayed"
 #~ msgstr "Keine weiteren Suchergebnisse anzeigen"
@@ -16316,11 +16236,11 @@ msgstr "Profil _Aktualisieren"
 #~ msgstr "Eingehende Dateien sperren (für NFS abschalten)"
 
 #~ msgid ""
-#~ "The users will be able to send you files. These files will be downloaded "
-#~ "into the Buddy Uploads subdirectory in your Download directory"
+#~ "The users will be able to send you files. These files will be downloaded into"
+#~ " the Buddy Uploads subdirectory in your Download directory"
 #~ msgstr ""
-#~ "Die Benutzer sind berechtigt, dir Dateien zu senden. Diese Dateien werden "
-#~ "im entsprechenden Freunde-Upload-Ordner in deinem Downloadverzeichnis "
+#~ "Die Benutzer sind berechtigt, dir Dateien zu senden. Diese Dateien werden im "
+#~ "entsprechenden Freunde-Upload-Ordner in deinem Downloadverzeichnis "
 #~ "gespeichert."
 
 #~ msgid "Upload transfers"
@@ -16393,8 +16313,8 @@ msgstr "Profil _Aktualisieren"
 #~ "If buddy shares are enabled, they will be shared. Otherwise normal shares "
 #~ "will be used."
 #~ msgstr ""
-#~ "Wenn private Freigaben aktiviert sind, werden diese benutzt. Ansonsten "
-#~ "werden normale Freigaben benutzt."
+#~ "Wenn private Freigaben aktiviert sind, werden diese benutzt. Ansonsten werden"
+#~ " normale Freigaben benutzt."
 
 #~ msgid "Users will be sent one file and then another user will be selected"
 #~ msgstr "Es wird je eine Datei pro Benutzer gewährt, dann folgt der Nächste"

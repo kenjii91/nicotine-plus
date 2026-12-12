@@ -134,6 +134,7 @@ class PopupMenu:
         """
         Types of menu items:
             > - submenu
+            % - submenu, hidden when disabled
             $ - boolean
             O - choice
             # - regular
@@ -147,7 +148,7 @@ class PopupMenu:
         item_type = item[0][0]
         label = item[0][1:]
 
-        if item_type == ">":
+        if item_type in {">", "%"}:
             submenu = True
 
         elif item_type == "$":
@@ -172,7 +173,7 @@ class PopupMenu:
 
         menuitem = Gio.MenuItem.new(label, action_id)
 
-        if item_type == "=":
+        if item_type in {"=", "%"}:
             menuitem.set_attribute_value("hidden-when", GLib.Variant.new_string("action-disabled"))
 
         elif item_type == "^":
@@ -203,6 +204,14 @@ class PopupMenu:
         return menuitem
 
     def _add_item_to_section(self, item):
+
+        if item[0] == "@":
+            # Souldigger: another menu's items straight in this one, as a section, instead of a
+            # submenu such as «User Actions ›» (D-332)
+            self.model.append_item(Gio.MenuItem.new_section(label=None, section=item[1].model))
+            self.submenus.append(item[1])
+            self.menu_section = None
+            return
 
         if not self.menu_section or not item[0]:
             # Create new section
@@ -469,6 +478,15 @@ class FilePopupMenu(PopupMenu):
         )
 
 
+def user_actions_item(user_menu):
+    """«User Actions ›» in Nicotine+; in Souldigger, the person's items straight in the menu (D-332)."""
+
+    if SOULDIGGER_THEME_ENABLED:
+        return ("@", user_menu)
+
+    return (">" + _("User Actions"), user_menu)
+
+
 class UserPopupMenu(PopupMenu):
 
     def __init__(self, application, parent=None, callback=None, connect_events=True, username=None,
@@ -488,6 +506,10 @@ class UserPopupMenu(PopupMenu):
     def setup_user_menu(self, username):
 
         self.set_user(username)
+
+        if SOULDIGGER_THEME_ENABLED:
+            self._setup_souldigger_user_menu()
+            return
 
         self.add_items(
             ("#" + "username", self.on_copy_user),
@@ -524,6 +546,61 @@ class UserPopupMenu(PopupMenu):
             (">" + _("Private Rooms"), self.popup_menu_private_rooms)
         )
 
+    def _setup_souldigger_user_menu(self):
+        """The same menu for a person everywhere (D-332): Profile · Message · Browse Files · Follow ·
+        ─ · Send Them a Folder… · Gift Privilege Days… · Copy Name · ─ · Ban… and, if you have
+        private rooms, «Invite to Private Room ›». Without the item that leads where you already are."""
+
+        if self.tab_name not in {"userinfo", "userlist"}:
+            self.add_items(("#" + _("Profile"), self.on_user_profile))
+
+        if self.tab_name != "privatechat":
+            self.add_items(("#" + _("Message"), self.on_send_message))
+
+        if self.tab_name != "userbrowse":
+            self.add_items(("#" + _("Browse Files"), self.on_browse_user))
+
+        self.add_items(
+            ("#" + _("Follow"), self.on_toggle_follow),
+            ("", None),
+            ("#" + _("Send Them a _Folder…"), self.on_send_folder),
+            ("#" + _("_Gift Privilege Days…"), self.on_gift_privileges),
+            ("#" + _("Copy Name"), self.on_copy_user),
+            ("", None),
+            ("#" + _("Ban…"), self.on_sd_ban),
+            ("%" + _("Invite to Private Room"), self.popup_menu_private_rooms)
+        )
+
+    def _toggle_souldigger_user_items(self):
+
+        from pynicotine.gtkgui.sdusers import is_following  # pylint: disable=import-outside-toplevel
+
+        if _("Follow") in self.items:
+            self.update_item_label(_("Follow"), _("Stop Following") if is_following(self.username) else _("Follow"))
+
+        self.popup_menu_private_rooms.populate_private_rooms()
+        self.popup_menu_private_rooms.update_model()
+
+        invite = _("Invite to Private Room")
+
+        if invite in self.actions:
+            # Only if you have private rooms
+            self.actions[invite].set_enabled(bool(self.popup_menu_private_rooms.items))
+
+    def on_toggle_follow(self, *_args):
+
+        from pynicotine.gtkgui.sdusers import follow, is_following, unfollow  # pylint: disable=import-outside-toplevel
+
+        if is_following(self.username):
+            unfollow(self.username)
+        else:
+            follow(self.username)
+
+    def on_sd_ban(self, *_args):
+
+        from pynicotine.gtkgui.dialogs.ban import show_ban_dialog  # pylint: disable=import-outside-toplevel
+        show_ban_dialog(self.application, self.username)
+
     def update_username_item(self):
         if self.username and "username" in self.items:
             self.update_item_label("username", self.username.replace("_", "__"))
@@ -540,6 +617,12 @@ class UserPopupMenu(PopupMenu):
             self.popup_menu_private_rooms.set_user(self.username)
 
     def toggle_user_items(self):
+
+        if SOULDIGGER_THEME_ENABLED:
+            self.editing = True
+            self._toggle_souldigger_user_items()
+            self.editing = False
+            return
 
         self.editing = True
 

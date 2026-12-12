@@ -1053,11 +1053,10 @@ class Search:
                 ("#" + "download_folders", self.on_download_folders),
                 ("#" + "download_files_to", self.on_download_files_to),
                 ("", None),
-                ("#" + "user_profile", self.on_user_profile),
                 ("#" + _("Browse Their Folders"), self.on_browse_folder),
-                ("#" + _("Private Message"), self._on_sd_private_message),
-                ("", None),
-                ("#" + _("Copy Link"), self.on_copy_file_url)
+                ("#" + _("Copy Link"), self.on_copy_file_url),
+                # The person's menu, the same everywhere, straight in this one (D-332)
+                ("@", self.popup_menu_users)
             )
             self.popup_menu.update_model()
             self.popup_menu.set_accel_label("download_files", "Return")
@@ -2626,20 +2625,7 @@ class Search:
             _("_Download Folder…") if len(user_folder_paths) == 1 else _("_Download Folders…")
         )
 
-        if SOULDIGGER_THEME_ENABLED:
-            iterator = next(iter(self.selected_results.values()), None)
-            username = self.tree_view.get_row_value(iterator, "user") if iterator is not None else ""
-            self.popup_menu.update_item_label("user_profile", _("Profile of %s") % username.replace("_", "__"))
-            return
-
         self.populate_popup_menu_users()
-
-    def _on_sd_private_message(self, *_args):
-
-        iterator = next(iter(self.selected_results.values()), None)
-
-        if iterator is not None:
-            core.privatechat.show_user(self.tree_view.get_row_value(iterator, "user"))
 
     def on_browse_folder(self, *_args):
 

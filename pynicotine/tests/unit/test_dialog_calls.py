@@ -9,7 +9,10 @@ import os
 
 from unittest import TestCase
 
-GTKGUI_FOLDER = os.path.join(os.path.dirname(__file__), "..", "..", "gtkgui")
+import pynicotine
+
+# Found through the package, not this file: packaging (e.g. Debian) runs the tests from a copy of them
+GTKGUI_FOLDER = os.path.join(os.path.dirname(pynicotine.__file__), "gtkgui")
 DIALOG_CLASSES = ("Dialog", "MessageDialog", "OptionDialog", "EntryDialog")
 
 
