@@ -105,7 +105,46 @@ class PrivateChat:
         events.emit("private-chat-show-user", username, switch_page, remembered)
         core.users.watch_user(username, context="privatechat")
 
+    # Message requests (D-319) #
+
+    @staticmethod
+    def _is_known(username: str) -> bool:
+
+        if username in core.buddies.users:
+            return True
+
+        return core.uploads is not None and core.uploads.is_in_my_groups(username)
+
+    def is_chat_request(self, username: str) -> bool:
+        """A conversation started by someone you don't follow and who isn't in your groups, until you reply."""
+
+        requests = config.sections["souldigger"]["chat_requests"]
+
+        if username not in requests:
+            return False
+
+        if not config.sections["souldigger"]["separate_strangers"] or self._is_known(username):
+            requests.remove(username)
+            return False
+
+        return True
+
+    def accept_chat(self, username: str) -> None:
+
+        requests = config.sections["souldigger"]["chat_requests"]
+
+        if username in requests:
+            requests.remove(username)
+
+    def send_reply(self, username: str, message: str) -> None:
+        """A message you write yourself: the conversation stops being a request."""
+
+        self.accept_chat(username)
+        self.send_message(username, message)
+
     def remove_user(self, username: str, is_permanent: bool = True) -> None:
+
+        self.accept_chat(username)
 
         if is_permanent and username in config.sections["privatechat"]["users"]:
             config.sections["privatechat"]["users"].remove(username)
@@ -443,6 +482,11 @@ class PrivateChat:
             user_text = core.pluginhandler.incoming_private_chat_event(username, message)
             if user_text is None:
                 raise StopEventPropagation()
+
+            if (username not in self.users and config.sections["souldigger"]["separate_strangers"]
+                    and not self._is_known(username)
+                    and username not in config.sections["souldigger"]["chat_requests"]):
+                config.sections["souldigger"]["chat_requests"].append(username)
 
             self.show_user(username, switch_page=False)
 

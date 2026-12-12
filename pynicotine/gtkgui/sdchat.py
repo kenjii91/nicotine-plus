@@ -32,6 +32,8 @@ class ChatSidebar:
         self._rows = {}             # (kind, name): (row, count label)
         self._refresh_timer_id = None
         self._filter_text = ""
+        self._requests_expanded = False
+        self._request_names = set()
 
         self.widget = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=True)
         add_css_class(self.widget, "sd-chat-sidebar")
@@ -45,6 +47,7 @@ class ChatSidebar:
             action.connect("activate", callback)
             actions.add_action(action)
         window.widget.insert_action_group("sdchat", actions)
+        _ACTIONS[:] = [actions]
 
         # D-317: «Messages | Rooms» at the top of the column, like «Downloads | Uploads»
         switcher = Gtk.Box(visible=True, halign=Gtk.Align.START)
@@ -272,7 +275,14 @@ class ChatSidebar:
 
         num_unread_users = 0
         users = []
+        requests = []
         for username, page in window.privatechat.pages.items():
+            if core.privatechat.is_chat_request(username):
+                # D-319: in their own row, in grey, without counts
+                if not filter_text or filter_text in username.lower():
+                    requests.append(("user", username, False, page))
+                continue
+
             unread = page.container in window.privatechat.unread_pages
             num_unread_users += unread
 
@@ -281,18 +291,25 @@ class ChatSidebar:
 
             users.append(("user", username, unread, page))
 
-        self._fill(self.rooms_list, "room", rooms, current)
-        self._fill(self.private_list, "user", users, current)
+        if requests:
+            users.insert(0, ("requests", "", len(requests), None))
+
+            if self._requests_expanded:
+                users[1:1] = requests
+
+        self._fill(self.rooms_list, ("room",), rooms, current)
+        self._fill(self.private_list, ("user", "requests"), users, current)
+        self._request_names = {name for _kind, name, _value, _page in requests}
 
         _button, badge = self.side_buttons["private"]
         badge.set_text(str(num_unread_users))
         badge.set_visible(bool(num_unread_users))
         self.side_buttons["chatrooms"][1].set_visible(has_mention)
 
-    def _fill(self, list_box, list_kind, items, current):
+    def _fill(self, list_box, list_kinds, items, current):
 
         wanted = [(kind, name) for kind, name, _value, _page in items]
-        existing = [key for key in self._rows if key[0] == list_kind]
+        existing = [key for key in self._rows if key[0] in list_kinds]
 
         if existing != wanted:
             for key in existing:
@@ -305,7 +322,13 @@ class ChatSidebar:
         for kind, name, value, page in items:
             row, (count_label, dot) = self._rows[(kind, name)]
 
-            if kind == "room":
+            if kind == "requests":
+                count_label.set_text(humanize(value))
+                count_label.sd_shown = True
+                dot.set_from_icon_name("sd-chevron-down-symbolic" if self._requests_expanded
+                                       else "sd-chevron-right-symbolic")
+
+            elif kind == "room":
                 num_users, (is_muted, is_unread, is_mentioned) = value
                 text = humanize(num_users) if num_users else ""
                 if count_label.get_text() != text:
@@ -321,6 +344,13 @@ class ChatSidebar:
                         remove_css_class(row, css_class)
             else:
                 count_label.sd_shown = bool(value)
+
+                if name in self._request_names:
+                    add_css_class(row, "sd-muted")
+                    add_css_class(row, "sd-request")
+                else:
+                    remove_css_class(row, "sd-muted")
+                    remove_css_class(row, "sd-request")
 
             count_label.set_visible(count_label.sd_shown and not count_label.sd_hovered)
 
@@ -345,6 +375,20 @@ class ChatSidebar:
         row.sd_key = (kind, name)
         box = Gtk.Box(spacing=8, visible=True)
         row.set_child(box)
+
+        if kind == "requests":
+            # «Message Requests · 3» (D-319): opens and closes the list of requests below it
+            dot = Gtk.Image(icon_name="sd-chevron-right-symbolic", visible=True)
+            box.append(dot)
+            box.append(Gtk.Label(label=_("Message Requests"), xalign=0, hexpand=True, ellipsize=3, visible=True))
+            count_label = Gtk.Label(visible=True)
+            add_css_class(count_label, "sd-chat-count")
+            box.append(count_label)
+            add_css_class(row, "sd-muted")
+            count_label.sd_shown = True
+            count_label.sd_hovered = False
+            list_box.append(row)
+            return row, (count_label, dot)
 
         if kind == "room":
             is_private = getattr(page, "is_private", False)
@@ -474,7 +518,11 @@ class ChatSidebar:
 
         kind, name = row.sd_key
 
-        if kind == "room":
+        if kind == "requests":
+            self._requests_expanded = not self._requests_expanded
+            self.refresh()
+
+        elif kind == "room":
             core.chatrooms.show_room(name)
         else:
             core.privatechat.show_user(name)
@@ -538,6 +586,24 @@ def create_chat_header(name):
     return header, count_label
 
 
+_ACTIONS = []
+
+
+def _on_rejoin_changed(action, value, room_name):
+
+    action.set_state(value)
+    autojoin = config.sections["server"]["autojoin"]
+
+    if value.get_boolean():
+        if room_name not in autojoin:
+            autojoin.append(room_name)
+
+    elif room_name in autojoin:
+        autojoin.remove(room_name)
+
+    config.write_configuration()
+
+
 def create_room_menu(room_name):
     """«Mute Room» and «Leave Room», for the right click on a room and the ··· of its header."""
 
@@ -549,6 +615,14 @@ def create_room_menu(room_name):
         item = Gio.MenuItem.new(_("Unmute Room") if is_muted else _("Mute Room"), None)
         item.set_action_and_target_value("sdchat.toggle-mute", target)
         menu.append_item(item)
+
+        # D-321: a check box. The action is made again for the room of each menu
+        if _ACTIONS:
+            action = Gio.SimpleAction.new_stateful(
+                "rejoin", None, GLib.Variant("b", room_name in config.sections["server"]["autojoin"]))
+            action.connect("change-state", _on_rejoin_changed, room_name)
+            _ACTIONS[0].add_action(action)
+            menu.append(_("Join Again When Opening"), "sdchat.rejoin")
 
     item = Gio.MenuItem.new(_("Leave Room"), None)
     item.set_action_and_target_value("sdchat.leave-room", target)

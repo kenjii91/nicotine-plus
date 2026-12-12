@@ -172,6 +172,9 @@ class Activity:
         if msg.is_new_message or msg.username == core.users.login_username:
             return
 
+        if core.privatechat is not None and core.privatechat.is_chat_request(msg.username):
+            return
+
         item_id, count, first_time = self._pm_items.get(msg.username, (None, 0, None))
         count += 1
         sent_at = msg.timestamp or int(time.time())

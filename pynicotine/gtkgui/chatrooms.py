@@ -1031,6 +1031,7 @@ class ChatRoom:
                 _("%s joined the room") % username,
                 timestamp_format=config.sections["logging"]["rooms_timestamp"]
             )
+            self._sd_show_join_or_leave(username, _("%s joined the room") % username)
 
         self.add_user(username, msg.stats)
 
@@ -1053,6 +1054,7 @@ class ChatRoom:
                 not core.network_filter.is_user_ip_ignored(username):
             timestamp_format = config.sections["logging"]["rooms_timestamp"]
             self.activity_view.add_line(_("%s left the room") % username, timestamp_format=timestamp_format)
+            self._sd_show_join_or_leave(username, _("%s left the room") % username)
 
         if self.is_private:
             status_icon_name = USER_STATUS_ICON_NAMES[UserStatus.OFFLINE]
@@ -1191,6 +1193,18 @@ class ChatRoom:
             self.users_container.set_visible(False)
             add_css_class(self.chat_container, "sd-chat-private")
 
+    def _sd_show_join_or_leave(self, username, text):
+        """D-320: in the conversation, only for the people you follow (the people on the right say who's in)."""
+
+        if not SOULDIGGER_THEME_ENABLED or self.is_global:
+            return
+
+        show = config.sections["souldigger"]["room_joins"]
+
+        if show == "all" or (show == "followed" and username in core.buddies.users):
+            self.chat_view.add_line(text, message_type=MessageType.LOCAL,
+                                    timestamp_format=config.sections["logging"]["rooms_timestamp"])
+
     def _sd_add_room_hint(self, header):
 
         hint = Gtk.Box(spacing=12, visible=True)
@@ -1200,7 +1214,7 @@ class ChatRoom:
             label=_("While you're in this room you'll get all its messages, even if you're looking at something "
                     "else. When you leave it, you'll stop getting them."),
             xalign=0, wrap=True, hexpand=True, visible=True))
-        ok_button = Gtk.Button(label=_("OK"), valign=Gtk.Align.CENTER, visible=True)
+        ok_button = Gtk.Button(label=_("Got It"), valign=Gtk.Align.CENTER, visible=True)
         ok_button.connect("clicked", self.on_sd_room_hint_ok)
         hint.append(ok_button)
         self.chat_container.insert_child_after(hint, header)

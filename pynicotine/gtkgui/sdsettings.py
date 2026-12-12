@@ -537,6 +537,15 @@ class SouldiggerSettings:
                 _("If you don't touch the computer during this time"), "server", "autoaway",
                 options=[(0, _("Never"))] + [(value, _("After %s min") % value) for value in (5, 10, 15, 30, 60)]),
             Row("text", _("Automatic reply when you're away"), _("Empty: no reply"), "server", "autoreply"),
+            group(_("Messages and Rooms")),
+            # D-319
+            Row("switch", _("Separate messages from strangers"),
+                _("Messages from people you don't follow and who aren't in your groups wait in «Message "
+                  "Requests», without notifications, until you reply"), "souldigger", "separate_strangers"),
+            # D-320
+            Row("choice", _("Show who joins and leaves rooms"),
+                _("The list on the right always says who's in the room"), "souldigger", "room_joins",
+                options=[("followed", _("Only people I follow")), ("all", _("Everyone")), ("none", _("Nobody"))]),
             ADVANCED,
             Row("switch", _("Hide messages with filtered words"),
                 _("They're only hidden on your screen; nobody else knows"), "words", "censorwords"),

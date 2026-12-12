@@ -52,7 +52,7 @@ class PrivateChats(IconNotebook):
         self.message_entry = MessageEntry(
             window.application,
             command_callback=core.pluginhandler.trigger_private_chat_command_event,
-            send_message_callback=core.privatechat.send_message,
+            send_message_callback=core.privatechat.send_reply,
             enable_spell_check=config.sections["ui"]["spellcheck"],
             enable_tab_completion=config.sections["words"]["tab"],
             enable_completion_popup=config.sections["words"]["dropdown"],
@@ -533,6 +533,10 @@ class PrivateChat:
         ).present()
 
     def _show_notification(self, text, mention_type, mention_keyword):
+
+        if core.privatechat.is_chat_request(self.username):
+            # D-319: message requests wait quietly in their own row, with no count, flashing or notifications
+            return
 
         is_buddy = (self.username in core.buddies.users)
 
