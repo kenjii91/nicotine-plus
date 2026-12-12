@@ -8,6 +8,8 @@
 
 import os
 
+from html import escape as escape_markup
+
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
@@ -33,8 +35,12 @@ from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
 from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
+from pynicotine.gtkgui.widgets.theme import get_ui_scale
 from pynicotine.gtkgui.widgets.theme import remove_css_class
-from pynicotine.gtkgui.widgets.treeview import TreeView
+from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
+from pynicotine.gtkgui.widgets.columnview import format_quality
+from pynicotine.gtkgui.widgets.columnview import get_list_view_class
+from pynicotine.sdowned import OWNED
 from pynicotine.shares import LOCKED_FOLDER_SUFFIX
 from pynicotine.shares import PermissionLevel
 from pynicotine.slskmessages import UserStatus
@@ -69,6 +75,11 @@ class UserBrowses(IconNotebook):
             entry=self.window.userbrowse_entry, item_selected_callback=self.on_get_shares
         )
 
+        self.sd_header = None
+
+        if SOULDIGGER_THEME_ENABLED and GTK_API_VERSION >= 4:
+            self._sd_arrange_toolbar()
+
         # Events
         for event_name, callback in (
             ("quit", self.quit),
@@ -83,6 +94,267 @@ class UserBrowses(IconNotebook):
             ("user-status", self.user_status)
         ):
             events.connect(event_name, callback)
+
+    # Souldigger: top bar of the mockup (W-Navega) #
+
+    def _sd_arrange_toolbar(self):
+        """«[👤 vinil_bcn ◉] [Navega] [🕘]  12.480 files · 38 locked   Profile  Follow  Message | You downloaded
+        3 albums from them». One list at a time, without tabs: the 🕘 button switches between the open
+        lists and keeps «Save List» and «Open List»."""
+
+        entry = self.window.userbrowse_entry
+        entry.set_width_chars(22)
+        entry.set_max_width_chars(22)
+        add_css_class(entry, "sd-browse-entry")
+
+        # The ▾ of the entry: its recent names go in the 🕘 menu
+        combobox_button = self.userbrowse_combobox.dropdown
+        combobox_button.set_visible(False)
+        remove_css_class(self.userbrowse_combobox.widget, "linked")
+
+        browse_button = Gtk.Button(label=_("Browse"), valign=Gtk.Align.CENTER, margin_start=8)
+        add_css_class(browse_button, "suggested-action")
+        add_css_class(browse_button, "sd-browse-button")
+        browse_button.connect("clicked", self.on_get_shares)
+
+        history_button = Gtk.MenuButton(icon_name="sd-history-symbolic", valign=Gtk.Align.CENTER, margin_start=8,
+                                        tooltip_text=_("Open Lists"))
+        add_css_class(history_button, "sd-wish-button")
+        self.sd_history_menu = PopupMenu(self.window.application)
+        self.sd_history_menu.set_menu_button(history_button)
+        self.update_sd_history_menu()
+
+        self.sd_stats_label = Gtk.Label(valign=Gtk.Align.CENTER, margin_start=12, ellipsize=Pango.EllipsizeMode.END)
+        add_css_class(self.sd_stats_label, "sd-toolbar-summary")
+
+        for widget in (browse_button, history_button, self.sd_stats_label):
+            self.window.userbrowse_title.append(widget)  # pylint: disable=no-member
+
+        # «Open List» goes in the 🕘 menu
+        for widget in self.window.userbrowse_end:
+            widget.set_visible(False)
+
+        self.sd_header = Gtk.Box(spacing=2, valign=Gtk.Align.CENTER, visible=False)
+        self.sd_follow_button = None
+
+        for icon_name, label, callback in (
+            ("sd-person-symbolic", _("Profile"), self.on_sd_profile),
+            ("sd-person-add-symbolic", _("Follow"), self.on_sd_follow),
+            ("sd-chat-symbolic", _("Message"), self.on_sd_message)
+        ):
+            content = Gtk.Box(spacing=8)
+            content.append(Gtk.Image(icon_name=icon_name))
+            content.append(Gtk.Label(label=label))
+            button = Gtk.Button(child=content)
+            add_css_class(button, "flat")
+            add_css_class(button, "sd-toolbar-button")
+            button.connect("clicked", callback)
+            self.sd_header.append(button)
+
+            if callback == self.on_sd_follow:
+                self.sd_follow_button = button
+
+        separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_start=8, margin_end=8)
+        add_css_class(separator, "sd-tab-sep")
+        self.sd_header.append(separator)
+
+        self.sd_downloaded_box = Gtk.Box(spacing=8)
+        self.sd_downloaded_box.append(Gtk.Image(icon_name="sd-history-symbolic"))
+        self.sd_downloaded_label = Gtk.Label()
+        self.sd_downloaded_box.append(self.sd_downloaded_label)
+        add_css_class(self.sd_downloaded_box, "dim-label")
+        self.sd_header.append(self.sd_downloaded_box)
+
+        self.window.userbrowse_end.append(self.sd_header)  # pylint: disable=no-member
+
+        # No tabs, as in the mockup
+        self.sd_hide_tabs = True
+        self.widget.set_show_tabs(False)
+        self.widget.connect("switch-page", self.on_sd_switch_page)
+
+    def get_sd_current_username(self):
+
+        current_page = self.get_current_page()
+
+        for username, page in self.pages.items():
+            if page.container == current_page:
+                return username
+
+        return None
+
+    def update_sd_header(self, username=None):
+
+        if self.sd_header is None:
+            return
+
+        username = username or self.get_sd_current_username()
+        entry = self.window.userbrowse_entry
+        self.update_sd_history_menu(username)
+
+        if username is None:
+            self.sd_header.set_visible(False)
+            self.sd_stats_label.set_text("")
+            entry.set_icon_from_icon_name(Gtk.EntryIconPosition.SECONDARY, None)
+
+            if entry.get_focus_child() is None:
+                entry.set_text("")
+            return
+
+        is_own_list = (username == config.sections["server"]["login"])
+
+        if entry.get_focus_child() is None or not entry.get_text():
+            # The entry shows whose list you're looking at, unless you're writing another name
+            entry.set_text(username)
+            entry.set_position(-1)
+
+        # ◉ after the name: they use Souldigger
+        uses_souldigger = core.souldigger is not None and core.souldigger.uses_souldigger(username)
+        entry.set_icon_from_icon_name(Gtk.EntryIconPosition.SECONDARY,
+                                      "sd-logo-symbolic" if uses_souldigger else None)
+        entry.set_icon_tooltip_text(Gtk.EntryIconPosition.SECONDARY,
+                                    _("Uses Souldigger") if uses_souldigger else None)
+
+        # «12.480 files · 38 locked»
+        browsed_user = core.userbrowse.users.get(username)
+        stats_text = ""
+
+        if browsed_user is not None and browsed_user.num_files is not None:
+            num_locked = sum(len(files) for files in browsed_user.private_folders.values())
+            stats_text = ngettext("%(num)s file", "%(num)s files", browsed_user.num_files) % {
+                "num": humanize(browsed_user.num_files)}
+
+            if num_locked:
+                stats_text += " · " + _("%(num)s locked") % {"num": humanize(num_locked)}
+
+        self.sd_stats_label.set_text(stats_text)
+
+        # Profile / Follow / Message, and «You downloaded 3 albums from them»
+        self.sd_header.set_visible(not is_own_list)
+        database = None
+
+        if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
+            database = core.souldigger.db
+
+        is_following = username in core.buddies.users
+        self.sd_follow_button.set_visible(not is_following)
+
+        num_albums = 0
+
+        if database is not None and not is_own_list:
+            num_albums = len({
+                row["virtual_path"].rpartition("\\")[0]
+                for row in database.get_transfers(direction="down", username=username, limit=5000)
+                if row["result"] == "done" and row["virtual_path"]})
+
+        self.sd_downloaded_box.set_visible(num_albums > 0)
+        self.sd_downloaded_box.get_prev_sibling().set_visible(num_albums > 0)
+
+        if num_albums:
+            self.sd_downloaded_label.set_text(
+                ngettext("You downloaded %(num)s album from them", "You downloaded %(num)s albums from them",
+                         num_albums) % {"num": humanize(num_albums)})
+
+    def on_sd_switch_page(self, _notebook, page_container, _page_num):
+
+        for username, page in self.pages.items():
+            if page.container == page_container:
+                self.update_sd_header(username)
+                return
+
+    def update_sd_history_menu(self, current_username=None):
+        """🕘: the open lists (the current one marked), the recent names, and the list actions.
+        Rebuilt when the lists change: rebuilding it while it opens leaves an empty frame around it."""
+
+        menu = self.sd_history_menu
+        menu.clear()
+        current_username = current_username or self.get_sd_current_username()
+        shown = set()
+
+        for username in self.pages:
+            label = ("✓  " if username == current_username else "     ") + username.replace("_", "__")
+            menu.add_items(("#" + label, self.on_sd_show_list, username))
+            shown.add(username)
+
+        # Lists closed a moment ago
+        recent = []
+
+        for page_args in reversed(self.recently_removed_pages):
+            username = page_args[0]
+
+            if username not in shown and username not in recent:
+                recent.append(username)
+
+        if recent:
+            menu.add_items(("", None))
+
+            for username in recent:
+                menu.add_items(("#" + "     " + username.replace("_", "__"), self.on_sd_browse_recent, username))
+
+        menu.add_items(("", None))
+
+        if current_username is not None:
+            menu.add_items(
+                ("#" + _("_Save Shares List to Disk"), self.on_sd_save_list),
+                ("#" + _("_Close This List"), self.on_sd_close_list)
+            )
+
+        menu.add_items(("#" + _("_Open List"), self.on_sd_open_saved_list))
+        menu.update_model()
+
+    def on_sd_show_list(self, *args):
+        username = args[-1]
+        page = self.pages.get(username)
+
+        if page is not None:
+            self.set_current_page(page.container)
+
+    def on_sd_browse_recent(self, *args):
+        core.userbrowse.browse_user(args[-1])
+
+    def on_sd_save_list(self, *_args):
+
+        username = self.get_sd_current_username()
+
+        if username is not None:
+            self.pages[username].on_save()
+
+    def on_sd_close_list(self, *_args):
+
+        username = self.get_sd_current_username()
+
+        if username is not None:
+            self.pages[username].on_close()
+
+    def on_sd_open_saved_list(self, *_args):
+        self.window.application.lookup_action("load-shares-from-disk").activate()
+
+    def on_sd_profile(self, *_args):
+
+        username = self.get_sd_current_username()
+
+        if username is not None:
+            core.userinfo.show_user(username)
+
+    def on_sd_follow(self, *_args):
+
+        username = self.get_sd_current_username()
+
+        if username is None:
+            return
+
+        core.buddies.add_buddy(username)
+
+        if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
+            core.souldigger.db.follow(username)
+
+        self.update_sd_header(username)
+
+    def on_sd_message(self, *_args):
+
+        username = self.get_sd_current_username()
+
+        if username is not None:
+            core.privatechat.show_user(username)
 
     def quit(self):
         self.freeze()
@@ -155,6 +427,7 @@ class UserBrowses(IconNotebook):
 
         page.queued_path = path
         page.browse_queued_path()
+        self.update_sd_header()
 
     def remove_user(self, username):
 
@@ -167,6 +440,7 @@ class UserBrowses(IconNotebook):
         self.remove_page(page.container, page_args=(username,))
         del self.pages[username]
         page.destroy()
+        self.update_sd_header()
 
     def user_status(self, msg):
 
@@ -209,6 +483,7 @@ class UserBrowses(IconNotebook):
 
         if page is not None:
             page.shared_file_list(msg)
+            self.update_sd_header()
 
     def server_disconnect(self, *_args):
         for username, page in self.pages.items():
@@ -261,8 +536,13 @@ class UserBrowse:
         self.info_bar = InfoBar(parent=self.info_bar_container, button=self.retry_button)
         self.path_bar_container.get_hadjustment().connect("changed", self.on_path_bar_scroll)
 
+        # Souldigger: lists of the mockup (W-Navega), with Gtk.ColumnView
+        list_view_class = get_list_view_class()
+        self.sd_layout = list_view_class is ColumnTreeView
+        self.sd_hide_owned = False
+
         # Setup folder_tree_view
-        self.folder_tree_view = TreeView(
+        self.folder_tree_view = list_view_class(
             self.window, parent=self.folder_tree_container, has_tree=True,
             multi_select=True, activate_row_callback=self.on_folder_row_activated,
             select_row_callback=self.on_select_folder,
@@ -276,8 +556,13 @@ class UserBrowse:
                 },
 
                 # Hidden data columns
-                "folder_path_data": {"iterator_key": True}
-            }
+                "folder_path_data": {"iterator_key": True},
+                "lock_icon_data": {"data_type": GObject.TYPE_STRING}
+            },
+            **({"column_overrides": {
+                "folder": {"start_icon": "sd-folder-symbolic", "end_icon_column": "lock_icon_data",
+                           "expand_column": True, "default_sort_type": "ascending"}
+            }} if self.sd_layout else {})
         )
 
         # Popup Menu (folder_tree_view)
@@ -329,9 +614,10 @@ class UserBrowse:
             )
 
         # Setup file_list_view
-        self.file_list_view = TreeView(
+        self.file_list_view = list_view_class(
             self.window, parent=self.file_list_container, name="user_browse",
             multi_select=True, activate_row_callback=self.on_file_row_activated,
+            **({"column_overrides": self._get_sd_file_column_overrides()} if self.sd_layout else {}),
             columns={
                 # Visible columns
                 "file_type": {
@@ -359,7 +645,7 @@ class UserBrowse:
                     "title": _("Quality"),
                     "width": 160,
                     "sort_column": "bitrate_data",
-                    "tooltip_callback": self.on_quality_tooltip
+                    "tooltip_callback": self._on_quality_tooltip
                 },
                 "length": {
                     "column_type": "number",
@@ -457,6 +743,107 @@ class UserBrowse:
         )
 
         self.expand_button.set_active(config.sections["userbrowse"]["expand_folders"])
+
+        if self.sd_layout:
+            self._sd_arrange_page()
+
+    def _sd_arrange_page(self):
+        """Layout of the mockup (W-Navega): two cards. Left: «Search in vinil_bcn's list  Ctrl+F» and the
+        folders. Right: «D:\\Música › Stereolab › Dots and Loops (1997)», «Hide What I Have», «Download
+        Folder», and the files. The counters, «Expand All», «Save» and «Refresh» of the old toolbar go
+        (Ctrl+\\, the 🕘 menu, F5 and the «Browse» button do the same)."""
+
+        content_box = self.info_bar_container.get_parent()
+        toolbar_box = self.path_bar_container.get_parent()
+        flow_box = self.search_entry_revealer.get_next_sibling()
+        is_own_list = (self.username == config.sections["server"]["login"])
+
+        toolbar_box.remove(self.path_bar_container)
+        self.search_entry_revealer.set_child(None)
+
+        for widget in (self.folder_tree_container, self.file_list_container):
+            widget.get_parent().remove(widget)
+            remove_css_class(widget, "sd-list-card")
+            remove_css_class(widget, "userbrowse-view")
+
+        for widget in (toolbar_box, self.search_entry_revealer, flow_box):
+            content_box.remove(widget)
+
+        # The tree has no column title
+        header = self.folder_tree_view.widget.get_first_child()
+
+        if header is not None:
+            header.set_visible(False)
+
+        add_css_class(self.folder_tree_view.widget, "sd-browse-tree")
+
+        # Left card
+        self.search_entry.set_placeholder_text(_("Search in %s's list") % self.username)
+        self.search_entry.set_hexpand(True)
+
+        for margin_function in (self.search_entry.set_margin_start, self.search_entry.set_margin_end,
+                                self.search_entry.set_margin_bottom):
+            margin_function(0)
+
+        search_box = Gtk.Overlay(child=self.search_entry, margin_start=8, margin_end=8, margin_top=8)
+        search_hint = Gtk.Label(label=_("Ctrl+F"), halign=Gtk.Align.END, valign=Gtk.Align.CENTER, margin_end=12,
+                                can_target=False)
+        add_css_class(search_hint, "sd-shortcut-hint")
+        search_box.add_overlay(search_hint)
+        self.search_entry.connect("changed", lambda entry: search_hint.set_visible(not entry.get_text()))
+
+        self.folder_tree_container.set_vexpand(True)
+        self.folder_tree_container.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+
+        left_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        add_css_class(left_card, "sd-card")
+        left_card.append(search_box)
+        left_card.append(self.folder_tree_container)
+
+        # Right card
+        self.path_bar_container.set_valign(Gtk.Align.CENTER)
+        path_header = Gtk.Box(spacing=8)
+        add_css_class(path_header, "sd-breadcrumb-bar")
+        path_header.append(self.path_bar_container)
+
+        if not is_own_list:
+            hide_owned_button = Gtk.ToggleButton(label=_("Hide What I Have"), valign=Gtk.Align.CENTER)
+            add_css_class(hide_owned_button, "sd-wish-button")
+            hide_owned_button.connect("toggled", self._on_sd_hide_owned_toggled)
+            path_header.append(hide_owned_button)
+
+            download_content = Gtk.Box(spacing=8)
+            download_content.append(Gtk.Image(icon_name="sd-arrow-download-symbolic"))
+            download_content.append(Gtk.Label(label=_("Download Folder")))
+            self.sd_download_folder_button = Gtk.Button(child=download_content, valign=Gtk.Align.CENTER,
+                                                        sensitive=False)
+            add_css_class(self.sd_download_folder_button, "suggested-action")
+            self.sd_download_folder_button.connect("clicked", self.on_download_folder)
+            path_header.append(self.sd_download_folder_button)
+
+        self.file_list_container.set_vexpand(True)
+
+        right_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        add_css_class(right_card, "sd-card")
+        add_css_class(right_card, "sd-browse-files")
+        right_card.append(path_header)
+        right_card.append(self.file_list_container)
+
+        paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL, position=int(256 * get_ui_scale()),
+                          wide_handle=True, vexpand=True, margin_start=12, margin_end=12, margin_bottom=12)
+        add_css_class(paned, "sd-myshares-paned")
+        paned.set_start_child(left_card)
+        paned.set_shrink_start_child(False)
+        paned.set_end_child(right_card)
+        paned.set_shrink_end_child(False)
+        content_box.append(paned)
+
+    def _on_sd_hide_owned_toggled(self, button):
+
+        self.sd_hide_owned = button.get_active()
+        folder_path = self.active_folder_path
+        self.active_folder_path = None
+        self.set_active_folder(folder_path)
 
     def clear(self):
         self.clear_model()
@@ -562,17 +949,23 @@ class UserBrowse:
                     # Most likely a root folder
                     subfolder = "\\"
 
+                lock_icon_name = ""
+
                 if private:
                     if subfolder.endswith(LOCKED_FOLDER_SUFFIX):
                         subfolder = subfolder[:-len(LOCKED_FOLDER_SUFFIX)]
 
-                    subfolder = private_template % subfolder
+                    if self.sd_layout:
+                        # As in the mockup: «Rareses 🔒», the lock in the accent colour
+                        lock_icon_name = "sd-lock-symbolic"
+                    else:
+                        subfolder = private_template % subfolder
 
-                if current_path in folders and folders[current_path]:
+                if not self.sd_layout and current_path in folders and folders[current_path]:
                     subfolder = has_files_template % subfolder
 
                 parent = add_row(
-                    [subfolder, current_path], select_row=False, parent_iterator=parent
+                    [subfolder, current_path, lock_icon_name], select_row=False, parent_iterator=parent
                 )
 
             if query:
@@ -742,7 +1135,14 @@ class UserBrowse:
         if not folder_path:
             return
 
+        if hasattr(self, "sd_download_folder_button"):
+            self.sd_download_folder_button.set_sensitive(bool(folder_path))
+
         folder_path_split = folder_path.split("\\")
+
+        if self.sd_layout:
+            self._sd_populate_path_bar(folder_path_split)
+            return
 
         for index, folder in enumerate(folder_path_split):
             i_folder_path = "\\".join(folder_path_split[:index + 1])
@@ -803,6 +1203,32 @@ class UserBrowse:
                 else:
                     self.path_bar.add(button)     # pylint: disable=no-member
 
+    def _sd_populate_path_bar(self, folder_path_split):
+        """«D:\\Música › Stereolab › Dots and Loops (1997)»: the drive goes with the first folder, and the
+        folder you're in is bold. Each part opens that folder."""
+
+        num_parts = len(folder_path_split)
+        first_part = 2 if num_parts > 2 and folder_path_split[0].endswith(":") else 1
+
+        for index in range(first_part - 1, num_parts):
+            i_folder_path = "\\".join(folder_path_split[:index + 1])
+            text = i_folder_path if index == first_part - 1 else folder_path_split[index]
+
+            if index >= first_part:
+                separator = Gtk.Image(icon_name="go-next-symbolic")
+                add_css_class(separator, "sd-crumb-sep")
+                self.path_bar.append(separator)  # pylint: disable=no-member
+
+            button = Gtk.Button(label=text or "\\", valign=Gtk.Align.CENTER)
+            add_css_class(button, "flat")
+            add_css_class(button, "sd-crumb")
+
+            if index == num_parts - 1:
+                add_css_class(button, "sd-crumb-current")
+
+            button.connect("clicked", self.on_path_bar_clicked, i_folder_path)
+            self.path_bar.append(button)  # pylint: disable=no-member
+
     def set_active_folder(self, folder_path):
 
         if self.active_folder_path == folder_path:
@@ -833,10 +1259,18 @@ class UserBrowse:
         # Temporarily disable sorting for increased performance
         self.file_list_view.freeze()
 
+        hide_owned = (self.sd_hide_owned and core.ownedfiles is not None
+                      and self.username != config.sections["server"]["login"])
+
         for file_data in reversed(files):
             basename = file_data.path
             size = file_data.size
             file_attributes = file_data.attributes
+
+            if hide_owned and core.ownedfiles.check(basename, size, file_attributes) == OWNED:
+                # «Hide What I Have» (mockup W-Navega)
+                continue
+
             h_size = human_size(size, config.sections["ui"]["file_size_unit"])
             h_quality, bitrate, h_length, length = file_attributes.parse_quality_length(size)
 
@@ -1182,7 +1616,65 @@ class UserBrowse:
 
     # Callbacks (file_list_view) #
 
-    def on_quality_tooltip(self, treeview, iterator):
+    # Souldigger: file list of the mockup (W-Navega) #
+
+    def _get_sd_file_column_overrides(self):
+        """Columns of the mockup: File, Size, Quality, Duration, and «↓ Download» on hover."""
+
+        is_own_list = (self.username == config.sections["server"]["login"])
+        return {
+            "file_type": {"default_visible": False},
+            "filename": {"title": _("File"), "use_markup": True, "text_callback": self._get_sd_file_name_text},
+            "size": {"width": 90},
+            "quality": {"column_type": "text", "width": 190, "use_markup": True,
+                        "text_callback": self._get_sd_quality_text},
+            "length": {"width": 80},
+            "row_action": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
+                           "position": 1001, "width": 110, "default_visible": not is_own_list,
+                           "label_callback": self._get_sd_row_action, "click_callback": self._on_sd_row_action,
+                           "css_classes": ("sd-row-download",)}
+        }
+
+    @staticmethod
+    def _get_sd_owned_state(tree_view, row):
+
+        if core.ownedfiles is None:
+            return None
+
+        return core.ownedfiles.check(
+            tree_view.get_row_value(row, "filename"), tree_view.get_row_value(row, "size_data"),
+            tree_view.get_row_value(row, "file_attributes_data"))
+
+    def _get_sd_file_name_text(self, tree_view, row):
+        """«01 - Brakhage.flac  ja el tens», dimmed when you already have it (D-061)."""
+
+        text = escape_markup(tree_view.get_row_value(row, "filename") or "", quote=False)
+
+        if self.username != config.sections["server"]["login"] and self._get_sd_owned_state(tree_view, row) == OWNED:
+            return (f"<span alpha='60%'>{text}</span>   <span size='small' alpha='60%'>"
+                    + escape_markup(_("you have it"), quote=False) + "</span>")
+
+        return text
+
+    @staticmethod
+    def _get_sd_quality_text(tree_view, row):
+        return format_quality(tree_view.get_row_value(row, "filename") or "",
+                              tree_view.get_row_value(row, "file_attributes_data"), markup=True)
+
+    def _get_sd_row_action(self, _tree_view, _row):
+
+        if self.username == config.sections["server"]["login"]:
+            return "", None
+
+        return _("Download"), "sd-row-download"
+
+    def _on_sd_row_action(self, tree_view, row):
+
+        self.selected_files.clear()
+        self.selected_files[tree_view.get_row_value(row, "filename")] = tree_view.get_row_value(row, "size_data")
+        self.on_download_files()
+
+    def _on_quality_tooltip(self, treeview, iterator):
 
         file_attributes = treeview.get_row_value(iterator, "file_attributes_data")
 

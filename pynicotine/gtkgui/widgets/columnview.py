@@ -53,7 +53,7 @@ class Row(GObject.Object):
 class _Cell:
     """The widgets of one cell while it's bound to a row."""
 
-    __slots__ = ("view", "column_id", "column_data", "widget", "label", "expander", "row", "list_item")
+    __slots__ = ("view", "column_id", "column_data", "widget", "label", "expander", "row", "list_item", "end_image")
 
     def __init__(self, view, column_id, column_data):
 
@@ -65,6 +65,7 @@ class _Cell:
         self.expander = None
         self.row = None
         self.list_item = None
+        self.end_image = None
 
     def update(self):
 
@@ -132,6 +133,12 @@ class _Cell:
                         attributes.insert(Pango.attr_weight_new(weight))
 
                 target.set_attributes(attributes)
+
+            if self.end_image is not None:
+                # Small icon after the text, e.g. the lock of a locked folder
+                end_icon_name = row.values[view.column_index[column_data["end_icon_column"]]]
+                self.end_image.set_visible(bool(end_icon_name))
+                self.end_image.set_from_icon_name(end_icon_name or None)
 
         elif column_type == "progress":
             fraction = max(min((value or 0) / 100, 1), 0)
@@ -472,6 +479,25 @@ class ColumnTreeView:
                 add_css_class(label, "numeric")
 
             cell.label = cell.widget = label
+
+            if column_data.get("start_icon") or column_data.get("end_icon_column"):
+                # «🗀 Name 🔒», as in the folder trees of the mockups
+                box = Gtk.Box(spacing=8)
+
+                if column_data.get("start_icon"):
+                    start_image = Gtk.Image(icon_name=column_data["start_icon"])
+                    add_css_class(start_image, "sd-cell-start-icon")
+                    box.append(start_image)
+
+                label.set_hexpand(False)
+                box.append(label)
+
+                if column_data.get("end_icon_column"):
+                    cell.end_image = Gtk.Image(visible=False)
+                    add_css_class(cell.end_image, "sd-cell-end-icon")
+                    box.append(cell.end_image)
+
+                cell.widget = box
 
         elif column_type == "progress":
             progress_bar = Gtk.ProgressBar(valign=Gtk.Align.CENTER, hexpand=True)
