@@ -542,7 +542,7 @@ class UPnP(BaseImplementation):
             public_port=self.port,
             private_ip=self.local_ip_address,
             private_port=self.port,
-            mapping_description="NicotinePlus",
+            mapping_description="Souldigger",
             lease_duration=lease_duration
         )
 

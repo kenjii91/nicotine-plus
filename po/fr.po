@@ -14253,7 +14253,7 @@ msgstr "Langue (nécessite un redémarrage) :"
 
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:165
 msgid "When closing window:"
-msgstr "Lors de la fermeture de Nicotine+ :"
+msgstr "Lors de la fermeture de la fenêtre :"
 
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:202
 msgid "Enable sound for popup notifications"

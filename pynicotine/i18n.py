@@ -41,6 +41,10 @@ LANGUAGES: tuple[tuple[str, str], ...] = (
 # Add a language here when its .po has every text translated (test_i18n checks it).
 OFFERED_LANGUAGES: tuple[tuple[str, str], ...] = (
     ("ca", "Català"),
+    ("de", "Deutsch"),
+    ("es_ES", "Español"),
+    ("fr", "Français"),
+    ("it", "Italiano")
 )
 DEFAULT_LANGUAGE = "ca"
 
