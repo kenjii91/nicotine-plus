@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:24+0000\n"
+"POT-Creation-Date: 2026-12-12 12:27+0000\n"
 "PO-Revision-Date: 2023-07-25 18:31+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -1415,15 +1415,15 @@ msgstr "Įveskite naują virtualų pavadinimą \"%(dir)s\":"
 msgid "_Rename"
 msgstr "Failo pavadinimas"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2925
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2928
 #: pynicotine/gtkgui/transfers.py:1840 pynicotine/gtkgui/userbrowse.py:2072
 #, fuzzy
 msgid "Collapse All"
 msgstr "Išplėsti / sutraukti visus"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2932
-#: pynicotine/gtkgui/search.py:2940 pynicotine/gtkgui/transfers.py:1847
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2935
+#: pynicotine/gtkgui/search.py:2943 pynicotine/gtkgui/transfers.py:1847
 #: pynicotine/gtkgui/transfers.py:1855 pynicotine/gtkgui/userbrowse.py:2076
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
@@ -3398,7 +3398,7 @@ msgstr ""
 msgid "Private Message from %(user)s"
 msgstr "Asmeninė žinutė nuo %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1784
+#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1787
 #, fuzzy
 msgid "Wishlist Results Found"
 msgstr "Rasti pageidavimų sąrašo rezultatai"
@@ -4869,12 +4869,12 @@ msgstr ""
 msgid "Why: %s"
 msgstr ""
 
-#: pynicotine/gtkgui/sddiscover.py:672 pynicotine/gtkgui/search.py:1477
+#: pynicotine/gtkgui/sddiscover.py:672 pynicotine/gtkgui/search.py:1480
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/sddiscover.py:677 pynicotine/gtkgui/search.py:1480
+#: pynicotine/gtkgui/sddiscover.py:677 pynicotine/gtkgui/search.py:1483
 #: pynicotine/gtkgui/userbrowse.py:1681 pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr ""
@@ -8982,14 +8982,21 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1419
+msgid ""
+"What the other person's program says about the file. A FLAC can be an MP3 in "
+"disguise: when the download finishes, Souldigger can check it and mark it "
+"«FLAC checked» or «FLAC suspect»."
+msgstr ""
+
+#: pynicotine/gtkgui/search.py:1422
 msgid "Queue · Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1461
+#: pynicotine/gtkgui/search.py:1464
 msgid "you banned them"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1512
+#: pynicotine/gtkgui/search.py:1515
 #, python-format
 msgid "shares %(num)s file"
 msgid_plural "shares %(num)s files"
@@ -8997,63 +9004,63 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: pynicotine/gtkgui/search.py:1517
+#: pynicotine/gtkgui/search.py:1520
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1517
+#: pynicotine/gtkgui/search.py:1520
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1547
+#: pynicotine/gtkgui/search.py:1550
 #, fuzzy
 msgid "Clear Filters"
 msgstr "Valyti filtro retrospektyvą"
 
-#: pynicotine/gtkgui/search.py:1550
+#: pynicotine/gtkgui/search.py:1553
 #, fuzzy
 msgid "Restore Filters"
 msgstr "Patikrinti filtrus"
 
-#: pynicotine/gtkgui/search.py:1639
+#: pynicotine/gtkgui/search.py:1642
 #, fuzzy
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr ""
 "Neįmanoma nuskaityti vartotojo IP %s, nes šis vartotojas yra neprisijungęs"
 
-#: pynicotine/gtkgui/search.py:1899
+#: pynicotine/gtkgui/search.py:1902
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1900
+#: pynicotine/gtkgui/search.py:1903
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2284 pynicotine/gtkgui/userbrowse.py:1667
+#: pynicotine/gtkgui/search.py:2287 pynicotine/gtkgui/userbrowse.py:1667
 msgid "you have it"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2287
+#: pynicotine/gtkgui/search.py:2290
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2304
+#: pynicotine/gtkgui/search.py:2307
 msgid "_Filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2310
+#: pynicotine/gtkgui/search.py:2313
 #, fuzzy, python-format
 msgid "_Result Filters [%d]"
 msgstr "_Result filtrai [%d]"
 
-#: pynicotine/gtkgui/search.py:2312 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2315 pynicotine/gtkgui/ui/search.ui:206
 #, fuzzy
 msgid "_Result Filters"
 msgstr "Patikrinti filtrus"
 
-#: pynicotine/gtkgui/search.py:2323
+#: pynicotine/gtkgui/search.py:2326
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
@@ -9061,44 +9068,44 @@ msgstr[0] "%s Pasirinktas (-i) failas (-ai)"
 msgstr[1] "%s Pasirinktas (-i) failas (-ai)"
 msgstr[2] "%s Pasirinktas (-i) failas (-ai)"
 
-#: pynicotine/gtkgui/search.py:2385
+#: pynicotine/gtkgui/search.py:2388
 #, fuzzy
 msgid "Add Wi_sh"
 msgstr "Pridėti Wi_sh"
 
-#: pynicotine/gtkgui/search.py:2391
+#: pynicotine/gtkgui/search.py:2394
 #, fuzzy
 msgid "Remove Wi_sh"
 msgstr "Pašalinti alternatyvų vardą"
 
-#: pynicotine/gtkgui/search.py:2399
+#: pynicotine/gtkgui/search.py:2402
 msgid "In Wishes"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2399
+#: pynicotine/gtkgui/search.py:2402
 msgid "Save as Wish"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2441
+#: pynicotine/gtkgui/search.py:2444
 msgid "Select All Their Results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2442
+#: pynicotine/gtkgui/search.py:2445
 #, fuzzy
 msgid "Select User's Results"
 msgstr "Pasirinkite naudotojų siuntimus"
 
-#: pynicotine/gtkgui/search.py:2570
+#: pynicotine/gtkgui/search.py:2573
 #, fuzzy, python-format
 msgid "Total: %s"
 msgstr "Bendras"
 
-#: pynicotine/gtkgui/search.py:2573 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2576 pynicotine/gtkgui/ui/search.ui:126
 #, fuzzy
 msgid "Results"
 msgstr "Rezultatai"
 
-#: pynicotine/gtkgui/search.py:2586
+#: pynicotine/gtkgui/search.py:2589
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
@@ -9106,7 +9113,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: pynicotine/gtkgui/search.py:2589
+#: pynicotine/gtkgui/search.py:2592
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
@@ -9114,37 +9121,37 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: pynicotine/gtkgui/search.py:2654
+#: pynicotine/gtkgui/search.py:2657
 #, fuzzy
 msgid "Download _File"
 msgstr "Atsisiųsti filtrus"
 
-#: pynicotine/gtkgui/search.py:2654
+#: pynicotine/gtkgui/search.py:2657
 #, fuzzy
 msgid "Download _Files"
 msgstr "Atsisiųsti filtrus"
 
-#: pynicotine/gtkgui/search.py:2658 pynicotine/gtkgui/userbrowse.py:1723
+#: pynicotine/gtkgui/search.py:2661 pynicotine/gtkgui/userbrowse.py:1723
 #, fuzzy
 msgid "Download File _To…"
 msgstr "Atsisiųsti failą (-us) _To…"
 
-#: pynicotine/gtkgui/search.py:2658 pynicotine/gtkgui/userbrowse.py:1723
+#: pynicotine/gtkgui/search.py:2661 pynicotine/gtkgui/userbrowse.py:1723
 #, fuzzy
 msgid "Download Files _To…"
 msgstr "Atsisiųsti failą (-us) _To…"
 
-#: pynicotine/gtkgui/search.py:2670
+#: pynicotine/gtkgui/search.py:2673
 #, fuzzy
 msgid "_Download Folder…"
 msgstr "Atsisiųsti F_older (-us) į…"
 
-#: pynicotine/gtkgui/search.py:2670
+#: pynicotine/gtkgui/search.py:2673
 #, fuzzy
 msgid "_Download Folders…"
 msgstr "Atsisiųsti F_older (-us) į…"
 
-#: pynicotine/gtkgui/search.py:2762 pynicotine/gtkgui/userbrowse.py:1765
+#: pynicotine/gtkgui/search.py:2765 pynicotine/gtkgui/userbrowse.py:1765
 #, fuzzy
 msgid "Select Destination Folder for Files"
 msgstr "Pasirinkite failo (-ų) atsisiuntimo iš vartotojo paskirties vietą"
@@ -9771,17 +9778,17 @@ msgstr "liko %(days)s"
 msgid "Gift Privileges"
 msgstr "Suteikti privilegijas"
 
-#: pynicotine/gtkgui/widgets/columnview.py:1279
+#: pynicotine/gtkgui/widgets/columnview.py:1321
 #, python-format
 msgid "%(bits)s bits · %(rate)s kHz"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1285
+#: pynicotine/gtkgui/widgets/columnview.py:1327
 #, python-format
 msgid "~%(bitrate)s kbps · VBR"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1287
+#: pynicotine/gtkgui/widgets/columnview.py:1329
 #, python-format
 msgid "%(bitrate)s kbps"
 msgstr ""

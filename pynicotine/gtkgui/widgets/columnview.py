@@ -465,6 +465,48 @@ class ColumnTreeView:
 
         self._create_column_menu()
 
+        if any(column_data.get("header_info") for column_data in self._columns.values()):
+            self.widget.connect("map", self._on_map_add_header_infos)
+
+    def _on_map_add_header_infos(self, *_args):
+        GLib.idle_add(self._add_header_infos)
+
+    def _add_header_infos(self):
+        """«Quality ⓘ» (W-Cerca): an info icon after the title, with its explanation on hover. GTK has no API for
+        widgets in a column title, so it goes inside the title GTK makes; without it, the title stays as is."""
+
+        header = self.widget.get_first_child()
+
+        while header is not None and header.get_css_name() != "header":
+            header = header.get_next_sibling()
+
+        if header is None:
+            return False
+
+        visible_columns = [column for column in self.widget.get_columns() if column.get_visible()]
+        title_widget = header.get_first_child()
+
+        for column in visible_columns:
+            if title_widget is None:
+                break
+
+            text = self._columns.get(column.get_id(), {}).get("header_info")
+            title_box = title_widget.get_first_child()
+
+            if text and title_box is not None and not getattr(title_widget, "sd_has_info", False):
+                info_icon = Gtk.Image(icon_name="sd-info-symbolic", margin_start=4)
+                add_css_class(info_icon, "sd-header-info")
+
+                if isinstance(title_box, Gtk.Box):
+                    title_label = title_box.get_first_child()
+                    title_box.insert_child_after(info_icon, title_label)
+                    title_widget.set_tooltip_text(text)
+                    title_widget.sd_has_info = True
+
+            title_widget = title_widget.get_next_sibling()
+
+        return False
+
     def _show_column_menu(self, pos_x, pos_y):
 
         rectangle = Gdk.Rectangle()

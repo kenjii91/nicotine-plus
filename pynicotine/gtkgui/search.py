@@ -1415,7 +1415,10 @@ class Search:
                          "tag_callback": self._get_owned_tag, "tag_classes": ("sd-cell-tag-accent",)},
             "size": {"position": 1, "width": 90, "sensitive_column": None},
             "quality": {"column_type": "text", "position": 2, "width": 170, "use_markup": True,
-                        "text_callback": self.get_quality_text, "sensitive_column": None},
+                        "text_callback": self.get_quality_text, "sensitive_column": None,
+                        "header_info": _("What the other person's program says about the file. A FLAC can be an "
+                                         "MP3 in disguise: when the download finishes, Souldigger can check it and "
+                                         "mark it «FLAC checked» or «FLAC suspect».")},
             "speed": {"column_type": "text", "title": _("Queue · Speed"), "position": 3, "width": 170,
                       "text_callback": self.get_queue_speed_text, "sensitive_column": None},
             "row_action": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,

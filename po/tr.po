@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:24+0000\n"
+"POT-Creation-Date: 2026-12-12 12:27+0000\n"
 "PO-Revision-Date: 2026-09-13 16:12+0000\n"
 "Last-Translator: Oğuz Ersen <oguz@ersen.moe>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -1315,14 +1315,14 @@ msgstr "'%s' için yeni klasör adı girin:"
 msgid "_Rename"
 msgstr "_Yeniden Adlandır"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2925
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2928
 #: pynicotine/gtkgui/transfers.py:1840 pynicotine/gtkgui/userbrowse.py:2072
 msgid "Collapse All"
 msgstr "Tümünü Daralt"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2932
-#: pynicotine/gtkgui/search.py:2940 pynicotine/gtkgui/transfers.py:1847
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2935
+#: pynicotine/gtkgui/search.py:2943 pynicotine/gtkgui/transfers.py:1847
 #: pynicotine/gtkgui/transfers.py:1855 pynicotine/gtkgui/userbrowse.py:2076
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
@@ -3124,7 +3124,7 @@ msgstr ""
 msgid "Private Message from %(user)s"
 msgstr "%(user)s Kullanıcısından Özel Mesaj"
 
-#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1784
+#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1787
 msgid "Wishlist Results Found"
 msgstr "İstek Listesi Sonuçları Bulundu"
 
@@ -4562,12 +4562,12 @@ msgstr ""
 msgid "Why: %s"
 msgstr ""
 
-#: pynicotine/gtkgui/sddiscover.py:672 pynicotine/gtkgui/search.py:1477
+#: pynicotine/gtkgui/sddiscover.py:672 pynicotine/gtkgui/search.py:1480
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/sddiscover.py:677 pynicotine/gtkgui/search.py:1480
+#: pynicotine/gtkgui/sddiscover.py:677 pynicotine/gtkgui/search.py:1483
 #: pynicotine/gtkgui/userbrowse.py:1681 pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr ""
@@ -8633,152 +8633,159 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1419
+msgid ""
+"What the other person's program says about the file. A FLAC can be an MP3 in "
+"disguise: when the download finishes, Souldigger can check it and mark it "
+"«FLAC checked» or «FLAC suspect»."
+msgstr ""
+
+#: pynicotine/gtkgui/search.py:1422
 msgid "Queue · Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1461
+#: pynicotine/gtkgui/search.py:1464
 msgid "you banned them"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1512
+#: pynicotine/gtkgui/search.py:1515
 #, python-format
 msgid "shares %(num)s file"
 msgid_plural "shares %(num)s files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:1517
+#: pynicotine/gtkgui/search.py:1520
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1517
+#: pynicotine/gtkgui/search.py:1520
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1547
+#: pynicotine/gtkgui/search.py:1550
 msgid "Clear Filters"
 msgstr "Filtreleri Temizle"
 
-#: pynicotine/gtkgui/search.py:1550
+#: pynicotine/gtkgui/search.py:1553
 msgid "Restore Filters"
 msgstr "Filtreleri Geri Yükle"
 
-#: pynicotine/gtkgui/search.py:1639
+#: pynicotine/gtkgui/search.py:1642
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr ""
 "Çevrim dışı olduğunuz için diğer kullanıcılar tarafından paylaşılan dosyalar "
 "aranamıyor"
 
-#: pynicotine/gtkgui/search.py:1899
+#: pynicotine/gtkgui/search.py:1902
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1900
+#: pynicotine/gtkgui/search.py:1903
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2284 pynicotine/gtkgui/userbrowse.py:1667
+#: pynicotine/gtkgui/search.py:2287 pynicotine/gtkgui/userbrowse.py:1667
 msgid "you have it"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2287
+#: pynicotine/gtkgui/search.py:2290
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2304
+#: pynicotine/gtkgui/search.py:2307
 msgid "_Filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2310
+#: pynicotine/gtkgui/search.py:2313
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "_Sonuç Filtreleri [%d]"
 
-#: pynicotine/gtkgui/search.py:2312 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2315 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "_Sonuç Filtreleri"
 
-#: pynicotine/gtkgui/search.py:2323
+#: pynicotine/gtkgui/search.py:2326
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%(num)s Dosya Seçildi"
 msgstr[1] "%(num)s Dosya Seçildi"
 
-#: pynicotine/gtkgui/search.py:2385
+#: pynicotine/gtkgui/search.py:2388
 msgid "Add Wi_sh"
 msgstr "_Dilek Ekle"
 
-#: pynicotine/gtkgui/search.py:2391
+#: pynicotine/gtkgui/search.py:2394
 msgid "Remove Wi_sh"
 msgstr "_Dileği Kaldır"
 
-#: pynicotine/gtkgui/search.py:2399
+#: pynicotine/gtkgui/search.py:2402
 msgid "In Wishes"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2399
+#: pynicotine/gtkgui/search.py:2402
 msgid "Save as Wish"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2441
+#: pynicotine/gtkgui/search.py:2444
 msgid "Select All Their Results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2442
+#: pynicotine/gtkgui/search.py:2445
 msgid "Select User's Results"
 msgstr "Kullanıcının Sonuçlarını Seç"
 
-#: pynicotine/gtkgui/search.py:2570
+#: pynicotine/gtkgui/search.py:2573
 #, python-format
 msgid "Total: %s"
 msgstr "Toplam: %s"
 
-#: pynicotine/gtkgui/search.py:2573 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2576 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "Sonuçlar"
 
-#: pynicotine/gtkgui/search.py:2586
+#: pynicotine/gtkgui/search.py:2589
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2589
+#: pynicotine/gtkgui/search.py:2592
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2654
+#: pynicotine/gtkgui/search.py:2657
 msgid "Download _File"
 msgstr "_Dosyayı İndir"
 
-#: pynicotine/gtkgui/search.py:2654
+#: pynicotine/gtkgui/search.py:2657
 msgid "Download _Files"
 msgstr "_Dosyaları İndir"
 
-#: pynicotine/gtkgui/search.py:2658 pynicotine/gtkgui/userbrowse.py:1723
+#: pynicotine/gtkgui/search.py:2661 pynicotine/gtkgui/userbrowse.py:1723
 msgid "Download File _To…"
 msgstr "Dosyayı _Şuraya İndir…"
 
-#: pynicotine/gtkgui/search.py:2658 pynicotine/gtkgui/userbrowse.py:1723
+#: pynicotine/gtkgui/search.py:2661 pynicotine/gtkgui/userbrowse.py:1723
 msgid "Download Files _To…"
 msgstr "Dosyaları _Şuraya İndir…"
 
-#: pynicotine/gtkgui/search.py:2670
+#: pynicotine/gtkgui/search.py:2673
 msgid "_Download Folder…"
 msgstr "K_lasörü İndir…"
 
-#: pynicotine/gtkgui/search.py:2670
+#: pynicotine/gtkgui/search.py:2673
 msgid "_Download Folders…"
 msgstr "K_lasörleri İndir…"
 
-#: pynicotine/gtkgui/search.py:2762 pynicotine/gtkgui/userbrowse.py:1765
+#: pynicotine/gtkgui/search.py:2765 pynicotine/gtkgui/userbrowse.py:1765
 msgid "Select Destination Folder for Files"
 msgstr "Dosyalar için Hedef Klasörü Seç"
 
@@ -9337,17 +9344,17 @@ msgstr "%(days)s gün kaldı"
 msgid "Gift Privileges"
 msgstr "Ayrıcalık Hediye Et"
 
-#: pynicotine/gtkgui/widgets/columnview.py:1279
+#: pynicotine/gtkgui/widgets/columnview.py:1321
 #, python-format
 msgid "%(bits)s bits · %(rate)s kHz"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1285
+#: pynicotine/gtkgui/widgets/columnview.py:1327
 #, python-format
 msgid "~%(bitrate)s kbps · VBR"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1287
+#: pynicotine/gtkgui/widgets/columnview.py:1329
 #, python-format
 msgid "%(bitrate)s kbps"
 msgstr ""
