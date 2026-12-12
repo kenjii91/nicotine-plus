@@ -316,8 +316,12 @@ class MyShares:
         self.stack.set_visible_child_name(page_id)
         self.files_tools.set_visible(page_id == "files")
 
-    def show_requests(self):
+    def show_requests(self, request_page=None):
+
         self.view_buttons["requests"].set_active(True)
+
+        if request_page is not None and hasattr(self, "request_tab_buttons"):
+            self.request_tab_buttons[request_page].set_active(True)
 
     def on_focus(self, *_args):
 

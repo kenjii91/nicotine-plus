@@ -15,6 +15,7 @@ from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Graphene
+from gi.repository import Gsk
 from gi.repository import Gtk
 
 import pynicotine
@@ -63,7 +64,7 @@ class Row:
 
     def __init__(self, kind, title, subtitle="", section=None, key=None, options=None, minimum=0, maximum=0,
                  unit="", get=None, set=None,  # pylint: disable=redefined-builtin
-                 apply=None, button=None, callback=None, sensitive=None):
+                 apply=None, button=None, callback=None, sensitive=None, link=None):
 
         self.kind = kind
         self.title = title
@@ -80,6 +81,7 @@ class Row:
         self.button = button
         self.callback = callback
         self.sensitive = sensitive
+        self.link = link  # "page": goes to another place in Souldigger (›); "web": opens the browser (↗)
         self.widget = None
 
     changed_callback = None
@@ -290,11 +292,61 @@ def _set_notification_kind(kind, value):
     notifications["sd_kinds"] = kinds
 
 
+class _Clamp(Gtk.Widget):
+    """The content of a section no wider than a readable column, centred, as in Windows 11 Settings (D-338).
+    Without it, on a big screen the controls ended up far away from their text."""
+
+    __gtype_name__ = "SouldiggerSettingsClamp"
+
+    def __init__(self, child, maximum):
+
+        super().__init__(hexpand=True)
+        self.child = child
+        self.maximum = maximum
+        child.set_parent(self)
+
+    def _get_maximum(self):
+
+        from pynicotine.gtkgui.widgets.theme import get_ui_scale
+        return int(self.maximum * get_ui_scale())
+
+    def do_measure(self, orientation, for_size):
+
+        if orientation == Gtk.Orientation.HORIZONTAL:
+            minimum, natural, _min_baseline, _nat_baseline = self.child.measure(orientation, for_size)
+            return minimum, max(minimum, min(natural, self._get_maximum())), -1, -1
+
+        if for_size >= 0:
+            child_minimum, _natural, _min_baseline, _nat_baseline = self.child.measure(
+                Gtk.Orientation.HORIZONTAL, -1)
+            for_size = max(child_minimum, min(for_size, self._get_maximum()))
+
+        minimum, natural, _min_baseline, _nat_baseline = self.child.measure(orientation, for_size)
+        return minimum, natural, -1, -1
+
+    def do_size_allocate(self, width, height, baseline):
+
+        child_minimum, _natural, _min_baseline, _nat_baseline = self.child.measure(Gtk.Orientation.HORIZONTAL, -1)
+        child_width = max(child_minimum, min(width, self._get_maximum()))
+        position = Graphene.Point()
+        position.x = (width - child_width) // 2
+        position.y = 0
+        self.child.allocate(child_width, height, baseline, Gsk.Transform().translate(position))
+
+    def do_dispose(self):
+
+        if self.child is not None:
+            self.child.unparent()
+            self.child = None
+
+
 class SouldiggerSettings:
     """Settings inside the main window, as in B-Config (Víctor, 12-12: «in the big window, integrated»)."""
 
     LONG_TEXT_KEYS = {"leecher_message", "autoreply", "lock_message", "unlock_message"}
     RESTORABLE_TEXT_KEYS = {"leecher_message", "lock_message", "unlock_message"}
+
+    CONTENT_WIDTH = 1000  # Windows 11 Settings keeps its cards about this wide
 
     def __init__(self, application):
 
@@ -339,7 +391,8 @@ class SouldiggerSettings:
         # Results of the search: every option that matches, from all sections
         self.results_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=24,
                                    margin_end=24, margin_top=20, margin_bottom=24)
-        results_scrolled = Gtk.ScrolledWindow(child=self.results_box, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        results_scrolled = Gtk.ScrolledWindow(child=_Clamp(self.results_box, self.CONTENT_WIDTH),
+                                              hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.stack.add_named(results_scrolled, "search-results")
 
         # Esc goes back to where you were, as the ← in the title bar
@@ -409,7 +462,7 @@ class SouldiggerSettings:
             group(_("What You Share")),
             Row("button", _("Shared folders"),
                 _("You can add more and put locks on them in My Shares"), button=_("Go There"),
-                callback=self.on_show_my_shares),
+                callback=self.on_show_my_shares, link="page"),
             group(_("Rules")),
             Row("choice", _("Minimum files to download from you"),
                 _("Whoever shares fewer can't download anything from you, and you also have to meet it to "
@@ -420,20 +473,17 @@ class SouldiggerSettings:
                   "minimum. It only affects you"), "souldigger", "own_minimum_grace_days",
                 options=[(0, _("None"))] + [(value, _("%s days") % value) for value in (7, 14, 30, 60)]),
             group(_("Access Requests")),
-            Row("switch", _("Accept people in my groups automatically"),
-                _("When someone presses «Request Access». Otherwise, we ask you each time"), "souldigger",
-                "requests_accept_groups"),
-            Row("switch", _("Accept people who have downloaded from me before automatically"), "",
-                "souldigger", "requests_accept_downloaded"),
+            # One place for the rules, where the requests are (D-338); here, the way there
+            Row("button", _("Automatic rules"),
+                _("Who is accepted without asking you and which repeated requests are ignored"),
+                callback=self.on_show_request_rules, link="page"),
             ADVANCED,
             Row("switch", _("Rescan shares every day"),
                 _("Changes are also detected while the program is open"), "transfers", "rescan_shares_daily",
                 apply=core.shares.start_rescan_daily_timer),
-            Row("switch", _("Ignore repeated requests for 24 hours"),
-                _("If the same person asks again for the same thing"), "souldigger", "requests_ignore_repeats"),
             Row("choice", _("Folder tree when opening"), _("In Shared Folders"), "souldigger", "myshares_tree",
                 options=[("folded", _("Folded")), ("remember", _("As I left it"))]),
-            group(_("Rules")),
+            group(_("Those Who Don't Share")),
             Row("switch", _("Slow down whoever downloads a lot without sharing anything"),
                 _("An optional rule, on top of the minimum"), "souldigger", "heavy_downloaders"),
             Row("choice", _("If someone has downloaded more than"), _("files from me and shares nothing"),
@@ -607,7 +657,7 @@ class SouldiggerSettings:
                           "computer is what Soulseek needs, or what you ask for. Soulseek is not encrypted: the "
                           "server and other users can see your username, your IP address and what you share.")),
             Row("button", _("How it works"), _("We explain it in the help, with what the server and others see"),
-                button=_("Read It"), callback=self.on_privacy_help),
+                button=_("Read It"), callback=self.on_privacy_help, link="page"),
             group(_("Your Profile")),
             Row("switch", _("Show my picture"), _("Soulseek shows it to everyone, in any program"), "userinfo",
                 "picture_visible")
@@ -689,7 +739,8 @@ class SouldiggerSettings:
             Row("switch", _("Save chat rooms"), "", "logging", "chatrooms"),
             Row("switch", _("Save the transfer history"), _("All downloads and uploads, with date and user"),
                 "logging", "transfers"),
-            Row("button", _("Logs folder"), _get_logs_folder(), button=_("Open"), callback=self.on_open_logs),
+            Row("button", _("Logs folder"), _get_logs_folder(), button=_("Open"), callback=self.on_open_logs,
+                link="web"),
             Row("switch", _("Save a log for errors"),
                 _("Only what the program does, never chats. 7 days, and only on this computer. If something "
                   "fails, «Report an Error» can add it"), "logging", "sd_error_log"),
@@ -721,11 +772,11 @@ class SouldiggerSettings:
             Row("button", _("Free software · GPL 3.0 or later"),
                 _("You can use it, study it, change it and share it under this license. It comes as it is, "
                   "without any warranty"), button=_("Read the License"),
-                callback=lambda *_args: open_uri(LICENSE_URL)),
+                callback=lambda *_args: open_uri(LICENSE_URL), link="web"),
             Row("button", _("Source code"), SOURCE_URL.replace("https://", ""), button=_("Open on GitHub"),
-                callback=lambda *_args: open_uri(SOURCE_URL)),
+                callback=lambda *_args: open_uri(SOURCE_URL), link="web"),
             Row("button", _("Original project: Nicotine+"), NICOTINE_URL.replace("https://", ""),
-                button=_("Open"), callback=lambda *_args: open_uri(NICOTINE_URL)),
+                button=_("Open"), callback=lambda *_args: open_uri(NICOTINE_URL), link="web"),
             group(_("Support Soulseek")),
             Row("label", _("Privilege days you have left"),
                 _("You can gift some to someone from their menu: Gift Privilege Days"), get=_get_privilege_days),
@@ -733,16 +784,16 @@ class SouldiggerSettings:
                 _("The Soulseek network lives on donations. If you make one, you get «privileges» for a while: "
                   "you go first in everyone's queues. It's done on the official Soulseek website and Souldigger "
                   "gets nothing from it"), button=_("Open slsknet.org"),
-                callback=lambda *_args: core.users.request_check_privileges(should_open_url=True)),
+                callback=lambda *_args: core.users.request_check_privileges(should_open_url=True), link="web"),
             # D-261 to D-264: only when there's a donation link
             *([group(_("Support Souldigger")),
                Row("button", _("Make a donation"),
                    _("Souldigger is free and open source. A donation doesn't put you ahead in any queue: it's just "
                      "a way of saying thank you"), button=_("Open GitHub Sponsors"),
-                   callback=lambda *_args: open_uri(DONATION_URL))] if DONATION_URL else []),
+                   callback=lambda *_args: open_uri(DONATION_URL), link="web")] if DONATION_URL else []),
             group(_("Help and Suggestions")),
             Row("button", _("Help and keyboard shortcuts"), _("A short guide to Soulseek and all the shortcuts (F1)"),
-                button=_("Open the Help"), callback=self.on_help),
+                button=_("Open the Help"), callback=self.on_help, link="page"),
             Row("button", _("Something doesn't work?"),
                 _("We prepare a report you can read before sending it. Nothing is sent by itself"),
                 button=_("Report an Error…"), callback=self.on_report_error)
@@ -767,7 +818,8 @@ class SouldiggerSettings:
 
     def _create_page(self, section_id, title, rows):
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=24, margin_end=24,
+        # 4 px between cards, as in Windows 11 Settings (D-338)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=24, margin_end=24,
                       margin_top=20, margin_bottom=24)
 
         header = Gtk.Box(spacing=12, margin_bottom=8)
@@ -812,24 +864,8 @@ class SouldiggerSettings:
 
             parent = advanced_box if advanced_box is not None else box
 
-            if row.kind == "group" and advanced_box is not None:
-                # The advanced options all in one card, with small headings between lines (PC review M11)
-                if card is None:
-                    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-                    add_css_class(card, "sd-card")
-                    add_css_class(card, "sd-settings-card")
-                    parent.append(card)
-
-                if card.get_first_child() is not None:
-                    card.append(Gtk.Separator())
-
-                label = Gtk.Label(label=row.title, xalign=0, margin_start=16, margin_top=8, margin_bottom=4)
-                add_css_class(label, "sd-advanced-group")
-                card.append(label)
-                continue
-
             if row.kind == "group":
-                label = Gtk.Label(label=row.title, xalign=0, margin_top=12, margin_bottom=4)
+                label = Gtk.Label(label=row.title, xalign=0, margin_top=20, margin_bottom=4)
                 add_css_class(label, "sd-group-title")
                 parent.append(label)
                 card = None
@@ -849,16 +885,15 @@ class SouldiggerSettings:
             card.append(row_widget)
             self.all_rows.append((section_id, row))
 
-            if advanced_box is None:
-                # As in B-Config: each main option in its own card; the advanced ones together
-                card = None
+            # Each option in its own card, the advanced ones too, as in Windows 11 Settings (D-338)
+            card = None
 
         if section_id not in {"about", "privacy"}:
             restore = Gtk.Button(label=_("Restore This Section"), halign=Gtk.Align.START, margin_top=24)
             restore.connect("clicked", self.on_restore_section, rows, title)
             box.append(restore)
 
-        scrolled = Gtk.ScrolledWindow(child=box, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        scrolled = Gtk.ScrolledWindow(child=_Clamp(box, self.CONTENT_WIDTH), hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.section_boxes[section_id] = scrolled
         return scrolled
 
@@ -899,6 +934,17 @@ class SouldiggerSettings:
 
             return box
 
+        if row.link is not None:
+            # The whole card takes you there, with › (or ↗ for the web), as in Windows 11 Settings (D-338)
+            icon = Gtk.Image(icon_name="sd-chevron-right-symbolic" if row.link == "page" else "external-link-symbolic",
+                             valign=Gtk.Align.CENTER)
+            add_css_class(icon, "sd-t2")
+            box.append(icon)
+            link_button = Gtk.Button(child=box, tooltip_text=row.button if row.link == "web" else None)
+            add_css_class(link_button, "sd-settings-link")
+            link_button.connect("clicked", lambda *_args: row.callback())
+            return link_button
+
         control = self._create_control(row)
 
         if control is not None:
@@ -923,9 +969,17 @@ class SouldiggerSettings:
     def _create_control(self, row):
 
         if row.kind == "switch":
-            row.widget = Gtk.Switch(active=bool(row.get_value()))
+            # «On» / «Off» next to the switch, as in Windows 11 Settings (D-338)
+            box = Gtk.Box(spacing=12)
+            state_label = Gtk.Label(xalign=1)
+            add_css_class(state_label, "sd-switch-state")
+            row.widget = Gtk.Switch(active=bool(row.get_value()), valign=Gtk.Align.CENTER)
             row.widget.connect("notify::active", lambda switch, _param: row.set_value(switch.get_active()))
-            return row.widget
+            row.widget.connect("notify::active", self._on_switch_state, state_label)
+            self._on_switch_state(row.widget, None, state_label)
+            box.append(state_label)
+            box.append(row.widget)
+            return box
 
         if row.kind == "choice":
             values = [value for value, _label in row.options]
@@ -1000,6 +1054,10 @@ class SouldiggerSettings:
             return row.widget
 
         return None
+
+    @staticmethod
+    def _on_switch_state(switch, _param, label):
+        label.set_label(_("On") if switch.get_active() else _("Off"))
 
     def _create_order(self, row):
         """The order of the tabs at the top (D-324, D-337): a preview of the bar as it will look, and a list
@@ -1662,6 +1720,11 @@ class SouldiggerSettings:
 
     def on_clear_history(self):
         self.application.window.search.clear_search_history()
+
+    def on_show_request_rules(self):
+
+        self.on_show_my_shares()
+        self.application.window.myshares.show_requests("rules")
 
     def on_privacy_help(self):
         self.application.show_help("privacy")

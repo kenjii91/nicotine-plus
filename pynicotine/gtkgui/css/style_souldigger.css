@@ -1533,3 +1533,16 @@ columnview.sd-browse-tree > listview > row:selected:hover,
 list.sd-wishes-list > row:selected:hover,
 list.sd-request-list > row:selected:hover,
 treeview.view:selected:hover { background-color: color-mix(in srgb, var(--sd-accent) 28%, transparent); }
+/* D-338: Settings closer to Windows 11 Settings. A big page title, cards of the same height
+   (WinUI SettingsCard: 68 px with 16 px inside), «On / Off» before the switches, whole cards that take
+   you somewhere with ›, and a roomier sidebar with 20 px icons */
+label.sd-settings-title { font-size: 28px; font-weight: 600; }
+.sd-settings-card > box, .sd-settings-card > button.sd-settings-link > box { min-height: 52px; }
+label.sd-switch-state { color: var(--sd-t0); font-size: var(--sd-fs-body); }
+button.sd-settings-link { padding: 0; margin: 0; border: none; box-shadow: none; background: none; border-radius: 4px; font-weight: normal; }
+button.sd-settings-link:hover { background-color: var(--sd-hover); }
+button.sd-settings-link:active { background-color: var(--sd-ctl-press); }
+button.sd-settings-link image { -gtk-icon-size: 16px; }
+.sd-settings-nav > entry, .sd-settings-nav > searchentry { min-height: 36px; border-radius: 4px; }
+list.sd-settings-sidebar > row { min-height: 38px; }
+list.sd-settings-sidebar > row image { -gtk-icon-size: 18px; }
