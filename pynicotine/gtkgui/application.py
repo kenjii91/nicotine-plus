@@ -689,8 +689,8 @@ class Application:
 
             self.sd_settings.present()
 
-            if page_id == "shares":
-                self.sd_settings.show_section("shares")
+            if page_id in {"shares", "about"}:
+                self.sd_settings.show_section(page_id)
 
             return
 
@@ -888,6 +888,13 @@ class Application:
         self.wishlist.present()
 
     def on_about(self, *_args):
+
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED:
+            # Settings › About, the designed screen; Nicotine+ is credited there (D-330)
+            self.on_preferences(page_id="about")
+            return
 
         if self.about is None:
             from pynicotine.gtkgui.dialogs.about import About

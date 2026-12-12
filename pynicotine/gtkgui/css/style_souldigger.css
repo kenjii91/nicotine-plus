@@ -1351,8 +1351,6 @@ list.sd-users-list > row { min-height: 30px; font-size: var(--sd-fs-list); }
 list.sd-users-list > row.sd-current { font-weight: normal; }
 image.sd-users-mark { color: var(--sd-accent); }
 image.sd-users-bell { color: var(--sd-t2); -gtk-icon-size: 12px; }
-list.sd-users-list > row.sd-users-group-header { min-height: 28px; margin-top: 8px; color: var(--sd-t2); }
-list.sd-users-list > row.sd-users-group-header:hover { background: none; }
 button.sd-users-follow { min-height: 32px; }
 .sd-avatar.sd-avatar-card {
     min-width: 56px;
@@ -1499,3 +1497,28 @@ menubutton.sd-chat-more > button { min-height: 24px; min-width: 24px; padding: 0
 .sd-search-modes { margin-right: 8px; }
 .sd-order-list button { min-height: 24px; min-width: 24px; padding: 0; }
 .sd-order-list > box { min-height: 28px; }
+
+/* Who Has Access › Groups (D-331): people and things as chips with ✕ */
+.sd-group-chip { padding: 0 2px 0 8px; min-height: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--sd-l3); }
+.sd-group-chip image { -gtk-icon-size: 12px; color: var(--sd-t2); }
+.sd-group-chip button.sd-group-chip-remove { min-width: 20px; min-height: 20px; padding: 0; border-radius: 10px; }
+.sd-group-chip button.sd-group-chip-remove image { -gtk-icon-size: 10px; }
+list.sd-groups-list > row:hover { background: none; }
+
+/* Selected rows in lists, as in the Windows 11 File Explorer: a background tinted with the accent,
+   clearly visible in light and dark, a bit stronger under the mouse; the text keeps its colour
+   and the accent pill stays (Víctor, 12-12). Side navigation keeps the grey of Windows 11. */
+columnview > listview > row:selected,
+listview.sd-rows > row:selected, list.sd-rows > row:selected,
+listview.sd-folder-tree > row:selected,
+columnview.sd-browse-tree > listview > row:selected,
+list.sd-wishes-list > row:selected,
+list.sd-request-list > row:selected,
+treeview.view:selected { background-color: color-mix(in srgb, var(--sd-accent) 20%, transparent); }
+columnview > listview > row:selected:hover,
+listview.sd-rows > row:selected:hover, list.sd-rows > row:selected:hover,
+listview.sd-folder-tree > row:selected:hover,
+columnview.sd-browse-tree > listview > row:selected:hover,
+list.sd-wishes-list > row:selected:hover,
+list.sd-request-list > row:selected:hover,
+treeview.view:selected:hover { background-color: color-mix(in srgb, var(--sd-accent) 28%, transparent); }

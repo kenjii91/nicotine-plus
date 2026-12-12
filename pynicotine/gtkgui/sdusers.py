@@ -3,9 +3,10 @@
 
 """Souldigger: Users as in the mockup W-Usuaris (D-303).
 
-Left: «Following / Groups / Suggestions / Banned», a search field and the list (status dot,
-name, Souldigger mark, bell, number of files) and «Follow Someone». Right: the card of the
-selected person (Profile / Browse / Following / Message / ··· / bell, four numbers, the
+Left: «Following / Suggestions / Banned» (groups are in Shared Folders › Who Has Access,
+D-331), a search field and the list (status dot, name, Souldigger mark, bell, number of files)
+and «Follow Someone». Right: the card of the selected person (Profile / Browse / Following /
+Message / ··· / bell, four numbers, the
 artists they share most, what their profile says, your private rating and note, and «Your
 Relationship»: access to locked files and banning).
 
@@ -120,7 +121,7 @@ def _clear(box):
 
 class UsersView:
 
-    VIEWS = ("following", "groups", "suggestions", "banned")
+    VIEWS = ("following", "suggestions", "banned")
 
     def __init__(self, window):
 
@@ -225,7 +226,6 @@ class UsersView:
 
         for view_id, title in (
             ("following", _("I Follow")),
-            ("groups", _("Groups")),
             ("suggestions", _("Suggestions")),
             ("banned", _("Banned People"))
         ):
@@ -288,7 +288,6 @@ class UsersView:
         self.view_id = view_id
         self.search_entry.set_placeholder_text({
             "following": _("Search the people you follow"),
-            "groups": _("Search your groups"),
             "suggestions": _("Search suggestions"),
             "banned": _("Search the people you banned")
         }[view_id])
@@ -326,16 +325,6 @@ class UsersView:
 
         return sorted(usernames, key=str.lower)
 
-    def _get_groups(self):
-
-        database = _get_database()
-
-        if database is None:
-            return []
-
-        return [(row["name"], sorted(database.get_group_members(row["id"]), key=str.lower))
-                for row in database.get_groups()]
-
     def _get_suggestions(self):
         """People who download a lot from you and you don't follow yet (W-Usuaris)."""
 
@@ -368,48 +357,27 @@ class UsersView:
         query = self.search_entry.get_text().strip().lower()
         matches = (lambda username: query in username.lower()) if query else (lambda _username: True)
 
-        if self.view_id == "groups":
-            num_rows = 0
+        usernames = {
+            "following": self.get_following,
+            "suggestions": self._get_suggestions,
+            "banned": self._get_banned
+        }[self.view_id]()
 
-            for group_name, members in self._get_groups():
-                members = [username for username in members if matches(username)]
+        for username in usernames:
+            if matches(username):
+                self._add_person_row(username)
 
-                if query and not members and query not in group_name.lower():
-                    continue
+        empty_text = ""
 
-                header = Gtk.ListBoxRow(activatable=False, selectable=False)
-                header.set_child(_label(f"{group_name}  ·  {humanize(len(members))}", css_classes=("heading",)))
-                add_css_class(header, "sd-users-group-header")
-                self.list_box.append(header)
+        if not self.rows:
+            empty_text = {
+                "following": _("The people you follow will show up here, and whether they're online."),
+                "suggestions": _("Here you'll see the people who download the most from you."),
+                "banned": _("You haven't banned anyone.")
+            }[self.view_id]
 
-                for username in members:
-                    self._add_person_row(username)
-                    num_rows += 1
-
-            empty_text = _("You don't have any groups yet. You make them when you lock something for a group, "
-                           "in My Shares.") if not num_rows else ""
-        else:
-            usernames = {
-                "following": self.get_following,
-                "suggestions": self._get_suggestions,
-                "banned": self._get_banned
-            }[self.view_id]()
-
-            for username in usernames:
-                if matches(username):
-                    self._add_person_row(username)
-
-            empty_text = ""
-
-            if not self.rows:
-                empty_text = {
-                    "following": _("The people you follow will show up here, and whether they're online."),
-                    "suggestions": _("Here you'll see the people who download the most from you."),
-                    "banned": _("You haven't banned anyone.")
-                }[self.view_id]
-
-                if query:
-                    empty_text = _("Nobody matches «%s».") % self.search_entry.get_text().strip()
+            if query:
+                empty_text = _("Nobody matches «%s».") % self.search_entry.get_text().strip()
 
         self.empty_label.set_text(empty_text)
         self.empty_label.set_visible(bool(empty_text))
@@ -941,6 +909,10 @@ class UsersView:
                 else:
                     access_text += " " + _("No expiry.")
 
+            elif group_names:
+                access_text = _("They're in the group «%s», which doesn't open anything yet.") % "», «".join(
+                    sorted(group_names.values()))
+
         change_button = Gtk.Button(label=_("Change…"), valign=Gtk.Align.CENTER)
         change_button.connect("clicked", self.on_change_access)
         box.append(self._relationship_row("sd-lock-symbolic", _("Access to Locked Files"), access_text,
@@ -1055,7 +1027,10 @@ class UsersView:
             database.set_private_note(username, new_note or None)
 
     def on_change_access(self, *_args):
+        """Access and groups are managed in Shared Folders › Who Has Access (D-331)."""
+
         self.window.change_main_page(self.window.myshares_ui.page)
+        self.window.myshares.show_groups()
 
     def on_ban(self, _button, username):
 

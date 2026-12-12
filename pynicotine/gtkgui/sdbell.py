@@ -66,18 +66,21 @@ class ActivityBell:
         overlay = Gtk.Overlay(child=Gtk.Image(icon_name="sd-activity-symbolic"))
         overlay.add_overlay(self.dot)
 
-        self.popover = Gtk.Popover(has_arrow=False)
+        # Its right edge lines up with the bell, so it doesn't touch the edge of the window (Víctor, 12-12)
+        self.popover = Gtk.Popover(has_arrow=False, halign=Gtk.Align.END)
+        self.popover.set_offset(0, 4)
         add_css_class(self.popover, "sd-activity-popover")
         self.popover.connect("notify::visible", self.on_popover_visible)
 
         self.button = Gtk.MenuButton(child=overlay, tooltip_text=_("Activity"), popover=self.popover)
         add_css_class(self.button, "sd-icon-button")
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, width_request=380)
-        header = Gtk.Box(spacing=8, margin_start=16, margin_end=8, margin_top=8, margin_bottom=4)
+        # Narrower and taller, like the Windows 11 notification panel; 16 px inside on every side
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, width_request=340)
+        header = Gtk.Box(spacing=8, margin_start=16, margin_end=12, margin_top=12, margin_bottom=8)
         title = Gtk.Label(label=_("Activity"), xalign=0, hexpand=True)
         add_css_class(title, "sd-subtitle")
-        self.read_button = Gtk.Button(label=_("Mark All as Read"))
+        self.read_button = Gtk.Button(label=_("Mark All as Read"), valign=Gtk.Align.CENTER)
         add_css_class(self.read_button, "flat")
         add_css_class(self.read_button, "sd-link")
         self.read_button.connect("clicked", self.on_mark_all_read)
@@ -85,9 +88,10 @@ class ActivityBell:
         header.append(self.read_button)
         box.append(header)
 
-        self.list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=4, margin_end=4)
         scrolled = Gtk.ScrolledWindow(child=self.list_box, hscrollbar_policy=Gtk.PolicyType.NEVER,
-                                      propagate_natural_height=True, max_content_height=480)
+                                      propagate_natural_height=True, min_content_height=280,
+                                      max_content_height=520)
         box.append(scrolled)
         self.popover.set_child(box)
 
@@ -136,11 +140,19 @@ class ActivityBell:
         self.read_button.set_sensitive(any(not item["seen"] for item in items))
 
         if not items:
-            empty = Gtk.Label(label=_("Nothing new. Here you'll see requests, wishes found, finished albums "
-                                      "and messages from while you were away, for 30 days."),
-                              wrap=True, max_width_chars=40, margin_start=16, margin_end=16, margin_top=16,
-                              margin_bottom=16)
-            add_css_class(empty, "sd-t2")
+            empty = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, vexpand=True, valign=Gtk.Align.CENTER,
+                            margin_start=24, margin_end=24, margin_top=24, margin_bottom=24)
+            icon = Gtk.Image(icon_name="sd-activity-symbolic", pixel_size=32)
+            add_css_class(icon, "sd-t3")
+            empty.append(icon)
+            empty_title = Gtk.Label(label=_("Nothing New"), justify=Gtk.Justification.CENTER)
+            add_css_class(empty_title, "sd-strong")
+            empty.append(empty_title)
+            empty_text = Gtk.Label(label=_("Here you'll see requests, wishes found, finished albums and "
+                                           "messages from while you were away, for 30 days."),
+                                   wrap=True, max_width_chars=34, justify=Gtk.Justification.CENTER)
+            add_css_class(empty_text, "sd-t2")
+            empty.append(empty_text)
             self.list_box.append(empty)
             return
 
@@ -156,7 +168,7 @@ class ActivityBell:
 
             if day != current_day:
                 current_day = day
-                day_label = Gtk.Label(label=day, xalign=0, margin_start=16, margin_top=8, margin_bottom=2)
+                day_label = Gtk.Label(label=day, xalign=0, margin_start=12, margin_top=8, margin_bottom=2)
                 add_css_class(day_label, "sd-t3")
                 add_css_class(day_label, "sd-small")
                 self.list_box.append(day_label)
@@ -165,7 +177,7 @@ class ActivityBell:
 
     def _create_item(self, item, markup, detail, action):
 
-        row = Gtk.Box(spacing=12, margin_start=8, margin_end=8)
+        row = Gtk.Box(spacing=12, margin_start=4, margin_end=4)
 
         unseen = Gtk.Box(valign=Gtk.Align.CENTER)
         add_css_class(unseen, "sd-unseen-dot" if not item["seen"] else "sd-seen-dot")

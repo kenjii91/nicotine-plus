@@ -40,6 +40,7 @@ from pynicotine.sddb import path_is_inside
 from pynicotine.shares import PermissionLevel
 from pynicotine.utils import encode_path
 from pynicotine.utils import human_size
+from pynicotine.utils import humanize
 from pynicotine.utils import open_folder_path
 
 DURATION_LABELS = {
@@ -200,27 +201,37 @@ class MyShares:
         self.stack = Gtk.Stack(hexpand=True, vexpand=True,
                                transition_type=Gtk.StackTransitionType.CROSSFADE)
 
-        # As in the mockup: two text tabs on the left, and «Peticions d'accés» with
-        # its counter on the right
+        # One switcher on the left, like «Downloads | Uploads» and «Searches | Wishes 3» (D-330).
         # Tab text 24 px from the window edge, like the other pages
         self.top_bar = top_bar = Gtk.Box(spacing=12, margin_start=4)
         top_bar.add_css_class("sd-compact-bar")  # 26 px buttons, as in the mockup (PC test M3)
-        self.previous_view = "files"
         self.view_buttons = {}
         group_button = None
 
         for page_id, title in (
             ("files", _("Files and Locks")),
-            ("access", _("Who Has Access"))
+            ("access", _("Who Has Access")),
+            ("requests", _("Requests"))
         ):
-            button = Gtk.ToggleButton(label=title, group=group_button)
+            tab_box = Gtk.Box(spacing=4)
+            tab_box.append(Gtk.Label(label=title))
+
+            if page_id == "requests":
+                self.requests_badge = Gtk.Label(visible=False)
+                self.requests_badge.add_css_class("sd-subtab-count")
+                tab_box.append(self.requests_badge)
+
+            button = Gtk.ToggleButton(child=tab_box, group=group_button)
             button.add_css_class("sd-view-tab")
             button.connect("toggled", self.on_view_toggled, page_id)
             top_bar.append(button)
             self.view_buttons[page_id] = button
             group_button = group_button or button
 
-        top_bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_top=6, margin_bottom=6))
+        # The folder tools only do something in «Files and Locks»
+        self.files_tools = files_tools = Gtk.Box(spacing=12, hexpand=True)
+        top_bar.append(files_tools)
+        files_tools.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_top=6, margin_bottom=6))
 
         # W-Comparticions (D-301): the shared folder you're in, and «Add Folder». The folder button opens
         # a menu to open it or stop sharing it (Víctor, 12-12: «how do I remove a folder?», D-313)
@@ -239,15 +250,15 @@ class MyShares:
         root_content.append(Gtk.Image(icon_name="sd-chevron-down-symbolic"))
         self.root_button = Gtk.MenuButton(child=root_content, tooltip_text=_("Shared folder"))
         self.root_button.set_create_popup_func(self._update_root_menu)
-        top_bar.append(self.root_button)
+        files_tools.append(self.root_button)
 
         add_folder_button = Gtk.Button(child=self._icon_and_label("sd-folder-add-symbolic", _("Add Folder")))
         add_folder_button.connect("clicked", self.on_add_folder)
-        top_bar.append(add_folder_button)
+        files_tools.append(add_folder_button)
 
         preview_button = Gtk.Button(child=self._icon_and_label("sd-eye-symbolic", _("See It As…")))
         preview_button.connect("clicked", self.on_preview_clicked)
-        top_bar.append(preview_button)
+        files_tools.append(preview_button)
 
         watch_box = Gtk.Box(spacing=8, hexpand=True, halign=Gtk.Align.END)
         watch_dot = Gtk.Box(valign=Gtk.Align.CENTER)
@@ -255,31 +266,34 @@ class MyShares:
         watch_box.append(watch_dot)
         self.watch_label = _label(_("Automatic rescan"), css_classes=("dim-label",))
         watch_box.append(self.watch_label)
-        top_bar.append(watch_box)
+        files_tools.append(watch_box)
 
-        requests_box = Gtk.Box(spacing=8)
-        requests_box.append(Gtk.Label(label=_("Access Requests")))
-        self.requests_badge = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
-        self.requests_badge.add_css_class("sd-badge")
-        requests_box.append(self.requests_badge)
+        for container in (top_bar, files_tools):
+            child = container.get_first_child()
 
-        requests_button = Gtk.ToggleButton(child=requests_box, group=group_button)
-        requests_button.connect("toggled", self.on_view_toggled, "requests")
-        top_bar.append(requests_button)
-        self.view_buttons["requests"] = requests_button
+            while child is not None:
+                if not isinstance(child, Gtk.Separator):
+                    child.set_valign(Gtk.Align.CENTER)
 
-        child = top_bar.get_first_child()
-
-        while child is not None:
-            if not isinstance(child, Gtk.Separator):
-                child.set_valign(Gtk.Align.CENTER)
-
-            child = child.get_next_sibling()
+                child = child.get_next_sibling()
 
         self.container.append(top_bar)
         self.container.append(self.stack)
 
-        self.stack.add_named(self._build_files_view(), "files")
+        # No shared folders yet: an empty page with «Add Folder» instead of two empty cards (D-332)
+        self.files_stack = Gtk.Stack(vexpand=True)
+        self.files_stack.add_named(self._build_files_view(), "files")
+        add_button = Gtk.Button(child=self._icon_and_label("sd-folder-add-symbolic", _("Add Folder")))
+        add_button.add_css_class("suggested-action")
+        add_button.connect("clicked", self.on_add_folder)
+        no_folders = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        add_css_class(no_folders, "sd-card")
+        no_folders.append(self._create_empty_state(
+            "sd-shared-folder-symbolic", _("You don't share any folder yet"),
+            _("Share the folders with your music. You choose what is open to everyone and what goes with a "
+              "lock."), button=add_button))
+        self.files_stack.add_named(no_folders, "empty")
+        self.stack.add_named(self.files_stack, "files")
         self.stack.add_named(self._build_access_view(), "access")
         self.stack.add_named(self._build_requests_view(), "requests")
         self.view_buttons["files"].set_active(True)
@@ -300,10 +314,7 @@ class MyShares:
             return
 
         self.stack.set_visible_child_name(page_id)
-        self.top_bar.set_visible(page_id != "requests")
-
-        if page_id != "requests":
-            self.previous_view = page_id
+        self.files_tools.set_visible(page_id == "files")
 
     def show_requests(self):
         self.view_buttons["requests"].set_active(True)
@@ -666,6 +677,7 @@ class MyShares:
                 self._add_folder_rows(root_path, 0, database, query)
 
         self.folder_store.splice(0, self.folder_store.get_n_items(), [path for _depth, path, _l in self.folder_paths])
+        self.files_stack.set_visible_child_name("files" if self.root_paths else "empty")
 
         for position, (_depth, folder_path, _is_locked) in enumerate(self.folder_paths):
             if folder_path == selected_path:
@@ -915,7 +927,7 @@ class MyShares:
             except OSError:
                 pass
         else:
-            self.path_label.set_text(_("Add a shared folder in Preferences to start"))
+            self.path_label.set_text("")
 
         self.file_store.splice(0, self.file_store.get_n_items(), [row["path"] for row in self.file_rows])
         self._update_action_bar()
@@ -1252,28 +1264,78 @@ class MyShares:
 
     @staticmethod
     def _create_access_empty_state():
-        """As the other empty pages (W-Buides): icon, title and a short explanation (PC review E9)."""
+        return MyShares._create_empty_state(
+            "sd-lock-symbolic", _("Nobody has access to your locked files"),
+            _("When you give someone access to something with a lock, or accept their request, they'll show up "
+              "here."))
+
+    @staticmethod
+    def _create_empty_state(icon_name, title_text, text, button=None):
+        """As the other empty pages (W-Buides): icon, title, a short explanation and maybe a button
+        (PC review E9, D-332)."""
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER,
                       halign=Gtk.Align.CENTER, vexpand=True, margin_top=48, margin_bottom=48, margin_start=24,
                       margin_end=24)
-        icon = Gtk.Image(icon_name="sd-lock-symbolic")
+        icon = Gtk.Image(icon_name=icon_name)
         icon.add_css_class("sd-empty-icon")
-        title = _label(_("Nobody has access to your locked files"), css_classes=("sd-empty-title",), xalign=0.5)
-        text = _label(_("When you give someone access to something with a lock, or accept their request, "
-                        "they'll show up here."), css_classes=("sd-empty-text",), xalign=0.5, wrap=True)
+        title = _label(title_text, css_classes=("sd-empty-title",), xalign=0.5)
+        text = _label(text, css_classes=("sd-empty-text",), xalign=0.5, wrap=True)
         text.set_justify(Gtk.Justification.CENTER)
         text.set_max_width_chars(60)
 
         for widget in (icon, title, text):
             box.append(widget)
 
+        if button is not None:
+            button.set_halign(Gtk.Align.CENTER)
+            button.set_margin_top(8)
+            box.append(button)
+
         return box
 
     def _build_access_view(self):
+        """«People | Groups» (D-331): who can open your locked things, one by one or by group."""
+
+        from pynicotine.gtkgui.sdgroups import GroupsList  # pylint: disable=import-outside-toplevel
+
+        self.groups_list = GroupsList(self.window, changed_callback=self._groups_changed, real_name_func=_real_name)
+
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        filter_bar = Gtk.Box(spacing=8)
+        self.access_filter_buttons = {}
+        group_button = None
+
+        for filter_id, title in (("people", _("People")), ("groups", _("Groups"))):
+            chip_box = Gtk.Box(spacing=6)
+            chip_box.append(Gtk.Label(label=title))
+            count_label = Gtk.Label()
+            chip_box.append(count_label)
+            button = Gtk.ToggleButton(child=chip_box, group=group_button, valign=Gtk.Align.CENTER)
+            button.add_css_class("sd-chip")
+            button.connect("toggled", self.on_access_filter_toggled, filter_id)
+            filter_bar.append(button)
+            self.access_filter_buttons[filter_id] = (button, count_label)
+            group_button = group_button or button
+
+        self.new_group_button = Gtk.Button(child=self._icon_and_label("sd-add-symbolic", _("New Group…")),
+                                           hexpand=True, halign=Gtk.Align.END, visible=False)
+        self.new_group_button.connect("clicked", self.groups_list.on_new_group)
+        filter_bar.append(self.new_group_button)
+        outer.append(filter_bar)
+
+        self.access_stack = Gtk.Stack(vexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
+        outer.append(self.access_stack)
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         box.add_css_class("card")
+        self.access_stack.add_named(box, "people")
+
+        groups_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        groups_card.add_css_class("card")
+        groups_card.append(self.groups_list.widget)
+        self.access_stack.add_named(groups_card, "groups")
+        self.access_filter_buttons["people"][0].set_active(True)
 
         summary_box = Gtk.Box(spacing=6, margin_start=12, margin_end=12, margin_top=8, margin_bottom=8)
         self.access_summary = _label(css_classes=("heading",), ellipsize=False)
@@ -1307,7 +1369,25 @@ class MyShares:
         box.append(Gtk.ScrolledWindow(child=self.access_list, vexpand=True))
         box.append(Gtk.Separator())
         box.append(note)
-        return box
+        return outer
+
+    def on_access_filter_toggled(self, button, filter_id):
+
+        if not button.get_active():
+            return
+
+        self.access_stack.set_visible_child_name(filter_id)
+        self.new_group_button.set_visible(filter_id == "groups")
+
+    def show_groups(self):
+        """«Change…» in a person's card, in Users, comes here (D-331)."""
+
+        self.view_buttons["access"].set_active(True)
+        self.access_filter_buttons["groups"][0].set_active(True)
+
+    def _groups_changed(self):
+        self.refresh_access()
+        self.refresh_files()
 
     @staticmethod
     def _access_row_box(person, items, how, expiry, button, header=False):
@@ -1400,6 +1480,9 @@ class MyShares:
                     locked_without_access.append(_real_name(rule["path"]))
 
         people = {row["username"] for row in rows.values()}
+        self.groups_list.refresh()
+        self.access_filter_buttons["people"][1].set_text(humanize(len(people)))
+        self.access_filter_buttons["groups"][1].set_text(humanize(self.groups_list.get_num_groups()))
         num_in_groups = len({row["username"] for row in rows.values() if row["group_id"] is not None})
         num_individual = len({row["username"] for row in rows.values() if row["group_id"] is None})
 
@@ -1467,19 +1550,8 @@ class MyShares:
 
         self.requests_stack = Gtk.Stack(vexpand=True)
 
-        # «Les meves comparticions › Peticions d'accés», and the three tabs on the right
+        # «Pending | Answers | Automatic Rules» filter the list (D-330)
         header = Gtk.Box(spacing=8)
-        back_button = Gtk.Button(label=_("My Shares"))
-        back_button.add_css_class("flat")
-        back_button.add_css_class("sd-crumb")
-        back_button.connect("clicked", self.on_requests_back)
-        header.append(back_button)
-        crumb_separator = Gtk.Image(icon_name="sd-chevron-right-symbolic")
-        crumb_separator.add_css_class("sd-crumb-sep")
-        header.append(crumb_separator)
-        title = _label(_("Access Requests"), css_classes=("title-3",))
-        title.set_hexpand(True)
-        header.append(title)
 
         group_button = None
         self.request_tab_buttons = {}
@@ -1489,16 +1561,15 @@ class MyShares:
             ("answered", _("Answers")),
             ("rules", _("Automatic Rules"))
         ):
-            tab_box = Gtk.Box(spacing=8)
+            tab_box = Gtk.Box(spacing=6)
             tab_box.append(Gtk.Label(label=tab_title))
 
             if page_id == "pending":
-                self.pending_badge = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
-                self.pending_badge.add_css_class("sd-badge")
+                self.pending_badge = Gtk.Label(visible=False)
                 tab_box.append(self.pending_badge)
 
             button = Gtk.ToggleButton(child=tab_box, group=group_button)
-            button.add_css_class("sd-view-tab")
+            button.add_css_class("sd-chip")
             button.connect("toggled", self.on_request_tab_toggled, page_id)
             header.append(button)
             self.request_tab_buttons[page_id] = button
@@ -1508,9 +1579,9 @@ class MyShares:
         pending_box = Gtk.Box(spacing=12)
         self.request_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         self.request_list.add_css_class("sd-request-list")
-        self.request_list.set_placeholder(_label(
-            _("No pending requests.\nWhen someone wants one of your gems, it will show up here."),
-            xalign=0.5, wrap=True, css_classes=("dim-label",)))
+        self.request_list.set_placeholder(self._create_empty_state(
+            "sd-lock-symbolic", _("No pending requests"),
+            _("When someone wants one of your gems, it will show up here.")))
         self.request_list.connect("row-selected", self.on_request_selected)
         request_list_card = Gtk.ScrolledWindow(child=self.request_list, vexpand=True, width_request=260,
                                                hscrollbar_policy=Gtk.PolicyType.NEVER)
@@ -1524,6 +1595,8 @@ class MyShares:
                                          hscrollbar_policy=Gtk.PolicyType.NEVER)
         add_css_class(detail_card, "sd-card")
         pending_box.append(detail_card)
+        self.request_list_card = request_list_card
+        self.request_detail_card = detail_card
 
         self.request_library = RequestLibrary(self.window)
         pending_box.append(self.request_library.widget)
@@ -1531,10 +1604,14 @@ class MyShares:
 
         # Answered
         self.answered_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
-        self.answered_list.add_css_class("boxed-list")
-        self.answered_list.set_placeholder(_label(_("You haven't answered any request yet"), xalign=0.5,
-                                                  css_classes=("dim-label",)))
-        self.requests_stack.add_named(Gtk.ScrolledWindow(child=self.answered_list, vexpand=True), "answered")
+        self.answered_list.add_css_class("sd-access-list")
+        self.answered_list.set_placeholder(self._create_empty_state(
+            "sd-history-symbolic", _("You haven't answered any request yet"),
+            _("Your answers stay here, so you can see who you gave access to and who you said no to.")))
+        answered_card = Gtk.ScrolledWindow(child=self.answered_list, vexpand=True,
+                                           hscrollbar_policy=Gtk.PolicyType.NEVER)
+        add_css_class(answered_card, "sd-card")
+        self.requests_stack.add_named(answered_card, "answered")
 
         # Automatic rules
         self.requests_stack.add_named(self._build_rules(), "rules")
@@ -1550,12 +1627,10 @@ class MyShares:
         if button.get_active():
             self.requests_stack.set_visible_child_name(page_id)
 
-    def on_requests_back(self, *_args):
-        self.view_buttons[self.previous_view].set_active(True)
-
     def _build_rules(self):
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=6)
+        # Each rule in its own card, as in Settings: 16 px inside, the switch away from the edge
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         options = config.sections["souldigger"]
 
         for key, title, description in (
@@ -1567,20 +1642,29 @@ class MyShares:
             ("requests_ignore_repeats", _("Ignore repeated requests from the same user for 24 h"),
              _("So nobody can pester you."))
         ):
-            row = Gtk.Box(spacing=12)
-            text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
-            text_box.append(_label(title, css_classes=("heading",)))
-            text_box.append(_label(description, css_classes=("dim-label",), wrap=True))
+            row = Gtk.Box(spacing=16, margin_start=16, margin_end=16, margin_top=8, margin_bottom=8)
+            text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True,
+                               valign=Gtk.Align.CENTER)
+            text_box.append(_label(title, css_classes=("sd-settings-row-title",), wrap=True))
+            text_box.append(_label(description, css_classes=("sd-t2", "sd-small"), wrap=True))
             switch = Gtk.Switch(active=options[key], valign=Gtk.Align.CENTER)
             switch.connect("notify::active", self.on_rule_toggled, key)
             row.append(text_box)
             row.append(switch)
-            box.append(row)
 
-        box.append(_label(_("Rules answer the requests that match them automatically. The others wait for you "
-                            "in Pending, also those that arrive while you're away."),
-                          css_classes=("dim-label",), wrap=True))
-        return box
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            add_css_class(card, "sd-card")
+            add_css_class(card, "sd-settings-card")
+            card.append(row)
+            box.append(card)
+
+        note = _label(_("Rules answer the requests that match them automatically. The others wait for you "
+                        "in Pending, also those that arrive while you're away."),
+                      css_classes=("sd-t2", "sd-small"), wrap=True)
+        note.set_margin_top(8)
+        note.set_margin_start(16)
+        box.append(note)
+        return Gtk.ScrolledWindow(child=box, vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
 
     @staticmethod
     def on_rule_toggled(switch, _param, key):
@@ -1652,6 +1736,11 @@ class MyShares:
                 row_box.append(_label(result, css_classes=("dim-label",)))
                 row_box.append(_label(_format_when(request["answered_at"]), css_classes=("dim-label",)))
                 self.answered_list.append(row_box)
+
+        # With nothing pending, the empty page takes the whole width (D-332)
+        self.request_list_card.set_hexpand(not pending)
+        self.request_detail_card.set_visible(bool(pending))
+        self.request_library.widget.set_visible(bool(pending))
 
         # Number of pending requests on the buttons
         for badge in (self.requests_badge, self.pending_badge):
