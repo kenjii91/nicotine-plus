@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:27+0000\n"
+"POT-Creation-Date: 2026-12-12 12:31+0000\n"
 "PO-Revision-Date: 2026-11-28 18:52+0000\n"
 "Last-Translator: Riezchy Amien <riezamn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -70,7 +70,7 @@ msgstr "Cari Berkas"
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:50
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
 #: pynicotine/gtkgui/mainwindow.py:839 pynicotine/gtkgui/mainwindow.py:1220
-#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:543
+#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:547
 #: pynicotine/gtkgui/sdsettings.py:788 pynicotine/gtkgui/sdwizard.py:315
 #: pynicotine/gtkgui/sdwizard.py:460 pynicotine/gtkgui/widgets/trayicon.py:74
 #: pynicotine/gtkgui/ui/mainwindow.ui:430
@@ -665,7 +665,7 @@ msgstr "Negara"
 #: pynicotine/gtkgui/dialogs/chathistory.py:58
 #: pynicotine/gtkgui/dialogs/preferences.py:1358
 #: pynicotine/gtkgui/dialogs/preferences.py:1566
-#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/sdprofile.py:1070
+#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/sdprofile.py:1074
 #: pynicotine/gtkgui/search.py:939 pynicotine/gtkgui/transfers.py:161
 #: pynicotine/gtkgui/wishes.py:225
 msgid "User"
@@ -1110,12 +1110,12 @@ msgid "1 day"
 msgstr ""
 
 #: pynicotine/gtkgui/dialogs/ban.py:18 pynicotine/gtkgui/myshares.py:50
-#: pynicotine/gtkgui/sdprofile.py:551
+#: pynicotine/gtkgui/sdprofile.py:555
 msgid "7 days"
 msgstr ""
 
 #: pynicotine/gtkgui/dialogs/ban.py:19 pynicotine/gtkgui/myshares.py:51
-#: pynicotine/gtkgui/sdprofile.py:551
+#: pynicotine/gtkgui/sdprofile.py:555
 msgid "30 days"
 msgstr ""
 
@@ -1233,7 +1233,7 @@ msgid "Incomplete"
 msgstr "Belum Selesai"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:451
-#: pynicotine/gtkgui/sdprofile.py:1072 pynicotine/gtkgui/search.py:1003
+#: pynicotine/gtkgui/sdprofile.py:1076 pynicotine/gtkgui/search.py:1003
 #: pynicotine/gtkgui/transfers.py:216 pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
@@ -2044,7 +2044,7 @@ msgstr "Kanan"
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
 #: pynicotine/gtkgui/mainwindow.py:1081 pynicotine/gtkgui/privatechat.py:461
-#: pynicotine/gtkgui/sdprofile.py:674 pynicotine/gtkgui/sdsettings.py:593
+#: pynicotine/gtkgui/sdprofile.py:678 pynicotine/gtkgui/sdsettings.py:593
 #: pynicotine/gtkgui/sdusers.py:728
 #: pynicotine/gtkgui/widgets/iconnotebook.py:627
 #: pynicotine/gtkgui/widgets/theme.py:579
@@ -2053,7 +2053,7 @@ msgid "Away"
 msgstr "Pergi"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2474
-#: pynicotine/gtkgui/mainwindow.py:1088 pynicotine/gtkgui/sdprofile.py:674
+#: pynicotine/gtkgui/mainwindow.py:1088 pynicotine/gtkgui/sdprofile.py:678
 #: pynicotine/gtkgui/sdusers.py:729
 #: pynicotine/gtkgui/widgets/iconnotebook.py:633
 #: pynicotine/gtkgui/widgets/theme.py:580
@@ -2306,7 +2306,7 @@ msgstr "Berkas bersama"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3817
 #: pynicotine/gtkgui/mainwindow.py:840 pynicotine/gtkgui/mainwindow.py:1221
-#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:543
+#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:547
 #: pynicotine/gtkgui/sdsettings.py:789 pynicotine/gtkgui/widgets/trayicon.py:75
 #: pynicotine/gtkgui/ui/mainwindow.ui:655
 #: pynicotine/gtkgui/ui/settings/uploads.ui:52
@@ -3461,7 +3461,7 @@ msgid "Stop Sharing"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:962 pynicotine/gtkgui/myshares.py:967
-#: pynicotine/gtkgui/sdprofile.py:798 pynicotine/gtkgui/sdsettings.py:500
+#: pynicotine/gtkgui/sdprofile.py:802 pynicotine/gtkgui/sdsettings.py:500
 #: pynicotine/gtkgui/sdsettings.py:610
 msgid "Everyone"
 msgstr ""
@@ -3710,7 +3710,7 @@ msgid "uses Souldigger"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:1908 pynicotine/gtkgui/sddiscover.py:235
-#: pynicotine/gtkgui/sdprofile.py:528 pynicotine/gtkgui/sdprofile.py:1004
+#: pynicotine/gtkgui/sdprofile.py:532 pynicotine/gtkgui/sdprofile.py:1008
 #: pynicotine/gtkgui/sdusers.py:736 pynicotine/gtkgui/userbrowse.py:142
 #: pynicotine/gtkgui/widgets/popupmenu.py:556
 msgid "Profile"
@@ -3792,8 +3792,8 @@ msgid "Not rated"
 msgstr ""
 
 #: pynicotine/gtkgui/myshares.py:2076 pynicotine/gtkgui/myshares.py:2098
-#: pynicotine/gtkgui/sdprofile.py:699 pynicotine/gtkgui/sdprofile.py:703
-#: pynicotine/gtkgui/sdprofile.py:1022 pynicotine/gtkgui/sdprofile.py:1191
+#: pynicotine/gtkgui/sdprofile.py:703 pynicotine/gtkgui/sdprofile.py:707
+#: pynicotine/gtkgui/sdprofile.py:1026 pynicotine/gtkgui/sdprofile.py:1199
 #: pynicotine/gtkgui/sdusers.py:839 pynicotine/gtkgui/userbrowse.py:223
 #, python-format
 msgid "%(num)s file"
@@ -3871,7 +3871,7 @@ msgstr "_Tutup Tab"
 msgid "View Chat Log"
 msgstr ""
 
-#: pynicotine/gtkgui/privatechat.py:460 pynicotine/gtkgui/sdprofile.py:674
+#: pynicotine/gtkgui/privatechat.py:460 pynicotine/gtkgui/sdprofile.py:678
 #: pynicotine/gtkgui/sdusers.py:727
 msgid "Online now"
 msgstr ""
@@ -4053,7 +4053,7 @@ msgstr ""
 msgid "Conversations"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:528
+#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:532
 msgid "History"
 msgstr ""
 
@@ -6120,86 +6120,86 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:470
+#: pynicotine/gtkgui/sdprofile.py:474
 #: pynicotine/gtkgui/ui/settings/nowplaying.ui:73
 msgid "Other"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:516
+#: pynicotine/gtkgui/sdprofile.py:520
 msgid "Back to Users"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:528
+#: pynicotine/gtkgui/sdprofile.py:532
 msgid "Statistics"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:546
+#: pynicotine/gtkgui/sdprofile.py:550
 msgid "Period:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:551
+#: pynicotine/gtkgui/sdprofile.py:555
 msgid "1 year"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:551
+#: pynicotine/gtkgui/sdprofile.py:555
 msgid "Always"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:581
+#: pynicotine/gtkgui/sdprofile.py:585
 #, python-format
 msgid "%(num)s file uploaded"
 msgid_plural "%(num)s files uploaded"
 msgstr[0] ""
 
-#: pynicotine/gtkgui/sdprofile.py:583
+#: pynicotine/gtkgui/sdprofile.py:587
 #, python-format
 msgid "%(num)s file downloaded"
 msgid_plural "%(num)s files downloaded"
 msgstr[0] ""
 
-#: pynicotine/gtkgui/sdprofile.py:684
+#: pynicotine/gtkgui/sdprofile.py:688
 #, python-format
 msgid "Souldigger user since %s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:699
+#: pynicotine/gtkgui/sdprofile.py:703
 msgid "You share"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:700
+#: pynicotine/gtkgui/sdprofile.py:704
 msgid "Upload speed"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:701
+#: pynicotine/gtkgui/sdprofile.py:705
 msgid "Upload slots"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:701
+#: pynicotine/gtkgui/sdprofile.py:705
 #, python-format
 msgid "%(free)s free of %(total)s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:702
+#: pynicotine/gtkgui/sdprofile.py:706
 msgid "Uploaded (total)"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:716 pynicotine/gtkgui/sdprofile.py:934
+#: pynicotine/gtkgui/sdprofile.py:720 pynicotine/gtkgui/sdprofile.py:938
 msgid "About Me"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:717
+#: pynicotine/gtkgui/sdprofile.py:721
 msgid "Others see this text in your profile, in any program."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:729
+#: pynicotine/gtkgui/sdprofile.py:733
 msgid "The Artists I Share Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:750
+#: pynicotine/gtkgui/sdprofile.py:754
 msgid "When you share folders, the artists with most files show up here."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:763 pynicotine/gtkgui/sdprofile.py:877
+#: pynicotine/gtkgui/sdprofile.py:767 pynicotine/gtkgui/sdprofile.py:881
 #: pynicotine/sdprofiletext.py:69 pynicotine/sdprofiletext.py:84
 #: pynicotine/tests/unit/sddb/test_profiletext.py:45
 #: pynicotine/tests/unit/sddb/test_profiletext.py:51
@@ -6207,29 +6207,29 @@ msgstr ""
 msgid "My Rules"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:764
+#: pynicotine/gtkgui/sdprofile.py:768
 msgid "For example: «Ask before downloading a whole discography.»"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:774 pynicotine/gtkgui/sdprofile.py:892
+#: pynicotine/gtkgui/sdprofile.py:778 pynicotine/gtkgui/sdprofile.py:896
 msgid "More About Me"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:775
+#: pynicotine/gtkgui/sdprofile.py:779
 msgid ""
 "Short lines such as «Looking for: Japanese jazz from the 70s» or «Favourite "
 "labels: Warp, Ninja Tune»."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:798
+#: pynicotine/gtkgui/sdprofile.py:802
 msgid "People I Follow"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:798
+#: pynicotine/gtkgui/sdprofile.py:802
 msgid "Only Me"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:812
+#: pynicotine/gtkgui/sdprofile.py:816
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:476
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:64
 #: pynicotine/gtkgui/ui/settings/ban.ui:168
@@ -6246,165 +6246,178 @@ msgstr ""
 msgid "Add…"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:814
+#: pynicotine/gtkgui/sdprofile.py:818
 msgid "Edit"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:837
+#: pynicotine/gtkgui/sdprofile.py:841
 #, python-format
 msgid "Who sees it: %s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:870 pynicotine/gtkgui/sdprofile.py:938
+#: pynicotine/gtkgui/sdprofile.py:874 pynicotine/gtkgui/sdprofile.py:942
 msgid "_Save"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:877
+#: pynicotine/gtkgui/sdprofile.py:881
 msgid "One rule per line. Others read them in your profile."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:892
+#: pynicotine/gtkgui/sdprofile.py:896
 msgid "One line each, as «Title: text»."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:935
+#: pynicotine/gtkgui/sdprofile.py:939
 msgid "Others see this text in your profile, in any Soulseek program."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:958
+#: pynicotine/gtkgui/sdprofile.py:962
 msgid "Denied Requests"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:958
+#: pynicotine/gtkgui/sdprofile.py:962
 msgid "Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:962
+#: pynicotine/gtkgui/sdprofile.py:966
 msgid "Files Uploaded"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:962
+#: pynicotine/gtkgui/sdprofile.py:966
 msgid "Files Downloaded"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:963
+#: pynicotine/gtkgui/sdprofile.py:967
 msgid "Data Sent"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:963
+#: pynicotine/gtkgui/sdprofile.py:967
 msgid "Data Received"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:964
+#: pynicotine/gtkgui/sdprofile.py:968
 msgid "Different People"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:988
+#: pynicotine/gtkgui/sdprofile.py:992
 msgid "Who Downloads Most From You"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:988
+#: pynicotine/gtkgui/sdprofile.py:992
 msgid "Who You Download Most From"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:993 pynicotine/gtkgui/sdprofile.py:1091
-#: pynicotine/gtkgui/sdprofile.py:1194 pynicotine/gtkgui/sdprofile.py:1265
-#: pynicotine/gtkgui/sdprofile.py:1343
+#: pynicotine/gtkgui/sdprofile.py:997 pynicotine/gtkgui/sdprofile.py:1095
+#: pynicotine/gtkgui/sdprofile.py:1202 pynicotine/gtkgui/sdprofile.py:1278
+#: pynicotine/gtkgui/sdprofile.py:1397
 msgid "Nothing in this period."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1020
+#: pynicotine/gtkgui/sdprofile.py:1024
 #, python-format
 msgid "%(num)s denied"
 msgid_plural "%(num)s denied"
 msgstr[0] ""
 
-#: pynicotine/gtkgui/sdprofile.py:1029
+#: pynicotine/gtkgui/sdprofile.py:1033
 msgid "In red, people who don't share: they count as denied requests."
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1044
+#: pynicotine/gtkgui/sdprofile.py:1048
 msgid "All Uploads"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1044
+#: pynicotine/gtkgui/sdprofile.py:1048
 msgid "All Downloads"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1046
+#: pynicotine/gtkgui/sdprofile.py:1050
 msgid "Filter by user or file"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1069
+#: pynicotine/gtkgui/sdprofile.py:1073
 msgid "When"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1071 pynicotine/gtkgui/search.py:1413
+#: pynicotine/gtkgui/sdprofile.py:1075 pynicotine/gtkgui/search.py:1413
 #: pynicotine/gtkgui/transfers.py:441 pynicotine/gtkgui/userbrowse.py:1630
 msgid "File"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1073
+#: pynicotine/gtkgui/sdprofile.py:1077
 msgid "Result"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1184
+#: pynicotine/gtkgui/sdprofile.py:1188
 msgid "Most Downloaded Artists"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1184
+#: pynicotine/gtkgui/sdprofile.py:1188
 msgid "Artists You Download Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1197
+#: pynicotine/gtkgui/sdprofile.py:1192
+msgid "Reading the tags of the files…"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:1205
 msgid "Star Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1204
+#: pynicotine/gtkgui/sdprofile.py:1212
 #, python-format
 msgid "%(num)s time"
 msgid_plural "%(num)s times"
 msgstr[0] ""
 
-#: pynicotine/gtkgui/sdprofile.py:1210
+#: pynicotine/gtkgui/sdprofile.py:1218
 msgid "Formats"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1213
+#: pynicotine/gtkgui/sdprofile.py:1221
 msgid "What Time They Download From You"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1213
+#: pynicotine/gtkgui/sdprofile.py:1221
 msgid "What Time You Download"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1220
+#: pynicotine/gtkgui/sdprofile.py:1227
 msgid "Where They Download From"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1220
+#: pynicotine/gtkgui/sdprofile.py:1227
 msgid "Where You Download From"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1261
+#: pynicotine/gtkgui/sdprofile.py:1234
+msgid ""
+"No countries yet: they show up as Soulseek tells us where people connect "
+"from."
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:1274
 msgid "Genres They Download Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1261
+#: pynicotine/gtkgui/sdprofile.py:1274
 msgid "Genres You Download Most"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1272
+#: pynicotine/gtkgui/sdprofile.py:1285
 msgid "Reading the genre tags of the files…"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1283 pynicotine/gtkgui/sdprofile.py:1350
+#: pynicotine/gtkgui/sdprofile.py:1296 pynicotine/gtkgui/sdprofile.py:1404
 msgid "Others"
 msgstr ""
 
-#: pynicotine/gtkgui/sdprofile.py:1290
-#, python-format
-msgid "From the genre tag of the files. %s %% without a tag."
+#: pynicotine/gtkgui/sdprofile.py:1300
+msgid "Without a Genre Tag"
+msgstr ""
+
+#: pynicotine/gtkgui/sdprofile.py:1307
+msgid "From the genre tag of the files."
 msgstr ""
 
 #: pynicotine/gtkgui/sdrequestlib.py:106 pynicotine/gtkgui/transfers.py:830

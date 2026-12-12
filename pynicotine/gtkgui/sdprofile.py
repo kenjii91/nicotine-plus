@@ -335,6 +335,27 @@ def _folder_artists_read(found):
     return False
 
 
+def get_peak_hours(hours):
+    """The busiest hours, in colour; the rest grey (W-Estadístiques). With only a few hours used, only the
+    busiest one: otherwise every bar was coloured (PC review of c901ac4)."""
+
+    maximum = max(hours, default=0)
+
+    if not maximum:
+        return set()
+
+    ranked = sorted((hour for hour in range(24) if hours[hour]), key=lambda hour: -hours[hour])
+    peaks = {hour for hour in ranked[:4] if hours[hour] >= maximum * 0.6}
+
+    if len(peaks) >= len(ranked):
+        peaks = {hour for hour in ranked if hours[hour] == maximum}
+
+        if len(peaks) >= len(ranked) > 1:
+            return set()
+
+    return peaks
+
+
 class ProportionalStrip(Gtk.Widget):
     """The bar of formats: one coloured piece per format, as wide as its share. Made of widgets, not drawn
     with cairo: the Windows build has no cairo for Python, and drawing made Souldigger close (PC review)."""
@@ -416,34 +437,17 @@ class HistoryData:
         self.top_people = sorted(
             people.items(), key=lambda item: (-item[1][0], -self.num_refused_by_user[item[0]], item[0]))[:8]
 
-        # Statistics without tags: artists, albums, formats and hours from the paths and times
-        artists = Counter()
-        album_people = defaultdict(set)
-        album_bytes = Counter()
+        # Formats and hours from the paths and times. Artists, albums and genres come from the tags of the
+        # files (OwnProfileView.tags): a folder name is never taken as an artist («Playlists», «music»)
         formats = Counter()
         hours = [0] * 24
 
         for row in done:
-            artist, album = _artist_and_album_from_path(row["virtual_path"])
-
-            if artist:
-                artists[artist] += 1
-
-            folder = _folder_of(row["virtual_path"])
-
-            if album and folder:
-                album_people[(album, folder)].add(row["username"])
-                album_bytes[(album, folder)] += row["size"] or 0
-
             formats[self._get_format(row)] += 1
 
             if row["finished_at"]:
                 hours[time.localtime(row["finished_at"]).tm_hour] += 1
 
-        self.artists = artists.most_common(6)
-        self.albums = sorted(
-            ((album, len(users), album_bytes[(album, folder)]) for (album, folder), users in album_people.items()),
-            key=lambda item: (-item[1], -item[2]))[:3]
         self.formats = formats.most_common()
         self.hours = hours
 
@@ -482,8 +486,8 @@ class OwnProfileView:
         self.direction = "up"
         self.period = "30"
         self.data = None
-        self.genres = {}            # local path: genre, read from the files' tags in a thread
-        self._genre_thread = None
+        self.tags = {}              # local path: (genre, artist, album), read from the files' tags in a thread
+        self._tag_thread = None
         self.history_filter = ""
         self.about_label = None
         self._history_rows = []
@@ -1182,23 +1186,27 @@ class OwnProfileView:
         self.stats_box.append(self._build_genres(data, is_up))
 
         middle = _card(_("Most Downloaded Artists") if is_up else _("Artists You Download Most"))
+        artists, albums = self._get_tag_artists_and_albums(data)
 
-        if data.artists:
-            maximum = data.artists[0][1]
+        if artists is None:
+            middle.append(_label(_("Reading the tags of the files…"), css_classes=("sd-t2",)))
 
-            for artist, count in data.artists:
+        elif artists:
+            maximum = artists[0][1]
+
+            for artist, count in artists:
                 middle.append(self._stat_line(artist, count / maximum,
                                               ngettext("%(num)s file", "%(num)s files", count)
                                               % {"num": humanize(count)}))
         else:
             middle.append(_label(_("Nothing in this period."), css_classes=("sd-t2",)))
 
-        if data.albums:
+        if albums:
             title = _label(_("Star Albums"), css_classes=("sd-profile-card-title",))
             title.set_margin_top(12)
             middle.append(title)
 
-            for album, times, num_bytes in data.albums:
+            for album, times, num_bytes in albums:
                 line = Gtk.Box(spacing=12)
                 line.append(_label(album, hexpand=True))
                 line.append(_label(ngettext("%(num)s time", "%(num)s times", times) % {"num": humanize(times)}
@@ -1216,11 +1224,16 @@ class OwnProfileView:
         right.append(hours_title)
         right.append(self._build_hours(data))
 
-        if data.countries:
-            countries_title = _label(_("Where They Download From") if is_up else _("Where You Download From"),
-                                     css_classes=("sd-profile-card-title",))
-            countries_title.set_margin_top(12)
-            right.append(countries_title)
+        countries_title = _label(_("Where They Download From") if is_up else _("Where You Download From"),
+                                 css_classes=("sd-profile-card-title",))
+        countries_title.set_margin_top(12)
+        right.append(countries_title)
+
+        if not data.countries:
+            # The country is known once Soulseek gives the person's address (W-Estadístiques)
+            right.append(_label(_("No countries yet: they show up as Soulseek tells us where people connect "
+                                  "from."), css_classes=("sd-t2",), wrap=True))
+        else:
             flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=16, row_spacing=8,
                                max_children_per_line=4)
 
@@ -1265,15 +1278,15 @@ class OwnProfileView:
             card.append(_label(_("Nothing in this period."), css_classes=("sd-t2",)))
             return card
 
-        missing = [row["local_path"] for row in done if row["local_path"] not in self.genres]
+        missing = [row["local_path"] for row in done if row["local_path"] not in self.tags]
 
         if missing:
             # Reading the tags takes a while: in a thread, and the page is drawn again when it's done
             card.append(_label(_("Reading the genre tags of the files…"), css_classes=("sd-t2",)))
-            self._read_genres(missing)
+            self._read_tags(missing)
             return card
 
-        genres = Counter(self.genres[row["local_path"]] for row in done)
+        genres = Counter(self.tags[row["local_path"]][0] for row in done)
         untagged = genres.pop(None, 0)
         total = sum(genres.values()) + untagged
         top = genres.most_common(7)
@@ -1282,20 +1295,58 @@ class OwnProfileView:
         if others:
             top.append((_("Others"), others))
 
+        if untagged:
+            # As one more row, so the percentages add up to 100 (PC review of c901ac4)
+            top.append((_("Without a Genre Tag"), untagged))
+
         maximum = max((count for _genre, count in top), default=1)
 
         for genre, count in top:
             card.append(self._stat_line(genre, count / maximum, f"{round(100 * count / total)} %"))
 
-        note = _label(_("From the genre tag of the files. %s %% without a tag.") % round(100 * untagged / total),
-                      css_classes=("sd-t2", "sd-small"), wrap=True)
+        note = _label(_("From the genre tag of the files."), css_classes=("sd-t2", "sd-small"), wrap=True)
         note.set_margin_top(4)
         card.append(note)
         return card
 
-    def _read_genres(self, local_paths):
+    def _get_tag_artists_and_albums(self, data):
+        """Artists and star albums from the tags of the files (track artist; album tag). Files without an
+        artist tag don't count; a folder name is never an artist. (None, None) while the tags are read."""
 
-        if self._genre_thread is not None and self._genre_thread.is_alive():
+        done = [row for row in data.rows if row["result"] in DONE_RESULTS and row["local_path"]]
+        missing = [row["local_path"] for row in done if row["local_path"] not in self.tags]
+
+        if missing:
+            self._read_tags(missing)
+            return None, None
+
+        artists = Counter()
+        album_people = defaultdict(set)
+        album_bytes = Counter()
+
+        for row in done:
+            _genre, artist, album = self.tags[row["local_path"]]
+
+            if artist:
+                artists[artist] += 1
+
+            if not album:
+                # Without an album tag, the folder name without «[2002]» in front
+                album = LEADING_YEAR_PATTERN.sub("", os.path.basename(os.path.dirname(row["local_path"]))).strip()
+
+            if album:
+                key = (album, artist or "")
+                album_people[key].add(row["username"])
+                album_bytes[key] += row["size"] or 0
+
+        albums = sorted(
+            ((album, len(users), album_bytes[(album, artist)]) for (album, artist), users in album_people.items()),
+            key=lambda item: (-item[1], -item[2]))[:3]
+        return artists.most_common(6), albums
+
+    def _read_tags(self, local_paths):
+
+        if self._tag_thread is not None and self._tag_thread.is_alive():
             return
 
         def read():
@@ -1305,28 +1356,31 @@ class OwnProfileView:
             found = {}
 
             for local_path in local_paths[:5000]:
-                genre = None
+                found[local_path] = (None, None, None)
 
                 try:
                     tag = TinyTag.get(encode_path(local_path), tags=True, duration=False, image=False)
-                    genre = (tag.genre or "").strip() or None
 
                 except Exception:  # pylint: disable=broad-except
-                    genre = None
+                    continue
 
-                found[local_path] = genre.title() if genre else None
+                genre = (tag.genre or "").strip()
+                artist = next((value.strip() for value in (tag.artist, tag.albumartist)
+                               if is_artist_name((value or "").strip())), None)
+                album = LEADING_YEAR_PATTERN.sub("", (tag.album or "").strip()).strip()
+                found[local_path] = (genre.title() if genre else None, artist, album or None)
 
             for local_path in local_paths[5000:]:
-                found[local_path] = None
+                found[local_path] = (None, None, None)
 
-            GLib.idle_add(self._genres_read, found)
+            GLib.idle_add(self._tags_read, found)
 
-        self._genre_thread = threading.Thread(target=read, name="SouldiggerGenres", daemon=True)
-        self._genre_thread.start()
+        self._tag_thread = threading.Thread(target=read, name="SouldiggerTags", daemon=True)
+        self._tag_thread.start()
 
-    def _genres_read(self, found):
+    def _tags_read(self, found):
 
-        self.genres.update(found)
+        self.tags.update(found)
 
         if self.page_id == "stats" and self.widget.get_mapped():
             self.refresh()
@@ -1373,7 +1427,7 @@ class OwnProfileView:
     def _build_hours(data):
 
         maximum = max(data.hours) or 1
-        top_hours = set(sorted(range(24), key=lambda hour: -data.hours[hour])[:4]) if any(data.hours) else set()
+        top_hours = get_peak_hours(data.hours)
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         bars = Gtk.Box(spacing=2, height_request=120, homogeneous=True, vexpand=False)
