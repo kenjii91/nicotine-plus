@@ -274,6 +274,11 @@ class ColumnTreeView:
         self._vadjustment.connect("value-changed", self.on_vadjustment_changed)
         self.view_model.connect("items-changed", self.on_items_changed)
 
+        # On Windows the list could stay empty after rows arrived, or after coming back to a tab,
+        # until it was scrolled (PC test, 0.1.0b1). Anchor it again to the first row in those cases
+        self._scroll_top_idle_id = None
+        self.widget.connect("map", self.on_map)
+
         self.widget.connect("activate", self.on_activate)
 
         if select_row_callback:
@@ -308,6 +313,10 @@ class ColumnTreeView:
         if self._keep_top_timer_id is not None:
             GLib.source_remove(self._keep_top_timer_id)
             self._keep_top_timer_id = None
+
+        if self._scroll_top_idle_id is not None:
+            GLib.source_remove(self._scroll_top_idle_id)
+            self._scroll_top_idle_id = None
 
         self.widget.set_model(None)
         if self._column_popover is not None:
@@ -1011,12 +1020,34 @@ class ColumnTreeView:
 
     def _stop_keeping_top(self):
         self._keep_top_timer_id = None
+        self._queue_scroll_top()
         return False
+
+    def _queue_scroll_top(self):
+
+        if self._scroll_top_idle_id is None:
+            self._scroll_top_idle_id = GLib.idle_add(self._scroll_top)
+
+    def _scroll_top(self):
+
+        self._scroll_top_idle_id = None
+
+        if self._vadjustment.get_value() > 0 or not self.view_model.get_n_items():
+            return False
+
+        # scroll_to() lays the rows out again from the first one; setting the value alone doesn't
+        self.widget.scroll_to(0, None, Gtk.ListScrollFlags.NONE, None)
+        self.widget.queue_resize()
+        return False
+
+    def on_map(self, *_args):
+        self._queue_scroll_top()
 
     def on_vadjustment_changed(self, adjustment):
 
         if self._keep_top_timer_id is not None and adjustment.get_value() > 0:
             adjustment.set_value(0)
+            self._queue_scroll_top()
 
     def on_focus_in(self, _controller, callback):
         # The callback can rebuild the rows. Doing that while GTK is still moving

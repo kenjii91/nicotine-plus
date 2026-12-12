@@ -149,6 +149,8 @@ class Searches(IconNotebook):
 
             # The old «Wishlist» button: the «Wishes» tab replaces it
             self.window.search_end.get_first_child().set_visible(False)
+            self.tab_labels[self.wishes_page.container].set_start_icon_name("sd-star-symbolic")
+            self._sd_set_up_tab_row()
 
         for event_name, callback in (
             ("add-search", self.add_search),
@@ -207,7 +209,109 @@ class Searches(IconNotebook):
         self.window.change_main_page(self.window.search_page)
         return True
 
+    def _sd_set_up_tab_row(self):
+        """The tabs go above the search field, as in the mockup (D-295): the search field moves into the
+        current search tab, and the «Wishes» tab has its own field instead. «+» opens a new, empty search."""
+
+        self.sd_toolbar_home = self.window.search_toolbar.get_parent()
+        self.sd_new_search_page = None
+
+        add_button = Gtk.Button(icon_name="sd-add-symbolic", valign=Gtk.Align.CENTER, visible=True,
+                                tooltip_text=_("New Search"))
+        add_css_class(add_button, "flat")
+        add_css_class(add_button, "sd-search-add")
+        add_button.connect("clicked", self.on_new_search_tab)
+        self.pages_button_container.set_visible(True)
+        self.pages_button_container.prepend(add_button)
+        self.pages_button.set_visible(False)
+
+        self.widget.connect("page-removed", self._sd_on_page_removed)
+        self.on_new_search_tab()
+
+    def on_new_search_tab(self, *_args):
+
+        if self.sd_new_search_page is None:
+            page = Gtk.Box(visible=True)
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True, hexpand=True, visible=True)
+            page.append(content)
+            status = Gtk.Label(
+                label=_("Enter a search term to search for files shared by other online users"),
+                vexpand=True, wrap=True, justify=Gtk.Justification.CENTER, visible=True)
+            add_css_class(status, "sd-empty-hint")
+            content.append(status)
+            self.append_page(page, _("New Search"), close_callback=self.on_close_new_search_tab)
+            self.sd_new_search_page = page
+
+        self.set_current_page(self.sd_new_search_page)
+        self.window.search_entry.set_text("")
+        self.window.search_entry.grab_focus()
+
+    def on_close_new_search_tab(self, *_args):
+
+        if self.sd_new_search_page is not None:
+            self.remove_page(self.sd_new_search_page)
+
+    def _sd_on_page_removed(self, _notebook, page, _page_num):
+
+        if page is self.sd_new_search_page:
+            self.sd_new_search_page = None
+
+        if self.window.search_toolbar.get_parent() is self._sd_bar_target(page):
+            self._sd_move_bar(None)
+
+    def _sd_bar_target(self, page):
+
+        if page is self.sd_new_search_page:
+            return page.get_first_child()
+
+        for tab in self.pages.values():
+            if tab.container is page:
+                return tab.container.get_first_child()
+
+        return None
+
+    def _sd_move_bar(self, page):
+
+        toolbar = self.window.search_toolbar
+        target = self._sd_bar_target(page) if page is not None else None
+        on_wishes = self.wishes_page is not None and page is self.wishes_page.container
+
+        if target is None:
+            target = self.sd_toolbar_home
+
+        if toolbar.get_parent() is not target:
+            toolbar.get_parent().remove(toolbar)
+            target.prepend(toolbar)
+
+        # The toolbar itself is shown by the main window; on «Wishes» only its content hides
+        toolbar.get_first_child().set_visible(not on_wishes)
+
+        for tab in self.pages.values():
+            if tab.container is page:
+                # The search field shows the search of the tab, as in the mockup
+                self.window.search_entry.set_text(tab.text)
+                break
+
+    def update_search_tab_count(self, page):
+        """«stereolab dots and loops  214», as in the mockup."""
+
+        tab_label = self.tab_labels.get(page.container)
+
+        if tab_label is None or not page.show_page:
+            return
+
+        text = page.text if page.mode_label is None else f"({page.mode_label}) {page.text}"
+
+        if page.num_results_visible:
+            text = f"{text}  {humanize(page.num_results_visible)}"
+
+        if tab_label.get_text() != text:
+            tab_label.set_text(text)
+
     def on_switch_search_page(self, _notebook, page, _page_num):
+
+        if self.wishes_page is not None:
+            self._sd_move_bar(page)
 
         if self.window.current_page_id != self.window.search_page.id:
             return
@@ -320,6 +424,10 @@ class Searches(IconNotebook):
         if switch_page:
             self.show_search(token)
 
+        if getattr(self, "sd_new_search_page", None) is not None:
+            # The empty search becomes this search
+            self.remove_page(self.sd_new_search_page)
+
         self.add_search_history_item(search.term_sanitized)
 
     def show_search(self, token):
@@ -340,6 +448,10 @@ class Searches(IconNotebook):
             return
 
         page.clear()
+
+        if self.wishes_page is not None and self.window.search_toolbar.get_parent() is self._sd_bar_target(
+                page.container):
+            self._sd_move_bar(None)
 
         if page.show_page:
             self.remove_page(page.container, page_args=(page.text, page.mode, page.room_name, page.searched_users))
@@ -2140,6 +2252,9 @@ class Search:
                 self.results_button.set_tooltip_text(tooltip_text)
 
         self.results_label.set_text(humanize(self.num_results_visible) + str_plus)
+
+        if self.sd_albums:
+            self.searches.update_search_tab_count(self)
 
         if self.sd_summary_label is not None:
             num_users = len(self.users)

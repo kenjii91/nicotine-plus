@@ -1164,3 +1164,8 @@ popover.sd-tour-popover > contents { padding: 16px 16px 12px 16px; }
 .sd-help-item { padding: 8px 0; border-top: 1px solid var(--sd-l1); }
 .sd-help-key { font-family: monospace; color: var(--sd-t00); }
 textview.sd-report-text { border: 1px solid var(--sd-l1); border-radius: 4px; }
+
+/* Fila de pestanyes de Cerca a dalt de tot (D-295): l'estrella de Desitjos amb l'accent, «+» al final */
+notebook.sd-search-tabs > header > tabs > tab image { color: var(--sd-accent); -gtk-icon-size: 12px; }
+notebook.sd-search-tabs > header button.sd-search-add { min-height: 28px; min-width: 28px; padding: 0; margin: 0 4px; }
+label.sd-empty-hint { color: var(--sd-t2); font-size: var(--sd-fs-body); margin: 24px; }
