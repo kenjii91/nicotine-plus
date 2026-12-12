@@ -543,6 +543,29 @@ def _try_open_uri(uri: str) -> None:
         raise webbrowser.Error(_("No known URI provider available"))
 
 
+def _open_path_windows(path: str, is_folder: bool) -> None:
+    """Souldigger (PC test): a folder that was already open in Explorer didn't come to the front, so the
+    button seemed to do nothing. Let the new window come to the front, and open folders with «explore»,
+    which always shows an Explorer window."""
+
+    try:
+        import ctypes
+        ctypes.windll.user32.AllowSetForegroundWindow(-1)  # ASFW_ANY
+
+    except Exception:
+        pass
+
+    if is_folder:
+        try:
+            os.startfile(path, "explore")  # pylint: disable=no-member
+            return
+
+        except OSError:
+            pass
+
+    os.startfile(path)  # pylint: disable=no-member
+
+
 def _open_path(path: str | None, is_folder: bool = False, create_folder: bool = False,
                create_file: bool = False) -> bool:
     """Currently used to either open a folder or play an audio file.
@@ -613,7 +636,7 @@ def _open_path(path: str | None, is_folder: bool = False, create_folder: bool = 
             execute_command(protocol_command, path)
 
         elif sys.platform == "win32":
-            os.startfile(path_encoded)  # pylint: disable=no-member
+            _open_path_windows(path_encoded, is_folder)
 
         elif sys.platform == "darwin":
             execute_command("open $", path)
