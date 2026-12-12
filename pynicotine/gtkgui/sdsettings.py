@@ -1071,13 +1071,17 @@ class SouldiggerSettings:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         add_css_class(card, "sd-order")
 
-        row.order_preview = Gtk.Box(spacing=0, halign=Gtk.Align.START)
-        add_css_class(row.order_preview, "sd-order-preview")
-        card.append(row.order_preview)
+        # The preview and the list share one width, so their edges line up (D-342)
+        same_width = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.START)
+        card.append(same_width)
 
-        row.widget = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, halign=Gtk.Align.START)
+        row.order_preview = Gtk.Box(spacing=0)
+        add_css_class(row.order_preview, "sd-order-preview")
+        same_width.append(row.order_preview)
+
+        row.widget = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         add_css_class(row.widget, "sd-order-list")
-        card.append(row.widget)
+        same_width.append(row.widget)
 
         restore = Gtk.Button(label=_("Restore Classic Order"), halign=Gtk.Align.START)
         add_css_class(restore, "flat")
