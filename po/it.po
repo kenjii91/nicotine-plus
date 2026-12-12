@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:31+0000\n"
+"POT-Creation-Date: 2026-12-12 12:38+0000\n"
 "PO-Revision-Date: 2024-08-07 19:33+0000\n"
 "Last-Translator: Mat <mail@mathias.is>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/it/>\n"
@@ -935,7 +935,7 @@ msgstr "%s è entrato nel canale"
 msgid "%s left the room"
 msgstr "%s lascia il canale"
 
-#: pynicotine/gtkgui/chatrooms.py:1176 pynicotine/gtkgui/sdchat.py:518
+#: pynicotine/gtkgui/chatrooms.py:1176 pynicotine/gtkgui/sdchat.py:523
 msgid "All Public Rooms"
 msgstr "Tutte le stanze pubbliche"
 
@@ -1197,7 +1197,7 @@ msgstr "Banna"
 msgid "Cancel"
 msgstr "Annulla"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:132
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:136
 msgid "Chat History"
 msgstr "Cronologia Chat"
 
@@ -2382,8 +2382,8 @@ msgstr "Estensioni"
 msgid "Pick a File Name for Config Backup"
 msgstr "Scegli un Nome File per il Backup di Configurazione"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:98
-#: pynicotine/gtkgui/sdchat.py:101 pynicotine/gtkgui/sdchat.py:258
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:102
+#: pynicotine/gtkgui/sdchat.py:105 pynicotine/gtkgui/sdchat.py:262
 #: pynicotine/gtkgui/sdchrome.py:578
 msgid "All Rooms"
 msgstr "Tutti i canali"
@@ -3960,11 +3960,11 @@ msgstr "ora"
 msgid "%s ago"
 msgstr "%s fa"
 
-#: pynicotine/gtkgui/sdbell.py:36
+#: pynicotine/gtkgui/sdbell.py:36 pynicotine/gtkgui/widgets/textview.py:586
 msgid "Today"
 msgstr "Oggi"
 
-#: pynicotine/gtkgui/sdbell.py:39
+#: pynicotine/gtkgui/sdbell.py:39 pynicotine/gtkgui/widgets/textview.py:589
 msgid "Yesterday"
 msgstr "Ieri"
 
@@ -4091,83 +4091,88 @@ msgstr "%(user)s condivide %(num)s file: upload negati"
 msgid "%s · open their card"
 msgstr "%s · apri la sua scheda"
 
-#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:39
 msgid "Messages"
 msgstr "Messaggi"
 
-#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr "Canali"
 
-#: pynicotine/gtkgui/sdchat.py:97
+#: pynicotine/gtkgui/sdchat.py:101
 msgid "Rooms You're In"
 msgstr "Stanze in cui sei"
 
-#: pynicotine/gtkgui/sdchat.py:120 pynicotine/gtkgui/sdchat.py:689
+#: pynicotine/gtkgui/sdchat.py:124 pynicotine/gtkgui/sdchat.py:742
 msgid "New Private Room"
 msgstr "Nuovo canale privato"
 
-#: pynicotine/gtkgui/sdchat.py:131
+#: pynicotine/gtkgui/sdchat.py:135
 msgid "Conversations"
 msgstr "Conversazioni"
 
-#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:532
+#: pynicotine/gtkgui/sdchat.py:139 pynicotine/gtkgui/sdprofile.py:532
 msgid "History"
 msgstr "Cronologia"
 
-#: pynicotine/gtkgui/sdchat.py:205
+#: pynicotine/gtkgui/sdchat.py:209
 msgid "Search people"
 msgstr "Cerca persone"
 
-#: pynicotine/gtkgui/sdchat.py:205
+#: pynicotine/gtkgui/sdchat.py:209
 msgid "Search rooms"
 msgstr "Cerca stanze"
 
-#: pynicotine/gtkgui/sdchat.py:261
+#: pynicotine/gtkgui/sdchat.py:265
 msgid "Double-click a room to enter it"
 msgstr "Fai doppio clic su una stanza per entrare"
 
-#: pynicotine/gtkgui/sdchat.py:501
+#: pynicotine/gtkgui/sdchat.py:506
 msgid "Message Requests"
 msgstr "Richieste di messaggio"
 
-#: pynicotine/gtkgui/sdchat.py:524
+#: pynicotine/gtkgui/sdchat.py:529
 msgid "Muted Room"
 msgstr "Stanza silenziata"
 
-#: pynicotine/gtkgui/sdchat.py:527
+#: pynicotine/gtkgui/sdchat.py:532
 msgid "Someone wrote your name"
 msgstr "Qualcuno ha scritto il tuo nome"
 
-#: pynicotine/gtkgui/sdchat.py:551 pynicotine/gtkgui/sdchat.py:766
+#: pynicotine/gtkgui/sdchat.py:570 pynicotine/gtkgui/sdchat.py:819
 msgid "Leave Room"
 msgstr "Esci dalla stanza"
 
-#: pynicotine/gtkgui/sdchat.py:554 pynicotine/gtkgui/sdchat.py:604
+#: pynicotine/gtkgui/sdchat.py:573 pynicotine/gtkgui/sdchat.py:657
 msgid "Close Conversation"
 msgstr "Chiudi la conversazione"
 
-#: pynicotine/gtkgui/sdchat.py:690
+#: pynicotine/gtkgui/sdchat.py:610
+#, python-format
+msgid "You: %s"
+msgstr "Tu: %s"
+
+#: pynicotine/gtkgui/sdchat.py:743
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr "Possono entrarci solo le persone che aggiungi. Dagli un nome:"
 
-#: pynicotine/gtkgui/sdchat.py:691 pynicotine/gtkgui/sdgroups.py:179
+#: pynicotine/gtkgui/sdchat.py:744 pynicotine/gtkgui/sdgroups.py:179
 msgid "_Create"
 msgstr "_Crea"
 
-#: pynicotine/gtkgui/sdchat.py:716
+#: pynicotine/gtkgui/sdchat.py:769
 msgid "View Profile"
 msgstr "Mostra profilo"
 
-#: pynicotine/gtkgui/sdchat.py:754
+#: pynicotine/gtkgui/sdchat.py:807
 msgid "Unmute Room"
 msgstr "Riattiva l'audio"
 
-#: pynicotine/gtkgui/sdchat.py:754
+#: pynicotine/gtkgui/sdchat.py:807
 msgid "Mute Room"
 msgstr "Silenzia la stanza"
 
-#: pynicotine/gtkgui/sdchat.py:764
+#: pynicotine/gtkgui/sdchat.py:817
 msgid "Join Again When Opening"
 msgstr "Rientra all'apertura"
 
@@ -10134,7 +10139,39 @@ msgstr "Cerca Corrispondenza Precedente"
 msgid "Find Next Match"
 msgstr "Cerca Corrispondenza Successiva"
 
-#: pynicotine/gtkgui/widgets/textview.py:652
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Monday"
+msgstr "Lunedì"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Tuesday"
+msgstr "Martedì"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Wednesday"
+msgstr "Mercoledì"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Thursday"
+msgstr "Giovedì"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Friday"
+msgstr "Venerdì"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Saturday"
+msgstr "Sabato"
+
+#: pynicotine/gtkgui/widgets/textview.py:593
+msgid "Sunday"
+msgstr "Domenica"
+
+#: pynicotine/gtkgui/widgets/textview.py:735
+msgid "Automatic message"
+msgstr "Messaggio automatico"
+
+#: pynicotine/gtkgui/widgets/textview.py:794
 msgid "--- old messages above ---"
 msgstr "--- vecchi messaggi sopra ---"
 

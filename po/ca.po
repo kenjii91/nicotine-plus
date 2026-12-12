@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:31+0000\n"
+"POT-Creation-Date: 2026-12-12 12:38+0000\n"
 "PO-Revision-Date: 2026-11-23 21:25+0000\n"
 "Last-Translator: Aniol <aniol@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/ca/>\n"
@@ -935,7 +935,7 @@ msgstr "%s s'ha unit a la sala"
 msgid "%s left the room"
 msgstr "%s ha sortit de la sala"
 
-#: pynicotine/gtkgui/chatrooms.py:1176 pynicotine/gtkgui/sdchat.py:518
+#: pynicotine/gtkgui/chatrooms.py:1176 pynicotine/gtkgui/sdchat.py:523
 msgid "All Public Rooms"
 msgstr "Totes les sales públiques"
 
@@ -1194,7 +1194,7 @@ msgstr "Veta"
 msgid "Cancel"
 msgstr "Cancel · lar"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:132
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:136
 msgid "Chat History"
 msgstr "Historial de xat"
 
@@ -2379,8 +2379,8 @@ msgstr "Connectors"
 msgid "Pick a File Name for Config Backup"
 msgstr "Tria un nom de fitxer per a la còpia de seguretat de la configuració"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:98
-#: pynicotine/gtkgui/sdchat.py:101 pynicotine/gtkgui/sdchat.py:258
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:102
+#: pynicotine/gtkgui/sdchat.py:105 pynicotine/gtkgui/sdchat.py:262
 #: pynicotine/gtkgui/sdchrome.py:578
 msgid "All Rooms"
 msgstr "Totes les sales"
@@ -3957,11 +3957,11 @@ msgstr "ara"
 msgid "%s ago"
 msgstr "fa %s"
 
-#: pynicotine/gtkgui/sdbell.py:36
+#: pynicotine/gtkgui/sdbell.py:36 pynicotine/gtkgui/widgets/textview.py:586
 msgid "Today"
 msgstr "Avui"
 
-#: pynicotine/gtkgui/sdbell.py:39
+#: pynicotine/gtkgui/sdbell.py:39 pynicotine/gtkgui/widgets/textview.py:589
 msgid "Yesterday"
 msgstr "Ahir"
 
@@ -4088,83 +4088,88 @@ msgstr "%(user)s comparteix %(num)s fitxers: pujades denegades"
 msgid "%s · open their card"
 msgstr "%s · obre la seva fitxa"
 
-#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:39
 msgid "Messages"
 msgstr "Missatges"
 
-#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr "Sales"
 
-#: pynicotine/gtkgui/sdchat.py:97
+#: pynicotine/gtkgui/sdchat.py:101
 msgid "Rooms You're In"
 msgstr "Sales on ets"
 
-#: pynicotine/gtkgui/sdchat.py:120 pynicotine/gtkgui/sdchat.py:689
+#: pynicotine/gtkgui/sdchat.py:124 pynicotine/gtkgui/sdchat.py:742
 msgid "New Private Room"
 msgstr "Nova sala privada"
 
-#: pynicotine/gtkgui/sdchat.py:131
+#: pynicotine/gtkgui/sdchat.py:135
 msgid "Conversations"
 msgstr "Converses"
 
-#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:532
+#: pynicotine/gtkgui/sdchat.py:139 pynicotine/gtkgui/sdprofile.py:532
 msgid "History"
 msgstr "Historial"
 
-#: pynicotine/gtkgui/sdchat.py:205
+#: pynicotine/gtkgui/sdchat.py:209
 msgid "Search people"
 msgstr "Cerca persones"
 
-#: pynicotine/gtkgui/sdchat.py:205
+#: pynicotine/gtkgui/sdchat.py:209
 msgid "Search rooms"
 msgstr "Cerca sales"
 
-#: pynicotine/gtkgui/sdchat.py:261
+#: pynicotine/gtkgui/sdchat.py:265
 msgid "Double-click a room to enter it"
 msgstr "Fes doble clic en una sala per entrar-hi"
 
-#: pynicotine/gtkgui/sdchat.py:501
+#: pynicotine/gtkgui/sdchat.py:506
 msgid "Message Requests"
 msgstr "Peticions de missatge"
 
-#: pynicotine/gtkgui/sdchat.py:524
+#: pynicotine/gtkgui/sdchat.py:529
 msgid "Muted Room"
 msgstr "Sala silenciada"
 
-#: pynicotine/gtkgui/sdchat.py:527
+#: pynicotine/gtkgui/sdchat.py:532
 msgid "Someone wrote your name"
 msgstr "Algú ha escrit el teu nom"
 
-#: pynicotine/gtkgui/sdchat.py:551 pynicotine/gtkgui/sdchat.py:766
+#: pynicotine/gtkgui/sdchat.py:570 pynicotine/gtkgui/sdchat.py:819
 msgid "Leave Room"
 msgstr "Surt de la sala"
 
-#: pynicotine/gtkgui/sdchat.py:554 pynicotine/gtkgui/sdchat.py:604
+#: pynicotine/gtkgui/sdchat.py:573 pynicotine/gtkgui/sdchat.py:657
 msgid "Close Conversation"
 msgstr "Tanca la conversa"
 
-#: pynicotine/gtkgui/sdchat.py:690
+#: pynicotine/gtkgui/sdchat.py:610
+#, python-format
+msgid "You: %s"
+msgstr "Tu: %s"
+
+#: pynicotine/gtkgui/sdchat.py:743
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr "Només hi pot entrar la gent que hi afegeixis. Posa-li un nom:"
 
-#: pynicotine/gtkgui/sdchat.py:691 pynicotine/gtkgui/sdgroups.py:179
+#: pynicotine/gtkgui/sdchat.py:744 pynicotine/gtkgui/sdgroups.py:179
 msgid "_Create"
 msgstr "_Crea"
 
-#: pynicotine/gtkgui/sdchat.py:716
+#: pynicotine/gtkgui/sdchat.py:769
 msgid "View Profile"
 msgstr "Mostra el perfil"
 
-#: pynicotine/gtkgui/sdchat.py:754
+#: pynicotine/gtkgui/sdchat.py:807
 msgid "Unmute Room"
 msgstr "Deixa de silenciar"
 
-#: pynicotine/gtkgui/sdchat.py:754
+#: pynicotine/gtkgui/sdchat.py:807
 msgid "Mute Room"
 msgstr "Silencia la sala"
 
-#: pynicotine/gtkgui/sdchat.py:764
+#: pynicotine/gtkgui/sdchat.py:817
 msgid "Join Again When Opening"
 msgstr "Torna-hi a entrar en obrir"
 
@@ -10112,7 +10117,39 @@ msgstr "Coincidència anterior"
 msgid "Find Next Match"
 msgstr "Coincidència següent"
 
-#: pynicotine/gtkgui/widgets/textview.py:652
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Monday"
+msgstr "Dilluns"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Tuesday"
+msgstr "Dimarts"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Wednesday"
+msgstr "Dimecres"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Thursday"
+msgstr "Dijous"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Friday"
+msgstr "Divendres"
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Saturday"
+msgstr "Dissabte"
+
+#: pynicotine/gtkgui/widgets/textview.py:593
+msgid "Sunday"
+msgstr "Diumenge"
+
+#: pynicotine/gtkgui/widgets/textview.py:735
+msgid "Automatic message"
+msgstr "Missatge automàtic"
+
+#: pynicotine/gtkgui/widgets/textview.py:794
 msgid "--- old messages above ---"
 msgstr "--- missatges antics a dalt ---"
 

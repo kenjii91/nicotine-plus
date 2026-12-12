@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:31+0000\n"
+"POT-Creation-Date: 2026-12-12 12:38+0000\n"
 "PO-Revision-Date: 2026-05-29 18:27+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -919,7 +919,7 @@ msgstr "%s anslöt till rummet"
 msgid "%s left the room"
 msgstr "%s lämnade rummet"
 
-#: pynicotine/gtkgui/chatrooms.py:1176 pynicotine/gtkgui/sdchat.py:518
+#: pynicotine/gtkgui/chatrooms.py:1176 pynicotine/gtkgui/sdchat.py:523
 msgid "All Public Rooms"
 msgstr ""
 
@@ -1172,7 +1172,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:132
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:136
 msgid "Chat History"
 msgstr ""
 
@@ -2323,8 +2323,8 @@ msgstr ""
 msgid "Pick a File Name for Config Backup"
 msgstr ""
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:98
-#: pynicotine/gtkgui/sdchat.py:101 pynicotine/gtkgui/sdchat.py:258
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:102
+#: pynicotine/gtkgui/sdchat.py:105 pynicotine/gtkgui/sdchat.py:262
 #: pynicotine/gtkgui/sdchrome.py:578
 msgid "All Rooms"
 msgstr ""
@@ -3866,11 +3866,11 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: pynicotine/gtkgui/sdbell.py:36
+#: pynicotine/gtkgui/sdbell.py:36 pynicotine/gtkgui/widgets/textview.py:586
 msgid "Today"
 msgstr ""
 
-#: pynicotine/gtkgui/sdbell.py:39
+#: pynicotine/gtkgui/sdbell.py:39 pynicotine/gtkgui/widgets/textview.py:589
 msgid "Yesterday"
 msgstr ""
 
@@ -3995,83 +3995,88 @@ msgstr ""
 msgid "%s · open their card"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:39
 msgid "Messages"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:66 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:97
+#: pynicotine/gtkgui/sdchat.py:101
 msgid "Rooms You're In"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:120 pynicotine/gtkgui/sdchat.py:689
+#: pynicotine/gtkgui/sdchat.py:124 pynicotine/gtkgui/sdchat.py:742
 msgid "New Private Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:131
+#: pynicotine/gtkgui/sdchat.py:135
 msgid "Conversations"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:532
+#: pynicotine/gtkgui/sdchat.py:139 pynicotine/gtkgui/sdprofile.py:532
 msgid "History"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:205
+#: pynicotine/gtkgui/sdchat.py:209
 msgid "Search people"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:205
+#: pynicotine/gtkgui/sdchat.py:209
 msgid "Search rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:261
+#: pynicotine/gtkgui/sdchat.py:265
 msgid "Double-click a room to enter it"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:501
+#: pynicotine/gtkgui/sdchat.py:506
 msgid "Message Requests"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:524
+#: pynicotine/gtkgui/sdchat.py:529
 msgid "Muted Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:527
+#: pynicotine/gtkgui/sdchat.py:532
 msgid "Someone wrote your name"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:551 pynicotine/gtkgui/sdchat.py:766
+#: pynicotine/gtkgui/sdchat.py:570 pynicotine/gtkgui/sdchat.py:819
 msgid "Leave Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:554 pynicotine/gtkgui/sdchat.py:604
+#: pynicotine/gtkgui/sdchat.py:573 pynicotine/gtkgui/sdchat.py:657
 msgid "Close Conversation"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:690
+#: pynicotine/gtkgui/sdchat.py:610
+#, python-format
+msgid "You: %s"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchat.py:743
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:691 pynicotine/gtkgui/sdgroups.py:179
+#: pynicotine/gtkgui/sdchat.py:744 pynicotine/gtkgui/sdgroups.py:179
 msgid "_Create"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:716
+#: pynicotine/gtkgui/sdchat.py:769
 msgid "View Profile"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:754
+#: pynicotine/gtkgui/sdchat.py:807
 msgid "Unmute Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:754
+#: pynicotine/gtkgui/sdchat.py:807
 msgid "Mute Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:764
+#: pynicotine/gtkgui/sdchat.py:817
 msgid "Join Again When Opening"
 msgstr ""
 
@@ -9562,7 +9567,39 @@ msgstr ""
 msgid "Find Next Match"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/textview.py:652
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Monday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Tuesday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Wednesday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Thursday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Friday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:592
+msgid "Saturday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:593
+msgid "Sunday"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:735
+msgid "Automatic message"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textview.py:794
 msgid "--- old messages above ---"
 msgstr ""
 

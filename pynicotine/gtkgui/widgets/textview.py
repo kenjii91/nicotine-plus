@@ -5,6 +5,7 @@ import re
 import time
 
 from gi.repository import Gdk
+from gi.repository import GLib
 from gi.repository import Gtk
 from gi.repository import Pango
 
@@ -17,6 +18,9 @@ from pynicotine.gtkgui.widgets.theme import USER_STATUS_COLORS
 from pynicotine.slskmessages import MessageType, UserStatus
 from pynicotine.utils import find_whole_word
 from pynicotine.utils import open_uri
+
+
+AUTOMATIC_MESSAGE_PREFIX = "[Automatic Message] "
 
 
 class TextView:
@@ -417,40 +421,69 @@ class ChatView(TextView):
         self.widget.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
     def _set_up_columns(self):
-        """Hour, name and message in columns, as in the mockup W-Xat (D-295): the name ends at the
-        same place on every line, and long messages wrap under the message, not under the hour."""
+        """Messages grouped by person, as in Teams and the other Windows 11 chats (D-354): the name and the hour
+        on top, then what they wrote; the messages that follow from the same person within a few minutes go
+        below without the name again. A line with the day between days, and a reading width."""
 
         from pynicotine.gtkgui.widgets.theme import get_ui_scale
 
         scale = get_ui_scale()
+        self.sd_scale = scale
 
-        # The «Public» feed also shows the room before the name: a wider column (PC test)
-        name_width = 300 if self.room_name_event is not None else 160
-        name_end = round(name_width * scale)
-        text_start = round((name_width + 10) * scale)
+        # The name and hour of each group, with air above it
+        self.sd_header_tag = self.textbuffer.create_tag(pixels_above_lines=round(14 * scale))
+        self.sd_time_tag = self.textbuffer.create_tag(scale=0.86)
+        self.sd_own_tag = self.textbuffer.create_tag(weight=600)
 
-        tabs = Pango.TabArray.new(2, True)
-        tabs.set_tab(0, Pango.TabAlign.RIGHT, name_end)
-        tabs.set_tab(1, Pango.TabAlign.LEFT, text_start)
+        # «Today», «Yesterday», «Tuesday»… in the middle, between days
+        self.sd_day_tag = self.textbuffer.create_tag(
+            justification=Gtk.Justification.CENTER, pixels_above_lines=round(18 * scale),
+            pixels_below_lines=round(2 * scale), scale=0.86, weight=600)
+        self.sd_away_tag = self.textbuffer.create_tag(
+            justification=Gtk.Justification.CENTER, pixels_above_lines=round(18 * scale),
+            pixels_below_lines=round(2 * scale), scale=0.86, weight=600)
 
-        self.widget.set_tabs(tabs)
-
-        # Wrapped lines start under the message (a negative indent only works on a tag)
-        self.sd_paragraph_tag = self.textbuffer.create_tag(indent=-text_start)
-
-        # D-107: a line that mentions you, on a band of the accent colour; watched words in the accent
-        # colour; D-108: the quoted part of a reply («> name: text») in grey
+        # D-107: a message that mentions you, on a band of the accent colour; watched words in the accent
+        # colour; D-108: the quoted part of a reply («> name: text») in grey; automatic messages say so
         self.sd_mention_tag = self.textbuffer.create_tag()
         self.sd_keyword_tag = self.textbuffer.create_tag(weight=600)
         self.sd_quote_tag = self.textbuffer.create_tag(style=Pango.Style.ITALIC)
+        self.sd_auto_tag = self.textbuffer.create_tag(style=Pango.Style.ITALIC, scale=0.86)
 
         # Hovering or clicking text checks these on every tag (PC crash, AttributeError)
-        for sd_tag in (self.sd_paragraph_tag, self.sd_mention_tag, self.sd_keyword_tag, self.sd_quote_tag):
+        for sd_tag in (self.sd_header_tag, self.sd_time_tag, self.sd_own_tag, self.sd_day_tag, self.sd_away_tag,
+                       self.sd_mention_tag, self.sd_keyword_tag, self.sd_quote_tag, self.sd_auto_tag):
             sd_tag.primary_callback = sd_tag.secondary_callback = None
             sd_tag.callback_arg = sd_tag.url = None
 
+        # Who wrote last, when, and the last message (for the list of conversations)
+        self.sd_group = None
+        self.sd_last_message = None
+
+        # Reading width: lines no longer go from one side of the window to the other
+        self.sd_width_idle_id = None
+        self.scrollable.get_hadjustment().connect("notify::page-size", self._on_sd_width_changed)
+
         self.sd_columns = True
         self._update_sd_tag_colors()
+
+    def _on_sd_width_changed(self, adjustment, *_args):
+
+        # Not while GTK lays out the text view: changing a margin then aborts the program
+        # (gtk_text_view_validate_onscreen)
+        if not self.sd_width_idle_id:
+            self.sd_width_idle_id = GLib.idle_add(self._sd_update_width, adjustment)
+
+    def _sd_update_width(self, adjustment):
+
+        self.sd_width_idle_id = None
+        width = adjustment.get_page_size()
+        margin = max(12, round(width - (760 * self.sd_scale)))
+
+        if abs(self.widget.get_right_margin() - margin) > 1:
+            self.widget.set_right_margin(margin)
+
+        return False
 
     def _update_sd_tag_colors(self):
 
@@ -466,11 +499,20 @@ class ChatView(TextView):
 
         grey = Gdk.RGBA()
         grey.parse("#959595")
-        self.sd_quote_tag.props.foreground_rgba = grey
+
+        for grey_tag in (self.sd_quote_tag, self.sd_time_tag, self.sd_day_tag, self.sd_auto_tag):
+            grey_tag.props.foreground_rgba = grey
+
+        self.sd_own_tag.props.foreground_rgba = accent
+        self.sd_away_tag.props.foreground_rgba = accent
 
     def add_line(self, message, prepend=False, timestamp_format=None, message_type=None,
                  timestamp=None, timestamp_string=None, room_name=None, username=None):
         """Append or prepend a new chat message line with name tags and links."""
+
+        if self.sd_columns:
+            self._sd_add_message(message, prepend, message_type, timestamp, timestamp_string, room_name, username)
+            return
 
         line = list(self._generate_chat_line(
             message,
@@ -483,8 +525,25 @@ class ChatView(TextView):
         ))
         self._insert_line(line, prepend=prepend)
 
-        if self.sd_columns and message_type == MessageType.HILITE and self._sd_mentions_you(message):
-            line_number = 0 if prepend else self.textbuffer.get_line_count() - 1
+    def _sd_add_message(self, message, prepend, message_type, timestamp, timestamp_string, room_name, username):
+
+        moment = self._sd_get_time(timestamp, timestamp_string)
+        line = list(self._sd_generate_group_line(message, message_type, moment, room_name, username))
+
+        if prepend:
+            # Only used for a single line; the logs go through prepend_log_lines
+            self.sd_group = None
+
+        self._sd_insert(line, message_type, message, prepend)
+        self.sd_last_message = (moment, username, message, message_type)
+
+    def _sd_insert(self, line, message_type, message, prepend=False):
+
+        self._insert_line(line, prepend=prepend)
+
+        if message_type == MessageType.HILITE and self._sd_mentions_you(message):
+            num_lines = "".join(text for text, _tag in line).strip("\n").count("\n")
+            line_number = num_lines if prepend else self.textbuffer.get_line_count() - 1
             start_iter = self.get_iter_at_line(line_number)
             end_iter = start_iter.copy()
 
@@ -493,10 +552,108 @@ class ChatView(TextView):
 
             self.textbuffer.apply_tag(self.sd_mention_tag, start_iter, end_iter)
 
-    def add_divider(self, text):
-        """«── While you were away ──» in the message column, in the accent colour (D-109)."""
+    @staticmethod
+    def _sd_get_time(timestamp, timestamp_string):
+        """The moment of a message: now, its timestamp, or the date and hour written in the log."""
 
-        self._insert_line([("\t\t", None), (f"── {text} ──", self.sd_keyword_tag)])
+        if timestamp_string is None:
+            return timestamp or time.time()
+
+        match = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})\D+(\d{1,2}):(\d{2})(?::(\d{2}))?", timestamp_string)
+
+        if match is None:
+            return None
+
+        year, month, day, hour, minute, second = (int(value or 0) for value in match.groups())
+
+        try:
+            return time.mktime((year, month, day, hour, minute, second, 0, 0, -1))
+
+        except (OverflowError, ValueError):
+            return None
+
+    @staticmethod
+    def sd_day_text(moment, now=None):
+        """«Today», «Yesterday», the day of the week in the last week, or the date."""
+
+        now = time.time() if now is None else now
+        day = time.localtime(moment)
+        today = time.localtime(now)
+        days_ago = round((time.mktime((today.tm_year, today.tm_mon, today.tm_mday, 12, 0, 0, 0, 0, -1))
+                          - time.mktime((day.tm_year, day.tm_mon, day.tm_mday, 12, 0, 0, 0, 0, -1))) / 86400)
+
+        if days_ago == 0:
+            return _("Today")
+
+        if days_ago == 1:
+            return _("Yesterday")
+
+        if 1 < days_ago < 7:
+            return (_("Monday"), _("Tuesday"), _("Wednesday"), _("Thursday"), _("Friday"), _("Saturday"),
+                    _("Sunday"))[day.tm_wday]
+
+        return f"{day.tm_mday}/{day.tm_mon}/{day.tm_year}"
+
+    def _sd_generate_group_line(self, message, message_type, moment, room_name, username):
+        """[(text, tag)] of one message: the day if it changes, the name and hour if the person changes or a
+        few minutes went by, then the message."""
+
+        tag = self.type_tags["remote"] if message_type == MessageType.HILITE else self.type_tags.get(message_type)
+        day = time.localtime(moment)[:3] if moment is not None else None
+        group = self.sd_group
+        lines = []
+
+        if day is not None and (group is None or group[2] != day):
+            lines.append([(self.sd_day_text(moment), self.sd_day_tag)])
+            group = None
+
+        is_action = (message_type == MessageType.ACTION)
+        author = (room_name, username)
+
+        if is_action or not username:
+            # «* name does something» and the messages of the program: a line of their own
+            text = f"* {username} {message.removeprefix('* ')}" if is_action and username else message
+            lines.append([(text, self.sd_auto_tag if not is_action else self.sd_quote_tag)])
+            self.sd_group = None if day is None else (None, 0, day)
+
+        else:
+            is_same_group = (group is not None and group[0] == author and moment is not None
+                             and moment - group[1] < 300)
+
+            if not is_same_group:
+                # An invisible character carries the air above the header (paragraph properties come from
+                # the start of the line), and marks the line as the header of a group
+                header = [("\u200b", self.sd_header_tag)]
+
+                if room_name:
+                    header.append((room_name, self.get_room_tag(room_name)))
+                    header.append((" · ", self.sd_time_tag))
+
+                is_own = (username == core.users.login_username) if core.users is not None else False
+                header.append((username, self.sd_own_tag if is_own else self.get_user_tag(username)))
+
+                if moment is not None:
+                    header.append(("   " + time.strftime("%H:%M", time.localtime(moment)), self.sd_time_tag))
+
+                lines.append(header)
+
+            lines.append(list(self._sd_generate_message(message, tag, message_type)))
+            self.sd_group = (author, moment or 0, day)
+
+        first = True
+
+        for line in lines:
+            if not first:
+                yield ("\n", None)
+
+            first = False
+            yield from line
+
+    def add_divider(self, text):
+        """«While you were away» in the middle, in the accent colour (D-109)."""
+
+        self._insert_line([(text, self.sd_away_tag)])
+        self.sd_group = None
 
     def get_message_for_current_pos(self):
         """(name, message) of the line under the pointer of the last right click, for «Reply» (D-108)."""
@@ -518,15 +675,32 @@ class ChatView(TextView):
         if not end_iter.ends_line():
             end_iter.forward_to_line_end()
 
-        line = self.textbuffer.get_text(start_iter, end_iter, True)
-        parts = line.split("\t")
-
-        if len(parts) < 3 or not parts[1].strip():
-            # The answer under a quote: the name is on the line above
+        if start_iter.has_tag(self.sd_day_tag) or start_iter.has_tag(self.sd_away_tag):
             return None, None
 
-        username = parts[1].strip().removeprefix("* ")
-        return username, parts[2]
+        if start_iter.has_tag(self.sd_header_tag):
+            # On the name: the first message below it
+            if not end_iter.forward_line():
+                return None, None
+
+            start_iter = end_iter.copy()
+
+            if not end_iter.ends_line():
+                end_iter.forward_to_line_end()
+
+        message = self.textbuffer.get_text(start_iter, end_iter, True)
+        header_iter = start_iter.copy()
+
+        # The name is on the header of the group, above
+        while not header_iter.has_tag(self.sd_header_tag):
+            if not header_iter.backward_line() or header_iter.has_tag(self.sd_day_tag):
+                return None, None
+
+        header_end = header_iter.copy()
+        header_end.forward_to_line_end()
+        header = self.textbuffer.get_text(header_iter, header_end, True)
+        username = header.replace("\u200b", "").rpartition(" · ")[2].split("   ")[0].strip()
+        return username, message
 
     @staticmethod
     def _sd_mentions_you(message):
@@ -552,8 +726,13 @@ class ChatView(TextView):
             quote, _newline, message = message.partition("\n")
             yield (quote, self.sd_quote_tag)
 
-            # The answer under the quote, in the message column
-            yield ("\n\t\t", tag)
+            # The answer under the quote
+            yield ("\n", tag)
+
+        if message.startswith(AUTOMATIC_MESSAGE_PREFIX):
+            # «[Automatic Message] Hey!…»: said in grey, in your language, before the text that was sent
+            message = message[len(AUTOMATIC_MESSAGE_PREFIX):]
+            yield (_("Automatic message") + " · ", self.sd_auto_tag)
 
         keywords = self._sd_get_keywords() if message_type == MessageType.HILITE else []
 
@@ -578,11 +757,6 @@ class ChatView(TextView):
         """Make a list of tuples [(text, tag),] for each element in line."""
 
         tag = self.type_tags.get(message_type)
-
-        if self.sd_columns:
-            yield from self._generate_column_line(
-                message, tag, message_type, timestamp_format, timestamp, timestamp_string, room_name, username)
-            return
 
         if timestamp_format:
             # Create timestamped string (use current localtime if timestamp is None)
@@ -610,52 +784,45 @@ class ChatView(TextView):
         # Highlight urls, if found and tag them
         yield from self._generate_hypertext(message, tag=tag)
 
-    def _generate_column_line(self, message, tag, message_type, timestamp_format, timestamp, timestamp_string,
-                              room_name, username):
-
-        if message_type == MessageType.HILITE:
-            # The line is marked with a band and the words, not with blue text (W-Xat)
-            tag = self.type_tags["remote"]
-
-        if timestamp_format or timestamp_string is None:
-            yield (time.strftime("%H:%M", time.localtime(timestamp)), self.sd_time_tag)
-
-        else:
-            # «2026-12-11 22:56:09» from the log → «22:56»
-            match = re.search(r"(\d{1,2}):(\d{2})(:\d{2})?\s*$", timestamp_string)
-
-            # Always HH:MM, also when the log wrote «3:49» (PC test)
-            yield (f"{int(match.group(1)):02d}:{match.group(2)}" if match else timestamp_string, self.sd_time_tag)
-
-        yield ("\t", tag)
-
-        if room_name:
-            # Long room names are cut with «…», so the column always ends in the same place (PC test)
-            yield (room_name if len(room_name) <= 20 else room_name[:19] + "…", self.get_room_tag(room_name))
-            yield (" · ", tag)
-
-        if username:
-            if message_type == MessageType.ACTION:
-                yield ("* ", tag)
-
-            yield (username if not room_name or len(username) <= 18 else username[:17] + "…",
-                   self.get_user_tag(username))
-
-        yield ("\t", tag)
-        yield from self._sd_generate_message(message, tag, message_type)
-
     def prepend_log_lines(self, log_lines, login_username=None):
         """Insert batch of previously gathered log lines from file"""
 
-        if not self.sd_columns:
-            # Souldigger: the mockup W-Xat has no separator line (PC review X4)
-            self.add_line(_("--- old messages above ---"), prepend=True, message_type=MessageType.HILITE)
+        if self.sd_columns:
+            self._sd_prepend_log_lines(log_lines, login_username)
+            return
+
+        self.add_line(_("--- old messages above ---"), prepend=True, message_type=MessageType.HILITE)
 
         for decoded_line in self.decode_log_lines(reversed(log_lines), login_username=login_username):
             timestamp_string, username, message, message_type = decoded_line
 
             self.add_line(
                 message, prepend=True, message_type=message_type, timestamp_string=timestamp_string, username=username)
+
+    def _sd_prepend_log_lines(self, log_lines, login_username):
+        """The old messages, grouped in the order they were written, then put above what's already there."""
+
+        is_empty = self.textbuffer.get_char_count() == 0
+        live_group = self.sd_group
+        self.sd_group = None
+        generated = []
+        last_message = None
+
+        for timestamp_string, username, message, message_type in self.decode_log_lines(
+                log_lines, login_username=login_username):
+            moment = self._sd_get_time(None, timestamp_string)
+            line = list(self._sd_generate_group_line(message, message_type, moment, None, username))
+            generated.append((line, message_type, message))
+            last_message = (moment, username, message, message_type)
+
+        for line, message_type, message in reversed(generated):
+            self._sd_insert(line, message_type, message, prepend=True)
+
+        if is_empty:
+            if last_message is not None:
+                self.sd_last_message = last_message
+        else:
+            self.sd_group = live_group
 
     @staticmethod
     def decode_log_lines(log_lines, login_username=None):

@@ -9,6 +9,8 @@ itself (the room's people on the right), from Nicotine+'s own pages with their t
 The same list is moved between the «Private Messages» and «Rooms» pages, so both look like
 one screen."""
 
+import time
+
 from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
@@ -17,6 +19,8 @@ from gi.repository import Gtk
 from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
+from pynicotine.gtkgui.widgets.textview import AUTOMATIC_MESSAGE_PREFIX
+from pynicotine.gtkgui.widgets.textview import ChatView
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.slskmessages import UserStatus
@@ -462,6 +466,7 @@ class ChatSidebar:
                         remove_css_class(row, css_class)
             else:
                 count_label.sd_shown = bool(value)
+                self._update_preview(row, page)
 
                 if name in self._request_names:
                     add_css_class(row, "sd-muted")
@@ -532,11 +537,25 @@ class ChatSidebar:
             add_css_class(count_label, "sd-chat-count")
             box.append(count_label)
         else:
-            dot = Gtk.Box(valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER, visible=True)
+            # As the conversations of Windows 11 chats (D-354): the name and the hour of the last message,
+            # and below it, the last message
+            dot = Gtk.Box(valign=Gtk.Align.START, halign=Gtk.Align.CENTER, margin_top=6, visible=True)
             add_css_class(dot, "sd-dot")
             box.append(dot)
-            box.append(Gtk.Label(label=name, xalign=0, hexpand=True, ellipsize=3, visible=True))
-            count_label = Gtk.Label(label="1", visible=False)
+            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, visible=True)
+            top = Gtk.Box(spacing=8, visible=True)
+            top.append(Gtk.Label(label=name, xalign=0, hexpand=True, ellipsize=3, visible=True))
+            row.sd_time_label = Gtk.Label(visible=True)
+            add_css_class(row.sd_time_label, "sd-t2")
+            add_css_class(row.sd_time_label, "sd-small")
+            top.append(row.sd_time_label)
+            texts.append(top)
+            row.sd_preview_label = Gtk.Label(xalign=0, ellipsize=3, visible=False)
+            add_css_class(row.sd_preview_label, "sd-t2")
+            add_css_class(row.sd_preview_label, "sd-small")
+            texts.append(row.sd_preview_label)
+            box.append(texts)
+            count_label = Gtk.Label(label="1", visible=False, valign=Gtk.Align.CENTER)
             add_css_class(count_label, "sd-badge")
             box.append(count_label)
 
@@ -569,6 +588,40 @@ class ChatSidebar:
 
         list_box.append(row)
         return row, (count_label, dot)
+
+    @staticmethod
+    def _update_preview(row, page):
+        """«You: see you later» and «22:56», from the last message of the conversation."""
+
+        chat_view = getattr(page, "chat_view", None)
+        last_message = getattr(chat_view, "sd_last_message", None)
+
+        if last_message is None or not hasattr(row, "sd_preview_label"):
+            return
+
+        moment, username, message, _message_type = last_message
+        message = " ".join(message.replace(AUTOMATIC_MESSAGE_PREFIX, "").split())
+
+        if message.startswith("> "):
+            # A reply: the answer, not the quote
+            message = message.partition(" ")[2] if "\n" not in message else message
+
+        if username and username == core.users.login_username:
+            message = _("You: %s") % message
+
+        row.sd_preview_label.set_text(message)
+        row.sd_preview_label.set_tooltip_text(message if len(message) > 40 else None)
+        row.sd_preview_label.set_visible(bool(message))
+
+        when = ""
+
+        if moment is not None:
+            if time.localtime(moment)[:3] == time.localtime()[:3]:
+                when = time.strftime("%H:%M", time.localtime(moment))
+            else:
+                when = ChatView.sd_day_text(moment)
+
+        row.sd_time_label.set_text(when)
 
     @staticmethod
     def on_row_enter(_controller, _x, _y, count_label, close_button):
