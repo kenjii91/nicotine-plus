@@ -799,6 +799,7 @@ class OwnProfileView:
         if is_up and data.not_sharing:
             note = _label(_("In red, people who don't share: they count as denied requests."),
                           css_classes=("sd-t2", "sd-small"), wrap=True)
+            note.set_max_width_chars(40)  # A wrapping text asks for its whole width: the card grew to 450 px
             note.set_margin_top(4)
             card.append(note)
 
@@ -905,8 +906,7 @@ class OwnProfileView:
             label.set_label(row["username"])
 
         elif key == "file":
-            parts = _split_path(row["virtual_path"])
-            label.set_label(parts[-1] if parts else row["virtual_path"])
+            label.set_label(self._history_file_text(row["virtual_path"]))
             label.set_tooltip_text(row["virtual_path"])
 
         elif key == "size":
@@ -916,6 +916,27 @@ class OwnProfileView:
             text, colour = describe_result(row)
             label.set_label(text)
             add_css_class(label, {"ok": "sd-ok", "red": "sd-red", "accent": "sd-accent"}.get(colour, "sd-t2"))
+
+    @staticmethod
+    def _history_file_text(virtual_path):
+        """«Aphex Twin - Xtal.flac» or «Bootlegs/Live 1996.flac», as in W-Historial: the file name
+        alone («01 - Track.flac») says little."""
+
+        parts = _split_path(virtual_path)
+
+        if not parts:
+            return virtual_path
+
+        file_name = parts[-1]
+        artist, album = _artist_and_album_from_path(virtual_path)
+
+        if artist and not artist.startswith("@@") and artist.lower() not in file_name.lower():
+            return f"{artist} - {file_name}"
+
+        if not artist and album and not album.startswith("@@"):
+            return f"{album}/{file_name}"
+
+        return file_name
 
     def on_person_clicked(self, _button, username):
         self.users_view.hide_own_profile()
