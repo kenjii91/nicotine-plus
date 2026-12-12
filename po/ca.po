@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 08:03+0000\n"
+"POT-Creation-Date: 2026-12-12 08:08+0000\n"
 "PO-Revision-Date: 2026-11-23 21:25+0000\n"
 "Last-Translator: Aniol <aniol@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/ca/>\n"
@@ -69,8 +69,8 @@ msgstr "Cerca fitxers"
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
 #: pynicotine/gtkgui/mainwindow.py:839 pynicotine/gtkgui/mainwindow.py:1220
 #: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:336
-#: pynicotine/gtkgui/sdsettings.py:815 pynicotine/gtkgui/sdwizard.py:314
-#: pynicotine/gtkgui/sdwizard.py:459 pynicotine/gtkgui/widgets/trayicon.py:74
+#: pynicotine/gtkgui/sdsettings.py:815 pynicotine/gtkgui/sdwizard.py:315
+#: pynicotine/gtkgui/sdwizard.py:460 pynicotine/gtkgui/widgets/trayicon.py:74
 #: pynicotine/gtkgui/ui/mainwindow.ui:430
 #: pynicotine/gtkgui/ui/settings/downloads.ui:73
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:646
@@ -1311,14 +1311,14 @@ msgstr "Escriu el nom nou de la carpeta «%s»:"
 msgid "_Rename"
 msgstr "_Canvia el nom"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2886
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2888
 #: pynicotine/gtkgui/transfers.py:1821 pynicotine/gtkgui/userbrowse.py:2042
 msgid "Collapse All"
 msgstr "Plega-ho tot"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2893
-#: pynicotine/gtkgui/search.py:2901 pynicotine/gtkgui/transfers.py:1828
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2895
+#: pynicotine/gtkgui/search.py:2903 pynicotine/gtkgui/transfers.py:1828
 #: pynicotine/gtkgui/transfers.py:1836 pynicotine/gtkgui/userbrowse.py:2046
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
@@ -3120,7 +3120,7 @@ msgstr "%(user)s ha esmentat la paraula clau %(keyword)s en privat"
 msgid "Private Message from %(user)s"
 msgstr "Missatge privat de %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1745
+#: pynicotine/gtkgui/mainwindow.py:499 pynicotine/gtkgui/search.py:1747
 msgid "Wishlist Results Found"
 msgstr "S'han trobat resultats de la llista de desitjos"
 
@@ -3348,7 +3348,7 @@ msgstr "Mira-ho com…"
 msgid "Automatic rescan"
 msgstr "Reescaneig automàtic"
 
-#: pynicotine/gtkgui/myshares.py:292 pynicotine/gtkgui/sdwizard.py:350
+#: pynicotine/gtkgui/myshares.py:292 pynicotine/gtkgui/sdwizard.py:351
 msgid "You don't share any folder yet"
 msgstr "Encara no comparteixes cap carpeta"
 
@@ -3468,7 +3468,7 @@ msgstr ""
 "La gent ja no veurà «%s». No s'esborra res de l'ordinador, i si la tornes a "
 "compartir, els candaus i els accessos hi seguiran."
 
-#: pynicotine/gtkgui/myshares.py:820 pynicotine/gtkgui/sdwizard.py:361
+#: pynicotine/gtkgui/myshares.py:820 pynicotine/gtkgui/sdwizard.py:362
 msgid "Stop Sharing"
 msgstr "Deixa de compartir"
 
@@ -5777,7 +5777,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/sdimportdialog.py:122 pynicotine/gtkgui/sdtour.py:98
 #: pynicotine/gtkgui/sdtour.py:170 pynicotine/gtkgui/sdwizard.py:163
-#: pynicotine/gtkgui/sdwizard.py:837
+#: pynicotine/gtkgui/sdwizard.py:838
 msgid "Next"
 msgstr "Següent"
 
@@ -6172,7 +6172,7 @@ msgid "What you bring"
 msgstr "Què et portes"
 
 #: pynicotine/gtkgui/sdimportdialog.py:474 pynicotine/gtkgui/sdprofile.py:164
-#: pynicotine/gtkgui/sdtour.py:170 pynicotine/gtkgui/sdwizard.py:808
+#: pynicotine/gtkgui/sdtour.py:170 pynicotine/gtkgui/sdwizard.py:809
 msgid "Done"
 msgstr "Fet"
 
@@ -6602,7 +6602,7 @@ msgstr "Bona ocasió per proposar-li un intercanvi a la resposta"
 msgid "We couldn't get their list. Maybe they're not connected."
 msgstr "No hem pogut obtenir la seva llista. Potser no està connectat."
 
-#: pynicotine/gtkgui/sdsettings.py:46 pynicotine/gtkgui/sdwizard.py:530
+#: pynicotine/gtkgui/sdsettings.py:46 pynicotine/gtkgui/sdwizard.py:531
 msgid "Same as Windows"
 msgstr "Com Windows"
 
@@ -6748,7 +6748,7 @@ msgstr ""
 "Versions de prova amb les novetats abans que ningú. Poden tenir errors. Com "
 "sempre, només t'ho diu: no instal·la res tot sol."
 
-#: pynicotine/gtkgui/sdsettings.py:444 pynicotine/gtkgui/sdwizard.py:542
+#: pynicotine/gtkgui/sdsettings.py:444 pynicotine/gtkgui/sdwizard.py:543
 msgid "Theme"
 msgstr "Tema"
 
@@ -6756,11 +6756,11 @@ msgstr "Tema"
 msgid "Light, dark or the same as Windows"
 msgstr "Clar, fosc o el mateix que Windows"
 
-#: pynicotine/gtkgui/sdsettings.py:446 pynicotine/gtkgui/sdwizard.py:530
+#: pynicotine/gtkgui/sdsettings.py:446 pynicotine/gtkgui/sdwizard.py:531
 msgid "Light"
 msgstr "Clar"
 
-#: pynicotine/gtkgui/sdsettings.py:446 pynicotine/gtkgui/sdwizard.py:530
+#: pynicotine/gtkgui/sdsettings.py:446 pynicotine/gtkgui/sdwizard.py:531
 msgid "Dark"
 msgstr "Fosc"
 
@@ -6768,7 +6768,7 @@ msgstr "Fosc"
 msgid "System"
 msgstr "Sistema"
 
-#: pynicotine/gtkgui/sdsettings.py:447 pynicotine/gtkgui/sdwizard.py:568
+#: pynicotine/gtkgui/sdsettings.py:447 pynicotine/gtkgui/sdwizard.py:569
 msgid "Accent color"
 msgstr "Color d'èmfasi"
 
@@ -8375,11 +8375,11 @@ msgstr "Veta…"
 msgid "Welcome to Souldigger"
 msgstr "Et donem la benvinguda a Souldigger"
 
-#: pynicotine/gtkgui/sdwizard.py:142 pynicotine/gtkgui/sdwizard.py:288
+#: pynicotine/gtkgui/sdwizard.py:142 pynicotine/gtkgui/sdwizard.py:289
 msgid "Your Folders"
 msgstr "Les teves carpetes"
 
-#: pynicotine/gtkgui/sdwizard.py:142 pynicotine/gtkgui/sdwizard.py:472
+#: pynicotine/gtkgui/sdwizard.py:142 pynicotine/gtkgui/sdwizard.py:473
 msgid "Locks (optional)"
 msgstr "Candaus (opcional)"
 
@@ -8427,44 +8427,44 @@ msgstr ""
 msgid "Coming from SoulseekQt or another folder?"
 msgstr "Vens de SoulseekQt o d'una altra carpeta?"
 
-#: pynicotine/gtkgui/sdwizard.py:292
+#: pynicotine/gtkgui/sdwizard.py:293
 msgid "This works because we all share."
 msgstr "Això funciona perquè tots compartim."
 
-#: pynicotine/gtkgui/sdwizard.py:298
+#: pynicotine/gtkgui/sdwizard.py:299
 msgid "Add Another"
 msgstr "Afegeix-ne una altra"
 
-#: pynicotine/gtkgui/sdwizard.py:303
+#: pynicotine/gtkgui/sdwizard.py:304
 msgid "Music you share"
 msgstr "Música que comparteixes"
 
-#: pynicotine/gtkgui/sdwizard.py:310 pynicotine/gtkgui/sdwizard.py:351
+#: pynicotine/gtkgui/sdwizard.py:311 pynicotine/gtkgui/sdwizard.py:352
 msgid "Choose…"
 msgstr "Tria…"
 
-#: pynicotine/gtkgui/sdwizard.py:318
+#: pynicotine/gtkgui/sdwizard.py:319
 msgid "Share what you download too"
 msgstr "Comparteix també el que baixis"
 
-#: pynicotine/gtkgui/sdwizard.py:319
+#: pynicotine/gtkgui/sdwizard.py:320
 msgid "Recommended: this way the network works better for everyone."
 msgstr "Recomanat: així la xarxa funciona millor per a tothom."
 
-#: pynicotine/gtkgui/sdwizard.py:379
+#: pynicotine/gtkgui/sdwizard.py:380
 msgid "Counting files…"
 msgstr "Comptant fitxers…"
 
-#: pynicotine/gtkgui/sdwizard.py:382
+#: pynicotine/gtkgui/sdwizard.py:383
 #, python-format
 msgid "%(files)s files · %(folders)s folders"
 msgstr "%(files)s fitxers · %(folders)s carpetes"
 
-#: pynicotine/gtkgui/sdwizard.py:386
+#: pynicotine/gtkgui/sdwizard.py:387
 msgid "you can already download"
 msgstr "ja pots baixar"
 
-#: pynicotine/gtkgui/sdwizard.py:418
+#: pynicotine/gtkgui/sdwizard.py:419
 #, python-format
 msgid ""
 "There's no server full of music: each record is on the computer of someone "
@@ -8475,7 +8475,7 @@ msgstr ""
 "l'ha volgut compartir. Per baixar, et demanem que comparteixis almenys "
 "%(min)s fitxers. Tens un mes per arribar-hi."
 
-#: pynicotine/gtkgui/sdwizard.py:422
+#: pynicotine/gtkgui/sdwizard.py:423
 msgid ""
 "There's no server full of music: each record is on the computer of someone "
 "who wanted to share it."
@@ -8483,15 +8483,15 @@ msgstr ""
 "No hi ha cap servidor ple de música: cada disc és a l'ordinador d'algú que "
 "l'ha volgut compartir."
 
-#: pynicotine/gtkgui/sdwizard.py:438
+#: pynicotine/gtkgui/sdwizard.py:439
 msgid "Music You Share"
 msgstr "Música que comparteixes"
 
-#: pynicotine/gtkgui/sdwizard.py:474
+#: pynicotine/gtkgui/sdwizard.py:475
 msgid "What is a lock for?"
 msgstr "Per a què serveix un candau?"
 
-#: pynicotine/gtkgui/sdwizard.py:475
+#: pynicotine/gtkgui/sdwizard.py:476
 msgid ""
 "You can keep your gems under lock (rarities, digitized vinyl, unreleased "
 "recordings) and use them for trades: you let someone download something "
@@ -8503,7 +8503,7 @@ msgstr ""
 "alguna cosa especial a algú i et dona alguna cosa seva a canvi. Tota la resta"
 " queda oberta a tothom."
 
-#: pynicotine/gtkgui/sdwizard.py:484
+#: pynicotine/gtkgui/sdwizard.py:485
 msgid ""
 "This mark next to a name means the other person uses Souldigger too: you'll "
 "be able to ask them for access with a message and trade gems."
@@ -8511,15 +8511,15 @@ msgstr ""
 "Aquesta marca al costat d'un nom vol dir que l'altra persona també fa servir "
 "Souldigger: li podràs demanar accés amb un missatge i intercanviar joies."
 
-#: pynicotine/gtkgui/sdwizard.py:493
+#: pynicotine/gtkgui/sdwizard.py:494
 msgid "I want to lock some folders now"
 msgstr "Vull posar candau a algunes carpetes ara"
 
-#: pynicotine/gtkgui/sdwizard.py:494
+#: pynicotine/gtkgui/sdwizard.py:495
 msgid "We'll open My Shares for you when you finish."
 msgstr "T'obrirem la pantalla Carpetes compartides en acabar."
 
-#: pynicotine/gtkgui/sdwizard.py:506
+#: pynicotine/gtkgui/sdwizard.py:507
 #, python-format
 msgid ""
 "By default, people who share fewer than %(min)s files can't download anything"
@@ -8528,7 +8528,7 @@ msgstr ""
 "Per defecte, qui comparteix menys de %(min)s fitxers no et pot baixar res. Ho"
 " pots canviar a Configuració (amb 0 funciona com Soulseek)."
 
-#: pynicotine/gtkgui/sdwizard.py:510
+#: pynicotine/gtkgui/sdwizard.py:511
 msgid ""
 "Anyone can download from you, as in Soulseek. You can ask for a minimum of "
 "shared files in Settings."
@@ -8536,28 +8536,28 @@ msgstr ""
 "Tothom et pot baixar, com a Soulseek. A Configuració pots demanar un mínim de"
 " fitxers compartits."
 
-#: pynicotine/gtkgui/sdwizard.py:523
+#: pynicotine/gtkgui/sdwizard.py:524
 msgid "How do you like it?"
 msgstr "Com t'agrada?"
 
-#: pynicotine/gtkgui/sdwizard.py:595
+#: pynicotine/gtkgui/sdwizard.py:596
 #, python-format
 msgid "Chosen: %s"
 msgstr "Triat: %s"
 
-#: pynicotine/gtkgui/sdwizard.py:629
+#: pynicotine/gtkgui/sdwizard.py:630
 msgid "All set!"
 msgstr "Tot a punt!"
 
-#: pynicotine/gtkgui/sdwizard.py:641
+#: pynicotine/gtkgui/sdwizard.py:642
 msgid "How to Fix It"
 msgstr "Com arreglar-ho"
 
-#: pynicotine/gtkgui/sdwizard.py:648
+#: pynicotine/gtkgui/sdwizard.py:649
 msgid "Want a guided tour?"
 msgstr "Vols fer una visita guiada?"
 
-#: pynicotine/gtkgui/sdwizard.py:649
+#: pynicotine/gtkgui/sdwizard.py:650
 msgid ""
 "We'll show you where everything is with small bubbles, one per area of the "
 "screen. It takes about 2 minutes and you can skip it whenever you want. If "
@@ -8567,64 +8567,64 @@ msgstr ""
 "pantalla. Dura uns 2 minuts i te la pots saltar quan vulguis. Si no la vols, "
 "prem «Comença»."
 
-#: pynicotine/gtkgui/sdwizard.py:652
+#: pynicotine/gtkgui/sdwizard.py:653
 msgid "Take the Tour"
 msgstr "Fes la visita"
 
-#: pynicotine/gtkgui/sdwizard.py:655
+#: pynicotine/gtkgui/sdwizard.py:656
 msgid ""
 "You can take it again whenever you want from the menu ··· › Guided Tour."
 msgstr "La pots tornar a fer quan vulguis des del menú ··· › Visita guiada."
 
-#: pynicotine/gtkgui/sdwizard.py:670
+#: pynicotine/gtkgui/sdwizard.py:671
 #, python-format
 msgid "You share %(files)s files from %(folders)s, and also what you download."
 msgstr "Comparteixes %(files)s fitxers de %(folders)s, i també el que baixes."
 
-#: pynicotine/gtkgui/sdwizard.py:673
+#: pynicotine/gtkgui/sdwizard.py:674
 #, python-format
 msgid "You share %(files)s files from %(folders)s."
 msgstr "Comparteixes %(files)s fitxers de %(folders)s."
 
-#: pynicotine/gtkgui/sdwizard.py:677
+#: pynicotine/gtkgui/sdwizard.py:678
 msgid "You share what you download."
 msgstr "Comparteixes el que baixes."
 
-#: pynicotine/gtkgui/sdwizard.py:679
+#: pynicotine/gtkgui/sdwizard.py:680
 msgid "You don't share anything yet."
 msgstr "Encara no comparteixes res."
 
-#: pynicotine/gtkgui/sdwizard.py:681
+#: pynicotine/gtkgui/sdwizard.py:682
 #, python-format
 msgid "Downloads will go to %s."
 msgstr "Les baixades aniran a %s."
 
-#: pynicotine/gtkgui/sdwizard.py:685
+#: pynicotine/gtkgui/sdwizard.py:686
 #, python-format
 msgid "Minimum to download from you: %s files."
 msgstr "Mínim per baixar-te: %s fitxers."
 
-#: pynicotine/gtkgui/sdwizard.py:693
+#: pynicotine/gtkgui/sdwizard.py:694
 msgid "Checking the connection…"
 msgstr "Comprovant la connexió…"
 
-#: pynicotine/gtkgui/sdwizard.py:694
+#: pynicotine/gtkgui/sdwizard.py:695
 msgid "We're checking that other people can reach you"
 msgstr "Comprovem que els altres et puguin trobar"
 
-#: pynicotine/gtkgui/sdwizard.py:696
+#: pynicotine/gtkgui/sdwizard.py:697
 msgid "Connection checked: the port is open."
 msgstr "Connexió comprovada: el port està obert."
 
-#: pynicotine/gtkgui/sdwizard.py:697
+#: pynicotine/gtkgui/sdwizard.py:698
 msgid "Everyone will be able to download from you without problems"
 msgstr "Tothom et podrà baixar sense problemes"
 
-#: pynicotine/gtkgui/sdwizard.py:699
+#: pynicotine/gtkgui/sdwizard.py:700
 msgid "Port closed: fewer people will be able to download from you."
 msgstr "Port tancat: et podran baixar menys."
 
-#: pynicotine/gtkgui/sdwizard.py:700
+#: pynicotine/gtkgui/sdwizard.py:701
 msgid ""
 "You can download anyway. In Settings › Connection you can try again or change"
 " it"
@@ -8632,24 +8632,24 @@ msgstr ""
 "Pots baixar igualment. A Configuració › Connexió pots tornar-ho a provar o "
 "canviar-ho"
 
-#: pynicotine/gtkgui/sdwizard.py:734 pynicotine/gtkgui/sdwizard.py:755
+#: pynicotine/gtkgui/sdwizard.py:735 pynicotine/gtkgui/sdwizard.py:756
 msgid "We couldn't check the connection"
 msgstr "No hem pogut comprovar la connexió"
 
-#: pynicotine/gtkgui/sdwizard.py:735 pynicotine/gtkgui/sdwizard.py:756
+#: pynicotine/gtkgui/sdwizard.py:736 pynicotine/gtkgui/sdwizard.py:757
 msgid "You can check it later in Settings › Connection"
 msgstr "Ho pots comprovar més tard a Configuració › Connexió"
 
-#: pynicotine/gtkgui/sdwizard.py:806
+#: pynicotine/gtkgui/sdwizard.py:807
 #, python-format
 msgid "Step %(num)s of %(total)s"
 msgstr "Pas %(num)s de %(total)s"
 
-#: pynicotine/gtkgui/sdwizard.py:837
+#: pynicotine/gtkgui/sdwizard.py:838
 msgid "Start"
 msgstr "Comença"
 
-#: pynicotine/gtkgui/sdwizard.py:901
+#: pynicotine/gtkgui/sdwizard.py:902
 #, python-format
 msgid ""
 "The user %s already exists and the password is wrong. If this is your first "
@@ -8658,7 +8658,7 @@ msgstr ""
 "L'usuari %s ja existeix i la contrasenya no és correcta. Si és la primera "
 "vegada, tria un altre nom d'usuari."
 
-#: pynicotine/gtkgui/sdwizard.py:906
+#: pynicotine/gtkgui/sdwizard.py:907
 #, python-format
 msgid ""
 "The username %s isn't valid. Choose another one: only letters (A-Z), numbers "
@@ -8829,152 +8829,156 @@ msgstr "Clic dret per treure-la"
 msgid "Queue · Speed"
 msgstr "Cua · velocitat"
 
-#: pynicotine/gtkgui/search.py:1439 pynicotine/gtkgui/wishes.py:632
+#: pynicotine/gtkgui/search.py:1425
+msgid "you banned them"
+msgstr "l'has vetat"
+
+#: pynicotine/gtkgui/search.py:1441 pynicotine/gtkgui/wishes.py:632
 msgid "Request Access"
 msgstr "Demana accés"
 
-#: pynicotine/gtkgui/search.py:1441 pynicotine/gtkgui/userbrowse.py:1654
+#: pynicotine/gtkgui/search.py:1443 pynicotine/gtkgui/userbrowse.py:1654
 #: pynicotine/gtkgui/wishes.py:632
 msgid "Download"
 msgstr "Baixa"
 
-#: pynicotine/gtkgui/search.py:1473
+#: pynicotine/gtkgui/search.py:1475
 #, python-format
 msgid "shares %(num)s file"
 msgid_plural "shares %(num)s files"
 msgstr[0] "comparteix %(num)s fitxer"
 msgstr[1] "comparteix %(num)s fitxers"
 
-#: pynicotine/gtkgui/search.py:1478
+#: pynicotine/gtkgui/search.py:1480
 msgid "Free"
 msgstr "Lliure"
 
-#: pynicotine/gtkgui/search.py:1478
+#: pynicotine/gtkgui/search.py:1480
 #, python-format
 msgid "%s queued"
 msgstr "%s a la cua"
 
-#: pynicotine/gtkgui/search.py:1508
+#: pynicotine/gtkgui/search.py:1510
 msgid "Clear Filters"
 msgstr "Neteja els Filtres"
 
-#: pynicotine/gtkgui/search.py:1511
+#: pynicotine/gtkgui/search.py:1513
 msgid "Restore Filters"
 msgstr "Restaura els filtres"
 
-#: pynicotine/gtkgui/search.py:1600
+#: pynicotine/gtkgui/search.py:1602
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr "No pots cercar fitxers d'altres usuaris perquè no estàs connectat"
 
-#: pynicotine/gtkgui/search.py:1860
+#: pynicotine/gtkgui/search.py:1862
 msgid "Show 1 new result"
 msgstr "Mostra 1 resultat nou"
 
-#: pynicotine/gtkgui/search.py:1861
+#: pynicotine/gtkgui/search.py:1863
 #, python-format
 msgid "Show %(num)s new results"
 msgstr "Mostra %(num)s resultats nous"
 
-#: pynicotine/gtkgui/search.py:2245 pynicotine/gtkgui/userbrowse.py:1640
+#: pynicotine/gtkgui/search.py:2247 pynicotine/gtkgui/userbrowse.py:1640
 msgid "you have it"
 msgstr "ja el tens"
 
-#: pynicotine/gtkgui/search.py:2248
+#: pynicotine/gtkgui/search.py:2250
 msgid "↑ better quality"
 msgstr "↑ més qualitat"
 
-#: pynicotine/gtkgui/search.py:2265
+#: pynicotine/gtkgui/search.py:2267
 msgid "_Filters"
 msgstr "_Filtres"
 
-#: pynicotine/gtkgui/search.py:2271
+#: pynicotine/gtkgui/search.py:2273
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "_Filtres de resultats [%d]"
 
-#: pynicotine/gtkgui/search.py:2273 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2275 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "_Filtres de resultats"
 
-#: pynicotine/gtkgui/search.py:2284
+#: pynicotine/gtkgui/search.py:2286
 #, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%(num)s filtre actiu"
 msgstr[1] "%(num)s filtres actius"
 
-#: pynicotine/gtkgui/search.py:2346
+#: pynicotine/gtkgui/search.py:2348
 msgid "Add Wi_sh"
 msgstr "Afegeix _desig"
 
-#: pynicotine/gtkgui/search.py:2352
+#: pynicotine/gtkgui/search.py:2354
 msgid "Remove Wi_sh"
 msgstr "Treu el _desig"
 
-#: pynicotine/gtkgui/search.py:2360
+#: pynicotine/gtkgui/search.py:2362
 msgid "In Wishes"
 msgstr "A Desitjos"
 
-#: pynicotine/gtkgui/search.py:2360
+#: pynicotine/gtkgui/search.py:2362
 msgid "Save as Wish"
 msgstr "Desa com a desig"
 
-#: pynicotine/gtkgui/search.py:2402
+#: pynicotine/gtkgui/search.py:2404
 msgid "Select All Their Results"
 msgstr "Selecciona tots els seus resultats"
 
-#: pynicotine/gtkgui/search.py:2403
+#: pynicotine/gtkgui/search.py:2405
 msgid "Select User's Results"
 msgstr "Selecciona Resultats de l'usuari"
 
-#: pynicotine/gtkgui/search.py:2531
+#: pynicotine/gtkgui/search.py:2533
 #, python-format
 msgid "Total: %s"
 msgstr "Total: %s"
 
-#: pynicotine/gtkgui/search.py:2534 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2536 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "Resultats"
 
-#: pynicotine/gtkgui/search.py:2547
+#: pynicotine/gtkgui/search.py:2549
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] "%(num)s resultat"
 msgstr[1] "%(num)s resultats"
 
-#: pynicotine/gtkgui/search.py:2550
+#: pynicotine/gtkgui/search.py:2552
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] "%(num)s usuari"
 msgstr[1] "%(num)s usuaris"
 
-#: pynicotine/gtkgui/search.py:2615
+#: pynicotine/gtkgui/search.py:2617
 msgid "Download _File"
 msgstr "Baixa el _fitxer"
 
-#: pynicotine/gtkgui/search.py:2615
+#: pynicotine/gtkgui/search.py:2617
 msgid "Download _Files"
 msgstr "Baixa els _fitxers"
 
-#: pynicotine/gtkgui/search.py:2619 pynicotine/gtkgui/userbrowse.py:1696
+#: pynicotine/gtkgui/search.py:2621 pynicotine/gtkgui/userbrowse.py:1696
 msgid "Download File _To…"
 msgstr "Baixa el fitxer _a…"
 
-#: pynicotine/gtkgui/search.py:2619 pynicotine/gtkgui/userbrowse.py:1696
+#: pynicotine/gtkgui/search.py:2621 pynicotine/gtkgui/userbrowse.py:1696
 msgid "Download Files _To…"
 msgstr "Baixa els fitxers _a…"
 
-#: pynicotine/gtkgui/search.py:2631
+#: pynicotine/gtkgui/search.py:2633
 msgid "_Download Folder…"
 msgstr "_Baixa la carpeta…"
 
-#: pynicotine/gtkgui/search.py:2631
+#: pynicotine/gtkgui/search.py:2633
 msgid "_Download Folders…"
 msgstr "_Baixa les carpetes…"
 
-#: pynicotine/gtkgui/search.py:2723 pynicotine/gtkgui/userbrowse.py:1735
+#: pynicotine/gtkgui/search.py:2725 pynicotine/gtkgui/userbrowse.py:1735
 msgid "Select Destination Folder for Files"
 msgstr "Seleccioneu la carpeta de destinació dels fitxers"
 

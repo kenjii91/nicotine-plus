@@ -1421,8 +1421,10 @@ class Search:
                 f"    <span alpha='60%'>{escape_markup(details, quote=False)}</span>")
 
         if is_banned:
+            # Outside the f-string: inside one, the text didn't reach the translations and stayed in English
+            banned_text = escape_markup(_("you banned them"), quote=False)
             text = (f"<span alpha='45%'><span weight='600'>{escape_markup(username, quote=False)}</span>"
-                    f"   <span size='small'>{escape_markup(_('you banned them'), quote=False)}</span>"
+                    f"   <span size='small'>{banned_text}</span>"
                     f"    {escape_markup(details, quote=False)}</span>")
 
         return text
