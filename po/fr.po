@@ -6083,7 +6083,7 @@ msgid "Message for those who don't share"
 msgstr "Message pour ceux qui ne partagent pas"
 
 #: pynicotine/gtkgui/sdsettings.py:402
-#, python-format
+#, no-python-format
 msgid "In English, so that everyone understands it. %files% is the minimum"
 msgstr "En anglais, pour que tout le monde comprenne. %files% est le minimum"
 

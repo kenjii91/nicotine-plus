@@ -399,6 +399,7 @@ class SouldiggerSettings(Dialog):
             Row("choice", _("Then"), "", "souldigger", "heavy_downloaders_action",
                 options=[("slow", _("Slow them down")), ("deny", _("Don't let them download"))]),
             Row("text", _("Message for those who don't share"),
+                # xgettext:no-python-format
                 _("In English, so that everyone understands it. %files% is the minimum"), "souldigger",
                 "leecher_message"),
             Row("switch", _("Let other Souldigger users find me"),
