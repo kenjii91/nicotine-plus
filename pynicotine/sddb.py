@@ -241,6 +241,13 @@ SCHEMA_MIGRATIONS = (
     ALTER TABLE wishes ADD COLUMN source_user TEXT;
     ALTER TABLE wishes ADD COLUMN source_folder TEXT;
     """,
+
+    # Version 5: why an upload didn't happen, for the history (D-336): 'no_share' (shares
+    # less than the minimum, D-041), 'locked' (asked for something locked), 'banned', or
+    # 'them' (cancelled on their side)
+    """
+    ALTER TABLE transfer_history ADD COLUMN reason TEXT;
+    """,
 )
 
 SCHEMA_VERSION = len(SCHEMA_MIGRATIONS)
@@ -288,7 +295,7 @@ SCAN_LEVELS = {
 }
 
 
-class SouldiggerDatabase:
+class SouldiggerDatabase:  # pylint: disable=too-many-public-methods
     """The data layer. Knows nothing about the network or the GUI."""
 
     __slots__ = ("file_path", "case_insensitive_paths", "_connection", "_lock", "_transaction_depth")
@@ -969,14 +976,27 @@ class SouldiggerDatabase:
     def add_transfer(self, direction: str, username: str, virtual_path: str, result: str,
                      local_path: str | None = None, size: int | None = None, quality: str | None = None,
                      started_at: int | None = None, finished_at: int | None = None, locked: bool = False,
-                     check_result: str | None = None) -> int:
+                     check_result: str | None = None, reason: str | None = None) -> int:
 
         with self.transaction() as connection:
             return connection.execute(
                 """INSERT INTO transfer_history (direction, username, virtual_path, local_path, size, quality,
-                   started_at, finished_at, result, locked, check_result) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   started_at, finished_at, result, locked, check_result, reason)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (direction, username, virtual_path, local_path, size, quality, started_at,
-                 finished_at if finished_at is not None else _now(), result, int(locked), check_result)).lastrowid
+                 finished_at if finished_at is not None else _now(), result, int(locked), check_result,
+                 reason)).lastrowid
+
+    def get_history(self, direction: str, since: int | None = None) -> list[sqlite3.Row]:
+        """Everything of one direction since a time, newest first, for Historial and Estadístiques (D-336)."""
+
+        if since is None:
+            return self._query("SELECT * FROM transfer_history WHERE direction = ? ORDER BY finished_at DESC, id DESC",
+                               (direction,))
+
+        return self._query(
+            "SELECT * FROM transfer_history WHERE direction = ? AND finished_at >= ? "
+            "ORDER BY finished_at DESC, id DESC", (direction, since))
 
     def set_check_result(self, local_path: str, check_result: str) -> None:
         """Result of checking a downloaded file (D-187), on its latest history entry."""
@@ -1005,6 +1025,13 @@ class SouldiggerDatabase:
         params.append(limit)
         return self._query(f"SELECT * FROM transfer_history {where} ORDER BY finished_at DESC, id DESC LIMIT ?",
                            params)
+
+    def count_all_finished(self, direction: str) -> int:
+        """Every file we uploaded ('up') or downloaded ('down'), for your own profile (D-336)."""
+
+        row = self._query_one(
+            "SELECT COUNT(*) AS num FROM transfer_history WHERE direction = ? AND result = 'done'", (direction,))
+        return row["num"]
 
     def count_finished_transfers(self, username: str, direction: str) -> int:
         """How many files this person downloaded from us ('up') or we from them ('down')."""
@@ -1228,7 +1255,7 @@ class Souldigger:
     """Core component: opens the database at start, closes it at quit, and
     does the hourly maintenance and the weekly backup."""
 
-    __slots__ = ("db", "watcher", "_maintenance_timer_id", "_notified_locked_downloads")
+    __slots__ = ("db", "watcher", "_maintenance_timer_id", "_notified_locked_downloads", "_refused_uploads")
 
     def __init__(self):
 
@@ -1236,6 +1263,7 @@ class Souldigger:
         self._maintenance_timer_id = None
 
         self._notified_locked_downloads = set()
+        self._refused_uploads = set()
         self.watcher = None
 
         if "shares" in core.enabled_components:
@@ -1248,6 +1276,7 @@ class Souldigger:
             ("server-login", self._server_login),
             ("souldigger-download-finished", self._download_finished),
             ("souldigger-upload-finished", self._upload_finished),
+            ("souldigger-upload-refused", self._upload_refused),
             ("start", self._start)
         ):
             events.connect(event_name, callback)
@@ -1392,6 +1421,23 @@ class Souldigger:
             data = {"user": username, "folder": os.path.basename(folder_path), "path": virtual_path}
             item_id = self.db.add_activity("locked_download", json.dumps(data))
             events.emit("souldigger-activity-added", item_id, "locked_download", data)
+
+    def _upload_refused(self, username: str, virtual_path: str, real_path: str | None, size: int | None,
+                        result: str, reason: str) -> None:
+        """Uploads that didn't happen, for the history (D-336). A client can ask for the same file
+        again and again: once a day per person and file is enough."""
+
+        if self.db is None:
+            return
+
+        key = (username, virtual_path, result, time.strftime("%Y-%m-%d"))
+
+        if key in self._refused_uploads:
+            return
+
+        self._refused_uploads.add(key)
+        self.db.add_transfer("up", username, virtual_path, result, local_path=real_path, size=size,
+                             locked=(reason == "locked"), reason=reason)
 
     def _run_maintenance(self) -> None:
 

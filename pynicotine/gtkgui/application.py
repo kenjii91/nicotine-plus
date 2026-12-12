@@ -195,6 +195,7 @@ class Application:
             ("keyboard-shortcuts", self.on_keyboard_shortcuts, None, True),
             ("setup-assistant", self.on_fast_configure, None, True),
             ("guided-tour", self.on_guided_tour, None, True),
+            ("sd-my-profile", self.on_sd_my_profile, None, True),
             ("transfer-statistics", self.on_transfer_statistics, None, True),
             ("report-bug", self.on_report_bug, None, True),
             ("improve-translations", self.on_improve_translations, None, True),
@@ -786,6 +787,15 @@ class Application:
 
     def on_guided_tour(self, *_args):
         self.start_tour()
+
+    def on_sd_my_profile(self, *_args):
+        """Souldigger: your own profile, history and statistics (D-336)."""
+
+        users_view = getattr(self.window, "sd_users", None)
+
+        if users_view is not None:
+            self.window.change_main_page(self.window.userlist_page)
+            users_view.show_own_profile()
 
     def start_tour(self):
         """Souldigger: the guided tour of 8 stops (D-192, D-286)."""

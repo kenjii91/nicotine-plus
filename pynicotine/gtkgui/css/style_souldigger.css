@@ -1552,3 +1552,36 @@ notebook.sd-search-tabs > header > tabs > tab { padding: 0 6px 0 12px; }
 notebook.sd-search-tabs > header > tabs > tab button { min-height: 20px; min-width: 20px; padding: 0; margin: 0 0 0 6px; border-radius: 4px; }
 notebook.sd-search-tabs > header > tabs > tab button image { -gtk-icon-size: 12px; }
 notebook.sd-search-tabs > header > tabs > tab button:hover { background-color: var(--sd-hover); }
+/* D-336: your own profile, history and statistics (El meu perfil, W-Historial, W-Estadístiques) */
+.sd-profile-card { padding: 16px; }
+label.sd-profile-card-title { font-weight: 600; color: var(--sd-t00); }
+label.sd-profile-value { font-weight: 600; color: var(--sd-t00); }
+.sd-profile-tile { padding: 12px 16px; }
+label.sd-profile-tile-value { font-size: 24px; font-weight: 600; color: var(--sd-t00); }
+label.sd-profile-tile-value.sd-profile-red { color: var(--sd-red); }
+.sd-profile-picture { border-radius: 4px; }
+.sd-status-dot.sd-status-away { background-color: var(--sd-away); }
+.sd-status-dot.sd-status-offline { background-color: var(--sd-t3); }
+levelbar.sd-profile-bar > trough { min-height: 4px; padding: 0; border: none; border-radius: 2px; background-color: var(--sd-l2); box-shadow: none; }
+levelbar.sd-profile-bar > trough > block { min-height: 4px; border: none; border-radius: 2px; box-shadow: none; }
+levelbar.sd-profile-bar > trough > block.filled { background-color: var(--sd-accent); }
+levelbar.sd-profile-bar > trough > block.empty { background-color: transparent; }
+levelbar.sd-profile-bar.sd-profile-bar-red > trough > block.filled { background-color: var(--sd-red); }
+.sd-profile-history { padding: 0; }
+.sd-profile-history > scrolledwindow { border-radius: 0 0 4px 4px; }
+columnview.sd-profile-history-view { background: transparent; }
+columnview.sd-profile-history-view > listview > row { min-height: 32px; }
+button.sd-profile-name-button { padding: 0 4px; min-height: 24px; font-weight: normal; }
+button.sd-profile-name-button label { color: var(--sd-t00); }
+.sd-format-strip { min-height: 8px; }
+.sd-format-swatch { min-width: 10px; min-height: 10px; border-radius: 2px; }
+.sd-format-0 { background-color: var(--sd-accent); color: var(--sd-accent); }
+.sd-format-1 { background-color: #c8a07a; color: #c8a07a; }
+.sd-format-2 { background-color: var(--sd-t3); color: var(--sd-t3); }
+.sd-format-3 { background-color: var(--sd-l3); color: var(--sd-l3); }
+.sd-hour-bar { background-color: var(--sd-t3); border-radius: 2px 2px 0 0; }
+.sd-hour-bar.sd-hour-bar-top { background-color: var(--sd-accent); }
+button.sd-users-me { padding: 6px 8px; border-radius: 4px; }
+button.sd-users-me:hover { background-color: var(--sd-hover); }
+label.sd-users-me-name { font-weight: 600; color: var(--sd-t00); }
+.sd-own-profile-bar .sd-segmented > button { padding: 0 12px; }

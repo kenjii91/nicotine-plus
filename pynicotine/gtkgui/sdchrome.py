@@ -263,6 +263,7 @@ class SouldiggerChrome:
         settings_button.set_action_name("app.preferences")
 
         menu = Gio.Menu()
+        menu.append(_("My Profile"), "app.sd-my-profile")
         menu.append(_("Help and Shortcuts"), "app.keyboard-shortcuts")
         menu.append(_("Guided Tour"), "app.guided-tour")
         menu.append(_("About Souldigger"), "app.about")

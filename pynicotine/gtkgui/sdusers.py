@@ -136,11 +136,11 @@ class UsersView:
         self._menu_user_popup = None
 
         # No top margin: the page already starts 12 px under the tabs, as in the mockup (PC review M1)
-        self.widget = Gtk.Box(spacing=12, margin_start=12, margin_end=12, margin_bottom=12, margin_top=0,
-                              hexpand=True, vexpand=True)
-        add_css_class(self.widget, "sd-users-view")
+        self.people_widget = Gtk.Box(spacing=12, margin_start=12, margin_end=12, margin_bottom=12, margin_top=0,
+                                     hexpand=True, vexpand=True)
+        add_css_class(self.people_widget, "sd-users-view")
 
-        self.widget.append(self._build_list_card())
+        self.people_widget.append(self._build_list_card())
 
         self.card_scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, hexpand=True, vexpand=True)
         add_css_class(self.card_scroll, "sd-card")
@@ -148,7 +148,15 @@ class UsersView:
         self.card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_start=20, margin_end=20,
                             margin_top=20, margin_bottom=20)
         self.card_scroll.set_child(self.card)
-        self.widget.append(self.card_scroll)
+        self.people_widget.append(self.card_scroll)
+
+        # Your own profile, history and statistics, the whole page wide (D-336)
+        from pynicotine.gtkgui.sdprofile import OwnProfileView
+        self.own_profile = OwnProfileView(self)
+        self.widget = Gtk.Stack(hexpand=True, vexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.widget.add_named(self.people_widget, "people")
+        self.widget.add_named(self.own_profile.widget, "me")
+        Accelerator("Escape", self.own_profile.widget, self.on_own_profile_escape)
 
         self.more_menu = PopupMenu(window.application)
         self.more_menu.add_items(
@@ -196,10 +204,12 @@ class UsersView:
             self.show_person(self.selected_username)
 
     def show_user(self, username, switch_page=True):
-        """Someone's profile, opened from anywhere: select them here."""
+        """Someone's profile, opened from anywhere: select them here. Yours is a page of its own."""
+
+        own_username = core.users.login_username or config.sections["server"]["login"]
 
         if not username:
-            username = core.users.login_username or config.sections["server"]["login"]
+            username = own_username
 
         if not username:
             return
@@ -207,8 +217,25 @@ class UsersView:
         if switch_page:
             self.window.change_main_page(self.window.userlist_page)
 
+        if username == own_username:
+            self.show_own_profile()
+            return
+
+        self.hide_own_profile()
         self.show_person(username)
         self._select_row(username)
+
+    def show_own_profile(self, page_id=None):
+
+        self.widget.set_visible_child_name("me")
+        self.own_profile.show(page_id)
+
+    def hide_own_profile(self):
+        self.widget.set_visible_child_name("people")
+
+    def on_own_profile_escape(self, *_args):
+        self.hide_own_profile()
+        return True
 
     # Left card: the list #
 
@@ -217,6 +244,26 @@ class UsersView:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, width_request=300, hexpand=False)
         add_css_class(card, "sd-card")
         add_css_class(card, "sd-users-list-card")
+
+        # You, first: your profile, history and statistics (D-336)
+        me_button = Gtk.Button(margin_start=8, margin_end=8, margin_top=8, tooltip_text=_("My Profile"))
+        add_css_class(me_button, "flat")
+        add_css_class(me_button, "sd-users-me")
+        me_content = Gtk.Box(spacing=10)
+        self.me_avatar = _label("", css_classes=("sd-avatar",), xalign=0.5, ellipsize=False)
+        self.me_avatar.set_valign(Gtk.Align.CENTER)
+        me_content.append(self.me_avatar)
+        me_texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, valign=Gtk.Align.CENTER)
+        self.me_name = _label("", css_classes=("sd-users-me-name",))
+        me_texts.append(self.me_name)
+        me_texts.append(_label(_("Profile, history and statistics"), css_classes=("sd-t2", "sd-small")))
+        me_content.append(me_texts)
+        me_content.append(Gtk.Image(icon_name="sd-chevron-right-symbolic", valign=Gtk.Align.CENTER))
+        me_button.set_child(me_content)
+        me_button.connect("clicked", lambda *_args: self.show_own_profile())
+        card.append(me_button)
+        card.append(Gtk.Separator(margin_top=8))
+        self._update_me_button()
 
         tabs = Gtk.Box(spacing=4, margin_start=12, margin_end=12, margin_top=8)
         add_css_class(tabs, "sd-users-tabs")
@@ -249,7 +296,7 @@ class UsersView:
         search_box.add_overlay(search_hint)
         self.search_entry.connect("changed", lambda entry: search_hint.set_visible(not entry.get_text()))
         card.append(search_box)
-        Accelerator("<Primary>f", self.widget, self.on_search_accelerator)
+        Accelerator("<Primary>f", self.people_widget, self.on_search_accelerator)
 
         self.list_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         add_css_class(self.list_box, "sd-chat-list")
@@ -278,6 +325,12 @@ class UsersView:
         card.append(follow_button)
 
         return card
+
+    def _update_me_button(self):
+
+        username = core.users.login_username or config.sections["server"]["login"] or "—"
+        self.me_avatar.set_label(username[:1].upper())
+        self.me_name.set_label(username)
 
     def on_view_toggled(self, button, view_id):
 
@@ -526,6 +579,8 @@ class UsersView:
     # Server events #
 
     def on_server_login(self, *_args):
+
+        self._update_me_button()
 
         for username in self.get_following():
             core.users.watch_user(username, context="sdusers")
@@ -809,19 +864,27 @@ class UsersView:
         stars_box = Gtk.Box(spacing=2)
         stars = (person["stars"] if person is not None else None) or 0
 
+        star_buttons = []
+
         for number in range(1, 6):
             star = Gtk.Button(icon_name="sd-star-symbolic", tooltip_text=ngettext(
                 "%(num)s star", "%(num)s stars", number) % {"num": number})
             add_css_class(star, "flat")
             add_css_class(star, "sd-rating-star")
-
-            if number <= stars:
-                add_css_class(star, "sd-on")
-
             star.set_sensitive(database is not None)
             star.connect("clicked", self.on_star_clicked, username, number)
-            stars_box.append(star)
 
+            # Filled with the accent up to the one under the pointer, as in Microsoft Store (Víctor, 12-12)
+            motion = Gtk.EventControllerMotion()
+            motion.connect("enter", lambda _controller, _x, _y, number=number: self._paint_stars(star_buttons, number))
+            star.add_controller(motion)
+            stars_box.append(star)
+            star_buttons.append(star)
+
+        leave_motion = Gtk.EventControllerMotion()
+        leave_motion.connect("leave", lambda *_args: self._paint_stars(star_buttons, stars))
+        stars_box.add_controller(leave_motion)
+        self._paint_stars(star_buttons, stars)
         rating.append(stars_box)
         row.append(rating)
 
@@ -975,6 +1038,18 @@ class UsersView:
             core.buddies.set_buddy_notify(username, notify)
 
         self.queue_refresh()
+
+    @staticmethod
+    def _paint_stars(star_buttons, number):
+
+        for index, star in enumerate(star_buttons, start=1):
+            is_on = index <= number
+            star.set_icon_name("sd-star-filled-symbolic" if is_on else "sd-star-symbolic")
+
+            if is_on:
+                add_css_class(star, "sd-on")
+            else:
+                remove_css_class(star, "sd-on")
 
     def on_star_clicked(self, _button, username, number):
 

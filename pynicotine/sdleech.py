@@ -213,6 +213,11 @@ class LeechRules:
             removed_uploads.extend(user_uploads.values())
 
         if removed_uploads:
+            for upload in removed_uploads:
+                # In the history of uploads, as «Denied · doesn't share» (D-336)
+                events.emit("souldigger-upload-refused", username, upload.virtual_path, None,
+                            getattr(upload, "size", None), "denied", "no_share")
+
             uploads.clear_uploads(uploads=removed_uploads, denied_message=TransferRejectReason.FILE_NOT_SHARED)
 
     def message_leecher(self, username):

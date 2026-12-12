@@ -525,6 +525,8 @@ class Uploads(Transfers):
             if reject_reason:
                 reject_message += f" ({reject_reason})"
 
+            # Souldigger: in the history of uploads (D-336)
+            events.emit("souldigger-upload-refused", username, virtual_path, None, None, "banned", "banned")
             return False, reject_message, real_path, size
 
         if core.shares.rescanning:
@@ -555,6 +557,7 @@ class Uploads(Transfers):
                 # Souldigger: the file is locked for this user. Treat the download
                 # attempt as an access request, since any client can send it.
                 events.emit("locked-file-requested", username, virtual_path, real_path)
+                events.emit("souldigger-upload-refused", username, virtual_path, real_path, None, "denied", "locked")
 
             return False, TransferRejectReason.FILE_NOT_SHARED, real_path, size
 
@@ -1247,6 +1250,8 @@ class Uploads(Transfers):
                 self._finish_transfer(upload, already_exists=True)
 
             elif reason == TransferRejectReason.CANCELLED:
+                events.emit("souldigger-upload-refused", upload.username, upload.virtual_path, None, upload.size,
+                            "cancelled", "them")
                 self._auto_clear_transfer(upload)
 
             self._check_upload_queue()
