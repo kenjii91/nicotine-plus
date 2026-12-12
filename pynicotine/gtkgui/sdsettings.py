@@ -79,6 +79,8 @@ class Row:
         self.sensitive = sensitive
         self.widget = None
 
+    changed_callback = None
+
     def get_value(self):
 
         if self.getter is not None:
@@ -97,6 +99,9 @@ class Row:
 
         if self.apply is not None:
             self.apply()
+
+        if Row.changed_callback is not None:
+            Row.changed_callback()
 
     def get_default(self):
 
@@ -117,6 +122,19 @@ ADVANCED = Row("advanced", "")
 
 
 # Values that are more than one key #
+
+def _get_censored_words():
+    return ", ".join(config.sections["words"]["censored"])
+
+
+def _set_censored_words(value):
+    config.sections["words"]["censored"] = [word.strip() for word in value.split(",") if word.strip()]
+
+
+def _get_logs_folder():
+    return os.path.dirname(config.sections["logging"]["privatelogsdir"].replace(
+        "${NICOTINE_DATA_HOME}", config.data_folder_path))
+
 
 def _get_public_feed():
     return core.chatrooms.GLOBAL_ROOM_NAME in core.chatrooms.joined_rooms
@@ -282,6 +300,7 @@ class SouldiggerSettings:
         self.section_boxes = {}
         self.sidebar_rows = {}
         self.all_rows = []
+        Row.changed_callback = self.update_sensitivity
 
         container = Gtk.Box()
         add_css_class(container, "sd-settings")
@@ -409,21 +428,24 @@ class SouldiggerSettings:
                 apply=core.shares.start_rescan_daily_timer),
             Row("switch", _("Ignore repeated requests for 24 hours"),
                 _("If the same person asks again for the same thing"), "souldigger", "requests_ignore_repeats"),
+            Row("choice", _("Folder tree when opening"), _("In Shared Folders"), "souldigger", "myshares_tree",
+                options=[("folded", _("Folded")), ("remember", _("As I left it"))]),
             group(_("Rules")),
             Row("switch", _("Slow down whoever downloads a lot without sharing anything"),
                 _("An optional rule, on top of the minimum"), "souldigger", "heavy_downloaders"),
             Row("choice", _("If someone has downloaded more than"), _("files from me and shares nothing"),
                 "souldigger", "heavy_downloaders_files",
-                options=[(value, str(value)) for value in (20, 50, 100, 200, 500)]),
+                options=[(value, str(value)) for value in (20, 50, 100, 200, 500)],
+                sensitive=lambda: config.sections["souldigger"]["heavy_downloaders"]),
             Row("choice", _("Then"), "", "souldigger", "heavy_downloaders_action",
-                options=[("slow", _("Slow them down")), ("deny", _("Don't let them download"))]),
+                options=[("slow", _("Slow them down")), ("deny", _("Don't let them download"))],
+                sensitive=lambda: config.sections["souldigger"]["heavy_downloaders"]),
             Row("text", _("Message for those who don't share"),
                 # xgettext:no-python-format
                 _("In English, so that everyone understands it. %files% is the minimum"), "souldigger",
                 "leecher_message"),
-            Row("choice", _("Folder tree when opening"), _("In Shared Folders"), "souldigger", "myshares_tree",
-                options=[("folded", _("Folded")), ("remember", _("As I left it"))]),
             # D-325
+            group(_("Automatic Messages of the Lock")),
             Row("text", _("Message when someone tries to download something locked"),
                 _("In English, so that everyone understands it. It's sent once a day at most"), "souldigger",
                 "lock_message"),
@@ -431,6 +453,7 @@ class SouldiggerSettings:
                 # xgettext:no-python-format
                 _("In English, so that everyone understands it. %item% is what you unlocked"), "souldigger",
                 "unlock_message"),
+            group(_("Souldigger Users")),
             Row("switch", _("Let other Souldigger users find me"),
                 _("Adds the public interest «souldigger». Without it, only the hidden mark"), "souldigger",
                 "public_interest", set=core.souldigger.set_public_interest)
@@ -451,7 +474,12 @@ class SouldiggerSettings:
                 _("When they finish, they move to the download folder by themselves"), "transfers",
                 "incompletedir"),
             Row("folder", _("Folder for what you're sent"),
-                _("What you accept when someone sends you a folder"), "transfers", "uploaddir"),
+                _("Where the folders that others send you are saved"), "transfers", "uploaddir"),
+            Row("choice", _("Who can send you folders"),
+                _("When someone sends you something without you asking for it. Never those you've banned"),
+                get=_get_who_sends, set=_set_who_sends,
+                options=[("nobody", _("Nobody")), ("following", _("People I follow")),
+                         ("groups", _("People in my groups")), ("everyone", _("Everyone"))]),
             group(_("While Downloading")),
             Row("choice", _("Download limit"),
                 _("To leave part of the connection free. Without a limit, they download as fast as they can"),
@@ -475,12 +503,7 @@ class SouldiggerSettings:
                 "autoclear_downloads"),
             Row("switch", _("Check the files when they finish"),
                 _("Tells you if a FLAC looks like a converted MP3 or if a file is cut or can't be opened. "
-                  "It never deletes anything by itself"), "transfers", "sd_check_files"),
-            Row("choice", _("Who can send you folders"),
-                _("When someone sends you something without you asking for it. Never those you've banned"),
-                get=_get_who_sends, set=_set_who_sends,
-                options=[("nobody", _("Nobody")), ("following", _("People I follow")),
-                         ("groups", _("People in my groups")), ("everyone", _("Everyone"))])
+                  "It never deletes anything by itself"), "transfers", "sd_check_files")
         ]
 
         uploads = [
@@ -502,28 +525,30 @@ class SouldiggerSettings:
             Row("switch", _("On a schedule"),
                 _("Every day, during these hours, uploads slow down to the limit you choose. Downloads are not "
                   "touched"), "souldigger", "slowdown_schedule"),
-            Row("text", _("From"), _("For example, 09:00"), "souldigger", "slowdown_schedule_from"),
-            Row("text", _("To"), _("For example, 18:00"), "souldigger", "slowdown_schedule_to"),
+            Row("text", _("From"), _("For example, 09:00"), "souldigger", "slowdown_schedule_from",
+                sensitive=lambda: config.sections["souldigger"]["slowdown_schedule"]),
+            Row("text", _("To"), _("For example, 18:00"), "souldigger", "slowdown_schedule_to",
+                sensitive=lambda: config.sections["souldigger"]["slowdown_schedule"]),
             Row("choice", _("Limit during those hours"), _("Downloads are not touched"),
                 "souldigger", "slowdown_schedule_speed",
-                options=slow_speeds),
+                options=slow_speeds, sensitive=lambda: config.sections["souldigger"]["slowdown_schedule"]),
             Row("switch", _("In full screen"),
                 _("If you play or watch a video in full screen. When you leave it, everything goes back to normal"),
                 "souldigger", "slowdown_fullscreen"),
             Row("choice", _("Limit in full screen"), _("Downloads are not touched"),
                 "souldigger", "slowdown_fullscreen_speed",
-                options=slow_speeds),
+                options=slow_speeds, sensitive=lambda: config.sections["souldigger"]["slowdown_fullscreen"]),
             Row("switch", _("On battery"),
                 _("On a laptop that isn't plugged in. When you plug it in, everything goes back to normal"),
                 "souldigger", "slowdown_battery"),
             Row("choice", _("Limit on battery"), _("Downloads are not touched"),
                 "souldigger", "slowdown_battery_speed",
-                options=slow_speeds),
+                options=slow_speeds, sensitive=lambda: config.sections["souldigger"]["slowdown_battery"]),
             group(_("Slots and Queue")),
             Row("choice", _("Upload slots per user"), _("How many files the same person can download at once"),
                 "souldigger", "upload_slots_per_user", options=[(value, str(value)) for value in (1, 2, 3, 4, 5)]),
             Row("choice", _("Maximum in queue per user"),
-                _("How much the same person can have waiting, adding up all their files"), "transfers",
+                _("How much the same person can have waiting, adding up the size of all their files"), "transfers",
                 "queuelimit", options=[(value, f"{value // 1024} GB" if value >= 1024 else f"{value} MB")
                                        for value in (256, 512, 1024, 2048, 5120)]),
             Row("switch", _("Small files go without waiting"),
@@ -537,7 +562,7 @@ class SouldiggerSettings:
             Row("switch", _("Save the search history"),
                 _("The last searches appear when you type in the search bar"), "searches", "enable_history",
                 apply=self.on_populate_search_history),
-            Row("button", _("Clear the search history"), "", button=_("Clear"), callback=self.on_clear_history),
+            Row("button", _("Clear the search history"), "", button=_("Delete"), callback=self.on_clear_history),
             ADVANCED,
             Row("choice", _("Maximum results per search"),
                 _("More results take longer to arrive and use more memory"), "searches", "maxresults",
@@ -562,6 +587,8 @@ class SouldiggerSettings:
             ADVANCED,
             Row("switch", _("Hide messages with filtered words"),
                 _("They're only hidden on your screen; nobody else knows"), "words", "censorwords"),
+            Row("text", _("Filtered words"), _("Separated by commas"), get=_get_censored_words,
+                set=_set_censored_words, sensitive=lambda: config.sections["words"]["censorwords"]),
             Row("switch", _("Accept invitations to private rooms"), "", "server", "private_chatrooms",
                 apply=lambda: self.application.room_list.toggle_room_invitations(
                     config.sections["server"]["private_chatrooms"])),
@@ -659,7 +686,7 @@ class SouldiggerSettings:
             Row("switch", _("Save chat rooms"), "", "logging", "chatrooms"),
             Row("switch", _("Save the transfer history"), _("All downloads and uploads, with date and user"),
                 "logging", "transfers"),
-            Row("button", _("Logs folder"), "", button=_("Open"), callback=self.on_open_logs),
+            Row("button", _("Logs folder"), _get_logs_folder(), button=_("Open"), callback=self.on_open_logs),
             Row("switch", _("Save a log for errors"),
                 _("Only what the program does, never chats. 7 days, and only on this computer. If something "
                   "fails, «Report an Error» can add it"), "logging", "sd_error_log"),
@@ -676,10 +703,6 @@ class SouldiggerSettings:
             group(_("Plugins")),
             Row("switch", _("Enable plugins"),
                 _("Extensions made by other people. Turn them on only if you trust them"), "plugins", "enable"),
-            group(_("All Options")),
-            Row("button", _("Classic settings"),
-                _("All the options of Nicotine+, the program Souldigger comes from, for those who want to control "
-                  "everything"), button=_("Open…"), callback=self.on_classic_settings)
         ]
 
         about = [
@@ -872,7 +895,20 @@ class SouldiggerSettings:
             control.set_valign(Gtk.Align.CENTER)
             box.append(control)
 
+        if row.sensitive is not None:
+            # Rows that depend on a switch above are greyed out while it's off (PC review C4)
+            row.row_box = box
+            box.set_sensitive(bool(row.sensitive()))
+
         return box
+
+    def update_sensitivity(self):
+
+        for _section_id, row in self.all_rows:
+            box = getattr(row, "row_box", None)
+
+            if box is not None:
+                box.set_sensitive(bool(row.sensitive()))
 
     def _create_control(self, row):
 
@@ -948,7 +984,8 @@ class SouldiggerSettings:
             return button
 
         if row.kind == "label":
-            row.widget = Gtk.Label(label=str(row.get_value()), selectable=True)
+            # Not selectable: it came up highlighted when opening the section (PC review C8)
+            row.widget = Gtk.Label(label=str(row.get_value()))
             add_css_class(row.widget, "sd-t2")
             return row.widget
 
@@ -1014,7 +1051,12 @@ class SouldiggerSettings:
         when you click it. Enter, Esc or clicking elsewhere shows it whole again."""
 
         stack = Gtk.Stack(hhomogeneous=True, vhomogeneous=True)
-        preview_label = Gtk.Label(label=row.widget.get_text() or "—", ellipsize=3, xalign=0, max_width_chars=28)
+        # An empty text looks empty, with a grey hint, not «—» (PC review C6)
+        preview_label = Gtk.Label(label=row.widget.get_text() or _("Click to write"), ellipsize=3, xalign=0,
+                                  max_width_chars=28)
+
+        if not row.widget.get_text():
+            add_css_class(preview_label, "sd-t2")
         preview_button = Gtk.Button(child=preview_label, tooltip_text=row.widget.get_text() or None)
         add_css_class(preview_button, "sd-text-preview")
         stack.add_child(preview_button)
@@ -1022,7 +1064,12 @@ class SouldiggerSettings:
 
         def show_preview(*_args):
             text = row.widget.get_text()
-            preview_label.set_label(text or "—")
+            preview_label.set_label(text or _("Click to write"))
+
+            if text:
+                preview_label.remove_css_class("sd-t2")
+            else:
+                add_css_class(preview_label, "sd-t2")
             preview_button.set_tooltip_text(text or None)
             stack.set_visible_child(preview_button)
 
@@ -1410,11 +1457,7 @@ class SouldiggerSettings:
 
     @staticmethod
     def on_open_logs():
-        open_folder_path(os.path.dirname(config.sections["logging"]["privatelogsdir"].replace(
-            "${NICOTINE_DATA_HOME}", config.data_folder_path)))
-
-    def on_classic_settings(self):
-        self.application.show_classic_preferences()
+        open_folder_path(_get_logs_folder())
 
     def on_check_updates(self):
 

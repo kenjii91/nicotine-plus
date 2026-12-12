@@ -675,13 +675,23 @@ class Application:
 
         from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 
-        if SOULDIGGER_THEME_ENABLED and not page_id:
-            # Souldigger: Settings in 12 sections (D-126, D-190)
+        if SOULDIGGER_THEME_ENABLED:
+            # Souldigger: Settings in 12 sections (D-126, D-190). Nicotine+'s preferences window never
+            # opens (D-327)
+            if page_id == "ignored-users":
+                # Bans are in Users
+                self.window.change_main_page(self.window.userlist_page)
+                return
+
             if self.sd_settings is None:
                 from pynicotine.gtkgui.sdsettings import SouldiggerSettings
                 self.sd_settings = SouldiggerSettings(self)
 
             self.sd_settings.present()
+
+            if page_id == "shares":
+                self.sd_settings.show_section("shares")
+
             return
 
         self.show_classic_preferences(page_id=page_id)
