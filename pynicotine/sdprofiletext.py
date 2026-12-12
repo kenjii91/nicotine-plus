@@ -75,3 +75,25 @@ def build_profile_text(requesting_username=None, followed=None):
                                 for title, text in sections))
 
     return "\n\n".join(blocks)
+
+
+def split_rules(text):
+    """Someone else's profile text, read back: («the rest of the text», [rules]). Finds the block that
+    Souldigger writes, «My Rules:» and a «· rule» per line, in English or in our language."""
+
+    headers = {"my rules:", (_("My Rules") + ":").lower()}
+    blocks = (text or "").replace("\r\n", "\n").split("\n\n")
+    rest = []
+    rules = []
+
+    for block in blocks:
+        lines = block.strip().split("\n")
+
+        if not rules and len(lines) > 1 and lines[0].strip().lower() in headers \
+                and all(line.lstrip().startswith("·") for line in lines[1:]):
+            rules = [line.lstrip()[1:].strip() for line in lines[1:] if line.lstrip()[1:].strip()]
+            continue
+
+        rest.append(block)
+
+    return "\n\n".join(rest).strip(), rules

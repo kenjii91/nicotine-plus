@@ -680,6 +680,21 @@ class UsersView:
         description = self.descriptions.get(username)
 
         if description:
+            # A Souldigger user's rules travel in their text (D-341): shown apart, as in W-Usuaris
+            from pynicotine.sdprofiletext import split_rules
+            description, rules = split_rules(description)
+
+            if rules:
+                self.card.append(_label(_("Their Rules"), css_classes=("sd-section-title",)))
+
+                rules_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+
+                for rule in rules:
+                    rules_box.append(_label(rule, css_classes=("sd-profile-rule",), wrap=True))
+
+                self.card.append(rules_box)
+
+        if description:
             self.card.append(_label(_("What Their Profile Says"), css_classes=("sd-section-title",)))
             self.card.append(_label(description, wrap=True))
 

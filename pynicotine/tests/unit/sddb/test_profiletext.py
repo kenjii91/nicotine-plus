@@ -13,6 +13,7 @@ from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
 from pynicotine.sdprofiletext import build_profile_text
+from pynicotine.sdprofiletext import split_rules
 
 
 class ProfileTextTest(TestCase):
@@ -32,6 +33,7 @@ class ProfileTextTest(TestCase):
         config.sections["userinfo"]["descr"] = repr("Vinyl rips from Barcelona.")
         options["profile_rules"] = ["Ask before a whole discography.", "  "]
         options["profile_sections"] = [["Looking for", "Japanese jazz"], ["", ""]]
+        options["profile_rules_visible"] = options["profile_sections_visible"] = "everyone"
 
     def tearDown(self):
         core.quit()
@@ -63,3 +65,12 @@ class ProfileTextTest(TestCase):
         config.sections["souldigger"]["profile_rules"] = []
         config.sections["souldigger"]["profile_sections"] = []
         self.assertEqual(build_profile_text("stranger"), "")
+
+    def test_rules_read_back_from_someone_elses_text(self):
+
+        text, rules = split_rules(build_profile_text("stranger"))
+        self.assertEqual(rules, ["Ask before a whole discography."])
+        self.assertEqual(text, "Vinyl rips from Barcelona.\n\nLooking for: Japanese jazz")
+
+        # Any other text stays as it is
+        self.assertEqual(split_rules("Hi!\n\nNo rules here:\nreally"), ("Hi!\n\nNo rules here:\nreally", []))
