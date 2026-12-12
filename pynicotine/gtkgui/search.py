@@ -1182,6 +1182,11 @@ class Search:
 
         file_data = tree_view.get_row_value(row, "file_data")
         folder_path = file_data.path if file_data is not None else ""
+
+        if folder_path.startswith("@@"):
+            # Nicotine+ and Souldigger send «@@shareid\folder»: the id means nothing to people (PC test)
+            folder_path = folder_path.partition("\\")[2]
+
         country_code = (tree_view.get_row_value(row, "country") or "").rpartition("-")[2].upper()
         details = "   ".join(part for part in (country_code if country_code != "XX" else "", folder_path) if part)
         text = (f"<span weight='600'>{escape_markup(username, quote=False)}</span>"

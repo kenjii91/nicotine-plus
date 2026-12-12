@@ -294,6 +294,7 @@ class ColumnTreeView:
         click_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         click_controller.connect("pressed", self.on_secondary_click)
         self.widget.add_controller(click_controller)
+        self.widget.sd_select_row_at = self.select_row_at
 
         Accelerator("<Primary>c", self.widget, self.on_copy_cell_data_accelerator)
         Accelerator("Left", self.widget, self.on_collapse_row_accelerator)
@@ -1086,6 +1087,15 @@ class ColumnTreeView:
                 return
 
             header_widget = header_widget.get_parent()
+
+        self.select_row_at(pos_x, pos_y)
+
+    def select_row_at(self, pos_x, pos_y):
+        """Selects the row under the pointer, keeping the selection if the row is already in it.
+        The context menu calls it too: its click can arrive before ours (PC test, D-295)."""
+
+        widget = self.widget.pick(pos_x, pos_y, Gtk.PickFlags.DEFAULT)
+        cell = None
 
         while widget is not None and widget is not self.widget:
             first_child = widget.get_first_child()

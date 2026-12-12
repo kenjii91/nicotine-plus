@@ -672,18 +672,18 @@ class SouldiggerSettings(Dialog):
         ]
 
         return [
-            ("general", _("General"), "preferences-system-symbolic", general),
-            ("appearance", _("Appearance"), "applications-graphics-symbolic", appearance),
-            ("shares", _("Shares and Locks"), "changes-prevent-symbolic", shares),
-            ("downloads", _("Downloads"), "folder-download-symbolic", downloads),
-            ("uploads", _("Uploads"), "go-up-symbolic", uploads),
-            ("search", _("Search"), "system-search-symbolic", search),
-            ("chat", _("Chat"), "mail-unread-symbolic", chat),
-            ("privacy", _("Privacy"), "security-medium-symbolic", privacy),
-            ("notifications", _("Notifications"), "sd-activity-symbolic", notifications),
-            ("connection", _("Connection"), "network-wired-symbolic", connection),
-            ("tools", _("Tools"), "applications-utilities-symbolic", tools),
-            ("about", _("About"), "help-about-symbolic", about)
+            ("general", _("General"), "sd-config-general-symbolic", general),
+            ("appearance", _("Appearance"), "sd-config-appearance-symbolic", appearance),
+            ("shares", _("Shares and Locks"), "sd-config-shares-symbolic", shares),
+            ("downloads", _("Downloads"), "sd-config-downloads-symbolic", downloads),
+            ("uploads", _("Uploads"), "sd-config-uploads-symbolic", uploads),
+            ("search", _("Search"), "sd-config-search-symbolic", search),
+            ("chat", _("Chat"), "sd-config-chat-symbolic", chat),
+            ("privacy", _("Privacy"), "sd-config-privacy-symbolic", privacy),
+            ("notifications", _("Notifications"), "sd-config-notifications-symbolic", notifications),
+            ("connection", _("Connection"), "sd-config-connection-symbolic", connection),
+            ("tools", _("Tools"), "sd-config-tools-symbolic", tools),
+            ("about", _("About"), "sd-config-about-symbolic", about)
         ]
 
     # Building #
@@ -873,6 +873,15 @@ class SouldiggerSettings(Dialog):
 
     def on_show(self, *_args):
         self.update_values()
+        GLib.idle_add(self._scroll_sections_to_top)
+
+    def _scroll_sections_to_top(self):
+        """The first control that takes the focus scrolled the section to the middle (PC test, D-295)."""
+
+        for scrolled in self.section_boxes.values():
+            scrolled.get_vadjustment().set_value(0)
+
+        return False
 
     def show_section(self, section_id):
 
@@ -888,6 +897,7 @@ class SouldiggerSettings(Dialog):
 
         self.search_entry.set_text("")
         self.stack.set_visible_child_name(list_row.section_id)
+        GLib.idle_add(self._scroll_sections_to_top)
 
     def on_scroll_to(self, _button, widget):
 

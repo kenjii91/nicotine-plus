@@ -391,17 +391,17 @@ class Transfers:
         actions = Gtk.Box(spacing=2, valign=Gtk.Align.CENTER)
         add_css_class(actions, "sd-toolbar-actions")
         buttons = [
-            ("media-playback-start-symbolic", self.retry_label, self.on_retry_transfer),
-            ("media-playback-pause-symbolic", self.abort_label, self.on_abort_transfer)
+            ("sd-resume-symbolic", self.retry_label, self.on_retry_transfer),
+            ("sd-pause-symbolic", self.abort_label, self.on_abort_transfer)
         ]
 
         if not self.window.application.isolated_mode:
-            buttons.append(("folder-open-symbolic", _("_Open Folder"), self.on_open_file_manager))
+            buttons.append(("sd-folder-open-symbolic", _("_Open Folder"), self.on_open_file_manager))
 
         buttons += [
             None,
-            ("user-trash-symbolic", _("_Remove"), self.on_remove_transfer),
-            ("edit-clear-all-symbolic", _("Clear _Finished"), self.on_clear_finished)  # pylint: disable=no-member
+            ("sd-remove-symbolic", _("_Remove"), self.on_remove_transfer),
+            ("sd-clear-symbolic", _("Clear _Finished"), self.on_clear_finished)  # pylint: disable=no-member
         ]
 
         for button_data in buttons:

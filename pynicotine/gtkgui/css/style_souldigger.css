@@ -1219,3 +1219,7 @@ button.sd-chat-new-room {
 .sd-chat-header-info { font-size: var(--sd-fs-body); color: var(--sd-t2); }
 .sd-chat-card textview, .sd-chat-card textview > text { background-color: transparent; font-size: var(--sd-fs-body); }
 .sd-chat-card.sd-chat-people { min-width: 290px; margin-right: 12px; }
+
+/* Mida de les icones: 16 px com la maqueta, també a l'escala de Windows (D-295). Les grosses, 32 */
+image { -gtk-icon-size: 16px; }
+image.large-icons, .large-icons image { -gtk-icon-size: 32px; }

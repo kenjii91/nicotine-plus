@@ -30,10 +30,12 @@ from pynicotine.gtkgui.widgets.infobar import InfoBar
 from pynicotine.gtkgui.widgets.popupmenu import PopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import FilePopupMenu
 from pynicotine.gtkgui.widgets.popupmenu import UserPopupMenu
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_file_type_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.treeview import TreeView
+from pynicotine.shares import LOCKED_FOLDER_SUFFIX
 from pynicotine.shares import PermissionLevel
 from pynicotine.slskmessages import UserStatus
 from pynicotine.utils import human_size
@@ -525,6 +527,10 @@ class UserBrowse:
         add_row = self.folder_tree_view.add_row
         query = self.query
         private_template = _("[PRIVATE]  %s")
+
+        if SOULDIGGER_THEME_ENABLED:
+            # «Album (locked)» instead of «[PRIVATE]  Album [locked]» (PC test, D-295)
+            private_template = _("%s (locked)")
         has_files_template = _("%s  ·")
 
         for folder_path, files in reversed(list(folders.items())):
@@ -557,6 +563,9 @@ class UserBrowse:
                     subfolder = "\\"
 
                 if private:
+                    if subfolder.endswith(LOCKED_FOLDER_SUFFIX):
+                        subfolder = subfolder[:-len(LOCKED_FOLDER_SUFFIX)]
+
                     subfolder = private_template % subfolder
 
                 if current_path in folders and folders[current_path]:

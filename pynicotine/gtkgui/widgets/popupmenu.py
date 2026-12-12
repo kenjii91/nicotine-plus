@@ -311,6 +311,11 @@ class PopupMenu:
         callback = self.callback
         self.update_model()
 
+        select_row_at = getattr(self.parent, "sd_select_row_at", None)
+
+        if select_row_at is not None and pos_x is not None and pos_y is not None:
+            select_row_at(pos_x, pos_y)  # pylint: disable=not-callable
+
         if isinstance(self.parent, Gtk.TreeView):
             if pos_x and pos_y:
                 from pynicotine.gtkgui.widgets.treeview import set_treeview_selected_row

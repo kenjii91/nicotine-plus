@@ -838,6 +838,17 @@ class MyShares:
         self.invisible_switch.set_active(all_invisible)
         self.invisible_switch.handler_unblock(self.invisible_handler)
 
+        # «Remove Lock» only for something with a lock, «Remove All Access» only for something with
+        # access given to it (PC test: both were active for a file without a lock)
+        any_locked = database is not None and any(
+            database.get_effective_rule(path)[1] != PathMode.PUBLIC for path in selected_paths)
+        any_access = database is not None and any(
+            grant["path"] == database.normalize_path(path)
+            for path in selected_paths for grant in database.get_grants(path))
+
+        self.unlock_button.set_sensitive(any_locked)
+        self.revoke_all_button.set_sensitive(any_access)
+
     def _apply_lock(self, level, group_id=None, keep_invisible=True):
 
         database = _get_database()
