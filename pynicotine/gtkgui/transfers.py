@@ -652,7 +652,16 @@ class Transfers:
             valign=Gtk.Align.CENTER)
         add_css_class(self.sd_search_entry, "sd-show-search")
         self.sd_search_entry.connect("search-changed", self.on_show_search_changed)
-        show_bar.append(self.sd_search_entry)
+
+        # «Ctrl+F» in grey inside the field, as in the mockup; it hides while you type
+        search_overlay = Gtk.Overlay(child=self.sd_search_entry, hexpand=True, halign=Gtk.Align.END)
+        shortcut_hint = Gtk.Label(label=_("Ctrl+F"), halign=Gtk.Align.END, valign=Gtk.Align.CENTER,
+                                  margin_end=12, can_target=False)
+        add_css_class(shortcut_hint, "sd-shortcut-hint")
+        search_overlay.add_overlay(shortcut_hint)
+        self.sd_search_entry.connect(
+            "changed", lambda entry: shortcut_hint.set_visible(not entry.get_text()))
+        show_bar.append(search_overlay)
 
         Accelerator("<Primary>f", self.container, self.on_show_search_accelerator)
 

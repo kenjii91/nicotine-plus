@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:18+0000\n"
+"POT-Creation-Date: 2026-12-12 02:20+0000\n"
 "PO-Revision-Date: 2025-08-01 11:02+0000\n"
 "Last-Translator: whywhy123456789whylol <whywhy123456789whylol@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -1317,16 +1317,16 @@ msgstr "Skriv inn virtuelt navn for «%(dir)s»:"
 msgid "_Rename"
 msgstr "Gi nytt navn"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2674
-#: pynicotine/gtkgui/transfers.py:1785 pynicotine/gtkgui/userbrowse.py:1565
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2681
+#: pynicotine/gtkgui/transfers.py:1794 pynicotine/gtkgui/userbrowse.py:1565
 #, fuzzy
 msgid "Collapse All"
 msgstr "Utvid / Skjul alle"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2681
-#: pynicotine/gtkgui/search.py:2689 pynicotine/gtkgui/transfers.py:1792
-#: pynicotine/gtkgui/transfers.py:1800 pynicotine/gtkgui/userbrowse.py:1569
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2688
+#: pynicotine/gtkgui/search.py:2696 pynicotine/gtkgui/transfers.py:1801
+#: pynicotine/gtkgui/transfers.py:1809 pynicotine/gtkgui/userbrowse.py:1569
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -3885,7 +3885,7 @@ msgid "View Chat Log"
 msgstr "Vis sludringslogg"
 
 #: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:889
-#: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1883
+#: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1892
 #: pynicotine/gtkgui/userbrowse.py:316 pynicotine/gtkgui/userbrowse.py:328
 #: pynicotine/gtkgui/userbrowse.py:402 pynicotine/gtkgui/userbrowse.py:414
 #, fuzzy
@@ -7486,96 +7486,96 @@ msgstr "_Resultatfiltre [%d]"
 msgid "_Result Filters"
 msgstr "_Resultatfiltre"
 
-#: pynicotine/gtkgui/search.py:2066
+#: pynicotine/gtkgui/search.py:2073
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%s fil(er) valgt"
 msgstr[1] "%s fil(er) valgt"
 
-#: pynicotine/gtkgui/search.py:2123
+#: pynicotine/gtkgui/search.py:2130
 #, fuzzy
 msgid "Add Wi_sh"
 msgstr "Legg til ønske"
 
-#: pynicotine/gtkgui/search.py:2129
+#: pynicotine/gtkgui/search.py:2136
 #, fuzzy
 msgid "Remove Wi_sh"
 msgstr "Fjern Wi_sh"
 
-#: pynicotine/gtkgui/search.py:2137
+#: pynicotine/gtkgui/search.py:2144
 msgid "In Wishes"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2137
+#: pynicotine/gtkgui/search.py:2144
 msgid "Save as Wish"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2179
+#: pynicotine/gtkgui/search.py:2186
 #, fuzzy
 msgid "Select User's Results"
 msgstr "Velg brukerens resultater"
 
-#: pynicotine/gtkgui/search.py:2306
+#: pynicotine/gtkgui/search.py:2313
 #, fuzzy, python-format
 msgid "Total: %s"
 msgstr "Totalt: %s"
 
-#: pynicotine/gtkgui/search.py:2309 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2316 pynicotine/gtkgui/ui/search.ui:126
 #, fuzzy
 msgid "Results"
 msgstr "Resultater"
 
-#: pynicotine/gtkgui/search.py:2322
+#: pynicotine/gtkgui/search.py:2329
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2325
+#: pynicotine/gtkgui/search.py:2332
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2390
+#: pynicotine/gtkgui/search.py:2397
 #, fuzzy
 msgid "Download _File"
 msgstr "Nedlastingsfiltre"
 
-#: pynicotine/gtkgui/search.py:2390
+#: pynicotine/gtkgui/search.py:2397
 #, fuzzy
 msgid "Download _Files"
 msgstr "Nedlastingsfiltre"
 
-#: pynicotine/gtkgui/search.py:2394 pynicotine/gtkgui/userbrowse.py:1219
+#: pynicotine/gtkgui/search.py:2401 pynicotine/gtkgui/userbrowse.py:1219
 #, fuzzy
 msgid "Download File _To…"
 msgstr "Last ned fil(er) _til …"
 
-#: pynicotine/gtkgui/search.py:2394 pynicotine/gtkgui/userbrowse.py:1219
+#: pynicotine/gtkgui/search.py:2401 pynicotine/gtkgui/userbrowse.py:1219
 #, fuzzy
 msgid "Download Files _To…"
 msgstr "Last ned fil(er) _til …"
 
-#: pynicotine/gtkgui/search.py:2406
+#: pynicotine/gtkgui/search.py:2413
 #, fuzzy
 msgid "_Download Folder…"
 msgstr "Last ned mappe(r) til…"
 
-#: pynicotine/gtkgui/search.py:2406
+#: pynicotine/gtkgui/search.py:2413
 #, fuzzy
 msgid "_Download Folders…"
 msgstr "Last ned mappe(r) til…"
 
-#: pynicotine/gtkgui/search.py:2412
+#: pynicotine/gtkgui/search.py:2419
 #, python-format
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2511 pynicotine/gtkgui/userbrowse.py:1258
+#: pynicotine/gtkgui/search.py:2518 pynicotine/gtkgui/userbrowse.py:1258
 #, fuzzy
 msgid "Select Destination Folder for Files"
 msgstr "Velg destinasjonsmappe for filer"
@@ -7612,7 +7612,7 @@ msgstr "Forbindelse lukket"
 msgid "Connection timeout"
 msgstr "Tilkoblingstidsavbrudd"
 
-#: pynicotine/gtkgui/transfers.py:74 pynicotine/gtkgui/transfers.py:1415
+#: pynicotine/gtkgui/transfers.py:74 pynicotine/gtkgui/transfers.py:1424
 #, fuzzy
 msgid "User logged off"
 msgstr "Bruker logget av"
@@ -7723,85 +7723,89 @@ msgstr ""
 msgid "Search downloads"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:785
+#: pynicotine/gtkgui/transfers.py:658
+msgid "Ctrl+F"
+msgstr ""
+
+#: pynicotine/gtkgui/transfers.py:794
 msgid "All"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:785 pynicotine/gtkgui/transfers.py:819
-#: pynicotine/gtkgui/transfers.py:825
+#: pynicotine/gtkgui/transfers.py:794 pynicotine/gtkgui/transfers.py:828
+#: pynicotine/gtkgui/transfers.py:834
 msgid "To Listen"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:785
+#: pynicotine/gtkgui/transfers.py:794
 msgid "Incomplete Albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:822
+#: pynicotine/gtkgui/transfers.py:831
 msgid "Find Missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:884
+#: pynicotine/gtkgui/transfers.py:893
 #, python-format
 msgid "%(num)s albums"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:884
+#: pynicotine/gtkgui/transfers.py:893
 msgid "1 album"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1012
+#: pynicotine/gtkgui/transfers.py:1021
 #, python-format
 msgid "Queue full · back at %s"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1020
+#: pynicotine/gtkgui/transfers.py:1029
 msgid "FLAC suspect"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1023
+#: pynicotine/gtkgui/transfers.py:1032
 msgid "Broken file"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1026
+#: pynicotine/gtkgui/transfers.py:1035
 msgid "Finished · FLAC checked"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1207
+#: pynicotine/gtkgui/transfers.py:1216
 #, python-format
 msgid "%(finished)s of %(total)s · %(missing)s missing"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1210
+#: pynicotine/gtkgui/transfers.py:1219
 #, python-format
 msgid "%(finished)s of %(total)s · %(percent)s %%"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1218
+#: pynicotine/gtkgui/transfers.py:1227
 #, python-format
 msgid "about %s left"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1750
+#: pynicotine/gtkgui/transfers.py:1759
 #, fuzzy
 msgid "Select User's Transfers"
 msgstr "Velg brukerens overføringer"
 
-#: pynicotine/gtkgui/transfers.py:1875 pynicotine/gtkgui/userbrowse.py:393
+#: pynicotine/gtkgui/transfers.py:1884 pynicotine/gtkgui/userbrowse.py:393
 #, fuzzy
 msgid "_Open File"
 msgstr "_Åpne fil"
 
-#: pynicotine/gtkgui/transfers.py:1875
+#: pynicotine/gtkgui/transfers.py:1884
 #, fuzzy
 msgid "_Open Files"
 msgstr "_Åpne fil"
 
-#: pynicotine/gtkgui/transfers.py:1891
+#: pynicotine/gtkgui/transfers.py:1900
 #, python-format
 msgid "%(username)s (%(status)s)"
 msgstr ""
 
-#: pynicotine/gtkgui/transfers.py:1891
+#: pynicotine/gtkgui/transfers.py:1900
 #, fuzzy
 msgid "Buddy"
 msgstr "Legg til _Venn"
