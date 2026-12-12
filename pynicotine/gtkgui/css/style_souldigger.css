@@ -1466,3 +1466,4 @@ label.sd-settings-title { font-size: var(--sd-fs-subtitle); font-weight: 600; co
 .sd-settings-nav > entry, .sd-settings-nav > searchentry { min-height: 34px; }
 list.sd-settings-sidebar > row { min-height: 34px; padding: 0; }
 .sd-settings-card > box { min-height: 43px; }
+image.sd-scope-icon.sd-scope-narrow { color: var(--sd-accent); }

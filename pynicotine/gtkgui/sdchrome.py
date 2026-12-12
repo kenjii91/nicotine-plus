@@ -21,6 +21,7 @@ from gi.repository import Gtk
 
 from pynicotine.config import config
 from pynicotine.core import core
+from pynicotine.transfers import TransferStatus
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.theme import set_dark_mode
@@ -589,6 +590,12 @@ class SouldiggerChrome:
         # Chat: number of private conversations with new messages, as in the mockup
         num_unread_chats = len(getattr(window.privatechat, "unread_pages", ()))
 
+        num_downloading = 0
+
+        if config.sections["souldigger"]["transfers_tab_count"]:
+            num_downloading = sum(
+                1 for transfer in core.downloads.transfers.values() if transfer.status == TransferStatus.TRANSFERRING)
+
         for group_id, _label, _icon, page_ids, _sub_labels in self.GROUPS:
             badge = self.group_badges[group_id]
             button = self.group_buttons[group_id]
@@ -596,6 +603,11 @@ class SouldiggerChrome:
 
             if group_id == "chat" and num_unread_chats:
                 badge.set_text(str(num_unread_chats))
+                badge.set_visible(True)
+
+            elif group_id == "transfers" and num_downloading:
+                # Only the files downloading right now (Víctor, 12-12; it can be turned off)
+                badge.set_text(str(num_downloading))
                 badge.set_visible(True)
             else:
                 badge.set_visible(False)

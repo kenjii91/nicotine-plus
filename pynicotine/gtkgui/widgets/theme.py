@@ -150,6 +150,93 @@ def get_ui_scale():
     return scale
 
 
+SCALED_PROPERTIES = {
+    "margin_start", "margin_end", "margin_top", "margin_bottom", "spacing", "row_spacing", "column_spacing",
+    "width_request", "height_request", "pixel_size"
+}
+_px_scaling_state = {"installed": False, "set_size_request": None}
+
+
+def _scale_px(value, scale):
+    """Sizes of more than 1 px follow the Windows scale; -1, 0 and 1 stay as they are."""
+
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 1:
+        return value
+
+    return round(value * scale)
+
+
+def install_px_scaling():
+    """The sizes in px given in code and in .ui files follow the Windows scale too (PC test of 64c4f7a).
+
+    GTK on Windows only uses whole scales: at 125 % it draws at 100 %. The theme CSS was already
+    multiplied (scale_css_px), but margins, spacing, width_request and pixel_size set in code were not,
+    so the settings sidebar was 202 px instead of 258, and the icons of empty pages 30 px instead of 45."""
+
+    scale = get_ui_scale()
+
+    if scale == 1.0 or _px_scaling_state["installed"] or GTK_API_VERSION < 4:
+        return
+
+    _px_scaling_state["installed"] = True
+    original_init = Gtk.Widget.__init__
+
+    def init(self, *args, **kwargs):
+        for name in SCALED_PROPERTIES.intersection(kwargs):
+            kwargs[name] = _scale_px(kwargs[name], scale)
+
+        original_init(self, *args, **kwargs)
+
+    Gtk.Widget.__init__ = init
+
+    def wrap(cls, method_name):
+        original = getattr(cls, method_name)
+
+        def method(self, *args, **kwargs):
+            args = [_scale_px(value, scale) for value in args]
+            kwargs = {key: _scale_px(value, scale) for key, value in kwargs.items()}
+            return original(self, *args, **kwargs)
+
+        setattr(cls, method_name, method)
+        return original
+
+    for method_name in ("set_margin_start", "set_margin_end", "set_margin_top", "set_margin_bottom"):
+        wrap(Gtk.Widget, method_name)
+
+    _px_scaling_state["set_size_request"] = wrap(Gtk.Widget, "set_size_request")
+    wrap(Gtk.Box, "set_spacing")
+    wrap(Gtk.Image, "set_pixel_size")
+    wrap(Gtk.Grid, "set_row_spacing")
+    wrap(Gtk.Grid, "set_column_spacing")
+
+
+def set_size_request_unscaled(widget, width, height):
+    """For sizes measured on screen, which are already at the right scale."""
+
+    original = _px_scaling_state["set_size_request"]
+
+    if original is not None:
+        original(widget, width, height)
+    else:
+        widget.set_size_request(width, height)
+
+
+def scale_ui_xml(ui_content):
+    """The same for .ui files: margins, spacing and sizes in px."""
+
+    scale = get_ui_scale()
+
+    if scale == 1.0:
+        return ui_content
+
+    names = "|".join(name.replace("_", "-") for name in SCALED_PROPERTIES)
+
+    def replace(match):
+        return f'{match.group(1)}{_scale_px(int(match.group(2)), scale)}{match.group(3)}'
+
+    return re.sub(rf'(<property name="(?:{names})">)(\d+)(</property>)', replace, ui_content)
+
+
 def scale_css_px(css, scale=None):
     """Multiplica les mides en px (les de més d'1 px: les línies d'1 px es queden fines)."""
 
@@ -394,6 +481,8 @@ def set_global_css():
                 css += file_handle.read()
 
         if SOULDIGGER_THEME_ENABLED:
+            install_px_scaling()
+
             # Tema de Souldigger (necessita variables CSS i @media, GTK 4.20+).
             # L'accent i la mida de lletra van en un proveïdor a part (update_souldigger_css)
             with open(encode_path(os.path.join(css_folder_path, "style_souldigger.css")), "rb") as file_handle:

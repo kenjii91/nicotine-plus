@@ -409,6 +409,9 @@ class SouldiggerSettings:
             Row("switch", _("Also share what you download"),
                 _("Recommended: this way the network works better for everyone"), "transfers",
                 "sd_share_downloads", set=core.shares.set_share_downloads),
+            Row("switch", _("Number on the Transfers tab"),
+                _("How many files are downloading right now"), "souldigger", "transfers_tab_count",
+                apply=self._update_counts),
             ADVANCED,
             group(_("Folders")),
             Row("folder", _("Folder for files being downloaded"),
@@ -1147,6 +1150,13 @@ class SouldiggerSettings:
             self.application.tray_icon.load()
         else:
             self.application.tray_icon.unload(is_shutdown=False)
+
+    def _update_counts(self):
+
+        chrome = getattr(self.application.window, "sd_chrome", None)
+
+        if chrome is not None:
+            chrome.update_counts()
 
     def _apply_theme_and_button(self):
 

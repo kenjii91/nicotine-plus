@@ -10,6 +10,7 @@ from gi.repository import Pango
 from pynicotine.gtkgui.application import GTK_API_VERSION
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.theme import add_css_class
+from pynicotine.gtkgui.widgets.theme import set_size_request_unscaled
 
 
 class ComboBox:
@@ -670,7 +671,7 @@ class ComboBox:
         button_width = self._button.get_width()
 
         self._popover.set_offset(x_offset=-container_width + button_width, y_offset=0)
-        popover_content.set_size_request(container_width, height=-1)
+        set_size_request_unscaled(popover_content, container_width, -1)  # measured: already scaled
 
     def _on_dropdown_visible_gtk4(self, *_args):
 

@@ -36,6 +36,11 @@ def load(scope, path):
                         .replace("GtkColorButton", "GtkColorDialogButton")
                         .replace("GtkFontButton", "GtkFontDialogButton"))
 
+            if GTK_API_VERSION >= 4:
+                # Souldigger: margins and sizes follow the Windows scale (PC test of 64c4f7a)
+                from pynicotine.gtkgui.widgets.theme import scale_ui_xml
+                ui_content = scale_ui_xml(ui_content)
+
             ui_data[path] = ui_content
 
     if GTK_API_VERSION >= 4:

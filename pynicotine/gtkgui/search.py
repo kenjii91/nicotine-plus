@@ -296,6 +296,7 @@ class Searches(IconNotebook):
         globe = Gtk.Image(icon_name="sd-globe-symbolic")
         add_css_class(globe, "sd-scope-icon")
         scope_box.prepend(globe)
+        self.sd_scope_icon = globe
 
         entry = window.search_entry
         entry.set_tooltip_text(None)
@@ -424,6 +425,22 @@ class Searches(IconNotebook):
         search_mode = state.get_string()
 
         self.window.search_mode_label.set_label(self.modes[search_mode])
+
+        scope_icon = getattr(self, "sd_scope_icon", None)
+
+        if scope_icon is not None:
+            # The small icon says where you search (Víctor, 12-12), in the accent colour when it isn't
+            # everyone, as in W-Cerca
+            scope_icon.set_from_icon_name({
+                SearchMode.BUDDIES: "sd-users-symbolic",
+                SearchMode.ROOMS: "sd-chat-symbolic",
+                SearchMode.USER: "sd-person-symbolic"
+            }.get(search_mode, "sd-globe-symbolic"))
+
+            if search_mode == SearchMode.GLOBAL:
+                remove_css_class(scope_icon, "sd-scope-narrow")
+            else:
+                add_css_class(scope_icon, "sd-scope-narrow")
 
         self.user_search_combobox.set_visible(search_mode == SearchMode.USER)
         self.room_search_combobox.set_visible(search_mode == SearchMode.ROOMS)
