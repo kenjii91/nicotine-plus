@@ -150,7 +150,7 @@ class Transfers:
         self.sd_albums = list_view_class is ColumnTreeView
 
         self.tree_view = list_view_class(
-            window, parent=self.tree_container, name=f"sd_{transfer_type}" if self.sd_albums else transfer_type,
+            window, parent=self.tree_container, name=transfer_type,
             multi_select=True, persistent_sort=True, activate_row_callback=self.on_row_activated,
             delete_accelerator_callback=self.on_remove_transfers_accelerator,
             **({"column_overrides": self.get_album_column_overrides()} if self.sd_albums else {}),

@@ -713,7 +713,7 @@ class Search:
         self.sd_albums = list_view_class is ColumnTreeView
 
         self.tree_view = list_view_class(
-            self.window, parent=self.tree_container, name="sd_file_search" if self.sd_albums else "file_search",
+            self.window, parent=self.tree_container, name="file_search",
             persistent_sort=True, multi_select=True, activate_row_callback=self.on_row_activated,
             focus_in_callback=self.on_refilter,
             **({"column_overrides": self.get_album_column_overrides()} if self.sd_albums else {}),

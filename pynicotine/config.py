@@ -361,6 +361,7 @@ class Config:
                 "sd_upload": {},
                 "sd_file_search": {},
                 "user_browse": {},
+                "sd_user_browse": {},
                 "buddy_list": {},
                 "chat_room": {}
             },

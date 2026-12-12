@@ -212,16 +212,16 @@ class MyShares:
         top_bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_top=6, margin_bottom=6))
 
         # W-Comparticions (D-301): the shared folder you're in, and «Add Folder»
-        self.root_button = Gtk.Button(child=self._icon_and_label("folder-symbolic", ""))
+        self.root_button = Gtk.Button(child=self._icon_and_label("sd-folder-symbolic", ""))
         self.root_button.set_tooltip_text(_("Open in File Manager"))
         self.root_button.connect("clicked", self.on_open_root_folder)
         top_bar.append(self.root_button)
 
-        add_folder_button = Gtk.Button(child=self._icon_and_label("folder-new-symbolic", _("Add Folder")))
+        add_folder_button = Gtk.Button(child=self._icon_and_label("sd-folder-add-symbolic", _("Add Folder")))
         add_folder_button.connect("clicked", self.on_add_folder)
         top_bar.append(add_folder_button)
 
-        preview_button = Gtk.Button(child=self._icon_and_label("view-reveal-symbolic", _("See It As…")))
+        preview_button = Gtk.Button(child=self._icon_and_label("sd-eye-symbolic", _("See It As…")))
         preview_button.connect("clicked", self.on_preview_clicked)
         top_bar.append(preview_button)
 
@@ -404,7 +404,7 @@ class MyShares:
         self.selection_label = _label(css_classes=("heading",), ellipsize=False)
         lock_label = _label(_("Lock:"), css_classes=("dim-label",), ellipsize=False)
 
-        self.permission_button = Gtk.Button(child=self._icon_and_label("changes-prevent-symbolic",
+        self.permission_button = Gtk.Button(child=self._icon_and_label("sd-lock-symbolic",
                                                                        _("With Permission")))
         self.permission_button.add_css_class("suggested-action")
         self.permission_button.connect("clicked", self.on_lock_with_permission)
@@ -424,7 +424,7 @@ class MyShares:
         self.invisible_handler = self.invisible_switch.connect("notify::active", self.on_invisible_toggled)
 
         note_box = Gtk.Box(spacing=6)
-        note_box.append(Gtk.Image(icon_name="document-edit-symbolic"))
+        note_box.append(Gtk.Image(icon_name="sd-edit-symbolic"))
         note_box.append(Gtk.Label(label=_("Public Note…")))
         self.note_button = Gtk.Button(child=note_box)
         self.note_button.set_tooltip_text(_("Only people who use Souldigger see it"))
@@ -432,7 +432,7 @@ class MyShares:
         self.note_popover = Gtk.Popover(position=Gtk.PositionType.TOP)
         self.note_popover.set_parent(self.note_button)
 
-        self.unlock_button = Gtk.Button(icon_name="changes-allow-symbolic", tooltip_text=_("Remove Lock"))
+        self.unlock_button = Gtk.Button(icon_name="sd-lock-open-symbolic", tooltip_text=_("Remove Lock"))
         self.unlock_button.connect("clicked", self.on_unlock)
 
         # As in the mockup: «N selected · Lock: [With Permission] [A Group…] | Invisible ◯ | 🔓». The
@@ -440,7 +440,7 @@ class MyShares:
         # Not in the mockup: small icon buttons, so that the bar fits at 1100 px
         self.revoke_all_button.set_child(Gtk.Image(icon_name="sd-remove-symbolic"))
         self.revoke_all_button.set_tooltip_text(_("Remove All Access"))
-        self.note_button.set_child(Gtk.Image(icon_name="document-edit-symbolic"))
+        self.note_button.set_child(Gtk.Image(icon_name="sd-edit-symbolic"))
         self.note_button.set_tooltip_text(
             _("Public Note…") + "\n" + _("Only people who use Souldigger see it"))
 
@@ -463,7 +463,7 @@ class MyShares:
         # «Mira-ho com…» (D-028): how someone else sees this folder. Only for looking.
         self.preview_bar = Gtk.Box(spacing=12, visible=False)
         self.preview_bar.add_css_class("sd-preview-bar")
-        self.preview_bar.append(Gtk.Image(icon_name="view-reveal-symbolic"))
+        self.preview_bar.append(Gtk.Image(icon_name="sd-eye-symbolic"))
         self.preview_bar.append(_label(_("You see it as"), ellipsize=False))
         self.preview_dropdown = Gtk.DropDown(model=Gtk.StringList())
         self.preview_dropdown.connect("notify::selected", self.on_preview_person_changed)
@@ -502,15 +502,15 @@ class MyShares:
     def _setup_folder_row(_factory, list_item):
 
         box = Gtk.Box(spacing=6)
-        expander = Gtk.Image(icon_name="pan-end-symbolic")
+        expander = Gtk.Image(icon_name="sd-chevron-right-symbolic")
         expander.add_css_class("sd-tree-expander")
         expander_click = Gtk.GestureClick()
         expander.add_controller(expander_click)
         expander.sd_gesture = expander_click
-        icon = Gtk.Image(icon_name="folder-symbolic")
+        icon = Gtk.Image(icon_name="sd-folder-symbolic")
         label = _label()
         label.set_hexpand(True)
-        lock_icon = Gtk.Image(icon_name="changes-prevent-symbolic")
+        lock_icon = Gtk.Image(icon_name="sd-lock-symbolic")
         lock_icon.add_css_class("sd-tree-lock")
         box.append(expander)
         box.append(icon)
@@ -525,7 +525,7 @@ class MyShares:
         expander, _icon, label, lock_icon = list(box)
         has_children, expanded = self.folder_expanders.get(folder_path, (False, False))
         expander.set_opacity(1 if has_children else 0)
-        expander.set_from_icon_name("pan-down-symbolic" if expanded else "pan-end-symbolic")
+        expander.set_from_icon_name("sd-chevron-down-symbolic" if expanded else "sd-chevron-right-symbolic")
         expander.sd_folder_path = folder_path
 
         if not getattr(expander, "sd_connected", False):
@@ -536,7 +536,7 @@ class MyShares:
         label.set_text(folder_path if depth == 0 else os.path.basename(folder_path))
         lock_icon.set_visible(mode != PathMode.PUBLIC)
         lock_icon.set_from_icon_name(
-            "view-conceal-symbolic" if mode == PathMode.INVISIBLE else "changes-prevent-symbolic")
+            "sd-eye-off-symbolic" if mode == PathMode.INVISIBLE else "sd-lock-symbolic")
         lock_icon.set_tooltip_text(_("Invisible") if mode == PathMode.INVISIBLE else _("Locked"))
 
     def _setup_check_cell(self, _factory, list_item):
@@ -584,13 +584,13 @@ class MyShares:
         box.append(Gtk.Image())
         box.append(_label())
 
-        note_icon = Gtk.Image(icon_name="document-edit-symbolic", visible=False)
+        note_icon = Gtk.Image(icon_name="sd-edit-symbolic", visible=False)
         note_icon.add_css_class("accent")
         box.append(note_icon)
 
         chip = Gtk.Box(spacing=4, visible=False, valign=Gtk.Align.CENTER)
         chip.add_css_class("sd-chip")
-        chip.append(Gtk.Image(icon_name="view-conceal-symbolic"))
+        chip.append(Gtk.Image(icon_name="sd-eye-off-symbolic"))
         chip.append(Gtk.Label(label=_("invisible")))
         box.append(chip)
         list_item.set_child(box)
@@ -605,7 +605,7 @@ class MyShares:
         label.remove_css_class("accent")
 
         if key == "name":
-            icon.set_from_icon_name("folder-symbolic" if row["is_folder"] else "text-x-generic-symbolic")
+            icon.set_from_icon_name("sd-folder-symbolic" if row["is_folder"] else "sd-document-symbolic")
             icon.set_visible(True)
             label.set_text(row["name"])
 
@@ -626,7 +626,7 @@ class MyShares:
             label.set_text(row["who"])
 
             if row["locked_look"]:
-                icon.set_from_icon_name("changes-prevent-symbolic")
+                icon.set_from_icon_name("sd-lock-symbolic")
                 icon.set_visible(True)
                 label.add_css_class("accent")
                 chip.set_visible(row["mode"] == PathMode.INVISIBLE and self.preview_as is None)
@@ -1340,7 +1340,7 @@ class MyShares:
 
             self.access_list.append(self._access_row_box(
                 person,
-                self._icon_and_label("changes-prevent-symbolic", " · ".join(sorted(set(row["items"])))),
+                self._icon_and_label("sd-lock-symbolic", " · ".join(sorted(set(row["items"])))),
                 self._icon_and_label(how_icon, row["how"], css_classes=("dim-label",)),
                 _label(row["expiry"]),
                 button))
@@ -1379,7 +1379,7 @@ class MyShares:
         back_button.add_css_class("sd-crumb")
         back_button.connect("clicked", self.on_requests_back)
         header.append(back_button)
-        crumb_separator = Gtk.Image(icon_name="go-next-symbolic")
+        crumb_separator = Gtk.Image(icon_name="sd-chevron-right-symbolic")
         crumb_separator.add_css_class("sd-crumb-sep")
         header.append(crumb_separator)
         title = _label(_("Access Requests"), css_classes=("title-3",))
@@ -1509,7 +1509,7 @@ class MyShares:
             top.append(user_label)
             top.append(_label(_format_when(request["created_at"]), css_classes=("dim-label",)))
             text_box.append(top)
-            text_box.append(self._icon_and_label("changes-prevent-symbolic", item_text))
+            text_box.append(self._icon_and_label("sd-lock-symbolic", item_text))
 
             row_box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=6, margin_end=6)
             row_box.append(self._avatar(request["username"], valign=Gtk.Align.START))
@@ -1630,7 +1630,7 @@ class MyShares:
 
         for item in items:
             row = Gtk.Box(spacing=8)
-            row.append(Gtk.Image(icon_name="changes-prevent-symbolic"))
+            row.append(Gtk.Image(icon_name="sd-lock-symbolic"))
             row.append(_label(item["name"] or _real_name(item["path"]), css_classes=("heading",)))
             row.append(_label(self._describe_item(item["path"]), css_classes=("dim-label",)))
 
@@ -1698,7 +1698,7 @@ class MyShares:
         split_button.append(duration_button)
         self._update_give_button()
 
-        deny_button = Gtk.Button(child=self._icon_and_label("action-unavailable-symbolic", _("Deny")))
+        deny_button = Gtk.Button(child=self._icon_and_label("sd-prohibited-symbolic", _("Deny")))
         deny_button.connect("clicked", self.on_deny, request_id)
 
         buttons = Gtk.Box(spacing=12, margin_top=12)

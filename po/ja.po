@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:57+0000\n"
+"POT-Creation-Date: 2026-12-12 03:43+0000\n"
 "PO-Revision-Date: 2026-10-10 17:00+0000\n"
 "Last-Translator: kaito <kaitokaitoshi@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -250,12 +250,12 @@ msgstr ""
 msgid "Cannot create folder %(path)s: %(error)s"
 msgstr "フォルダー %(path)s を作成できない: %(error)s"
 
-#: pynicotine/config.py:929
+#: pynicotine/config.py:930
 #, python-format
 msgid "Error backing up config: %s"
 msgstr "設定のバックアップ中にエラー: %s"
 
-#: pynicotine/config.py:932
+#: pynicotine/config.py:933
 #, python-format
 msgid "Config backed up to: %s"
 msgstr "設定を次にバックアップ: %s"
@@ -535,7 +535,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
-#: pynicotine/gtkgui/privatechat.py:500 pynicotine/gtkgui/sdsettings.py:1029
+#: pynicotine/gtkgui/privatechat.py:527 pynicotine/gtkgui/sdsettings.py:1029
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:581
@@ -812,25 +812,25 @@ msgstr "作成(_a)"
 msgid "Search activity log…"
 msgstr "アクティビティログを検索…"
 
-#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:346
+#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:356
 msgid "Search chat log…"
 msgstr "チャットログを検索…"
 
 #: pynicotine/gtkgui/chatrooms.py:668 pynicotine/gtkgui/chatrooms.py:680
-#: pynicotine/gtkgui/privatechat.py:384
+#: pynicotine/gtkgui/privatechat.py:397
 msgid "Find…"
 msgstr "検索…"
 
 #: pynicotine/gtkgui/chatrooms.py:670 pynicotine/gtkgui/chatrooms.py:682
 #: pynicotine/gtkgui/chatrooms.py:886 pynicotine/gtkgui/chatrooms.py:889
 #: pynicotine/gtkgui/dialogs/shortcuts.py:68
-#: pynicotine/gtkgui/privatechat.py:386 pynicotine/gtkgui/privatechat.py:457
+#: pynicotine/gtkgui/privatechat.py:399 pynicotine/gtkgui/privatechat.py:484
 #: pynicotine/gtkgui/sddata.py:165
 msgid "Copy"
 msgstr "コピー"
 
 #: pynicotine/gtkgui/chatrooms.py:671 pynicotine/gtkgui/chatrooms.py:684
-#: pynicotine/gtkgui/privatechat.py:388
+#: pynicotine/gtkgui/privatechat.py:401
 msgid "Copy All"
 msgstr "すべてコピー"
 
@@ -845,7 +845,7 @@ msgid "_Leave Room"
 msgstr "_ルームを退出"
 
 #: pynicotine/gtkgui/chatrooms.py:683 pynicotine/gtkgui/chatrooms.py:890
-#: pynicotine/gtkgui/privatechat.py:387 pynicotine/gtkgui/privatechat.py:458
+#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/privatechat.py:485
 #: pynicotine/gtkgui/search.py:877 pynicotine/gtkgui/transfers.py:351
 msgid "Copy Link"
 msgstr "リンクをコピー"
@@ -858,7 +858,7 @@ msgstr "ルームログを表示"
 msgid "Delete Room Log…"
 msgstr "ルームログを削除…"
 
-#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:398
+#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:411
 msgid "Clear Message View"
 msgstr "メッセージビューをクリア"
 
@@ -985,7 +985,7 @@ msgstr "プライベートルームに追加するユーザー名を入力して
 
 #: pynicotine/gtkgui/chatrooms.py:1432
 #: pynicotine/gtkgui/dialogs/chathistory.py:301
-#: pynicotine/gtkgui/privatechat.py:497
+#: pynicotine/gtkgui/privatechat.py:524
 msgid "Delete Logged Messages?"
 msgstr "ログメッセージを削除?"
 
@@ -997,7 +997,7 @@ msgstr "このルームのログメッセージをすべて完全に削除する
 #: pynicotine/gtkgui/chatrooms.py:1436
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
 #: pynicotine/gtkgui/dialogs/roomlist.py:330
-#: pynicotine/gtkgui/privatechat.py:501
+#: pynicotine/gtkgui/privatechat.py:528
 msgid "Delete"
 msgstr "削除"
 
@@ -1152,7 +1152,7 @@ msgid "_Open Chat"
 msgstr "_チャットを開く"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:79
-#: pynicotine/gtkgui/privatechat.py:396
+#: pynicotine/gtkgui/privatechat.py:409
 msgid "Delete Chat Log…"
 msgstr "チャットログを削除…"
 
@@ -1166,7 +1166,7 @@ msgid "Enter the name of the user you want to message:"
 msgstr "メッセージを送るユーザー名を入力してください:"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:302
-#: pynicotine/gtkgui/privatechat.py:498
+#: pynicotine/gtkgui/privatechat.py:525
 msgid ""
 "Do you really want to permanently delete all logged messages for this user?"
 msgstr "このユーザーの記録メッセージをすべて完全に削除しますか?"
@@ -1259,14 +1259,14 @@ msgid "_Rename"
 msgstr "_名前変更"
 
 #: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2698
-#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2054
+#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2085
 msgid "Collapse All"
 msgstr "すべて折りたたむ"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
 #: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2705
 #: pynicotine/gtkgui/search.py:2713 pynicotine/gtkgui/transfers.py:1803
-#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2058
+#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2089
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -1986,8 +1986,8 @@ msgstr "右"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/sdsettings.py:516
-#: pynicotine/gtkgui/sdusers.py:643
+#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/privatechat.py:457
+#: pynicotine/gtkgui/sdsettings.py:516 pynicotine/gtkgui/sdusers.py:643
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:459
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -3024,17 +3024,17 @@ msgstr "%(item)s を好むユーザー"
 msgid "Search log…"
 msgstr "ログを検索…"
 
-#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:534
+#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:561
 #, python-format
 msgid "Mentioned by %(user)s in Private"
 msgstr "%(user)s がプライベートでメンションしました"
 
-#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:541
+#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:568
 #, python-format
 msgid "Keyword %(keyword)s Mentioned by %(user)s in Private"
 msgstr "キーワード %(keyword)s、%(user)s がプライベートでメンション"
 
-#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:551
+#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:578
 #, python-format
 msgid "Private Message from %(user)s"
 msgstr "%(user)s からのプライベートメッセージがあります"
@@ -3713,39 +3713,47 @@ msgstr ""
 msgid "Remove Message"
 msgstr "メッセージを削除"
 
-#: pynicotine/gtkgui/privatechat.py:378 pynicotine/gtkgui/search.py:902
+#: pynicotine/gtkgui/privatechat.py:391 pynicotine/gtkgui/search.py:902
 #: pynicotine/gtkgui/userbrowse.py:572 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "全タブを閉じる…"
 
-#: pynicotine/gtkgui/privatechat.py:379 pynicotine/gtkgui/search.py:903
+#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:903
 #: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "_タブを閉じる"
 
-#: pynicotine/gtkgui/privatechat.py:393
+#: pynicotine/gtkgui/privatechat.py:406
 msgid "View Chat Log"
 msgstr "チャットログを表示"
 
-#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:893
+#: pynicotine/gtkgui/privatechat.py:413 pynicotine/gtkgui/search.py:893
 #: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1894
 #: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
 #: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
 msgid "User Actions"
 msgstr "ユーザー操作"
 
-#: pynicotine/gtkgui/privatechat.py:514
+#: pynicotine/gtkgui/privatechat.py:456 pynicotine/gtkgui/sdusers.py:642
+msgid "Online now"
+msgstr ""
+
+#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdusers.py:470
+msgid "offline"
+msgstr ""
+
+#: pynicotine/gtkgui/privatechat.py:541
 #, python-format
 msgid "%(user)s mentioned you in a private message"
 msgstr "プライベートメッセージで %(user)s がメンション"
 
-#: pynicotine/gtkgui/privatechat.py:517
+#: pynicotine/gtkgui/privatechat.py:544
 #, python-format
 msgid "Keyword %(keyword)s mentioned by %(user)s in private"
 msgstr "キーワード %(keyword)s、プライベートで %(user)s がメンション"
 
-#: pynicotine/gtkgui/privatechat.py:575
+#: pynicotine/gtkgui/privatechat.py:602
 msgid "* Messages sent while you were offline"
 msgstr "* オフライン中に送信されたメッセージ"
 
@@ -6797,7 +6805,7 @@ msgstr ""
 msgid "Guided tour · %(num)s of %(total)s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:152
+#: pynicotine/gtkgui/sdusers.py:152 pynicotine/gtkgui/widgets/textentry.py:95
 msgid "Send Them a Folder…"
 msgstr ""
 
@@ -6883,10 +6891,6 @@ msgstr ""
 msgid "away"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:470
-msgid "offline"
-msgstr ""
-
 #: pynicotine/gtkgui/sdusers.py:512
 msgid "Write the username of the person you want to follow."
 msgstr ""
@@ -6911,10 +6915,6 @@ msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:613
 msgid "What Their Profile Says"
-msgstr ""
-
-#: pynicotine/gtkgui/sdusers.py:642
-msgid "Online now"
 msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:664
@@ -7317,7 +7317,7 @@ msgid ""
 "and spaces."
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1789
+#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1820
 msgid "_Everyone"
 msgstr ""
 
@@ -7464,7 +7464,7 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1191 pynicotine/gtkgui/transfers.py:400
-#: pynicotine/gtkgui/userbrowse.py:1624
+#: pynicotine/gtkgui/userbrowse.py:1646
 msgid "File"
 msgstr ""
 
@@ -7476,7 +7476,7 @@ msgstr ""
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1666
+#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1697
 #: pynicotine/gtkgui/wishes.py:584
 msgid "Download"
 msgstr ""
@@ -7511,7 +7511,7 @@ msgstr ""
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1652
+#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1683
 msgid "you have it"
 msgstr ""
 
@@ -7587,11 +7587,11 @@ msgstr "_ファイルをダウンロード"
 msgid "Download _Files"
 msgstr "_ファイルをダウンロード"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1708
+#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download File _To…"
 msgstr "ファイルを _ダウンロード先へ…"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1708
+#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download Files _To…"
 msgstr "ファイルを _ダウンロード先へ…"
 
@@ -7608,7 +7608,7 @@ msgstr "_フォルダーをダウンロード…"
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1747
+#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1778
 msgid "Select Destination Folder for Files"
 msgstr "ファイルの保存先フォルダーを選択"
 
@@ -7940,7 +7940,7 @@ msgstr ""
 msgid "%s  ·"
 msgstr "%s  ·"
 
-#: pynicotine/gtkgui/userbrowse.py:1013
+#: pynicotine/gtkgui/userbrowse.py:1021
 msgid ""
 "User's list of shared files is empty. Either the user is not sharing "
 "anything, or they are sharing files privately."
@@ -7948,16 +7948,16 @@ msgstr ""
 "ユーザーの共有ファイルリストは空。ユーザーが何も共有していないか、プライベー"
 "トに共有している。"
 
-#: pynicotine/gtkgui/userbrowse.py:1027
+#: pynicotine/gtkgui/userbrowse.py:1035
 #, fuzzy, python-format
 msgid "Failed to load shares from disk: %(error)s"
 msgstr "ディスクからの共有の読み込みに失敗: %(error)s"
 
-#: pynicotine/gtkgui/userbrowse.py:1031 pynicotine/gtkgui/userinfo.py:547
+#: pynicotine/gtkgui/userbrowse.py:1039 pynicotine/gtkgui/userinfo.py:547
 msgid "Cannot request information from the user, since they are offline"
 msgstr "ユーザーがオフラインのため、情報を要求できない"
 
-#: pynicotine/gtkgui/userbrowse.py:1034 pynicotine/gtkgui/userinfo.py:549
+#: pynicotine/gtkgui/userbrowse.py:1042 pynicotine/gtkgui/userinfo.py:549
 msgid ""
 "Cannot request information from the user, possibly due to a closed listening "
 "port or temporary connectivity issue"
@@ -7965,95 +7965,95 @@ msgstr ""
 "リッスンポートが閉じているか一時的な接続問題のため、ユーザーに情報を要求でき"
 "ない"
 
-#: pynicotine/gtkgui/userbrowse.py:1175
+#: pynicotine/gtkgui/userbrowse.py:1183
 msgid "Folder Actions"
 msgstr "フォルダー操作"
 
-#: pynicotine/gtkgui/userbrowse.py:1416
+#: pynicotine/gtkgui/userbrowse.py:1438
 msgid "Upload _Folder…"
 msgstr "フォルダーを _アップロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1416
+#: pynicotine/gtkgui/userbrowse.py:1438
 msgid "Upload _Folders…"
 msgstr "フォルダーを _アップロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1420
+#: pynicotine/gtkgui/userbrowse.py:1442
 msgid "Upload Folder & _Subfolders…"
 msgstr "フォルダーと _サブフォルダーをアップロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1420
+#: pynicotine/gtkgui/userbrowse.py:1442
 msgid "Upload Folders & _Subfolders…"
 msgstr "フォルダーと _サブフォルダーをアップロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1426
+#: pynicotine/gtkgui/userbrowse.py:1448
 msgid "Download _Folder"
 msgstr "フォルダーを _ダウンロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1426
+#: pynicotine/gtkgui/userbrowse.py:1448
 msgid "Download _Folders"
 msgstr "フォルダーを _ダウンロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1430
+#: pynicotine/gtkgui/userbrowse.py:1452
 msgid "Download Folder & _Subfolders…"
 msgstr "フォルダーと _サブフォルダーをダウンロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1430
+#: pynicotine/gtkgui/userbrowse.py:1452
 msgid "Download Folders & _Subfolders…"
 msgstr "フォルダーと _サブフォルダーをダウンロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1510
+#: pynicotine/gtkgui/userbrowse.py:1532
 msgid "Upload Folder (with Subfolders) To User"
 msgstr "フォルダー (サブフォルダー含む) をユーザーにアップロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1511
+#: pynicotine/gtkgui/userbrowse.py:1533
 msgid "Upload Folders (with Subfolders) To User"
 msgstr "フォルダー (サブフォルダー含む) をユーザーにアップロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1513
+#: pynicotine/gtkgui/userbrowse.py:1535
 msgid "Upload Folder To User"
 msgstr "フォルダーをユーザーにアップロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1513
+#: pynicotine/gtkgui/userbrowse.py:1535
 msgid "Upload Folders To User"
 msgstr "フォルダーをユーザーにアップロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1518 pynicotine/gtkgui/userbrowse.py:1777
+#: pynicotine/gtkgui/userbrowse.py:1540 pynicotine/gtkgui/userbrowse.py:1808
 msgid "Enter the name of the user you want to upload to:"
 msgstr "アップロード先のユーザー名を入力:"
 
-#: pynicotine/gtkgui/userbrowse.py:1519 pynicotine/gtkgui/userbrowse.py:1778
+#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
 msgid "_Upload"
 msgstr "_アップロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/userbrowse.py:1729
 msgid "Up_load File…"
 msgstr "ファイルをアップロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/userbrowse.py:1729
 msgid "Up_load Files…"
 msgstr "ファイルをアップ _ロード…"
 
-#: pynicotine/gtkgui/userbrowse.py:1704
+#: pynicotine/gtkgui/userbrowse.py:1735
 msgid "_Download File"
 msgstr "_ファイルをダウンロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1704
+#: pynicotine/gtkgui/userbrowse.py:1735
 msgid "_Download Files"
 msgstr "_ファイルをダウンロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1776
+#: pynicotine/gtkgui/userbrowse.py:1807
 msgid "Upload File To User"
 msgstr "ファイルをユーザーにアップロード"
 
-#: pynicotine/gtkgui/userbrowse.py:1790
+#: pynicotine/gtkgui/userbrowse.py:1821
 msgid "_Locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1791
+#: pynicotine/gtkgui/userbrowse.py:1822
 msgid "_Invisible"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1793
+#: pynicotine/gtkgui/userbrowse.py:1824
 msgid "_Same as Parent Folder"
 msgstr ""
 
@@ -8148,17 +8148,17 @@ msgstr "%(days)s残り日数"
 msgid "Gift Privileges"
 msgstr "特権を贈る"
 
-#: pynicotine/gtkgui/widgets/columnview.py:1234
+#: pynicotine/gtkgui/widgets/columnview.py:1236
 #, python-format
 msgid "%(bits)s bits · %(rate)s kHz"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1240
+#: pynicotine/gtkgui/widgets/columnview.py:1242
 #, python-format
 msgid "~%(bitrate)s kbps · VBR"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1242
+#: pynicotine/gtkgui/widgets/columnview.py:1244
 #, python-format
 msgid "%(bitrate)s kbps"
 msgstr ""
@@ -8369,28 +8369,41 @@ msgid ""
 "%(room)s?"
 msgstr "本当に %(user)s をプライベートルーム %(room)s の新しい所有者にするか?"
 
-#: pynicotine/gtkgui/widgets/textentry.py:25
+#: pynicotine/gtkgui/widgets/textentry.py:26
 msgid "Send message…"
 msgstr "メッセージを送信…"
 
-#: pynicotine/gtkgui/widgets/textentry.py:25
+#: pynicotine/gtkgui/widgets/textentry.py:26
 msgid "Run command…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/textentry.py:72
+#: pynicotine/gtkgui/widgets/textentry.py:74
 #, fuzzy
 msgid "Command Help"
 msgstr "コマンド"
 
-#: pynicotine/gtkgui/widgets/textentry.py:441
+#: pynicotine/gtkgui/widgets/textentry.py:99
+msgid "Emoji"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:102
+msgid "Send"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:219
+#, python-format
+msgid "Write to %s…"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:487
 msgid "Find Previous Match"
 msgstr "前の一致を検索"
 
-#: pynicotine/gtkgui/widgets/textentry.py:442
+#: pynicotine/gtkgui/widgets/textentry.py:488
 msgid "Find Next Match"
 msgstr "次の一致を検索"
 
-#: pynicotine/gtkgui/widgets/textview.py:520
+#: pynicotine/gtkgui/widgets/textview.py:528
 msgid "--- old messages above ---"
 msgstr "--- 上に古いメッセージ ---"
 

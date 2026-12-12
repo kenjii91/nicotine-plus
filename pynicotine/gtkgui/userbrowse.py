@@ -942,6 +942,14 @@ class UserBrowse:
                     parent = iterators[current_path]
                     continue
 
+                if (private and self.sd_layout and current_path.endswith(LOCKED_FOLDER_SUFFIX)
+                        and current_path[:-len(LOCKED_FOLDER_SUFFIX)] in iterators):
+                    # Locked files of a folder that also has unlocked ones: one row, not two,
+                    # with the lock because part of it is locked (PC test)
+                    parent = iterators[current_path[:-len(LOCKED_FOLDER_SUFFIX)]]
+                    self.folder_tree_view.set_row_value(parent, "lock_icon_data", "sd-lock-symbolic")
+                    continue
+
                 if not subfolder:
                     # Most likely a root folder
                     subfolder = "\\"
@@ -1226,6 +1234,23 @@ class UserBrowse:
             button.connect("clicked", self.on_path_bar_clicked, i_folder_path)
             self.path_bar.append(button)  # pylint: disable=no-member
 
+    def _get_folder_files(self, browsed_user, folder_path):
+        """Files of a folder. In Souldigger, a folder with locked and unlocked files arrives
+        as two (the locked ones in a «[locked]» sibling) and is shown as one."""
+
+        files = browsed_user.public_folders.get(folder_path)
+
+        if not files:
+            return browsed_user.private_folders.get(folder_path)
+
+        if self.sd_layout:
+            locked_files = browsed_user.private_folders.get(folder_path + LOCKED_FOLDER_SUFFIX)
+
+            if locked_files:
+                return list(files) + list(locked_files)
+
+        return files
+
     def set_active_folder(self, folder_path):
 
         if self.active_folder_path == folder_path:
@@ -1245,13 +1270,10 @@ class UserBrowse:
         if not folder_path:
             return
 
-        files = browsed_user.public_folders.get(folder_path)
+        files = self._get_folder_files(browsed_user, folder_path)
 
         if not files:
-            files = browsed_user.private_folders.get(folder_path)
-
-            if not files:
-                return
+            return
 
         # Temporarily disable sorting for increased performance
         self.file_list_view.freeze()
@@ -1621,11 +1643,13 @@ class UserBrowse:
         is_own_list = (self.username == config.sections["server"]["login"])
         return {
             "file_type": {"default_visible": False},
-            "filename": {"title": _("File"), "use_markup": True, "text_callback": self._get_sd_file_name_text},
-            "size": {"width": 90},
-            "quality": {"column_type": "text", "width": 190, "use_markup": True,
+            "filename": {"title": _("File"), "use_markup": True, "text_callback": self._get_sd_file_name_text,
+                         "tag_callback": self._get_sd_owned_tag},
+            # Widths of the mockup (W-Navega); the rest goes to the file name
+            "size": {"column_type": "text", "width": 80},
+            "quality": {"column_type": "text", "width": 170, "use_markup": True,
                         "text_callback": self._get_sd_quality_text},
-            "length": {"width": 80},
+            "length": {"column_type": "text", "width": 64},
             "row_action": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
                            "position": 1001, "width": 110, "default_visible": not is_own_list,
                            "label_callback": self._get_sd_row_action, "click_callback": self._on_sd_row_action,
@@ -1648,10 +1672,17 @@ class UserBrowse:
         text = escape_markup(tree_view.get_row_value(row, "filename") or "", quote=False)
 
         if self.username != config.sections["server"]["login"] and self._get_sd_owned_state(tree_view, row) == OWNED:
-            return (f"<span alpha='60%'>{text}</span>   <span size='small' alpha='60%'>"
-                    + escape_markup(_("you have it"), quote=False) + "</span>")
+            return f"<span alpha='60%'>{text}</span>"
 
         return text
+
+    def _get_sd_owned_tag(self, tree_view, row):
+        """«you have it» as a bordered pill after the name (mockup W-Navega)."""
+
+        if self.username != config.sections["server"]["login"] and self._get_sd_owned_state(tree_view, row) == OWNED:
+            return _("you have it"), None
+
+        return "", None
 
     @staticmethod
     def _get_sd_quality_text(tree_view, row):
@@ -1715,13 +1746,12 @@ class UserBrowse:
         folder_path = self.active_folder_path
         browsed_user = core.userbrowse.users[self.username]
 
-        files = browsed_user.public_folders.get(folder_path)
+        files = self._get_folder_files(browsed_user, folder_path)
 
         if not files:
-            files = browsed_user.private_folders.get(folder_path)
+            return
 
-            if not files:
-                return
+        locked_files = set(browsed_user.private_folders.get(folder_path + LOCKED_FOLDER_SUFFIX) or ())
 
         for file_data in files:
             # Find the wanted file
@@ -1729,7 +1759,8 @@ class UserBrowse:
                 continue
 
             core.userbrowse.download_file(
-                self.username, folder_path, file_data, download_folder_path=download_folder_path)
+                self.username, folder_path + LOCKED_FOLDER_SUFFIX if file_data in locked_files else folder_path,
+                file_data, download_folder_path=download_folder_path)
 
     def on_download_files_to_selected(self, selected_folder_paths, _data):
 

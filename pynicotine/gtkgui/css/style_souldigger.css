@@ -590,7 +590,7 @@ switch > slider {
     border: none;
     background-color: var(--sd-t2);
     box-shadow: none;
-    transition: all var(--sd-normal) var(--sd-ease);
+    transition: min-width var(--sd-fast) var(--sd-ease), min-height var(--sd-fast) var(--sd-ease), margin var(--sd-fast) var(--sd-ease), background-color var(--sd-fast) linear;
 }
 switch:hover { background-color: var(--sd-ctl-hover); }
 switch:hover > slider  { min-width: 14px; min-height: 14px; margin: 2px; }
@@ -1147,7 +1147,7 @@ button.sd-new-results:hover { background-color: color-mix(in srgb, var(--sd-acce
 .sd-wishes-header { min-height: 24px; border-bottom: 1px solid var(--sd-l1); }
 list.sd-wishes-list { background-color: transparent; }
 list.sd-wishes-list > row { min-height: 32px; }
-list.sd-wishes-list > row:selected { background-color: var(--sd-sel); box-shadow: inset 3px 0 var(--sd-accent); color: inherit; }
+list.sd-wishes-list > row:selected { background-color: var(--sd-sel); background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 16px; background-position: left center; background-repeat: no-repeat; color: inherit; }
 list.sd-wish-sources { background-color: transparent; }
 .sd-wish-state { border-radius: 10px; padding: 0 8px; min-height: 20px; font-size: var(--sd-fs-small); box-shadow: inset 0 0 0 1px var(--sd-l3); color: var(--sd-t3); }
 .sd-wish-found { color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); }
@@ -1164,7 +1164,7 @@ button.sd-activity-item:hover { background-color: var(--sd-hover); }
 /* Settings in 12 sections (D-126, B-Config) */
 list.sd-settings-sidebar { background-color: transparent; }
 list.sd-settings-sidebar > row { border-radius: 4px; margin: 1px 0; }
-list.sd-settings-sidebar > row:selected { background-color: var(--sd-sel); color: inherit; box-shadow: inset 3px 0 var(--sd-accent); }
+list.sd-settings-sidebar > row:selected { background-color: var(--sd-sel); color: inherit; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 16px; background-position: left center; background-repeat: no-repeat; }
 .sd-group-title { font-weight: 600; }
 .sd-settings-card > separator { background-color: var(--sd-l1); min-height: 1px; }
 
@@ -1172,7 +1172,7 @@ list.sd-settings-sidebar > row:selected { background-color: var(--sd-sel); color
 .sd-wizard-sidebar { background-color: var(--sd-win); border-right: 1px solid var(--sd-l1); padding: 24px 16px 16px 16px; }
 .sd-wizard-step { padding: 8px; border-radius: 4px; color: var(--sd-t3); }
 .sd-wizard-step.sd-wizard-step-done { color: var(--sd-t0); }
-.sd-wizard-step.sd-wizard-step-current { background-color: var(--sd-sel); color: var(--sd-t00); font-weight: 600; box-shadow: inset 3px 0 var(--sd-accent); }
+.sd-wizard-step.sd-wizard-step-current { background-color: var(--sd-sel); color: var(--sd-t00); font-weight: 600; background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 16px; background-position: left center; background-repeat: no-repeat; }
 .sd-wizard-step-number { min-width: 20px; }
 .sd-wizard-step-done .sd-wizard-step-number { color: var(--sd-accent); }
 .sd-wizard-page { padding: 32px 32px 16px 32px; }
@@ -1239,7 +1239,8 @@ label.sd-empty-hint { color: var(--sd-t2); font-size: var(--sd-fs-body); margin:
     box-shadow: inset 0 0 0 1px var(--sd-l1);
 }
 .sd-chat-sidebar entry.sd-chat-search, .sd-chat-sidebar searchentry.sd-chat-search { margin: 0 12px 8px 12px; min-height: 28px; }
-.sd-chat-section { margin: 8px 12px 2px 16px; min-height: 24px; color: var(--sd-t2); font-size: var(--sd-fs-body); }
+.sd-chat-section { margin: 8px 12px 2px 16px; min-height: 24px; color: var(--sd-t2); font-size: var(--sd-fs-list); }
+.sd-chat-section > label { color: var(--sd-t2); font-size: var(--sd-fs-list); }
 .sd-chat-section button.sd-link-button { color: var(--sd-accent); min-height: 24px; padding: 0 4px; font-size: var(--sd-fs-list); }
 .sd-chat-section button.sd-icon-button { min-height: 24px; min-width: 24px; }
 list.sd-chat-list { background-color: transparent; }
@@ -1248,14 +1249,14 @@ list.sd-chat-list > row {
     padding: 0 12px 0 16px;
     margin: 0 4px;
     border-radius: 4px;
-    font-size: var(--sd-fs-body);
+    font-size: var(--sd-fs-list);
     color: var(--sd-t0);
 }
 list.sd-chat-list > row:hover { background-color: var(--sd-hover); }
 list.sd-chat-list > row.sd-current {
     background-color: color-mix(in srgb, var(--sd-t0) 6%, transparent);
-    font-weight: 600;
-    box-shadow: inset 3px 0 var(--sd-accent);
+    font-weight: normal;
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent)); background-size: 3px 16px; background-position: left center; background-repeat: no-repeat;
 }
 list.sd-chat-list > row image { color: var(--sd-t2); }
 list.sd-chat-list .sd-chat-count { color: var(--sd-t0); font-weight: normal; }
@@ -1275,8 +1276,20 @@ button.sd-chat-new-room {
 }
 .sd-chat-header { min-height: 40px; padding: 0 16px; box-shadow: inset 0 -1px var(--sd-l1); }
 .sd-chat-header-name { font-size: var(--sd-fs-body); font-weight: 600; color: var(--sd-t00); }
-.sd-chat-header-info { font-size: var(--sd-fs-body); color: var(--sd-t2); }
-.sd-chat-card textview, .sd-chat-card textview > text { background-color: transparent; font-size: var(--sd-fs-body); }
+.sd-chat-header-info { font-size: var(--sd-fs-list); color: var(--sd-t2); }
+.sd-chat-card textview, .sd-chat-card textview > text { background-color: transparent; font-size: var(--sd-fs-list); }
+/* Barra d'escriure (W-Xat): 📎 🙂 fora del camp, camp de 34 px amb la línia d'accent, ➤ d'accent */
+.sd-composer { padding: 8px 12px; }
+entry.sd-composer-entry {
+    min-height: 34px;
+    background-color: var(--sd-win);
+    box-shadow: inset 0 0 0 1px var(--sd-l2), inset 0 -2px var(--sd-accent);
+    border-radius: 4px;
+    font-size: var(--sd-fs-list);
+}
+button.sd-composer-button { min-width: 32px; min-height: 32px; padding: 0; color: var(--sd-t2); }
+button.sd-composer-send { color: var(--sd-accent); }
+.sd-chat-card.sd-chat-private { margin-right: 12px; }
 .sd-chat-card.sd-chat-people { min-width: 290px; margin-right: 12px; }
 
 /* Mida de les icones: 16 px com la maqueta, també a l'escala de Windows (D-295). Les grosses, 32 */
@@ -1326,7 +1339,8 @@ columnview.sd-browse-tree expander { -gtk-icon-size: 12px; color: var(--sd-t2); 
 
 /* Usuaris (W-Usuaris, D-303) */
 .sd-users-tabs button.sd-view-tab { min-height: 32px; padding: 0 6px; }
-list.sd-users-list > row { min-height: 30px; }
+list.sd-users-list > row { min-height: 30px; font-size: var(--sd-fs-list); }
+list.sd-users-list > row.sd-current { font-weight: normal; }
 image.sd-users-mark { color: var(--sd-accent); }
 image.sd-users-bell { color: var(--sd-t2); -gtk-icon-size: 12px; }
 list.sd-users-list > row.sd-users-group-header { min-height: 28px; margin-top: 8px; color: var(--sd-t2); }
@@ -1366,9 +1380,16 @@ button.sd-ban-button { color: var(--sd-red); }
 entry.sd-show-search { min-height: 26px; }
 entry.sd-show-search > image { -gtk-icon-size: 12px; }
 listview.sd-folder-tree > row { min-height: 24px; }
-notebook.sd-search-tabs > header > tabs > tab { min-height: 24px; }
+notebook.sd-search-tabs > header > tabs > tab { min-height: 24px; padding-top: 0; padding-bottom: 0; margin: 8px 4px 4px 4px; }
+/* Same height for «Wishes» (no close button) and the searches (PC review: 2 px apart on Windows) */
+notebook.sd-search-tabs > header > tabs > tab > box { min-height: 24px; }
+notebook.sd-search-tabs > header > tabs > tab label { min-height: 0; padding: 0; margin: 0; }
 notebook.sd-search-tabs > header > tabs > tab:checked {
     background-color: transparent;
     box-shadow: inset 0 0 0 1px var(--sd-t2);
 }
 .sd-lock-bar > button, .sd-lock-bar > menubutton > button { padding: 0 8px; }
+
+/* Sense les línies de Nicotine+ sota les barres d'eines: a les maquetes, les barres
+   van seguides sobre el mateix fons (PC review S2, línia solta al Xat) */
+.sd-main .border-bottom { border-bottom: none; box-shadow: none; }

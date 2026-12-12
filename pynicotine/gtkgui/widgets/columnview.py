@@ -231,7 +231,9 @@ class ColumnTreeView:
         self.has_tree = has_tree
         self.column_index = {}
         self._columns = columns
-        self._widget_name = name
+        # Own key: columns saved by Nicotine+ (or imported from it) would bring back its
+        # widths and hidden columns, e.g. the file type icons (PC test)
+        self._widget_name = f"sd_{name}" if name else name
         self._secondary_name = secondary_name
         self._persistent_sort = persistent_sort
         self._persistent_widths = persistent_widths

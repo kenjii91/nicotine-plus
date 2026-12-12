@@ -9,6 +9,7 @@ from pynicotine.gtkgui.popovers.commandhelp import CommandHelp
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.combobox import ComboBox
 from pynicotine.gtkgui.widgets.popupmenu import PopupMenu
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 
 
@@ -17,7 +18,7 @@ class MessageEntry:
 
     def __init__(self, application, command_callback, send_message_callback=None, is_compact=False,
                  enable_spell_check=False, enable_tab_completion=False, enable_completion_popup=False,
-                 min_completion_key_length=1):
+                 min_completion_key_length=1, attach_callback=None):
 
         self.application = application
         self.container = Gtk.Box(visible=True)
@@ -46,6 +47,7 @@ class MessageEntry:
         self.command_callback = command_callback
         self.spell_checker = None
         self.entity = None
+        self.attach_callback = None
         self.chat_view = None
         self.extra_menu = None
         self.command_help = None
@@ -72,6 +74,8 @@ class MessageEntry:
                 self.extra_menu.add_items(("#" + _("Command Help"), self.on_command_help))
                 self.extra_menu.update_model()
                 self.widget.set_extra_menu(self.extra_menu.model)
+        elif SOULDIGGER_THEME_ENABLED:
+            self._sd_arrange_composer(attach_callback)
         else:
             self.widget.props.show_emoji_icon = True
 
@@ -79,6 +83,44 @@ class MessageEntry:
         Accelerator("Tab", self.widget, self.on_tab_complete_accelerator)
 
         self.set_spell_check_enabled(enable_spell_check)
+
+    def _sd_arrange_composer(self, attach_callback):
+        """As in the mockup W-Xat: 📎 and 🙂 outside the field, a taller field and ➤ to send."""
+
+        self.attach_callback = attach_callback
+        self.widget.props.primary_icon_name = None
+        add_css_class(self.container, "sd-composer")
+        add_css_class(self.widget, "sd-composer-entry")
+
+        attach_button = Gtk.Button(icon_name="sd-attach-symbolic", tooltip_text=_("Send Them a Folder…"),
+                                   valign=Gtk.Align.CENTER, visible=attach_callback is not None)
+        attach_button.connect("clicked", self._on_sd_attach)
+
+        emoji_button = Gtk.Button(icon_name="sd-emoji-symbolic", tooltip_text=_("Emoji"), valign=Gtk.Align.CENTER)
+        emoji_button.connect("clicked", self._on_sd_emoji)
+
+        send_button = Gtk.Button(icon_name="sd-send-symbolic", tooltip_text=_("Send"), valign=Gtk.Align.CENTER)
+        send_button.connect("clicked", self.on_send_message)
+
+        for button in (attach_button, emoji_button, send_button):
+            add_css_class(button, "flat")
+            add_css_class(button, "sd-composer-button")
+
+        add_css_class(send_button, "sd-composer-send")
+
+        self.container.set_spacing(4)
+        self.container.prepend(emoji_button)
+        self.container.prepend(attach_button)
+        self.container.append(send_button)
+
+    def _on_sd_attach(self, *_args):
+
+        if self.attach_callback is not None and self.entity:
+            self.attach_callback(self.entity)
+
+    def _on_sd_emoji(self, *_args):
+        self.widget.grab_focus()
+        self.widget.activate_action("misc.insert-emoji", None)
 
     def destroy(self):
 
@@ -171,6 +213,10 @@ class MessageEntry:
 
         self.widget.set_text(unsent_message)
         self.widget.set_position(-1)
+
+        if SOULDIGGER_THEME_ENABLED and self.send_message_callback is not None and entity:
+            # «Write to indie…», as in the mockup
+            self.widget.set_placeholder_text(_("Write to %s…") % entity)
 
     def set_completions(self, completions):
 

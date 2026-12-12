@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:57+0000\n"
+"POT-Creation-Date: 2026-12-12 03:43+0000\n"
 "PO-Revision-Date: 2023-07-25 18:31+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -265,12 +265,12 @@ msgstr "Babilmesaĝo de uzanto '%(user)s' en ĉambro '%(room)s': %(message)s"
 msgid "Cannot create folder %(path)s: %(error)s"
 msgstr "Ne eblas konservi dosieron %(path)s: %(error)s"
 
-#: pynicotine/config.py:929
+#: pynicotine/config.py:930
 #, fuzzy, python-format
 msgid "Error backing up config: %s"
 msgstr "Eraro dum sekurkopio de agordo: %s"
 
-#: pynicotine/config.py:932
+#: pynicotine/config.py:933
 #, fuzzy, python-format
 msgid "Config backed up to: %s"
 msgstr "Agordo konservita al: %s"
@@ -583,7 +583,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
-#: pynicotine/gtkgui/privatechat.py:500 pynicotine/gtkgui/sdsettings.py:1029
+#: pynicotine/gtkgui/privatechat.py:527 pynicotine/gtkgui/sdsettings.py:1029
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:581
@@ -886,13 +886,13 @@ msgstr ""
 msgid "Search activity log…"
 msgstr "Serĉa termino…"
 
-#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:346
+#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:356
 #, fuzzy
 msgid "Search chat log…"
 msgstr "Serĉa termino…"
 
 #: pynicotine/gtkgui/chatrooms.py:668 pynicotine/gtkgui/chatrooms.py:680
-#: pynicotine/gtkgui/privatechat.py:384
+#: pynicotine/gtkgui/privatechat.py:397
 #, fuzzy
 msgid "Find…"
 msgstr "Trovu…"
@@ -900,14 +900,14 @@ msgstr "Trovu…"
 #: pynicotine/gtkgui/chatrooms.py:670 pynicotine/gtkgui/chatrooms.py:682
 #: pynicotine/gtkgui/chatrooms.py:886 pynicotine/gtkgui/chatrooms.py:889
 #: pynicotine/gtkgui/dialogs/shortcuts.py:68
-#: pynicotine/gtkgui/privatechat.py:386 pynicotine/gtkgui/privatechat.py:457
+#: pynicotine/gtkgui/privatechat.py:399 pynicotine/gtkgui/privatechat.py:484
 #: pynicotine/gtkgui/sddata.py:165
 #, fuzzy
 msgid "Copy"
 msgstr "Kopiu"
 
 #: pynicotine/gtkgui/chatrooms.py:671 pynicotine/gtkgui/chatrooms.py:684
-#: pynicotine/gtkgui/privatechat.py:388
+#: pynicotine/gtkgui/privatechat.py:401
 #, fuzzy
 msgid "Copy All"
 msgstr "Kopiu Ĉion"
@@ -925,7 +925,7 @@ msgid "_Leave Room"
 msgstr "_Forlasu Ĉambron"
 
 #: pynicotine/gtkgui/chatrooms.py:683 pynicotine/gtkgui/chatrooms.py:890
-#: pynicotine/gtkgui/privatechat.py:387 pynicotine/gtkgui/privatechat.py:458
+#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/privatechat.py:485
 #: pynicotine/gtkgui/search.py:877 pynicotine/gtkgui/transfers.py:351
 #, fuzzy
 msgid "Copy Link"
@@ -941,7 +941,7 @@ msgstr "Rigardu Ĉambran Protokolon"
 msgid "Delete Room Log…"
 msgstr "Forigi ĉambran protokolon…"
 
-#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:398
+#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:411
 #, fuzzy
 msgid "Clear Message View"
 msgstr "Klara Mesaĝa Vido"
@@ -1074,7 +1074,7 @@ msgstr "Enigu la nomon de la uzanto al kiu vi volas alŝuti:"
 
 #: pynicotine/gtkgui/chatrooms.py:1432
 #: pynicotine/gtkgui/dialogs/chathistory.py:301
-#: pynicotine/gtkgui/privatechat.py:497
+#: pynicotine/gtkgui/privatechat.py:524
 #, fuzzy
 msgid "Delete Logged Messages?"
 msgstr "Ĉu forigi ensalutitajn mesaĝojn?"
@@ -1090,7 +1090,7 @@ msgstr ""
 #: pynicotine/gtkgui/chatrooms.py:1436
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
 #: pynicotine/gtkgui/dialogs/roomlist.py:330
-#: pynicotine/gtkgui/privatechat.py:501
+#: pynicotine/gtkgui/privatechat.py:528
 #, fuzzy
 msgid "Delete"
 msgstr "Forigita"
@@ -1257,7 +1257,7 @@ msgid "_Open Chat"
 msgstr "_Malferma Listo"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:79
-#: pynicotine/gtkgui/privatechat.py:396
+#: pynicotine/gtkgui/privatechat.py:409
 #, fuzzy
 msgid "Delete Chat Log…"
 msgstr "Forigi babilejan protokolon…"
@@ -1274,7 +1274,7 @@ msgid "Enter the name of the user you want to message:"
 msgstr "Enigu la nomon de la uzanto al kiu vi volas alŝuti:"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:302
-#: pynicotine/gtkgui/privatechat.py:498
+#: pynicotine/gtkgui/privatechat.py:525
 #, fuzzy
 msgid ""
 "Do you really want to permanently delete all logged messages for this user?"
@@ -1383,7 +1383,7 @@ msgid "_Rename"
 msgstr "Dosiernomo"
 
 #: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2698
-#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2054
+#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2085
 #, fuzzy
 msgid "Collapse All"
 msgstr "Plivastigi / Kolapsigi ĉiujn"
@@ -1391,7 +1391,7 @@ msgstr "Plivastigi / Kolapsigi ĉiujn"
 #: pynicotine/gtkgui/dialogs/download.py:724
 #: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2705
 #: pynicotine/gtkgui/search.py:2713 pynicotine/gtkgui/transfers.py:1803
-#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2058
+#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2089
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -2189,8 +2189,8 @@ msgstr "Ĝuste"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/sdsettings.py:516
-#: pynicotine/gtkgui/sdusers.py:643
+#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/privatechat.py:457
+#: pynicotine/gtkgui/sdsettings.py:516 pynicotine/gtkgui/sdusers.py:643
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:459
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -3383,17 +3383,17 @@ msgstr ""
 msgid "Search log…"
 msgstr "Serĉa termino…"
 
-#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:534
+#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:561
 #, fuzzy, python-format
 msgid "Mentioned by %(user)s in Private"
 msgstr "Mesaĝo de %(user)s en la %(room)s ĉambro"
 
-#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:541
+#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:568
 #, python-format
 msgid "Keyword %(keyword)s Mentioned by %(user)s in Private"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:551
+#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:578
 #, fuzzy, python-format
 msgid "Private Message from %(user)s"
 msgstr "Privata Mesaĝo de %(user)s"
@@ -4099,25 +4099,25 @@ msgstr ""
 msgid "Remove Message"
 msgstr "Forigi Wi_sh"
 
-#: pynicotine/gtkgui/privatechat.py:378 pynicotine/gtkgui/search.py:902
+#: pynicotine/gtkgui/privatechat.py:391 pynicotine/gtkgui/search.py:902
 #: pynicotine/gtkgui/userbrowse.py:572 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 #, fuzzy
 msgid "Close All Tabs…"
 msgstr "Fermu ĉiujn langetojn…"
 
-#: pynicotine/gtkgui/privatechat.py:379 pynicotine/gtkgui/search.py:903
+#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:903
 #: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:349
 #, fuzzy
 msgid "_Close Tab"
 msgstr "_Fermu Tab"
 
-#: pynicotine/gtkgui/privatechat.py:393
+#: pynicotine/gtkgui/privatechat.py:406
 #, fuzzy
 msgid "View Chat Log"
 msgstr "Rigardu Babilejan Protokolon"
 
-#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:893
+#: pynicotine/gtkgui/privatechat.py:413 pynicotine/gtkgui/search.py:893
 #: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1894
 #: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
 #: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
@@ -4125,17 +4125,25 @@ msgstr "Rigardu Babilejan Protokolon"
 msgid "User Actions"
 msgstr "Translokigaj Agoj"
 
-#: pynicotine/gtkgui/privatechat.py:514
+#: pynicotine/gtkgui/privatechat.py:456 pynicotine/gtkgui/sdusers.py:642
+msgid "Online now"
+msgstr ""
+
+#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdusers.py:470
+msgid "offline"
+msgstr ""
+
+#: pynicotine/gtkgui/privatechat.py:541
 #, fuzzy, python-format
 msgid "%(user)s mentioned you in a private message"
 msgstr "%(user)s menciis vin en la %(room)s ĉambro"
 
-#: pynicotine/gtkgui/privatechat.py:517
+#: pynicotine/gtkgui/privatechat.py:544
 #, python-format
 msgid "Keyword %(keyword)s mentioned by %(user)s in private"
 msgstr ""
 
-#: pynicotine/gtkgui/privatechat.py:575
+#: pynicotine/gtkgui/privatechat.py:602
 #, fuzzy
 msgid "* Messages sent while you were offline"
 msgstr ""
@@ -7207,7 +7215,7 @@ msgstr ""
 msgid "Guided tour · %(num)s of %(total)s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:152
+#: pynicotine/gtkgui/sdusers.py:152 pynicotine/gtkgui/widgets/textentry.py:95
 msgid "Send Them a Folder…"
 msgstr ""
 
@@ -7293,10 +7301,6 @@ msgstr ""
 msgid "away"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:470
-msgid "offline"
-msgstr ""
-
 #: pynicotine/gtkgui/sdusers.py:512
 msgid "Write the username of the person you want to follow."
 msgstr ""
@@ -7321,10 +7325,6 @@ msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:613
 msgid "What Their Profile Says"
-msgstr ""
-
-#: pynicotine/gtkgui/sdusers.py:642
-msgid "Online now"
 msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:664
@@ -7730,7 +7730,7 @@ msgid ""
 "and spaces."
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1789
+#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1820
 msgid "_Everyone"
 msgstr ""
 
@@ -7895,7 +7895,7 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1191 pynicotine/gtkgui/transfers.py:400
-#: pynicotine/gtkgui/userbrowse.py:1624
+#: pynicotine/gtkgui/userbrowse.py:1646
 msgid "File"
 msgstr ""
 
@@ -7907,7 +7907,7 @@ msgstr ""
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1666
+#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1697
 #: pynicotine/gtkgui/wishes.py:584
 msgid "Download"
 msgstr ""
@@ -7945,7 +7945,7 @@ msgstr ""
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1652
+#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1683
 msgid "you have it"
 msgstr ""
 
@@ -8031,12 +8031,12 @@ msgstr "Elŝutu Filtrilojn"
 msgid "Download _Files"
 msgstr "Elŝutu Filtrilojn"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1708
+#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
 #, fuzzy
 msgid "Download File _To…"
 msgstr "Elŝutu dosiero(j)n _Al…"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1708
+#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
 #, fuzzy
 msgid "Download Files _To…"
 msgstr "Elŝutu dosiero(j)n _Al…"
@@ -8056,7 +8056,7 @@ msgstr "Elŝutu F_older(j) Al…"
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1747
+#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1778
 #, fuzzy
 msgid "Select Destination Folder for Files"
 msgstr "Elektu Celon por Elŝuti Dosieron(j)n de Uzanto"
@@ -8430,7 +8430,7 @@ msgstr ""
 msgid "%s  ·"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1013
+#: pynicotine/gtkgui/userbrowse.py:1021
 #, fuzzy
 msgid ""
 "User's list of shared files is empty. Either the user is not sharing "
@@ -8439,17 +8439,17 @@ msgstr ""
 "La listo de uzanto de komunaj dosieroj estas malplena. Aŭ la uzanto nenion "
 "kundividas, aŭ ili private dividas dosierojn."
 
-#: pynicotine/gtkgui/userbrowse.py:1027
+#: pynicotine/gtkgui/userbrowse.py:1035
 #, fuzzy, python-format
 msgid "Failed to load shares from disk: %(error)s"
 msgstr "Ŝargado de akcioj de disko malsukcesis: %(error)s"
 
-#: pynicotine/gtkgui/userbrowse.py:1031 pynicotine/gtkgui/userinfo.py:547
+#: pynicotine/gtkgui/userbrowse.py:1039 pynicotine/gtkgui/userinfo.py:547
 #, fuzzy
 msgid "Cannot request information from the user, since they are offline"
 msgstr "Ne povas preni la IP de uzanto %s, ĉar ĉi tiu uzanto estas eksterrete"
 
-#: pynicotine/gtkgui/userbrowse.py:1034 pynicotine/gtkgui/userinfo.py:549
+#: pynicotine/gtkgui/userbrowse.py:1042 pynicotine/gtkgui/userinfo.py:549
 #, fuzzy
 msgid ""
 "Cannot request information from the user, possibly due to a closed listening "
@@ -8459,115 +8459,115 @@ msgstr ""
 "havenon, la uzanto estas eksterrete, aŭ estas provizora problemo pri "
 "konektebleco."
 
-#: pynicotine/gtkgui/userbrowse.py:1175
+#: pynicotine/gtkgui/userbrowse.py:1183
 #, fuzzy
 msgid "Folder Actions"
 msgstr "Dosierujoj"
 
-#: pynicotine/gtkgui/userbrowse.py:1416
+#: pynicotine/gtkgui/userbrowse.py:1438
 #, fuzzy
 msgid "Upload _Folder…"
 msgstr "Alŝutu dosierujon al…"
 
-#: pynicotine/gtkgui/userbrowse.py:1416
+#: pynicotine/gtkgui/userbrowse.py:1438
 #, fuzzy
 msgid "Upload _Folders…"
 msgstr "Alŝutu dosierujon al…"
 
-#: pynicotine/gtkgui/userbrowse.py:1420
+#: pynicotine/gtkgui/userbrowse.py:1442
 #, fuzzy
 msgid "Upload Folder & _Subfolders…"
 msgstr "Alŝutu Dosierujon (kun Subdosierujoj) Al Uzanto"
 
-#: pynicotine/gtkgui/userbrowse.py:1420
+#: pynicotine/gtkgui/userbrowse.py:1442
 #, fuzzy
 msgid "Upload Folders & _Subfolders…"
 msgstr "Alŝutu Dosierujon (kun Subdosierujoj) Al Uzanto"
 
-#: pynicotine/gtkgui/userbrowse.py:1426
+#: pynicotine/gtkgui/userbrowse.py:1448
 #, fuzzy
 msgid "Download _Folder"
 msgstr "_Elŝutu Dosierujon"
 
-#: pynicotine/gtkgui/userbrowse.py:1426
+#: pynicotine/gtkgui/userbrowse.py:1448
 #, fuzzy
 msgid "Download _Folders"
 msgstr "Elŝutu _dosierujo(j)n"
 
-#: pynicotine/gtkgui/userbrowse.py:1430
+#: pynicotine/gtkgui/userbrowse.py:1452
 #, fuzzy
 msgid "Download Folder & _Subfolders…"
 msgstr "Elŝutu F_older(j) Al…"
 
-#: pynicotine/gtkgui/userbrowse.py:1430
+#: pynicotine/gtkgui/userbrowse.py:1452
 #, fuzzy
 msgid "Download Folders & _Subfolders…"
 msgstr "Elŝutu F_older(j) Al…"
 
-#: pynicotine/gtkgui/userbrowse.py:1510
+#: pynicotine/gtkgui/userbrowse.py:1532
 #, fuzzy
 msgid "Upload Folder (with Subfolders) To User"
 msgstr "Alŝutu Dosierujon (kun Subdosierujoj) Al Uzanto"
 
-#: pynicotine/gtkgui/userbrowse.py:1511
+#: pynicotine/gtkgui/userbrowse.py:1533
 #, fuzzy
 msgid "Upload Folders (with Subfolders) To User"
 msgstr "Alŝutu Dosierujon (kun Subdosierujoj) Al Uzanto"
 
-#: pynicotine/gtkgui/userbrowse.py:1513
+#: pynicotine/gtkgui/userbrowse.py:1535
 #, fuzzy
 msgid "Upload Folder To User"
 msgstr "Alŝutu dosierujon al…"
 
-#: pynicotine/gtkgui/userbrowse.py:1513
+#: pynicotine/gtkgui/userbrowse.py:1535
 #, fuzzy
 msgid "Upload Folders To User"
 msgstr "Alŝutu dosierujon al…"
 
-#: pynicotine/gtkgui/userbrowse.py:1518 pynicotine/gtkgui/userbrowse.py:1777
+#: pynicotine/gtkgui/userbrowse.py:1540 pynicotine/gtkgui/userbrowse.py:1808
 #, fuzzy
 msgid "Enter the name of the user you want to upload to:"
 msgstr "Enigu la nomon de la uzanto al kiu vi volas alŝuti:"
 
-#: pynicotine/gtkgui/userbrowse.py:1519 pynicotine/gtkgui/userbrowse.py:1778
+#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
 #, fuzzy
 msgid "_Upload"
 msgstr "Alŝutu"
 
-#: pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/userbrowse.py:1729
 #, fuzzy
 msgid "Up_load File…"
 msgstr "Alŝutu_dosiero(j)"
 
-#: pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/userbrowse.py:1729
 #, fuzzy
 msgid "Up_load Files…"
 msgstr "Alŝutu_dosiero(j)"
 
-#: pynicotine/gtkgui/userbrowse.py:1704
+#: pynicotine/gtkgui/userbrowse.py:1735
 #, fuzzy
 msgid "_Download File"
 msgstr "Elŝutu Filtrilojn"
 
-#: pynicotine/gtkgui/userbrowse.py:1704
+#: pynicotine/gtkgui/userbrowse.py:1735
 #, fuzzy
 msgid "_Download Files"
 msgstr "Elŝutu Filtrilojn"
 
-#: pynicotine/gtkgui/userbrowse.py:1776
+#: pynicotine/gtkgui/userbrowse.py:1807
 #, fuzzy
 msgid "Upload File To User"
 msgstr "Alŝutu dosiero(j)"
 
-#: pynicotine/gtkgui/userbrowse.py:1790
+#: pynicotine/gtkgui/userbrowse.py:1821
 msgid "_Locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1791
+#: pynicotine/gtkgui/userbrowse.py:1822
 msgid "_Invisible"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1793
+#: pynicotine/gtkgui/userbrowse.py:1824
 msgid "_Same as Parent Folder"
 msgstr ""
 
@@ -8680,17 +8680,17 @@ msgstr "%(days)s tagoj restas"
 msgid "Gift Privileges"
 msgstr "Donacaj Privilegioj"
 
-#: pynicotine/gtkgui/widgets/columnview.py:1234
+#: pynicotine/gtkgui/widgets/columnview.py:1236
 #, python-format
 msgid "%(bits)s bits · %(rate)s kHz"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1240
+#: pynicotine/gtkgui/widgets/columnview.py:1242
 #, python-format
 msgid "~%(bitrate)s kbps · VBR"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1242
+#: pynicotine/gtkgui/widgets/columnview.py:1244
 #, python-format
 msgid "%(bitrate)s kbps"
 msgstr ""
@@ -8926,31 +8926,44 @@ msgstr ""
 "Ĉu vi vere volas konstante forigi ĉiujn registritajn mesaĝojn por ĉi tiu "
 "ĉambro?"
 
-#: pynicotine/gtkgui/widgets/textentry.py:25
+#: pynicotine/gtkgui/widgets/textentry.py:26
 #, fuzzy
 msgid "Send message…"
 msgstr "Sendi mesaĝon"
 
-#: pynicotine/gtkgui/widgets/textentry.py:25
+#: pynicotine/gtkgui/widgets/textentry.py:26
 msgid "Run command…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/textentry.py:72
+#: pynicotine/gtkgui/widgets/textentry.py:74
 #, fuzzy
 msgid "Command Help"
 msgstr "Komando:"
 
-#: pynicotine/gtkgui/widgets/textentry.py:441
+#: pynicotine/gtkgui/widgets/textentry.py:99
+msgid "Emoji"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:102
+msgid "Send"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:219
+#, python-format
+msgid "Write to %s…"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:487
 #, fuzzy
 msgid "Find Previous Match"
 msgstr "Trovu Antaŭan Matĉon"
 
-#: pynicotine/gtkgui/widgets/textentry.py:442
+#: pynicotine/gtkgui/widgets/textentry.py:488
 #, fuzzy
 msgid "Find Next Match"
 msgstr "Trovu Sekvan Matĉon"
 
-#: pynicotine/gtkgui/widgets/textview.py:520
+#: pynicotine/gtkgui/widgets/textview.py:528
 #, fuzzy
 msgid "--- old messages above ---"
 msgstr "--- malnovaj mesaĝoj supre ---"

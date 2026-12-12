@@ -56,7 +56,8 @@ class PrivateChats(IconNotebook):
             enable_spell_check=config.sections["ui"]["spellcheck"],
             enable_tab_completion=config.sections["words"]["tab"],
             enable_completion_popup=config.sections["words"]["dropdown"],
-            min_completion_key_length=config.sections["words"]["characters"]
+            min_completion_key_length=config.sections["words"]["characters"],
+            attach_callback=self.on_sd_send_folder
         )
         self.username_combobox = ComboBox(
             container=window.private_entry_container, has_entry=True, has_dropdown=False,
@@ -81,6 +82,14 @@ class PrivateChats(IconNotebook):
             events.connect(event_name, callback)
 
         self.freeze()
+
+    def on_sd_send_folder(self, username):
+        """📎 in the chat bar: «Send Them a Folder…» (D-093), as in the person's menu."""
+
+        page = self.pages.get(username)
+
+        if page is not None:
+            page.popup_menu_user_tab.on_send_folder()
 
     def start(self):
 
@@ -195,6 +204,7 @@ class PrivateChats(IconNotebook):
         if page is not None:
             self.set_user_status(page.container, username, msg.status)
             page.chat_view.update_user_tag(username)
+            page.update_sd_status(msg.status)
 
         if username == core.users.login_username:
             for page in self.pages.values():
@@ -353,14 +363,18 @@ class PrivateChat:
             inner_button = next(iter(self.help_button))
             add_css_class(widget=inner_button, css_class="image-button")
 
+        self.sd_status_label = None
+
         if SOULDIGGER_THEME_ENABLED:
             # As in the mockup W-Xat (D-295): a header with the person, the conversation in a card
             from pynicotine.gtkgui.sdchat import create_chat_header
 
-            header, _count = create_chat_header(username)
+            header, self.sd_status_label = create_chat_header(username)
+            self.update_sd_status()
             content = self.container.get_first_child()
             content.prepend(header)
             add_css_class(content, "sd-chat-card")
+            add_css_class(content, "sd-chat-private")
             self.help_button.set_visible(False)
 
         self.popup_menu_user_chat = UserPopupMenu(
@@ -429,6 +443,20 @@ class PrivateChat:
             return
 
         self.chat_view.prepend_log_lines(log_lines, login_username=config.sections["server"]["login"])
+
+    def update_sd_status(self, status=None):
+        """«jovenanu23  Online now» in the header, as in the mockup W-Xat."""
+
+        if self.sd_status_label is None:
+            return
+
+        if status is None:
+            status = core.users.statuses.get(self.username, UserStatus.OFFLINE)
+
+        self.sd_status_label.set_text({
+            UserStatus.ONLINE: _("Online now"),
+            UserStatus.AWAY: _("Away")
+        }.get(status, _("offline")))
 
     def server_disconnect(self):
         self.offline_message = False

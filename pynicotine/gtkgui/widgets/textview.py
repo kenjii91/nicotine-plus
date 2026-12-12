@@ -500,8 +500,10 @@ class ChatView(TextView):
 
         else:
             # «2026-12-11 22:56:09» from the log → «22:56»
-            match = re.search(r"(\d{1,2}:\d{2})(:\d{2})?\s*$", timestamp_string)
-            yield (match.group(1) if match else timestamp_string, self.sd_time_tag)
+            match = re.search(r"(\d{1,2}):(\d{2})(:\d{2})?\s*$", timestamp_string)
+
+            # Always HH:MM, also when the log wrote «3:49» (PC test)
+            yield (f"{int(match.group(1)):02d}:{match.group(2)}" if match else timestamp_string, self.sd_time_tag)
 
         yield ("\t", tag)
 
@@ -521,7 +523,9 @@ class ChatView(TextView):
     def prepend_log_lines(self, log_lines, login_username=None):
         """Insert batch of previously gathered log lines from file"""
 
-        self.add_line(_("--- old messages above ---"), prepend=True, message_type=MessageType.HILITE)
+        if not self.sd_columns:
+            # Souldigger: the mockup W-Xat has no separator line (PC review X4)
+            self.add_line(_("--- old messages above ---"), prepend=True, message_type=MessageType.HILITE)
 
         for decoded_line in self.decode_log_lines(reversed(log_lines), login_username=login_username):
             timestamp_string, username, message, message_type = decoded_line
@@ -603,11 +607,29 @@ class ChatView(TextView):
         color = USER_STATUS_COLORS.get(status)
 
         if self.sd_columns:
-            # Names in the text colour, as in the mockup; offline people a bit dimmer
-            color = None if status != UserStatus.OFFLINE else color
+            # As in the mockup W-Xat: names in the text colour and semibold, yours in the accent colour
+            tag = self.user_tags[username]
+            self.set_tag_color(tag, None)
+            tag.props.weight = 600
+
+            if username == core.users.login_username:
+                from pynicotine.gtkgui.widgets.theme import get_souldigger_accent_text_color
+
+                rgba = Gdk.RGBA()
+                rgba.parse(get_souldigger_accent_text_color())
+                tag.props.foreground_rgba = rgba
+            return
 
         self.set_tag_color(self.user_tags[username], color)
 
     def update_user_tags(self):
         for username in self.user_tags:
             self.update_user_tag(username)
+
+    def update_tags(self):
+
+        super().update_tags()
+
+        if self.sd_columns:
+            # The general refresh would bring back Nicotine+'s bold names
+            self.update_user_tags()

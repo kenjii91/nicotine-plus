@@ -67,7 +67,7 @@ class ChatSidebar:
         header = Gtk.Box(visible=True)
         add_css_class(header, "sd-chat-section")
         header.append(Gtk.Label(label=_("Private Messages"), xalign=0, hexpand=True, visible=True))
-        history = Gtk.Button(icon_name="document-open-recent-symbolic", visible=True,
+        history = Gtk.Button(icon_name="sd-history-symbolic", visible=True,
                              action_name="app.chat-history", tooltip_text=_("Chat History"))
         add_css_class(history, "flat")
         add_css_class(history, "sd-icon-button")

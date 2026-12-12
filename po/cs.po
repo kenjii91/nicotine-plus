@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:57+0000\n"
+"POT-Creation-Date: 2026-12-12 03:43+0000\n"
 "PO-Revision-Date: 2026-09-21 04:52+0000\n"
 "Last-Translator: mslr8 <hosted.weblate.org.poncho089@passmail.net>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -250,12 +250,12 @@ msgstr ""
 msgid "Cannot create folder %(path)s: %(error)s"
 msgstr "Nelze vytvořit složku %(path)s: %(error)s"
 
-#: pynicotine/config.py:929
+#: pynicotine/config.py:930
 #, python-format
 msgid "Error backing up config: %s"
 msgstr "Chyba zálohování nastavení: %s"
 
-#: pynicotine/config.py:932
+#: pynicotine/config.py:933
 #, python-format
 msgid "Config backed up to: %s"
 msgstr "Nastavení zálohováno do: %s"
@@ -536,7 +536,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
-#: pynicotine/gtkgui/privatechat.py:500 pynicotine/gtkgui/sdsettings.py:1029
+#: pynicotine/gtkgui/privatechat.py:527 pynicotine/gtkgui/sdsettings.py:1029
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:581
@@ -813,25 +813,25 @@ msgstr "Vyt_vořit"
 msgid "Search activity log…"
 msgstr "Prohledat protokol aktivity…"
 
-#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:346
+#: pynicotine/gtkgui/chatrooms.py:583 pynicotine/gtkgui/privatechat.py:356
 msgid "Search chat log…"
 msgstr "Prohledat protokol chatu…"
 
 #: pynicotine/gtkgui/chatrooms.py:668 pynicotine/gtkgui/chatrooms.py:680
-#: pynicotine/gtkgui/privatechat.py:384
+#: pynicotine/gtkgui/privatechat.py:397
 msgid "Find…"
 msgstr "Najít…"
 
 #: pynicotine/gtkgui/chatrooms.py:670 pynicotine/gtkgui/chatrooms.py:682
 #: pynicotine/gtkgui/chatrooms.py:886 pynicotine/gtkgui/chatrooms.py:889
 #: pynicotine/gtkgui/dialogs/shortcuts.py:68
-#: pynicotine/gtkgui/privatechat.py:386 pynicotine/gtkgui/privatechat.py:457
+#: pynicotine/gtkgui/privatechat.py:399 pynicotine/gtkgui/privatechat.py:484
 #: pynicotine/gtkgui/sddata.py:165
 msgid "Copy"
 msgstr "Kopírovat"
 
 #: pynicotine/gtkgui/chatrooms.py:671 pynicotine/gtkgui/chatrooms.py:684
-#: pynicotine/gtkgui/privatechat.py:388
+#: pynicotine/gtkgui/privatechat.py:401
 msgid "Copy All"
 msgstr "Kopírovat vše"
 
@@ -846,7 +846,7 @@ msgid "_Leave Room"
 msgstr "_Opustit místnost"
 
 #: pynicotine/gtkgui/chatrooms.py:683 pynicotine/gtkgui/chatrooms.py:890
-#: pynicotine/gtkgui/privatechat.py:387 pynicotine/gtkgui/privatechat.py:458
+#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/privatechat.py:485
 #: pynicotine/gtkgui/search.py:877 pynicotine/gtkgui/transfers.py:351
 msgid "Copy Link"
 msgstr "Kopírovat odkaz"
@@ -859,7 +859,7 @@ msgstr "Zobrazit protokol místnosti"
 msgid "Delete Room Log…"
 msgstr "Smazat protokol místnosti…"
 
-#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:398
+#: pynicotine/gtkgui/chatrooms.py:694 pynicotine/gtkgui/privatechat.py:411
 msgid "Clear Message View"
 msgstr "Vyčistit zobrazení zpráv"
 
@@ -986,7 +986,7 @@ msgstr "Zadejte jméno uživatele, kterého chcete přidat do soukromé místnos
 
 #: pynicotine/gtkgui/chatrooms.py:1432
 #: pynicotine/gtkgui/dialogs/chathistory.py:301
-#: pynicotine/gtkgui/privatechat.py:497
+#: pynicotine/gtkgui/privatechat.py:524
 msgid "Delete Logged Messages?"
 msgstr "Smazat zprávy protokolu?"
 
@@ -999,7 +999,7 @@ msgstr ""
 #: pynicotine/gtkgui/chatrooms.py:1436
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
 #: pynicotine/gtkgui/dialogs/roomlist.py:330
-#: pynicotine/gtkgui/privatechat.py:501
+#: pynicotine/gtkgui/privatechat.py:528
 msgid "Delete"
 msgstr "Smazat"
 
@@ -1156,7 +1156,7 @@ msgid "_Open Chat"
 msgstr "_Otevřít chat"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:79
-#: pynicotine/gtkgui/privatechat.py:396
+#: pynicotine/gtkgui/privatechat.py:409
 msgid "Delete Chat Log…"
 msgstr "Smazat protokol chatu…"
 
@@ -1170,7 +1170,7 @@ msgid "Enter the name of the user you want to message:"
 msgstr "Zadejte jméno uživatele, kterému chcete napsat zprávu:"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:302
-#: pynicotine/gtkgui/privatechat.py:498
+#: pynicotine/gtkgui/privatechat.py:525
 msgid ""
 "Do you really want to permanently delete all logged messages for this user?"
 msgstr ""
@@ -1269,14 +1269,14 @@ msgid "_Rename"
 msgstr "_Přejmenovat"
 
 #: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2698
-#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2054
+#: pynicotine/gtkgui/transfers.py:1796 pynicotine/gtkgui/userbrowse.py:2085
 msgid "Collapse All"
 msgstr "Sbalit vše"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
 #: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2705
 #: pynicotine/gtkgui/search.py:2713 pynicotine/gtkgui/transfers.py:1803
-#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2058
+#: pynicotine/gtkgui/transfers.py:1811 pynicotine/gtkgui/userbrowse.py:2089
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
 #: pynicotine/gtkgui/ui/mainwindow.ui:582 pynicotine/gtkgui/ui/search.ui:247
@@ -2002,8 +2002,8 @@ msgstr "Vpravo"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
-#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/sdsettings.py:516
-#: pynicotine/gtkgui/sdusers.py:643
+#: pynicotine/gtkgui/mainwindow.py:1076 pynicotine/gtkgui/privatechat.py:457
+#: pynicotine/gtkgui/sdsettings.py:516 pynicotine/gtkgui/sdusers.py:643
 #: pynicotine/gtkgui/widgets/iconnotebook.py:626
 #: pynicotine/gtkgui/widgets/theme.py:459
 #: pynicotine/gtkgui/widgets/trayicon.py:85
@@ -3056,17 +3056,17 @@ msgstr "Uživatelé, kteří mají rádi %(item)s"
 msgid "Search log…"
 msgstr "Prohledat protokol…"
 
-#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:534
+#: pynicotine/gtkgui/mainwindow.py:460 pynicotine/gtkgui/privatechat.py:561
 #, python-format
 msgid "Mentioned by %(user)s in Private"
 msgstr "Zmínka od %(user)s v soukromí"
 
-#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:541
+#: pynicotine/gtkgui/mainwindow.py:463 pynicotine/gtkgui/privatechat.py:568
 #, python-format
 msgid "Keyword %(keyword)s Mentioned by %(user)s in Private"
 msgstr "Klíčové slovo %(keyword)s zmínil(a) %(user)s v soukromí"
 
-#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:551
+#: pynicotine/gtkgui/mainwindow.py:468 pynicotine/gtkgui/privatechat.py:578
 #, python-format
 msgid "Private Message from %(user)s"
 msgstr "Soukromá zpráva od %(user)s"
@@ -3751,39 +3751,47 @@ msgstr ""
 msgid "Remove Message"
 msgstr "Odebrat zprávu"
 
-#: pynicotine/gtkgui/privatechat.py:378 pynicotine/gtkgui/search.py:902
+#: pynicotine/gtkgui/privatechat.py:391 pynicotine/gtkgui/search.py:902
 #: pynicotine/gtkgui/userbrowse.py:572 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "Zavřít všechny karty…"
 
-#: pynicotine/gtkgui/privatechat.py:379 pynicotine/gtkgui/search.py:903
+#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:903
 #: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "_Zavřít kartu"
 
-#: pynicotine/gtkgui/privatechat.py:393
+#: pynicotine/gtkgui/privatechat.py:406
 msgid "View Chat Log"
 msgstr "Zobrazit protokol chatu"
 
-#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:893
+#: pynicotine/gtkgui/privatechat.py:413 pynicotine/gtkgui/search.py:893
 #: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1894
 #: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
 #: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
 msgid "User Actions"
 msgstr "Uživatelské akce"
 
-#: pynicotine/gtkgui/privatechat.py:514
+#: pynicotine/gtkgui/privatechat.py:456 pynicotine/gtkgui/sdusers.py:642
+msgid "Online now"
+msgstr ""
+
+#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdusers.py:470
+msgid "offline"
+msgstr ""
+
+#: pynicotine/gtkgui/privatechat.py:541
 #, python-format
 msgid "%(user)s mentioned you in a private message"
 msgstr "%(user)s vás zmínil(a) v soukromé zprávě"
 
-#: pynicotine/gtkgui/privatechat.py:517
+#: pynicotine/gtkgui/privatechat.py:544
 #, python-format
 msgid "Keyword %(keyword)s mentioned by %(user)s in private"
 msgstr "Klíčové slovo %(keyword)s zmínil(a) %(user)s v soukromí"
 
-#: pynicotine/gtkgui/privatechat.py:575
+#: pynicotine/gtkgui/privatechat.py:602
 msgid "* Messages sent while you were offline"
 msgstr "* Zprávy odeslané, když jste byli offline"
 
@@ -6859,7 +6867,7 @@ msgstr ""
 msgid "Guided tour · %(num)s of %(total)s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:152
+#: pynicotine/gtkgui/sdusers.py:152 pynicotine/gtkgui/widgets/textentry.py:95
 msgid "Send Them a Folder…"
 msgstr ""
 
@@ -6945,10 +6953,6 @@ msgstr ""
 msgid "away"
 msgstr ""
 
-#: pynicotine/gtkgui/sdusers.py:470
-msgid "offline"
-msgstr ""
-
 #: pynicotine/gtkgui/sdusers.py:512
 msgid "Write the username of the person you want to follow."
 msgstr ""
@@ -6973,10 +6977,6 @@ msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:613
 msgid "What Their Profile Says"
-msgstr ""
-
-#: pynicotine/gtkgui/sdusers.py:642
-msgid "Online now"
 msgstr ""
 
 #: pynicotine/gtkgui/sdusers.py:664
@@ -7383,7 +7383,7 @@ msgid ""
 "and spaces."
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1789
+#: pynicotine/gtkgui/search.py:88 pynicotine/gtkgui/userbrowse.py:1820
 msgid "_Everyone"
 msgstr ""
 
@@ -7532,7 +7532,7 @@ msgid "Right-click to remove"
 msgstr ""
 
 #: pynicotine/gtkgui/search.py:1191 pynicotine/gtkgui/transfers.py:400
-#: pynicotine/gtkgui/userbrowse.py:1624
+#: pynicotine/gtkgui/userbrowse.py:1646
 msgid "File"
 msgstr ""
 
@@ -7544,7 +7544,7 @@ msgstr ""
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1666
+#: pynicotine/gtkgui/search.py:1255 pynicotine/gtkgui/userbrowse.py:1697
 #: pynicotine/gtkgui/wishes.py:584
 msgid "Download"
 msgstr ""
@@ -7580,7 +7580,7 @@ msgstr ""
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1652
+#: pynicotine/gtkgui/search.py:2051 pynicotine/gtkgui/userbrowse.py:1683
 msgid "you have it"
 msgstr ""
 
@@ -7662,11 +7662,11 @@ msgstr "Stáhnout _soubor"
 msgid "Download _Files"
 msgstr "Stáhnout _soubory"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1708
+#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download File _To…"
 msgstr "Stáhnout soubor _do…"
 
-#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1708
+#: pynicotine/gtkgui/search.py:2418 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download Files _To…"
 msgstr "Stáhnout soubory _do…"
 
@@ -7683,7 +7683,7 @@ msgstr "_Stáhnout složky…"
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1747
+#: pynicotine/gtkgui/search.py:2535 pynicotine/gtkgui/userbrowse.py:1778
 msgid "Select Destination Folder for Files"
 msgstr "Vyberte cílovou složku pro soubory"
 
@@ -8017,7 +8017,7 @@ msgstr ""
 msgid "%s  ·"
 msgstr "%s  ·"
 
-#: pynicotine/gtkgui/userbrowse.py:1013
+#: pynicotine/gtkgui/userbrowse.py:1021
 msgid ""
 "User's list of shared files is empty. Either the user is not sharing "
 "anything, or they are sharing files privately."
@@ -8025,16 +8025,16 @@ msgstr ""
 "Seznam sdílených souborů uživatele je prázdný. Uživatel buď nic nesdílí, "
 "nebo sdílí soubory soukromě."
 
-#: pynicotine/gtkgui/userbrowse.py:1027
+#: pynicotine/gtkgui/userbrowse.py:1035
 #, fuzzy, python-format
 msgid "Failed to load shares from disk: %(error)s"
 msgstr "Selhalo načítání sdílení z disku: %(error)s"
 
-#: pynicotine/gtkgui/userbrowse.py:1031 pynicotine/gtkgui/userinfo.py:547
+#: pynicotine/gtkgui/userbrowse.py:1039 pynicotine/gtkgui/userinfo.py:547
 msgid "Cannot request information from the user, since they are offline"
 msgstr "Od uživatele nelze získat informace, protože je offline"
 
-#: pynicotine/gtkgui/userbrowse.py:1034 pynicotine/gtkgui/userinfo.py:549
+#: pynicotine/gtkgui/userbrowse.py:1042 pynicotine/gtkgui/userinfo.py:549
 msgid ""
 "Cannot request information from the user, possibly due to a closed listening "
 "port or temporary connectivity issue"
@@ -8042,95 +8042,95 @@ msgstr ""
 "Od uživatele nelze vyžádat informace. Možná že má uzavřený port pro "
 "naslouchání a nebo došlo k dočasnému problému s připojením"
 
-#: pynicotine/gtkgui/userbrowse.py:1175
+#: pynicotine/gtkgui/userbrowse.py:1183
 msgid "Folder Actions"
 msgstr "Akce složky"
 
-#: pynicotine/gtkgui/userbrowse.py:1416
+#: pynicotine/gtkgui/userbrowse.py:1438
 msgid "Upload _Folder…"
 msgstr "Nahrát _složku…"
 
-#: pynicotine/gtkgui/userbrowse.py:1416
+#: pynicotine/gtkgui/userbrowse.py:1438
 msgid "Upload _Folders…"
 msgstr "Nahrát _složky…"
 
-#: pynicotine/gtkgui/userbrowse.py:1420
+#: pynicotine/gtkgui/userbrowse.py:1442
 msgid "Upload Folder & _Subfolders…"
 msgstr "Nahrát složku a _podsložky…"
 
-#: pynicotine/gtkgui/userbrowse.py:1420
+#: pynicotine/gtkgui/userbrowse.py:1442
 msgid "Upload Folders & _Subfolders…"
 msgstr "Nahrát složky a _podsložky…"
 
-#: pynicotine/gtkgui/userbrowse.py:1426
+#: pynicotine/gtkgui/userbrowse.py:1448
 msgid "Download _Folder"
 msgstr "Stáhnout _složku"
 
-#: pynicotine/gtkgui/userbrowse.py:1426
+#: pynicotine/gtkgui/userbrowse.py:1448
 msgid "Download _Folders"
 msgstr "Stáhnout _složky"
 
-#: pynicotine/gtkgui/userbrowse.py:1430
+#: pynicotine/gtkgui/userbrowse.py:1452
 msgid "Download Folder & _Subfolders…"
 msgstr "Stáhnout složku a _podsložky…"
 
-#: pynicotine/gtkgui/userbrowse.py:1430
+#: pynicotine/gtkgui/userbrowse.py:1452
 msgid "Download Folders & _Subfolders…"
 msgstr "Stáhnout složky a _podsložky…"
 
-#: pynicotine/gtkgui/userbrowse.py:1510
+#: pynicotine/gtkgui/userbrowse.py:1532
 msgid "Upload Folder (with Subfolders) To User"
 msgstr "Nahrát složku (s podsložkami) uživateli"
 
-#: pynicotine/gtkgui/userbrowse.py:1511
+#: pynicotine/gtkgui/userbrowse.py:1533
 msgid "Upload Folders (with Subfolders) To User"
 msgstr "Nahrát složky (s podsložkami) uživateli"
 
-#: pynicotine/gtkgui/userbrowse.py:1513
+#: pynicotine/gtkgui/userbrowse.py:1535
 msgid "Upload Folder To User"
 msgstr "Nahrát složku uživateli"
 
-#: pynicotine/gtkgui/userbrowse.py:1513
+#: pynicotine/gtkgui/userbrowse.py:1535
 msgid "Upload Folders To User"
 msgstr "Nahrát složky uživateli"
 
-#: pynicotine/gtkgui/userbrowse.py:1518 pynicotine/gtkgui/userbrowse.py:1777
+#: pynicotine/gtkgui/userbrowse.py:1540 pynicotine/gtkgui/userbrowse.py:1808
 msgid "Enter the name of the user you want to upload to:"
 msgstr "Zadejte jméno uživatele ke kterému chcete nahrávat:"
 
-#: pynicotine/gtkgui/userbrowse.py:1519 pynicotine/gtkgui/userbrowse.py:1778
+#: pynicotine/gtkgui/userbrowse.py:1541 pynicotine/gtkgui/userbrowse.py:1809
 msgid "_Upload"
 msgstr "_Nahrávání"
 
-#: pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/userbrowse.py:1729
 msgid "Up_load File…"
 msgstr "Na_hrát soubor…"
 
-#: pynicotine/gtkgui/userbrowse.py:1698
+#: pynicotine/gtkgui/userbrowse.py:1729
 msgid "Up_load Files…"
 msgstr "Na_hrát soubory…"
 
-#: pynicotine/gtkgui/userbrowse.py:1704
+#: pynicotine/gtkgui/userbrowse.py:1735
 msgid "_Download File"
 msgstr "_Stáhnout soubor"
 
-#: pynicotine/gtkgui/userbrowse.py:1704
+#: pynicotine/gtkgui/userbrowse.py:1735
 msgid "_Download Files"
 msgstr "_Stáhnout soubory"
 
-#: pynicotine/gtkgui/userbrowse.py:1776
+#: pynicotine/gtkgui/userbrowse.py:1807
 msgid "Upload File To User"
 msgstr "Nahrát soubor uživateli"
 
-#: pynicotine/gtkgui/userbrowse.py:1790
+#: pynicotine/gtkgui/userbrowse.py:1821
 msgid "_Locked"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1791
+#: pynicotine/gtkgui/userbrowse.py:1822
 msgid "_Invisible"
 msgstr ""
 
-#: pynicotine/gtkgui/userbrowse.py:1793
+#: pynicotine/gtkgui/userbrowse.py:1824
 msgid "_Same as Parent Folder"
 msgstr ""
 
@@ -8227,17 +8227,17 @@ msgstr "%(days)s dnů zbývá"
 msgid "Gift Privileges"
 msgstr "Darovat privilegia"
 
-#: pynicotine/gtkgui/widgets/columnview.py:1234
+#: pynicotine/gtkgui/widgets/columnview.py:1236
 #, python-format
 msgid "%(bits)s bits · %(rate)s kHz"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1240
+#: pynicotine/gtkgui/widgets/columnview.py:1242
 #, python-format
 msgid "~%(bitrate)s kbps · VBR"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/columnview.py:1242
+#: pynicotine/gtkgui/widgets/columnview.py:1244
 #, python-format
 msgid "%(bitrate)s kbps"
 msgstr ""
@@ -8454,28 +8454,41 @@ msgstr ""
 "Opravdu chcete nastavit %(user)s jako majitele vaší soukromé místnosti "
 "%(room)s?"
 
-#: pynicotine/gtkgui/widgets/textentry.py:25
+#: pynicotine/gtkgui/widgets/textentry.py:26
 msgid "Send message…"
 msgstr "Odeslat zprávu…"
 
-#: pynicotine/gtkgui/widgets/textentry.py:25
+#: pynicotine/gtkgui/widgets/textentry.py:26
 msgid "Run command…"
 msgstr ""
 
-#: pynicotine/gtkgui/widgets/textentry.py:72
+#: pynicotine/gtkgui/widgets/textentry.py:74
 #, fuzzy
 msgid "Command Help"
 msgstr "Příkaz"
 
-#: pynicotine/gtkgui/widgets/textentry.py:441
+#: pynicotine/gtkgui/widgets/textentry.py:99
+msgid "Emoji"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:102
+msgid "Send"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:219
+#, python-format
+msgid "Write to %s…"
+msgstr ""
+
+#: pynicotine/gtkgui/widgets/textentry.py:487
 msgid "Find Previous Match"
 msgstr "Najít předchozí shodu"
 
-#: pynicotine/gtkgui/widgets/textentry.py:442
+#: pynicotine/gtkgui/widgets/textentry.py:488
 msgid "Find Next Match"
 msgstr "Najít další shodu"
 
-#: pynicotine/gtkgui/widgets/textview.py:520
+#: pynicotine/gtkgui/widgets/textview.py:528
 msgid "--- old messages above ---"
 msgstr "--- staré zprávy výše ---"
 
