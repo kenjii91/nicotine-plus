@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 04:11+0000\n"
+"POT-Creation-Date: 2026-12-12 04:21+0000\n"
 "PO-Revision-Date: 2026-04-12 10:09+0000\n"
 "Last-Translator: rimasx <riks_12@hot.ee>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -538,7 +538,7 @@ msgstr "Veendu, et välised kettad on ühendatud ja kausta load on õiged."
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
-#: pynicotine/gtkgui/privatechat.py:528 pynicotine/gtkgui/sdsettings.py:1137
+#: pynicotine/gtkgui/privatechat.py:528 pynicotine/gtkgui/sdsettings.py:1138
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:581
@@ -649,7 +649,7 @@ msgid "Status"
 msgstr "Olek"
 
 #: pynicotine/gtkgui/buddies.py:62 pynicotine/gtkgui/chatrooms.py:620
-#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:741
+#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:794
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:347
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:391
 msgid "Country"
@@ -659,13 +659,13 @@ msgstr "Riik"
 #: pynicotine/gtkgui/dialogs/chathistory.py:58
 #: pynicotine/gtkgui/dialogs/preferences.py:1358
 #: pynicotine/gtkgui/dialogs/preferences.py:1566
-#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/search.py:735
+#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/search.py:788
 #: pynicotine/gtkgui/transfers.py:161 pynicotine/gtkgui/wishes.py:223
 msgid "User"
 msgstr "Kasutaja"
 
 #: pynicotine/gtkgui/buddies.py:75 pynicotine/gtkgui/interests.py:135
-#: pynicotine/gtkgui/search.py:747 pynicotine/gtkgui/transfers.py:223
+#: pynicotine/gtkgui/search.py:800 pynicotine/gtkgui/transfers.py:223
 msgid "Speed"
 msgstr "Kiirus"
 
@@ -849,7 +849,7 @@ msgstr "_Lahku toast"
 
 #: pynicotine/gtkgui/chatrooms.py:683 pynicotine/gtkgui/chatrooms.py:890
 #: pynicotine/gtkgui/privatechat.py:401 pynicotine/gtkgui/privatechat.py:486
-#: pynicotine/gtkgui/search.py:888 pynicotine/gtkgui/transfers.py:364
+#: pynicotine/gtkgui/search.py:946 pynicotine/gtkgui/transfers.py:364
 msgid "Copy Link"
 msgstr "Kopeeri link"
 
@@ -1189,7 +1189,7 @@ msgid "Incomplete"
 msgstr "Poolik"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:392
-#: pynicotine/gtkgui/search.py:799 pynicotine/gtkgui/transfers.py:216
+#: pynicotine/gtkgui/search.py:852 pynicotine/gtkgui/transfers.py:216
 #: pynicotine/gtkgui/userbrowse.py:636
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
@@ -1216,7 +1216,7 @@ msgstr "_Tühista valik"
 msgid "_Rename…"
 msgstr "_Nimeta ümber…"
 
-#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:898
+#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:956
 #: pynicotine/gtkgui/transfers.py:390 pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/userbrowse.py:605 pynicotine/gtkgui/userbrowse.py:680
 #: pynicotine/gtkgui/userbrowse.py:692
@@ -1265,14 +1265,14 @@ msgstr "Sisesta kausta '%s' uus nimi:"
 msgid "_Rename"
 msgstr "_Nimeta ümber"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2709
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2780
 #: pynicotine/gtkgui/transfers.py:1856 pynicotine/gtkgui/userbrowse.py:2085
 msgid "Collapse All"
 msgstr "Ahenda kõik"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2716
-#: pynicotine/gtkgui/search.py:2724 pynicotine/gtkgui/transfers.py:1863
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2787
+#: pynicotine/gtkgui/search.py:2795 pynicotine/gtkgui/transfers.py:1863
 #: pynicotine/gtkgui/transfers.py:1871 pynicotine/gtkgui/userbrowse.py:2089
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
@@ -1291,7 +1291,7 @@ msgid "Virtual Folder"
 msgstr "Virtuaalne kaust"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
-#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:769
+#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:822
 #: pynicotine/gtkgui/transfers.py:169 pynicotine/gtkgui/userbrowse.py:550
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 msgid "Folder"
@@ -1420,7 +1420,7 @@ msgid "_Add…"
 msgstr "_Lisa…"
 
 #: pynicotine/gtkgui/dialogs/pluginsettings.py:260
-#: pynicotine/gtkgui/search.py:909
+#: pynicotine/gtkgui/search.py:967
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:507
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:95
 #: pynicotine/gtkgui/ui/settings/chats.ui:116
@@ -1531,7 +1531,7 @@ msgid "Enter a new password for your account %s:"
 msgstr "Sisesta uus parool oma kontole %s:"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:300
-#: pynicotine/gtkgui/sdsettings.py:1194
+#: pynicotine/gtkgui/sdsettings.py:1195
 #: pynicotine/gtkgui/ui/settings/network.ui:148
 msgid "Change Password"
 msgstr "Muuda parooli"
@@ -1640,13 +1640,13 @@ msgstr "Muuda järgmist allalaadimisfiltrit:"
 #: pynicotine/gtkgui/dialogs/preferences.py:830
 #: pynicotine/gtkgui/dialogs/preferences.py:944
 #: pynicotine/gtkgui/dialogs/preferences.py:970
-#: pynicotine/gtkgui/search.py:1126
+#: pynicotine/gtkgui/search.py:1184
 msgid "Public"
 msgstr "Avalik"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:655
 #: pynicotine/gtkgui/dialogs/preferences.py:835
-#: pynicotine/gtkgui/mainwindow.py:840 pynicotine/gtkgui/search.py:462
+#: pynicotine/gtkgui/mainwindow.py:840 pynicotine/gtkgui/search.py:515
 #: pynicotine/gtkgui/ui/buddies.ui:22 pynicotine/gtkgui/ui/mainwindow.ui:1248
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:706
 msgid "Buddies"
@@ -1708,7 +1708,7 @@ msgstr "Kohaldub"
 msgid "Shared Folders"
 msgstr "Jagatud kaustad"
 
-#: pynicotine/gtkgui/dialogs/preferences.py:785
+#: pynicotine/gtkgui/dialogs/preferences.py:785 pynicotine/gtkgui/search.py:141
 msgid "Filters"
 msgstr "Filtrid"
 
@@ -1765,7 +1765,7 @@ msgstr ""
 "märkus juurdepääsu taotlemise kohta."
 
 #: pynicotine/gtkgui/dialogs/preferences.py:927
-#: pynicotine/gtkgui/sdsettings.py:1197
+#: pynicotine/gtkgui/sdsettings.py:1198
 msgid "_Change"
 msgstr "_Muuda"
 
@@ -2102,7 +2102,7 @@ msgid "Artist"
 msgstr "Esitaja"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:814 pynicotine/gtkgui/userbrowse.py:649
+#: pynicotine/gtkgui/search.py:867 pynicotine/gtkgui/userbrowse.py:649
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 msgid "Duration"
@@ -3057,7 +3057,7 @@ msgstr ""
 msgid "Private Message from %(user)s"
 msgstr "Privaatsõnum kasutajalt %(user)s"
 
-#: pynicotine/gtkgui/mainwindow.py:495 pynicotine/gtkgui/search.py:1562
+#: pynicotine/gtkgui/mainwindow.py:495 pynicotine/gtkgui/search.py:1628
 msgid "Wishlist Results Found"
 msgstr "Leiti sooviloendi tulemusi"
 
@@ -3127,7 +3127,7 @@ msgid "_Find…"
 msgstr "_Leia…"
 
 #: pynicotine/gtkgui/mainwindow.py:1230 pynicotine/gtkgui/mainwindow.py:1264
-#: pynicotine/gtkgui/search.py:903
+#: pynicotine/gtkgui/search.py:961
 msgid "_Copy"
 msgstr "_Kopeeri"
 
@@ -3744,13 +3744,13 @@ msgstr ""
 msgid "Remove Message"
 msgstr "Eemalda jagatud kataloog"
 
-#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:913
+#: pynicotine/gtkgui/privatechat.py:392 pynicotine/gtkgui/search.py:971
 #: pynicotine/gtkgui/userbrowse.py:572 pynicotine/gtkgui/userinfo.py:348
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "Sule kõik vahelehed…"
 
-#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:914
+#: pynicotine/gtkgui/privatechat.py:393 pynicotine/gtkgui/search.py:972
 #: pynicotine/gtkgui/userbrowse.py:573 pynicotine/gtkgui/userinfo.py:349
 msgid "_Close Tab"
 msgstr "_Sulge vahekaart"
@@ -3759,7 +3759,7 @@ msgstr "_Sulge vahekaart"
 msgid "View Chat Log"
 msgstr "Vaata vestluslogi"
 
-#: pynicotine/gtkgui/privatechat.py:414 pynicotine/gtkgui/search.py:904
+#: pynicotine/gtkgui/privatechat.py:414 pynicotine/gtkgui/search.py:962
 #: pynicotine/gtkgui/transfers.py:401 pynicotine/gtkgui/transfers.py:1954
 #: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
 #: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
@@ -5049,7 +5049,7 @@ msgid "Search inside the list you have open"
 msgstr ""
 
 #: pynicotine/gtkgui/sdhelp.py:309 pynicotine/gtkgui/sdhelp.py:323
-#: pynicotine/gtkgui/sdimportdialog.py:280 pynicotine/gtkgui/search.py:146
+#: pynicotine/gtkgui/sdimportdialog.py:280 pynicotine/gtkgui/search.py:162
 #: pynicotine/gtkgui/wishes.py:512
 msgid "Wishes"
 msgstr ""
@@ -5797,7 +5797,7 @@ msgid "You need to restart the program"
 msgstr ""
 
 #: pynicotine/gtkgui/sdsettings.py:333 pynicotine/gtkgui/sdsettings.py:633
-#: pynicotine/gtkgui/sdsettings.py:1244
+#: pynicotine/gtkgui/sdsettings.py:1245
 msgid "Updates"
 msgstr ""
 
@@ -6828,51 +6828,51 @@ msgid ""
 "already works well."
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:759 pynicotine/gtkgui/sdsettings.py:1134
+#: pynicotine/gtkgui/sdsettings.py:759 pynicotine/gtkgui/sdsettings.py:1135
 msgid "Restore This Section"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:840 pynicotine/gtkgui/sdusers.py:894
+#: pynicotine/gtkgui/sdsettings.py:841 pynicotine/gtkgui/sdusers.py:894
 msgid "Change…"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:934
+#: pynicotine/gtkgui/sdsettings.py:935
 #, python-format
 msgid "Now: %(name)s. %(text)s"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1054
+#: pynicotine/gtkgui/sdsettings.py:1055
 #, python-format
 msgid "No option matches «%s»"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1135
+#: pynicotine/gtkgui/sdsettings.py:1136
 #, python-format
 msgid ""
 "We'll put the factory values back in «%s». Your data (groups, permissions, "
 "wishes and notes) is not touched."
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1137
+#: pynicotine/gtkgui/sdsettings.py:1138
 msgid "Restore"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1195
+#: pynicotine/gtkgui/sdsettings.py:1196
 msgid "Enter a new password for your Soulseek account:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1237
+#: pynicotine/gtkgui/sdsettings.py:1238
 msgid "We couldn't ask GitHub. Check your connection and try again later."
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1239
+#: pynicotine/gtkgui/sdsettings.py:1240
 #, python-format
 msgid ""
 "Souldigger %s is out. It doesn't install by itself: the download page is in "
 "the bell."
 msgstr ""
 
-#: pynicotine/gtkgui/sdsettings.py:1242
+#: pynicotine/gtkgui/sdsettings.py:1243
 msgid "You have the latest version."
 msgstr ""
 
@@ -7479,293 +7479,300 @@ msgstr ""
 msgid "A _User"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:221 pynicotine/gtkgui/search.py:254
+#: pynicotine/gtkgui/search.py:237 pynicotine/gtkgui/search.py:270
 msgid "New Search"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:245
+#: pynicotine/gtkgui/search.py:261
 msgid "Search for an artist, a record or a song"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:249 pynicotine/gtkgui/ui/mainwindow.ui:216
+#: pynicotine/gtkgui/search.py:265 pynicotine/gtkgui/ui/mainwindow.ui:216
 msgid "Enter a search term to search for files shared by other online users"
 msgstr ""
 "Sisesta otsingutermin, et otsida faile, mida on jaganud teised võrgus olevad "
 "kasutajad"
 
-#: pynicotine/gtkgui/search.py:288
+#: pynicotine/gtkgui/search.py:304
 msgid ""
 "How to search: \"exact phrase\" for words together, -word to leave a word "
 "out, *ord for part of a word. More in Help (F1)"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:555 pynicotine/gtkgui/wishes.py:171
+#: pynicotine/gtkgui/search.py:608 pynicotine/gtkgui/wishes.py:171
 msgid "Wish"
 msgstr "Soov"
 
-#: pynicotine/gtkgui/search.py:754
+#: pynicotine/gtkgui/search.py:807
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:283
 msgid "In Queue"
 msgstr "Järjekorras"
 
-#: pynicotine/gtkgui/search.py:761 pynicotine/gtkgui/widgets/theme.py:441
+#: pynicotine/gtkgui/search.py:814 pynicotine/gtkgui/widgets/theme.py:441
 msgid "Private"
 msgstr "Privaatne"
 
-#: pynicotine/gtkgui/search.py:777 pynicotine/gtkgui/transfers.py:177
+#: pynicotine/gtkgui/search.py:830 pynicotine/gtkgui/transfers.py:177
 #: pynicotine/gtkgui/userbrowse.py:622
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 msgid "File Type"
 msgstr "Faili tüüp"
 
-#: pynicotine/gtkgui/search.py:784 pynicotine/gtkgui/transfers.py:184
+#: pynicotine/gtkgui/search.py:837 pynicotine/gtkgui/transfers.py:184
 msgid "Filename"
 msgstr "Faili nimi"
 
-#: pynicotine/gtkgui/search.py:792 pynicotine/gtkgui/widgets/theme.py:442
+#: pynicotine/gtkgui/search.py:845 pynicotine/gtkgui/widgets/theme.py:442
 #: pynicotine/gtkgui/wishes.py:347
 msgid "Downloading"
 msgstr "Allalaadimine"
 
-#: pynicotine/gtkgui/search.py:806 pynicotine/gtkgui/transfers.py:192
+#: pynicotine/gtkgui/search.py:859 pynicotine/gtkgui/transfers.py:192
 #: pynicotine/gtkgui/userbrowse.py:642
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 msgid "Quality"
 msgstr "Kvaliteet"
 
-#: pynicotine/gtkgui/search.py:869 pynicotine/gtkgui/transfers.py:309
+#: pynicotine/gtkgui/search.py:927 pynicotine/gtkgui/transfers.py:309
 msgid "Copy File Path"
 msgstr "Kopeeri failitee"
 
-#: pynicotine/gtkgui/search.py:870 pynicotine/gtkgui/transfers.py:310
+#: pynicotine/gtkgui/search.py:928 pynicotine/gtkgui/transfers.py:310
 msgid "Copy File URL"
 msgstr "Kopeeri faili URL"
 
-#: pynicotine/gtkgui/search.py:871 pynicotine/gtkgui/transfers.py:311
+#: pynicotine/gtkgui/search.py:929 pynicotine/gtkgui/transfers.py:311
 msgid "Copy Folder URL"
 msgstr "Kopeeri kausta URL"
 
-#: pynicotine/gtkgui/search.py:885
+#: pynicotine/gtkgui/search.py:943
 msgid "Browse Their Folders"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:886
+#: pynicotine/gtkgui/search.py:944
 msgid "Private Message"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:900 pynicotine/gtkgui/transfers.py:396
+#: pynicotine/gtkgui/search.py:958 pynicotine/gtkgui/transfers.py:396
 #: pynicotine/gtkgui/widgets/popupmenu.py:498
 msgid "View User _Profile"
 msgstr "Vaata kasutaja _profiili"
 
-#: pynicotine/gtkgui/search.py:901 pynicotine/gtkgui/transfers.py:397
+#: pynicotine/gtkgui/search.py:959 pynicotine/gtkgui/transfers.py:397
 msgid "_Browse Folder"
 msgstr "_Sirvi kausta"
 
-#: pynicotine/gtkgui/search.py:910
+#: pynicotine/gtkgui/search.py:968
 msgid "Search _Again"
 msgstr "Otsi _uuesti"
 
-#: pynicotine/gtkgui/search.py:911
+#: pynicotine/gtkgui/search.py:969
 msgid "Copy Search Term"
 msgstr "Kopeeri otsingutermin"
 
-#: pynicotine/gtkgui/search.py:994 pynicotine/gtkgui/wishes.py:38
+#: pynicotine/gtkgui/search.py:1052 pynicotine/gtkgui/wishes.py:38
 msgid "FLAC"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:995 pynicotine/gtkgui/search.py:1102
+#: pynicotine/gtkgui/search.py:1053 pynicotine/gtkgui/search.py:1160
 msgid "MP3 320"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:996 pynicotine/gtkgui/search.py:1125
+#: pynicotine/gtkgui/search.py:1054 pynicotine/gtkgui/search.py:1183
 msgid "Free Slot"
 msgstr "Vaba pesa"
 
-#: pynicotine/gtkgui/search.py:997 pynicotine/gtkgui/userbrowse.py:807
+#: pynicotine/gtkgui/search.py:1055 pynicotine/gtkgui/userbrowse.py:807
 msgid "Hide What I Have"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:998
+#: pynicotine/gtkgui/search.py:1056
 msgid "FLAC 24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1016
+#: pynicotine/gtkgui/search.py:1074
 msgid "Save as Quick Filter"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1016
+#: pynicotine/gtkgui/search.py:1074
 msgid "Add a chip with these filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1109
+#: pynicotine/gtkgui/search.py:1167
 msgid "24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1112
+#: pynicotine/gtkgui/search.py:1170
 #, python-format
 msgid "%s kbps"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1127
+#: pynicotine/gtkgui/search.py:1185
 msgid "Not Mine"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1145
+#: pynicotine/gtkgui/search.py:1203
 msgid "Right-click to remove"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1202 pynicotine/gtkgui/transfers.py:420
+#: pynicotine/gtkgui/search.py:1260 pynicotine/gtkgui/transfers.py:420
 #: pynicotine/gtkgui/userbrowse.py:1646
 msgid "File"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1208
+#: pynicotine/gtkgui/search.py:1266
 msgid "Queue · Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1264 pynicotine/gtkgui/wishes.py:624
+#: pynicotine/gtkgui/search.py:1322 pynicotine/gtkgui/wishes.py:624
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1266 pynicotine/gtkgui/userbrowse.py:1697
+#: pynicotine/gtkgui/search.py:1324 pynicotine/gtkgui/userbrowse.py:1697
 #: pynicotine/gtkgui/wishes.py:624
 msgid "Download"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1295
+#: pynicotine/gtkgui/search.py:1356
+#, python-format
+msgid "shares %(num)s file"
+msgid_plural "shares %(num)s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pynicotine/gtkgui/search.py:1361
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1295
+#: pynicotine/gtkgui/search.py:1361
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1325
+#: pynicotine/gtkgui/search.py:1391
 msgid "Clear Filters"
 msgstr "Eemalda filtrid"
 
-#: pynicotine/gtkgui/search.py:1328
+#: pynicotine/gtkgui/search.py:1394
 msgid "Restore Filters"
 msgstr "Taasta filtrid"
 
-#: pynicotine/gtkgui/search.py:1417
+#: pynicotine/gtkgui/search.py:1483
 #, fuzzy
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr ""
 "Teiste kasutajate jagatud faile ei saa otsida, kuna oled võrguühenduseta."
 
-#: pynicotine/gtkgui/search.py:1677
+#: pynicotine/gtkgui/search.py:1743
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1678
+#: pynicotine/gtkgui/search.py:1744
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2062 pynicotine/gtkgui/userbrowse.py:1683
+#: pynicotine/gtkgui/search.py:2128 pynicotine/gtkgui/userbrowse.py:1683
 msgid "you have it"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2065
+#: pynicotine/gtkgui/search.py:2131
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2082
+#: pynicotine/gtkgui/search.py:2148
 msgid "_Filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2088
+#: pynicotine/gtkgui/search.py:2154
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "_Tulemuste filtrid [%d]"
 
-#: pynicotine/gtkgui/search.py:2090 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2156 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "_Tulemuste filtrid"
 
-#: pynicotine/gtkgui/search.py:2101
+#: pynicotine/gtkgui/search.py:2167
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "%(num)s fail valitud"
 msgstr[1] "%(num)s faili valitud"
 
-#: pynicotine/gtkgui/search.py:2158
+#: pynicotine/gtkgui/search.py:2229
 msgid "Add Wi_sh"
 msgstr "Lisa _soov"
 
-#: pynicotine/gtkgui/search.py:2164
+#: pynicotine/gtkgui/search.py:2235
 msgid "Remove Wi_sh"
 msgstr "Eemalda _soov"
 
-#: pynicotine/gtkgui/search.py:2172
+#: pynicotine/gtkgui/search.py:2243
 msgid "In Wishes"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2172
+#: pynicotine/gtkgui/search.py:2243
 msgid "Save as Wish"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2214
+#: pynicotine/gtkgui/search.py:2285
 msgid "Select User's Results"
 msgstr "Vali kasutaja tulemused"
 
-#: pynicotine/gtkgui/search.py:2341
+#: pynicotine/gtkgui/search.py:2412
 #, python-format
 msgid "Total: %s"
 msgstr "Kokku: %s"
 
-#: pynicotine/gtkgui/search.py:2344 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2415 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "Tulemused"
 
-#: pynicotine/gtkgui/search.py:2357
+#: pynicotine/gtkgui/search.py:2428
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2360
+#: pynicotine/gtkgui/search.py:2431
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2425
+#: pynicotine/gtkgui/search.py:2496
 msgid "Download _File"
 msgstr "Laadi _fail alla"
 
-#: pynicotine/gtkgui/search.py:2425
+#: pynicotine/gtkgui/search.py:2496
 msgid "Download _Files"
 msgstr "Laadi _failid alla"
 
-#: pynicotine/gtkgui/search.py:2429 pynicotine/gtkgui/userbrowse.py:1739
+#: pynicotine/gtkgui/search.py:2500 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download File _To…"
 msgstr "Laadi fail _kataloogi…"
 
-#: pynicotine/gtkgui/search.py:2429 pynicotine/gtkgui/userbrowse.py:1739
+#: pynicotine/gtkgui/search.py:2500 pynicotine/gtkgui/userbrowse.py:1739
 msgid "Download Files _To…"
 msgstr "Laadi failid _kataloogi…"
 
-#: pynicotine/gtkgui/search.py:2441
+#: pynicotine/gtkgui/search.py:2512
 msgid "_Download Folder…"
 msgstr "_Laadi kaust alla…"
 
-#: pynicotine/gtkgui/search.py:2441
+#: pynicotine/gtkgui/search.py:2512
 msgid "_Download Folders…"
 msgstr "_Laadi kaustad alla…"
 
-#: pynicotine/gtkgui/search.py:2447
+#: pynicotine/gtkgui/search.py:2518
 #, python-format
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2546 pynicotine/gtkgui/userbrowse.py:1778
+#: pynicotine/gtkgui/search.py:2617 pynicotine/gtkgui/userbrowse.py:1778
 msgid "Select Destination Folder for Files"
 msgstr "Vali failide sihtkaust"
 

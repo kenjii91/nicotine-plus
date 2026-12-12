@@ -1449,3 +1449,15 @@ button.sd-swatch:checked { box-shadow: 0 0 0 2px var(--sd-win), 0 0 0 4px var(--
 button.sd-swatch-windows { background-color: #0078d4; color: #ffffff; border-radius: 4px; }
 button.sd-swatch-windows image { -gtk-icon-size: 14px; }
 label.sd-settings-row-title { font-size: var(--sd-fs-body); color: var(--sd-t00); }
+/* W-Cerca: «Filters 2» between the field and «Search» */
+button.sd-filters-proxy { min-height: 32px; padding: 0 12px; }
+button.sd-filters-proxy:checked { color: var(--sd-accent); box-shadow: inset 0 0 0 1px var(--sd-accent); }
+/* In the mockups, cards are separated by a gap, never by a line: the paned handles don't draw */
+.sd-main paned > separator, .sd-settings paned > separator {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    border: none;
+    outline: none;
+}
+.sd-summary-sep { min-width: 1px; min-height: 16px; margin: 0 4px; background-color: var(--sd-l4); }

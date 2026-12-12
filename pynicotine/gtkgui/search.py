@@ -133,6 +133,22 @@ class Searches(IconNotebook):
             add_css_class(search_button, "suggested-action")
             add_css_class(search_button, "sd-search-button")
             search_button.connect("clicked", lambda *_args: self.on_search())
+
+            # W-Cerca: «Filters 2» between the field and «Search». Each search has its own filters,
+            # so this button speaks for the search that is open
+            filters_content = Gtk.Box(spacing=8)
+            filters_content.append(Gtk.Image(icon_name="sd-filter-symbolic"))
+            self.sd_filters_label = Gtk.Label(label=_("Filters"))
+            filters_content.append(self.sd_filters_label)
+            self.sd_filters_count = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
+            add_css_class(self.sd_filters_count, "sd-badge")
+            filters_content.append(self.sd_filters_count)
+            self.sd_filters_button = Gtk.ToggleButton(child=filters_content, valign=Gtk.Align.CENTER,
+                                                      margin_start=8, visible=False)
+            add_css_class(self.sd_filters_button, "sd-filters-proxy")
+            self.sd_filters_button.connect("toggled", self._sd_on_filters_proxy_toggled)
+            self.sd_filters_tab = None
+            self.window.search_title.append(self.sd_filters_button)
             self.window.search_title.append(search_button)
             self._sd_arrange_search_field()
 
@@ -294,6 +310,13 @@ class Searches(IconNotebook):
         search_bar.set_margin_start(12)
         search_bar.set_margin_end(12)
 
+        # The field takes all the room up to «Filters» and «Search», as in the mockup
+        widget = entry
+
+        while widget is not None and widget is not window.search_title:
+            widget.set_hexpand(True)
+            widget = widget.get_parent()
+
         history_button = next(iter(self.search_combobox.dropdown), None)
 
         if history_button is not None:
@@ -327,12 +350,42 @@ class Searches(IconNotebook):
 
         # The toolbar itself is shown by the main window; on «Wishes» only its content hides
         toolbar.get_first_child().set_visible(not on_wishes)
+        self.sd_filters_tab = next((tab for tab in self.pages.values() if tab.container is page), None)
+        self.sd_update_filters_proxy()
 
         for tab in self.pages.values():
             if tab.container is page:
                 # The search field shows the search of the tab, as in the mockup
                 self.window.search_entry.set_text(tab.text)
                 break
+
+    def sd_update_filters_proxy(self):
+        """«Filters 2» next to the field shows the filters of the open search."""
+
+        button = getattr(self, "sd_filters_button", None)
+
+        if button is None:
+            return
+
+        tab = self.sd_filters_tab
+        button.set_visible(tab is not None)
+
+        if tab is None:
+            return
+
+        num_filters = tab.num_enabled_filters
+        self.sd_filters_count.set_label(str(num_filters))
+        self.sd_filters_count.set_visible(num_filters > 0)
+
+        if button.get_active() != tab.filters_button.get_active():
+            button.set_active(tab.filters_button.get_active())
+
+    def _sd_on_filters_proxy_toggled(self, button):
+
+        tab = self.sd_filters_tab
+
+        if tab is not None and tab.filters_button.get_active() != button.get_active():
+            tab.filters_button.set_active(button.get_active())
 
     def update_search_tab_count(self, page):
         """«stereolab dots and loops  214», as in the mockup."""
@@ -858,6 +911,14 @@ class Search:
             add_css_class(self.sd_summary_label, "sd-toolbar-summary")
             self.add_wish_button.get_parent().insert_child_after(
                 self.sd_summary_label, self.results_button.get_parent())
+
+            # «Filters» lives next to the search field (W-Cerca)
+            self.filters_button.set_visible(False)
+
+            # A thin line between «214 results · 38 users» and «Save as Wish», as in W-Cerca
+            summary_separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
+            add_css_class(summary_separator, "sd-summary-sep")
+            self.add_wish_button.get_parent().insert_child_after(summary_separator, self.sd_summary_label)
             self._create_filter_chips()
             self._create_new_results_pill()
 
@@ -1288,7 +1349,15 @@ class Search:
         """"Free · 1.4 MiB/s" or "2 queued · 600 KiB/s", only on file rows."""
 
         if not tree_view.get_row_value(row, "filename"):
-            return ""
+            # Folder rows: «shares 12,480 files», when we know it (W-Cerca)
+            watched_user = core.users.watched.get(tree_view.get_row_value(row, "user"))
+            num_files = watched_user.stats.num_files if watched_user is not None else 0
+
+            if not num_files:
+                return ""
+
+            return ngettext("shares %(num)s file", "shares %(num)s files", num_files) % {
+                "num": humanize(num_files)}
 
         num_queued = tree_view.get_row_value(row, "in_queue_data")
         speed = tree_view.get_row_value(row, "speed")
@@ -2103,6 +2172,11 @@ class Search:
             }
         )
 
+        if SOULDIGGER_THEME_ENABLED:
+            # The button next to the field does the job; this one only keeps the state
+            self.filters_button.set_visible(False)
+            self.searches.sd_update_filters_proxy()
+
     def clear_model(self, stored_results=False):
 
         self.initialized = False
@@ -2754,6 +2828,10 @@ class Search:
     def on_toggle_filters(self, *_args):
 
         visible = self.filters_button.get_active()
+
+        if getattr(self.searches, "sd_filters_tab", None) is self:
+            self.searches.sd_update_filters_proxy()
+
         self.filters_container.set_reveal_child(visible)
         config.sections["searches"]["filters_visible"] = visible
 
