@@ -17,6 +17,9 @@ widgets of phase 4.
 import os
 import time
 
+from gi.repository import Gdk
+from gi.repository import Gio
+from gi.repository import GLib
 from gi.repository import Gtk
 
 from pynicotine.accessrequests import GrantDuration
@@ -25,6 +28,8 @@ from pynicotine.core import core
 from pynicotine.events import events
 from pynicotine.gtkgui.application import GTK_API_VERSION
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
+from pynicotine.gtkgui.widgets.columnview import add_unselect_on_empty_click
+from pynicotine.gtkgui.widgets.dialogs import OptionDialog
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
 from pynicotine.gtkgui.sdrequestlib import RequestLibrary
 from pynicotine.gtkgui.widgets.theme import add_css_class
@@ -213,10 +218,23 @@ class MyShares:
 
         top_bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_top=6, margin_bottom=6))
 
-        # W-Comparticions (D-301): the shared folder you're in, and «Add Folder»
-        self.root_button = Gtk.Button(child=self._icon_and_label("sd-folder-symbolic", ""))
-        self.root_button.set_tooltip_text(_("Open in File Manager"))
-        self.root_button.connect("clicked", self.on_open_root_folder)
+        # W-Comparticions (D-301): the shared folder you're in, and «Add Folder». The folder button opens
+        # a menu to open it or stop sharing it (Víctor, 12-12: «how do I remove a folder?», D-313)
+        actions = Gio.SimpleActionGroup()
+
+        for action_name, callback in (("open-folder", self.on_open_folder_action),
+                                      ("stop-sharing", self.on_stop_sharing_action)):
+            action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType.new("s"))
+            action.connect("activate", callback)
+            actions.add_action(action)
+
+        self.container.insert_action_group("myshares", actions)
+
+        root_content = self._icon_and_label("sd-folder-symbolic", "")
+        self.root_label = root_content.get_last_child()
+        root_content.append(Gtk.Image(icon_name="sd-chevron-down-symbolic"))
+        self.root_button = Gtk.MenuButton(child=root_content, tooltip_text=_("Shared folder"))
+        self.root_button.set_create_popup_func(self._update_root_menu)
         top_bar.append(self.root_button)
 
         add_folder_button = Gtk.Button(child=self._icon_and_label("sd-folder-add-symbolic", _("Add Folder")))
@@ -402,6 +420,7 @@ class MyShares:
 
         self.file_view.connect("activate", self.on_file_activated)
         file_scroll = Gtk.ScrolledWindow(child=self.file_view, vexpand=True)
+        add_unselect_on_empty_click(file_scroll, self.file_selection)
 
         # Bottom bar: «Posa candau»
         self.selection_label = _label(css_classes=("heading",), ellipsize=False)
@@ -501,8 +520,7 @@ class MyShares:
         self._update_action_bar()
         return paned
 
-    @staticmethod
-    def _setup_folder_row(_factory, list_item):
+    def _setup_folder_row(self, _factory, list_item):
 
         box = Gtk.Box(spacing=6)
         expander = Gtk.Image(icon_name="sd-chevron-right-symbolic")
@@ -519,6 +537,10 @@ class MyShares:
         box.append(icon)
         box.append(label)
         box.append(lock_icon)
+
+        right_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        right_click.connect("pressed", self.on_folder_row_pressed, list_item)
+        box.add_controller(right_click)
         list_item.set_child(box)
 
     def _bind_folder_row(self, _factory, list_item):
@@ -726,12 +748,71 @@ class MyShares:
         gesture.set_state(Gtk.EventSequenceState.CLAIMED)
         self.refresh_folders()
 
-    def on_open_root_folder(self, *_args):
+    @staticmethod
+    def _create_folder_menu(folder_path):
+
+        menu = Gio.Menu()
+
+        for label, action_name in ((_("Open in File Manager"), "myshares.open-folder"),
+                                   (_("Stop Sharing This Folder…"), "myshares.stop-sharing")):
+            item = Gio.MenuItem.new(label, None)
+            item.set_action_and_target_value(action_name, GLib.Variant("s", folder_path))
+            menu.append_item(item)
+
+        return menu
+
+    def _update_root_menu(self, menu_button):
 
         root_path = self._get_root_path(self.current_folder)
+        menu_button.set_menu_model(self._create_folder_menu(root_path) if root_path else None)
 
-        if root_path:
-            open_folder_path(root_path)
+    def on_folder_row_pressed(self, gesture, _num_press, pos_x, pos_y, list_item):
+        """Right click on a shared folder of the tree: the same menu as the folder button."""
+
+        position = list_item.get_position()
+
+        if position == Gtk.INVALID_LIST_POSITION or position >= len(self.folder_paths):
+            return
+
+        folder_path = self.folder_paths[position][1]
+
+        if folder_path not in self.root_paths:
+            return
+
+        widget = gesture.get_widget()
+        popover = Gtk.PopoverMenu(menu_model=self._create_folder_menu(folder_path), has_arrow=False,
+                                  halign=Gtk.Align.START)
+        popover.set_parent(widget)
+        rectangle = Gdk.Rectangle()
+        rectangle.x, rectangle.y, rectangle.width, rectangle.height = int(pos_x), int(pos_y), 1, 1
+        popover.set_pointing_to(rectangle)
+        popover.connect("closed", lambda *_args: GLib.idle_add(popover.unparent))
+        popover.popup()
+
+    @staticmethod
+    def on_open_folder_action(_action, parameter):
+        open_folder_path(parameter.get_string())
+
+    def on_stop_sharing_action(self, _action, parameter):
+        """Stop sharing a folder (D-313). Nothing is deleted from the computer, and the locks and accesses
+        stay saved: if you share the folder again, they are back."""
+
+        folder_path = parameter.get_string()
+
+        def on_response(*_args):
+            if core.shares.remove_share(folder_path):
+                config.write_configuration()
+                core.shares.rescan_shares()
+
+        OptionDialog(
+            application=self.window.application,
+            title=_("Stop Sharing This Folder?"),
+            message=_("People won't see «%s» any more. Nothing is deleted from your computer, and if you share "
+                      "it again, its locks and accesses will still be there.") % folder_path,
+            buttons=[("cancel", _("_Cancel")), ("ok", _("Stop Sharing"))],
+            destructive_response_id="ok",
+            callback=on_response
+        ).present()
 
     def on_add_folder(self, *_args):
 
@@ -807,7 +888,7 @@ class MyShares:
         if self.current_folder:
             self.path_label.set_text(self._breadcrumb(self.current_folder))
             root_path = self._get_root_path(self.current_folder) or self.current_folder
-            self.root_button.get_child().get_last_child().set_text(root_path)
+            self.root_label.set_text(root_path)
 
             try:
                 with os.scandir(encode_path(self.current_folder, prefix=False)) as entries:

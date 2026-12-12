@@ -209,6 +209,33 @@ class _Cell:
             cell_widget.remove_css_class(css_class)
 
 
+def add_unselect_on_empty_click(scrolled_window, selection):
+    """Click on the empty part of a list (below the rows, or beside them) to clear the selection,
+    as in Windows lists. Ctrl or Shift + click keeps it, to add more rows."""
+
+    def on_pressed(gesture, _num_press, pos_x, pos_y):
+
+        state = gesture.get_current_event_state()
+
+        if state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK):
+            return
+
+        widget = scrolled_window.pick(pos_x, pos_y, Gtk.PickFlags.DEFAULT)
+
+        while widget is not None and widget is not scrolled_window:
+            if widget.get_css_name() in {"row", "header", "scrollbar", "button", "check"}:
+                return
+
+            widget = widget.get_parent()
+
+        selection.unselect_all()
+
+    gesture = Gtk.GestureClick(button=Gdk.BUTTON_PRIMARY)
+    gesture.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+    gesture.connect("pressed", on_pressed)
+    scrolled_window.add_controller(gesture)
+
+
 class ColumnTreeView:
 
     RESORT_DELAY = 1
@@ -334,6 +361,9 @@ class ColumnTreeView:
         click_controller.connect("pressed", self.on_secondary_click)
         self.widget.add_controller(click_controller)
         self.widget.sd_select_row_at = self.select_row_at
+
+        # A click on the empty space under the rows clears the selection, as in Windows (Víctor, 12-12)
+        add_unselect_on_empty_click(parent, self.selection)
 
         Accelerator("<Primary>c", self.widget, self.on_copy_cell_data_accelerator)
         Accelerator("Left", self.widget, self.on_collapse_row_accelerator)
