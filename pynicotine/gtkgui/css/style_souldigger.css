@@ -1120,3 +1120,40 @@ list.sd-settings-sidebar > row { border-radius: 4px; margin: 1px 0; }
 list.sd-settings-sidebar > row:selected { background-color: var(--sd-sel); color: inherit; box-shadow: inset 3px 0 var(--sd-accent); }
 .sd-group-title { font-weight: 600; }
 .sd-settings-card > separator { background-color: var(--sd-l1); min-height: 1px; }
+
+/* First-run assistant (D-153, W-Assistent) */
+.sd-wizard-sidebar { background-color: var(--sd-win); border-right: 1px solid var(--sd-l1); padding: 24px 16px 16px 16px; }
+.sd-wizard-step { padding: 8px; border-radius: 4px; color: var(--sd-t3); }
+.sd-wizard-step.sd-wizard-step-done { color: var(--sd-t0); }
+.sd-wizard-step.sd-wizard-step-current { background-color: var(--sd-sel); color: var(--sd-t00); font-weight: 600; box-shadow: inset 3px 0 var(--sd-accent); }
+.sd-wizard-step-number { min-width: 20px; }
+.sd-wizard-step-done .sd-wizard-step-number { color: var(--sd-accent); }
+.sd-wizard-page { padding: 32px 32px 16px 32px; }
+.sd-wizard-title { font-size: var(--sd-fs-title, 20px); font-weight: 600; color: var(--sd-t00); }
+.sd-wizard-field-title { font-weight: 600; }
+.sd-wizard-note { background-color: var(--sd-card); border: 1px solid var(--sd-l1); border-radius: 8px; padding: 12px; }
+.sd-wizard-footer { padding: 12px 32px 16px 32px; border-top: 1px solid var(--sd-l1); }
+.sd-souldigger-mark { color: var(--sd-accent); }
+button.sd-swatch { border-radius: 16px; padding: 0; min-width: 32px; min-height: 32px; border: 2px solid transparent; }
+button.sd-swatch.sd-swatch-selected { border-color: var(--sd-t00); }
+button.sd-swatch-windows { background-image: linear-gradient(135deg, #0078d4, #6b69d6); color: #ffffff; }
+button.sd-swatch-turquesa { background-color: #2a9d8f; background-image: none; }
+button.sd-swatch-taronja-vinil { background-color: #e8762b; background-image: none; }
+button.sd-swatch-terracota { background-color: #c8664a; background-image: none; }
+button.sd-swatch-mostassa { background-color: #d4a13a; background-image: none; }
+button.sd-swatch-sorra { background-color: #c2a77d; background-image: none; }
+button.sd-swatch-oliva { background-color: #8f9a4b; background-image: none; }
+button.sd-swatch-salvia { background-color: #7fa387; background-image: none; }
+button.sd-swatch-blau-acer { background-color: #5b8db8; background-image: none; }
+button.sd-swatch-lavanda { background-color: #9b8ec4; background-image: none; }
+button.sd-swatch-malva { background-color: #b5739d; background-image: none; }
+button.sd-swatch-cirera { background-color: #b04a5a; background-image: none; }
+button.sd-swatch-pissarra { background-color: #7d8b99; background-image: none; }
+
+/* Guided tour (D-192, W-Visita) */
+popover.sd-tour-popover > contents { padding: 16px 16px 12px 16px; }
+.sd-tour-title { font-weight: 600; font-size: var(--sd-fs-subtitle); color: var(--sd-t00); }
+.sd-tour-dot { min-height: 3px; border-radius: 2px; background-color: var(--sd-l1); }
+.sd-tour-dot.sd-tour-dot-done { background-color: var(--sd-accent); }
+.sd-tour-target { outline: 2px solid var(--sd-accent); outline-offset: -2px; border-radius: 6px; }
+.sd-wizard-page .linked > button:checked { background-color: var(--sd-accent); color: var(--sd-onA); }

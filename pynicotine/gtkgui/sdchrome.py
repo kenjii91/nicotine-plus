@@ -147,14 +147,17 @@ class SouldiggerChrome:
         self.theme_button = Gtk.Button(icon_name="sd-theme-dark-symbolic")
         self.theme_button.connect("clicked", self.on_toggle_theme)
 
-        settings_button = Gtk.Button(icon_name="sd-settings-symbolic", tooltip_text=_("Settings"))
+        self.settings_button = settings_button = Gtk.Button(icon_name="sd-settings-symbolic",
+                                                            tooltip_text=_("Settings"))
         settings_button.set_action_name("app.preferences")
 
         menu = Gio.Menu()
         menu.append(_("Help and Shortcuts"), "app.keyboard-shortcuts")
+        menu.append(_("Guided Tour"), "app.guided-tour")
         menu.append(_("About Souldigger"), "app.about")
         menu.append(_("Quit Souldigger"), "app.quit")
-        more_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("More"), menu_model=menu)
+        self.more_button = more_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("More"),
+                                                        menu_model=menu)
 
         # The bell (D-150)
         from pynicotine.gtkgui.sdbell import ActivityBell

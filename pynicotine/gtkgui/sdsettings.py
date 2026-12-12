@@ -832,6 +832,13 @@ class SouldiggerSettings(Dialog):
     def on_show(self, *_args):
         self.update_values()
 
+    def show_section(self, section_id):
+
+        list_row = self.sidebar_rows.get(section_id)
+
+        if list_row is not None:
+            self.sidebar.select_row(list_row)
+
     def on_section_selected(self, _list_box, list_row):
 
         if list_row is None:

@@ -83,6 +83,7 @@ class Application:
         self.statistics = None
         self.wishlist = None
         self.sd_settings = None
+        self.sd_tour = None
         self.tray_icon = None
         self.spell_checker = None
 
@@ -192,6 +193,7 @@ class Application:
             # Help
             ("keyboard-shortcuts", self.on_keyboard_shortcuts, None, True),
             ("setup-assistant", self.on_fast_configure, None, True),
+            ("guided-tour", self.on_guided_tour, None, True),
             ("transfer-statistics", self.on_transfer_statistics, None, True),
             ("report-bug", self.on_report_bug, None, True),
             ("improve-translations", self.on_improve_translations, None, True),
@@ -740,8 +742,15 @@ class Application:
     def on_fast_configure(self, *_args, invalid_password=False, invalid_username=False):
 
         if self.fast_configure is None:
-            from pynicotine.gtkgui.dialogs.fastconfigure import FastConfigure
-            self.fast_configure = FastConfigure(self)
+            from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+            if SOULDIGGER_THEME_ENABLED:
+                # Souldigger: the first-run assistant in 4 steps (D-153)
+                from pynicotine.gtkgui.sdwizard import SouldiggerWizard
+                self.fast_configure = SouldiggerWizard(self)
+            else:
+                from pynicotine.gtkgui.dialogs.fastconfigure import FastConfigure
+                self.fast_configure = FastConfigure(self)
 
         change_account = invalid_password or invalid_username
         preferences_visible = self.preferences is not None and self.preferences.is_visible()
@@ -756,6 +765,23 @@ class Application:
         self.fast_configure.invalid_username = invalid_username
 
         self.fast_configure.present()
+
+    def on_guided_tour(self, *_args):
+        self.start_tour()
+
+    def start_tour(self):
+        """Souldigger: the guided tour of 8 stops (D-192, D-286)."""
+
+        chrome = getattr(self.window, "sd_chrome", None)
+
+        if chrome is None:
+            return
+
+        if self.sd_tour is None:
+            from pynicotine.gtkgui.sdtour import GuidedTour
+            self.sd_tour = GuidedTour(self.window, chrome)
+
+        self.sd_tour.start()
 
     def on_keyboard_shortcuts(self, *_args):
 
@@ -1177,6 +1203,9 @@ class Application:
 
         if self.sd_settings is not None:
             self.sd_settings.destroy()
+
+        if self.sd_tour is not None:
+            self.sd_tour.destroy()
 
         if self.wishlist is not None:
             self.wishlist.destroy()
