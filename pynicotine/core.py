@@ -50,6 +50,7 @@ if TYPE_CHECKING:
     from pynicotine.sdowned import OwnedFiles
     from pynicotine.sdwishes import Wishes
     from pynicotine.sdactivity import Activity
+    from pynicotine.sdprivacy import Privacy
     from pynicotine.uploads import Uploads
     from pynicotine.userbrowse import UserBrowse
     from pynicotine.userinfo import UserInfo
@@ -65,7 +66,7 @@ class Core:
                  "uploads", "interests", "userbrowse", "userinfo", "buddies", "privatechat",
                  "chatrooms", "pluginhandler", "now_playing", "portmapper", "notifications",
                  "port_checker", "update_checker", "accessrequests", "souldigger", "leechrules", "slowdown",
-                 "filechecker", "ownedfiles", "wishes", "activity", "_network_thread",
+                 "filechecker", "ownedfiles", "wishes", "activity", "privacy", "_network_thread",
                  "cli_interface_address", "cli_listen_port", "cli_rescanning", "enabled_components")
 
     def __init__(self):
@@ -96,6 +97,7 @@ class Core:
         self.ownedfiles: OwnedFiles | None = None
         self.wishes: Wishes | None = None
         self.activity: Activity | None = None
+        self.privacy: Privacy | None = None
 
         self.cli_interface_address: str | None = None
         self.cli_listen_port: int | None = None
@@ -113,7 +115,7 @@ class Core:
                 "notifications", "network_filter", "now_playing", "statistics", "port_checker", "update_checker",
                 "search", "downloads", "uploads", "interests", "userbrowse", "userinfo", "buddies",
                 "chatrooms", "privatechat", "pluginhandler", "accessrequests", "souldigger", "leechrules",
-                "slowdown", "filechecker", "ownedfiles", "wishes", "activity"
+                "slowdown", "filechecker", "ownedfiles", "wishes", "activity", "privacy"
             }
 
         self.enabled_components = enabled_components
@@ -260,6 +262,11 @@ class Core:
             # Souldigger: the activity center, the bell (D-150)
             from pynicotine.sdactivity import Activity
             self.activity = Activity()
+
+        if "privacy" in enabled_components:
+            # Souldigger: the log for errors and new versions on GitHub (D-269, D-273)
+            from pynicotine.sdprivacy import Privacy
+            self.privacy = Privacy()
 
     def _init_signal_handler(self) -> None:
         """Handle Ctrl+C and "kill" exit gracefully."""

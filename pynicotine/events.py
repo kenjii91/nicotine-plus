@@ -198,6 +198,7 @@ EVENT_NAMES = {
     "souldigger-download-finished",
     "souldigger-file-checked",
     "souldigger-wish-downloaded",
+    "souldigger-new-version",
     "souldigger-wish-found",
     "souldigger-wishes-changed",
     "souldigger-folders-changed",

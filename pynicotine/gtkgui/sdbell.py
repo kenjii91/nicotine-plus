@@ -282,6 +282,15 @@ class ActivityBell:
                 lambda: core.privatechat.show_user(username)
             )
 
+        if kind == "version":
+            from pynicotine.utils import open_uri
+            url = data.get("url", "")
+            return (
+                _("New version: %s") % bold("Souldigger " + data.get("version", "")),
+                _("%s · open the download page") % when,
+                lambda: open_uri(url) if url.startswith("https://github.com/") else None
+            )
+
         if kind == "leech":
             return (
                 _("%(user)s shares %(num)s files: uploads denied") % {

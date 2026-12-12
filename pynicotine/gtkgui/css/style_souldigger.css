@@ -1157,3 +1157,10 @@ popover.sd-tour-popover > contents { padding: 16px 16px 12px 16px; }
 .sd-tour-dot.sd-tour-dot-done { background-color: var(--sd-accent); }
 .sd-tour-target { outline: 2px solid var(--sd-accent); outline-offset: -2px; border-radius: 6px; }
 .sd-wizard-page .linked > button:checked { background-color: var(--sd-accent); color: var(--sd-onA); }
+
+/* Help (D-153, W-Estats) and data dialogs (W-Dades) */
+.sd-help-sidebar { border-right: 1px solid var(--sd-l1); }
+.sd-help-heading { font-weight: 600; font-size: var(--sd-fs-subtitle); color: var(--sd-t00); }
+.sd-help-item { padding: 8px 0; border-top: 1px solid var(--sd-l1); }
+.sd-help-key { font-family: monospace; color: var(--sd-t00); }
+textview.sd-report-text { border: 1px solid var(--sd-l1); border-radius: 4px; }

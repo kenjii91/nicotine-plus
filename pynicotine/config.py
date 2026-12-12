@@ -269,6 +269,7 @@ class Config:
                 "public_interest": False,
                 "check_updates": True,  # D-150, D-269: once a day, on Souldigger's GitHub releases
                 "beta_updates": False,  # D-280: only offered to who already has a test version
+                "notified_version": "",
                 "min_shared_files": 10,
                 "own_minimum_grace_days": 30,
                 "leecher_message": ("Hey, Soulseek works because we all share. Share at least %files% files "
@@ -317,6 +318,7 @@ class Config:
             "logging": {
                 "debug": False,
                 "debugmodes": [],
+                "sd_error_log": True,  # Souldigger (D-273): the log for errors, 7 days, only here
                 "debuglogsdir": os.path.join(log_folder_path, "debug"),
                 "logcollapsed": True,
                 "transferslogsdir": os.path.join(log_folder_path, "transfers"),

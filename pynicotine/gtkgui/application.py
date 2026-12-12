@@ -84,6 +84,7 @@ class Application:
         self.wishlist = None
         self.sd_settings = None
         self.sd_tour = None
+        self.sd_help = None
         self.tray_icon = None
         self.spell_checker = None
 
@@ -783,7 +784,39 @@ class Application:
 
         self.sd_tour.start()
 
+    def show_help(self, topic_id=None):
+        """Souldigger: the basic help, F1 (D-153)."""
+
+        if self.sd_help is None:
+            from pynicotine.gtkgui.sdhelp import HelpDialog
+            self.sd_help = HelpDialog(self)
+
+        self.sd_help.pending_topic = topic_id
+
+        if self.sd_help.is_visible():
+            self.sd_help.show_topic(topic_id or "soulseek")
+
+        self.sd_help.present()
+
+    def show_report_error(self, extra=None):
+        """Souldigger: «Report an Error» (D-273)."""
+
+        from pynicotine.gtkgui.sddata import ReportErrorDialog
+        ReportErrorDialog(self, extra=extra).present()
+
+    def show_delete_data(self):
+        """Souldigger: «Delete My Data» (D-271)."""
+
+        from pynicotine.gtkgui.sddata import DeleteDataDialog
+        DeleteDataDialog(self).present()
+
     def on_keyboard_shortcuts(self, *_args):
+
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED:
+            self.show_help()
+            return
 
         if self.shortcuts is None:
             from pynicotine.gtkgui.dialogs.shortcuts import Shortcuts
@@ -805,8 +838,14 @@ class Application:
 
         self.statistics.present()
 
-    @staticmethod
-    def on_report_bug(*_args):
+    def on_report_bug(self, *_args):
+
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED:
+            self.show_report_error()
+            return
+
         open_uri(pynicotine.__issue_tracker_url__)
 
     @staticmethod
@@ -985,6 +1024,15 @@ class Application:
 
         loop, error = data
 
+        if response_id == "sd_report":
+            # Souldigger (D-273): the same dialog as «Report an Error», with the error in it
+            from pynicotine.gtkgui.sddata import ReportErrorDialog
+
+            report_dialog = ReportErrorDialog(self, extra=error)
+            report_dialog.close_callback = lambda *_args: self._show_critical_error_dialog(error, loop)
+            report_dialog.present()
+            return
+
         if response_id == "copy_report_bug":
             from pynicotine.gtkgui.widgets import clipboard
 
@@ -999,6 +1047,23 @@ class Application:
     def _show_critical_error_dialog(self, error, loop):
 
         from pynicotine.gtkgui.widgets.dialogs import OptionDialog
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED:
+            OptionDialog(
+                application=self,
+                title=_("Souldigger Has to Close"),
+                message=_("Something went wrong and Souldigger needs to close. If you tell us, we can fix it: "
+                          "«Report the Error» shows you exactly what would be sent."),
+                long_message=error,
+                buttons=[
+                    ("quit", _("_Close Souldigger")),
+                    ("sd_report", _("_Report the Error…"))
+                ],
+                callback=self._show_critical_error_dialog_response,
+                callback_data=(loop, error)
+            ).present()
+            return
 
         OptionDialog(
             application=self,
@@ -1045,6 +1110,10 @@ class Application:
         error = (f"Nicotine+ Version: {pynicotine.__version__}\nGTK Version: {gtk_version}\n"
                  f"Python Version: {sys.version.split()[0]} ({sys.platform})\n\n"
                  f"Type: {exc_type}\nValue: {exc_value}\nTraceback: {''.join(format_tb(exc_traceback))}")
+
+        if core.privacy is not None:
+            core.privacy.error_log.add_crash(error)
+
         self._show_critical_error_dialog(error, loop)
 
         # Keep dialog open if error occurs on startup
@@ -1206,6 +1275,9 @@ class Application:
 
         if self.sd_tour is not None:
             self.sd_tour.destroy()
+
+        if self.sd_help is not None:
+            self.sd_help.destroy()
 
         if self.wishlist is not None:
             self.wishlist.destroy()

@@ -26,6 +26,7 @@ from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.slskmessages import UserStatus
 from pynicotine.utils import humanize
 from pynicotine.utils import open_folder_path
+from pynicotine.sdprivacy import DONATION_URL
 from pynicotine.utils import open_uri
 
 SOURCE_URL = "https://github.com/kenjii91/nicotine-plus"
@@ -162,6 +163,12 @@ def _apply_css():
 
     from pynicotine.gtkgui.widgets.theme import update_souldigger_css
     update_souldigger_css()
+
+
+def _get_version():
+
+    from pynicotine.sdprivacy import SOULDIGGER_VERSION
+    return f"{SOULDIGGER_VERSION} · Nicotine+ {pynicotine.__version__}"
 
 
 def _get_privilege_days():
@@ -601,6 +608,13 @@ class SouldiggerSettings(Dialog):
             Row("switch", _("Save the transfer history"), _("All downloads and uploads, with date and user"),
                 "logging", "transfers"),
             Row("button", _("Logs folder"), "", button=_("Open"), callback=self.on_open_logs),
+            Row("switch", _("Save a log for errors"),
+                _("Only what the program does, never chats. 7 days, and only on this computer. If something "
+                  "fails, «Report an Error» can add it"), "logging", "sd_error_log"),
+            group(_("Your Data")),
+            Row("button", _("Delete my data"),
+                _("Settings, database, backups and logs of this computer. Your music is never touched"),
+                button=_("Delete My Data…"), callback=self.on_delete_data),
             ADVANCED,
             group(_("Plugins")),
             Row("switch", _("Enable plugins"),
@@ -613,7 +627,7 @@ class SouldiggerSettings(Dialog):
 
         about = [
             Row("label", _("Souldigger"), _("A Soulseek client to discover music"),
-                get=lambda: pynicotine.__version__),
+                get=_get_version),
             Row("button", _("Updates"), "", button=_("Check for New Versions"), callback=self.on_check_updates),
             group(_("Credits")),
             Row("note", _("Souldigger wouldn't exist without the work of the people who made Nicotine+, and "
@@ -637,9 +651,18 @@ class SouldiggerSettings(Dialog):
                   "you go first in everyone's queues. It's done on the official Soulseek website and Souldigger "
                   "gets nothing from it"), button=_("Open slsknet.org"),
                 callback=lambda *_args: core.users.request_check_privileges(should_open_url=True)),
+            # D-261 to D-264: only when there's a donation link
+            *([group(_("Support Souldigger")),
+               Row("button", _("Make a donation"),
+                   _("Souldigger is free and open source. A donation doesn't put you ahead in any queue: it's just "
+                     "a way of saying thank you"), button=_("Open GitHub Sponsors"),
+                   callback=lambda *_args: open_uri(DONATION_URL))] if DONATION_URL else []),
             group(_("Help and Suggestions")),
             Row("button", _("Help and keyboard shortcuts"), _("A short guide to Soulseek and all the shortcuts (F1)"),
-                button=_("Open the Help"), callback=self.on_help)
+                button=_("Open the Help"), callback=self.on_help),
+            Row("button", _("Something doesn't work?"),
+                _("We prepare a report you can read before sending it. Nothing is sent by itself"),
+                button=_("Report an Error…"), callback=self.on_report_error)
         ]
 
         return [
@@ -1019,10 +1042,16 @@ class SouldiggerSettings(Dialog):
         self.application.window.search.clear_search_history()
 
     def on_privacy_help(self):
-        self.on_help()
+        self.application.show_help("privacy")
 
     def on_help(self):
-        self.application.lookup_action("keyboard-shortcuts").activate()
+        self.application.show_help()
+
+    def on_delete_data(self):
+        self.application.show_delete_data()
+
+    def on_report_error(self):
+        self.application.show_report_error()
 
     def on_change_password(self):
 
@@ -1063,5 +1092,29 @@ class SouldiggerSettings(Dialog):
 
     def on_check_updates(self):
 
-        if core.update_checker is not None:
-            core.update_checker.check()
+        if core.privacy is None:
+            return
+
+        from pynicotine.events import events
+
+        def on_result(new_version, error, force):
+
+            events.disconnect("souldigger-new-version", on_result)
+
+            if not force:
+                return
+
+            from pynicotine.gtkgui.widgets.dialogs import MessageDialog
+
+            if error:
+                message = _("We couldn't ask GitHub. Check your connection and try again later.")
+            elif new_version:
+                message = _("Souldigger %s is out. It doesn't install by itself: the download page is in the "
+                            "bell.") % new_version[0]
+            else:
+                message = _("You have the latest version.")
+
+            MessageDialog(application=self.application, title=_("Updates"), message=message).present()
+
+        events.connect("souldigger-new-version", on_result)
+        core.privacy.updates.check(force=True)
