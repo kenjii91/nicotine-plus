@@ -40,7 +40,6 @@ from pynicotine.gtkgui.widgets.columnview import format_quality
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
 from pynicotine.gtkgui.widgets.treeview import create_grouping_menu
 from pynicotine.slskmessages import TransferRejectReason
-from pynicotine.sddb import TO_LISTEN_TAG
 from pynicotine.transfers import Transfer
 from pynicotine.transfers import TransferStatus
 from pynicotine.utils import UINT64_LIMIT
@@ -264,7 +263,6 @@ class Transfers:
         self.sd_show = "all"
         self.sd_show_chips = {}
         self.sd_search_entry = None
-        self.sd_to_listen = None
         self.sd_pending_clear = None
         self.sd_undo_revealer = None
         self.sd_undo_label = None
@@ -423,10 +421,10 @@ class Transfers:
             "status": {"position": 3, "width": 170, "use_markup": True, "text_callback": self.get_status_markup},
             "percent": {"title": _("Progress"), "position": 4, "width": 100},
             "speed": {"position": 5, "width": 80},
-            **({"to_listen": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
-                              "position": 6, "width": 170, "label_callback": self.get_to_listen_button,
-                              "click_callback": self.on_to_listen_clicked,
-                              "css_classes": ("sd-row-tag-on", "sd-row-tag-off", "sd-row-neutral")}}
+            **({"find_missing": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
+                                 "position": 6, "width": 170, "label_callback": self.get_find_missing_button,
+                                 "click_callback": self.on_find_missing_clicked,
+                                 "css_classes": ("sd-row-neutral",)}}
                if self.type == "download" else {}),
             "sd_more": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
                         "position": 7, "width": 40, "label_callback": self._get_sd_more_button,
@@ -563,19 +561,11 @@ class Transfers:
         """Clear transfers (all, of some statuses, or the given ones). They disappear
         from the list at once, and stay in Souldigger for a few seconds, for «Undo»."""
 
-        bulk_clear = transfers is None
-
         if transfers is None:
             transfers = self._get_core_transfers().values()
 
         transfers = [transfer for transfer in transfers
                      if isinstance(transfer, Transfer) and (not statuses or transfer.status in statuses)]
-
-        if bulk_clear and self.sd_to_listen:
-            # «Clear Finished» and the like leave albums marked «To Listen» in the list.
-            # Only «Remove» (with the album selected) takes them away.
-            transfers = [transfer for transfer in transfers
-                         if self._get_album_local_path([transfer]) not in self.sd_to_listen]
 
         if not self.sd_albums or self.sd_undo_revealer is None:
             self._commit_clear(transfers)
@@ -650,7 +640,7 @@ class Transfers:
         """Ctrl+Z: bring back what was just cleared."""
         return self.on_undo_clear()
 
-    # «Show: All / To Listen / Incomplete Albums» and the search field (D-090) #
+    # «Show: All / Incomplete Albums» and the search field (D-090) #
 
     def create_show_bar(self):
 
@@ -664,7 +654,7 @@ class Transfers:
 
         group = None
 
-        for show_id in ("all", "to_listen", "incomplete"):
+        for show_id in ("all", "incomplete"):
             chip = Gtk.ToggleButton(valign=Gtk.Align.CENTER, active=(show_id == "all"))
             add_css_class(chip, "sd-chip")
 
@@ -723,25 +713,6 @@ class Transfers:
         return album[1] if album else []
 
     @staticmethod
-    def _get_album_local_path(transfers):
-        """Where the album is downloaded: what «To Listen» marks."""
-
-        for transfer in transfers:
-            if transfer.folder_path:
-                return transfer.folder_path
-
-        if not transfers:
-            return None
-
-        # Downloaded to the default folder
-        transfer = transfers[0]
-        return core.downloads.get_folder_destination(transfer.username, transfer.virtual_path.rpartition("\\")[0])
-
-    @staticmethod
-    def _is_album_finished(transfers):
-        return bool(transfers) and all(transfer.status == TransferStatus.FINISHED for transfer in transfers)
-
-    @staticmethod
     def is_album_incomplete(transfers):
         return Transfers._count_missing(transfers) > 0
 
@@ -766,9 +737,6 @@ class Transfers:
             # Rows that aren't albums (e.g. while switching modes)
             return True
 
-        if self.sd_show == "to_listen" and self._get_album_local_path(transfers) not in (self.sd_to_listen or ()):
-            return False
-
         if self.sd_show == "incomplete" and not self.is_album_incomplete(transfers):
             return False
 
@@ -790,20 +758,6 @@ class Transfers:
         if not self.sd_show_chips:
             return
 
-        if self.sd_to_listen is None:
-            # The database opens after the window is built
-            database = self.get_database()
-
-            if database is None:
-                return
-
-            self.sd_to_listen = set(database.get_tagged(TO_LISTEN_TAG))
-            self.tree_view.refilter()
-
-            for iterator, _children in self.paths.values():
-                for cell in iterator.cells:
-                    cell.update()
-
         albums = [self.get_album_transfers(iterator) for iterator, _children in self.paths.values()]
         incomplete = frozenset(id(transfers) for transfers in albums if self.is_album_incomplete(transfers))
 
@@ -819,10 +773,9 @@ class Transfers:
         self.sd_num_albums = len(albums)
         counts = {
             "all": len(albums),
-            "to_listen": sum(1 for transfers in albums if self._get_album_local_path(transfers) in self.sd_to_listen),
             "incomplete": len(incomplete)
         }
-        labels = {"all": _("All"), "to_listen": _("To Listen"), "incomplete": _("Incomplete Albums")}
+        labels = {"all": _("All"), "incomplete": _("Incomplete Albums")}
 
         for show_id, chip in self.sd_show_chips.items():
             text = f"{labels[show_id]}  {humanize(counts[show_id])}"
@@ -847,23 +800,17 @@ class Transfers:
         self.sd_search_entry.grab_focus()
         return True
 
-    def get_to_listen_button(self, _view, row):
-        """Album rows: the «To Listen» mark when it's on, or to put it on a finished album."""
+    def get_find_missing_button(self, _view, row):
+        """Album rows with missing files: «Find Missing»."""
 
         transfers = self.get_album_transfers(row)
 
         if not transfers:
             return "", None
 
-        if self._get_album_local_path(transfers) in (self.sd_to_listen or ()):
-            return _("To Listen"), "sd-row-tag-on", "sd-headphones-symbolic"
-
         if self._count_missing(transfers):
             # Neutral button with a magnifier, as in the mockup (PC review M9)
             return _("Find Missing"), "sd-row-neutral", "sd-search-symbolic"
-
-        if self._is_album_finished(transfers):
-            return _("To Listen"), "sd-row-tag-off", "sd-headphones-symbolic"
 
         return "", None
 
@@ -899,39 +846,12 @@ class Transfers:
     def search_album(self, folder_path, transfers):
         """Downloads search the album again; uploads don't."""
 
-    def on_to_listen_clicked(self, _view, row):
+    def on_find_missing_clicked(self, _view, row):
 
         transfers = self.get_album_transfers(row)
 
-        if (self._count_missing(transfers)
-                and self._get_album_local_path(transfers) not in (self.sd_to_listen or ())):
+        if self._count_missing(transfers):
             self.find_missing(transfers)
-            return
-
-        local_path = self._get_album_local_path(transfers)
-        database = self.get_database()
-
-        if local_path is None or self.sd_to_listen is None:
-            return
-
-        if local_path in self.sd_to_listen:
-            self.sd_to_listen.discard(local_path)
-
-            if database is not None:
-                database.remove_tag(local_path, TO_LISTEN_TAG)
-        else:
-            self.sd_to_listen.add(local_path)
-
-            if database is not None:
-                database.add_tag(local_path, TO_LISTEN_TAG)
-
-        for cell in row.cells:
-            cell.update()
-
-        self.update_show_chips()
-
-        if self.sd_show == "to_listen":
-            self.tree_view.refilter()
 
     def update_album_summary(self):
 

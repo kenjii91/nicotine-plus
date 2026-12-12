@@ -43,7 +43,8 @@ class ChatSidebar:
         for action_name, callback in (("leave-room", self.on_leave_room_action),
                                       ("close-chat", self.on_close_chat_action),
                                       ("toggle-mute", self.on_toggle_mute_action),
-                                      ("browse-user", self.on_browse_user_action)):
+                                      ("browse-user", self.on_browse_user_action),
+                                      ("view-profile", self.on_view_profile_action)):
             action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType("s"))
             action.connect("activate", callback)
             actions.add_action(action)
@@ -473,6 +474,9 @@ class ChatSidebar:
             menu = create_room_menu(name)
         else:
             menu = Gio.Menu()
+            item = Gio.MenuItem.new(_("View Profile"), None)
+            item.set_action_and_target_value("sdchat.view-profile", GLib.Variant("s", name))
+            menu.append_item(item)
             item = Gio.MenuItem.new(_("Browse Files"), None)
             item.set_action_and_target_value("sdchat.browse-user", GLib.Variant("s", name))
             menu.append_item(item)
@@ -499,6 +503,10 @@ class ChatSidebar:
     @staticmethod
     def on_browse_user_action(_action, parameter):
         core.userbrowse.browse_user(parameter.get_string())
+
+    @staticmethod
+    def on_view_profile_action(_action, parameter):
+        core.userinfo.show_user(parameter.get_string())
 
     @staticmethod
     def on_close_chat_action(_action, parameter):
@@ -577,15 +585,23 @@ class ChatSidebar:
             core.chatrooms.show_room(room_name, is_private=True)
 
 
-def create_chat_header(name):
-    """«indie  7 people» at the top of a room or a conversation."""
+def create_chat_header(name, username=None):
+    """«indie  7 people» at the top of a room or a conversation. In a conversation, the
+    name is a link to the person's profile."""
 
     header = Gtk.Box(spacing=8, visible=True)
     add_css_class(header, "sd-chat-header")
 
     name_label = Gtk.Label(label=name, xalign=0, ellipsize=3, visible=True)
     add_css_class(name_label, "sd-chat-header-name")
-    header.append(name_label)
+
+    if username is None:
+        header.append(name_label)
+    else:
+        name_button = Gtk.Button(child=name_label, has_frame=False, visible=True, tooltip_text=_("View Profile"))
+        add_css_class(name_button, "sd-chat-header-link")
+        name_button.connect("clicked", lambda *_args: core.userinfo.show_user(username))
+        header.append(name_button)
 
     count_label = Gtk.Label(xalign=0, hexpand=True, visible=True)
     add_css_class(count_label, "sd-chat-header-info")

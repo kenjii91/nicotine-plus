@@ -1240,6 +1240,10 @@ class ChatRoom:
 
         self.users_list_view.widget.set_headers_visible(False)
 
+        # One click on someone opens their profile; the right click keeps the full menu
+        self.users_list_view.widget.set_activate_on_single_click(True)
+        self.users_list_view.widget.set_tooltip_text(None)
+
         for column in self.users_list_view.widget.get_columns():
             if getattr(column, "id", None) == "country":
                 column.set_visible(False)

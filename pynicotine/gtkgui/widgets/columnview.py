@@ -93,7 +93,7 @@ class _Cell:
 
             self.button_label.set_visible(bool(label))
 
-            # Optional icon before the text, e.g. the headphones of «To Listen»
+            # Optional icon before the text, e.g. the magnifier of «Find Missing»
             icon_name = icon_name[0] if icon_name else None
             self.button_image.set_visible(bool(icon_name))
             self.button_image.set_from_icon_name(icon_name)
@@ -315,7 +315,7 @@ class ColumnTreeView:
         self._row_sorter = Gtk.TreeListRowSorter.new(self._sorter)
         self.sort_model = Gtk.SortListModel(model=self.tree_model, sorter=self._row_sorter)
 
-        # Optional filter on root rows (e.g. «Show: To Listen»); children follow their root row
+        # Optional filter on root rows (e.g. «Show: Incomplete Albums»); children follow their root row
         self._root_filter_callback = None
         self.hidden_rows = set()
         self._filter = Gtk.CustomFilter.new(self._filter_tree_row)

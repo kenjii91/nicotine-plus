@@ -69,6 +69,7 @@ class SouldiggerChrome:
 
         self._create_header_bar()
         self._create_tab_row()
+        self._align_toolbars()
         self._create_sub_switchers()
         self._arrange_status_bar()
         self._arrange_empty_states()
@@ -427,6 +428,17 @@ class SouldiggerChrome:
         self.theme_button.set_icon_name("sd-theme-dark-symbolic" if is_dark else "sd-theme-light-symbolic")
         self.theme_button.set_tooltip_text(_("Light Mode") if is_dark else _("Dark Mode"))
 
+    def _align_toolbars(self):
+        """The fields and buttons of each page's top bar start where the card under them starts
+        (12 px from the window edge), as in the mockup."""
+
+        for tab in self.window.tabs.values():
+            toolbar_content = next(iter(tab.toolbar), None)
+
+            if toolbar_content is not None:
+                toolbar_content.set_margin_start(12)
+                toolbar_content.set_margin_end(12)
+
     # Pages that share a tab #
 
     def _create_sub_switchers(self):
@@ -441,8 +453,8 @@ class SouldiggerChrome:
                 if tab is None:
                     continue
 
-                # 24 px from the window edge, as in the mockup (PC review M7)
-                switcher = Gtk.Box(valign=Gtk.Align.CENTER, margin_start=14)
+                # Text 24 px from the window edge, as in the mockup (PC review M7)
+                switcher = Gtk.Box(valign=Gtk.Align.CENTER)
                 add_css_class(switcher, "sd-subtabs")
                 buttons = {}
 

@@ -202,7 +202,8 @@ class MyShares:
 
         # As in the mockup: two text tabs on the left, and «Peticions d'accés» with
         # its counter on the right
-        self.top_bar = top_bar = Gtk.Box(spacing=12)
+        # Tab text 24 px from the window edge, like the other pages
+        self.top_bar = top_bar = Gtk.Box(spacing=12, margin_start=4)
         top_bar.add_css_class("sd-compact-bar")  # 26 px buttons, as in the mockup (PC test M3)
         self.previous_view = "files"
         self.view_buttons = {}

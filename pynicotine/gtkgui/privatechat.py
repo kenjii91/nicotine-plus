@@ -369,7 +369,7 @@ class PrivateChat:
             # As in the mockup W-Xat (D-295): a header with the person, the conversation in a card
             from pynicotine.gtkgui.sdchat import create_chat_header
 
-            header, self.sd_status_label = create_chat_header(username)
+            header, self.sd_status_label = create_chat_header(username, username=username)
             self.update_sd_status()
             content = self.container.get_first_child()
             content.prepend(header)
