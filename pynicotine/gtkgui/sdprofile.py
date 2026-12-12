@@ -39,6 +39,10 @@ NOT_ARTIST_PATTERN = re.compile(
     r"^(v\W*a\W*|vv\W*aa\W*|various(\s+artists?)?|varios(\s+artistas)?|diversos(\s+artistes)?|"
     r"compilations?|soundtracks?|ost|unknown(\s+artist)?|desconegut)$", re.IGNORECASE)
 NUMBERED_FOLDER_PATTERN = re.compile(r"^\s*\d+\s*[.)\-_]\s*")
+# «[2020] VA», «(2018) V.A.», «2016 - Various»: a year or a number in front doesn't make it an artist
+LEADING_YEAR_PATTERN = re.compile(r"^\s*(?:[\[(]\s*\d+\s*[\])]|\d{4}\s*[-–.]?)\s*")
+COMPILATION_WORD_PATTERN = re.compile(r"(?:^|[\s\[\]()_.-])(?:v\.?\s?a\.?|various|varios|diversos)(?:$|[\s\[\]()_.-])",
+                                      re.IGNORECASE)
 
 
 def _get_database():
@@ -117,7 +121,12 @@ def is_artist_name(name):
     """False for compilations, numbered folders and empty names."""
 
     name = (name or "").strip()
-    return bool(name) and not NOT_ARTIST_PATTERN.match(name) and not NUMBERED_FOLDER_PATTERN.match(name)
+
+    if not name or NUMBERED_FOLDER_PATTERN.match(name):
+        return False
+
+    name = LEADING_YEAR_PATTERN.sub("", name).strip()
+    return bool(name) and not NOT_ARTIST_PATTERN.match(name) and not COMPILATION_WORD_PATTERN.search(name)
 
 
 def _artist_and_album_from_path(virtual_path):
@@ -149,12 +158,13 @@ def _artist_from_folder_name(folder_name):
     if " - " not in folder_name:
         return None
 
-    artist = folder_name.partition(" - ")[0].strip()
+    artist = LEADING_YEAR_PATTERN.sub("", folder_name.partition(" - ")[0]).strip()
     return artist if is_artist_name(artist) else None
 
 
 def read_folder_artist(file_path):
-    """The album artist (or the artist) in the tags of a file, or None for compilations and untagged files."""
+    """The album artist (or the artist) in the tags of a file; "" for compilations (then the folder name isn't
+    used either: «[2020] VA» isn't an artist); None when the file has no artist tags or can't be read."""
 
     from pynicotine.external.tinytag import TinyTag  # pylint: disable=import-outside-toplevel
     from pynicotine.utils import encode_path  # pylint: disable=import-outside-toplevel
@@ -173,7 +183,7 @@ def read_folder_artist(file_path):
 
         if value:
             # «Various Artists» as album artist: the track artist would only give one of many
-            return None
+            return ""
 
     return None
 
@@ -234,6 +244,145 @@ def describe_result(row):
         return _("Cancelled by the user"), "dim"
 
     return _("Failed"), "dim"
+
+
+_FOLDER_ARTISTS = {}     # shared folder (real path): artist from the tags, or None
+_ARTIST_READING = {"thread": None, "callbacks": [], "pending": False}
+
+
+def own_artists_pending():
+    """True while the tags of your shares are still being read."""
+    return _ARTIST_READING["pending"]
+
+
+def get_own_top_artists(limit, on_read=None):
+    """Files per artist in your shares: the artist from the tags of one file per folder (read in a thread;
+    on_read is called when it's done), or «Artist - Album» in the folder name. Folders without either don't
+    count, so compilations and genre folders don't show up as artists. Used by the profile and by Discover."""
+
+    file_paths = getattr(core.shares, "file_path_index", None) if core.shares is not None else None
+
+    if not file_paths:
+        return []
+
+    folders = {}
+
+    for file_path in file_paths:
+        folder_path = os.path.dirname(file_path)
+        folder = folders.get(folder_path)
+
+        if folder is None:
+            folder = folders[folder_path] = [0, None]
+
+        folder[0] += 1
+
+        if folder[1] is None and file_path.rpartition(".")[2].lower() in AUDIO_EXTENSIONS:
+            folder[1] = file_path
+
+    missing = {folder_path: audio_file for folder_path, (_count, audio_file) in folders.items()
+               if audio_file is not None and folder_path not in _FOLDER_ARTISTS}
+
+    _ARTIST_READING["pending"] = bool(missing)
+
+    if missing:
+        _read_folder_artists(missing, on_read)
+
+    counts = Counter()
+
+    for folder_path, (count, _audio_file) in folders.items():
+        artist = _FOLDER_ARTISTS.get(folder_path)
+
+        if artist is None:
+            artist = _artist_from_folder_name(os.path.basename(folder_path))
+
+        if artist:
+            counts[artist] += count
+
+    return counts.most_common(limit)
+
+
+def _read_folder_artists(missing, on_read):
+
+    if on_read is not None and on_read not in _ARTIST_READING["callbacks"]:
+        _ARTIST_READING["callbacks"].append(on_read)
+
+    thread = _ARTIST_READING["thread"]
+
+    if thread is not None and thread.is_alive():
+        return
+
+    def read():
+        found = {}
+
+        for index, (folder_path, audio_file) in enumerate(missing.items()):
+            found[folder_path] = read_folder_artist(audio_file) if index < 5000 else None
+
+        GLib.idle_add(_folder_artists_read, found)
+
+    thread = _ARTIST_READING["thread"] = threading.Thread(target=read, name="SouldiggerArtists", daemon=True)
+    thread.start()
+
+
+def _folder_artists_read(found):
+
+    _FOLDER_ARTISTS.update(found)
+    callbacks = _ARTIST_READING["callbacks"]
+    _ARTIST_READING["callbacks"] = []
+
+    for callback in callbacks:
+        callback()
+
+    return False
+
+
+class ProportionalStrip(Gtk.Widget):
+    """The bar of formats: one coloured piece per format, as wide as its share. Made of widgets, not drawn
+    with cairo: the Windows build has no cairo for Python, and drawing made Souldigger close (PC review)."""
+
+    __gtype_name__ = "SouldiggerProportionalStrip"
+
+    def __init__(self, fractions):
+
+        super().__init__(hexpand=True, overflow=Gtk.Overflow.HIDDEN)
+        self.fractions = fractions
+
+        for index, _fraction in enumerate(fractions):
+            piece = Gtk.Box()
+            add_css_class(piece, f"sd-format-{index}")
+            piece.set_parent(self)
+
+    def do_measure(self, orientation, _for_size):
+
+        if orientation == Gtk.Orientation.VERTICAL:
+            return 8, 8, -1, -1
+
+        return 0, 0, -1, -1
+
+    def do_size_allocate(self, width, height, _baseline):
+
+        from gi.repository import Graphene  # pylint: disable=import-outside-toplevel
+        from gi.repository import Gsk  # pylint: disable=import-outside-toplevel
+
+        position = 0.0
+        piece = self.get_first_child()
+
+        for fraction in self.fractions:
+            if piece is None:
+                break
+
+            part_width = width * fraction
+            point = Graphene.Point()
+            point.x = round(position)
+            point.y = 0
+            piece.allocate(max(1, round(position + part_width) - round(position) - 2), height, -1,
+                           Gsk.Transform().translate(point))
+            position += part_width
+            piece = piece.get_next_sibling()
+
+    def do_dispose(self):
+
+        while (piece := self.get_first_child()) is not None:
+            piece.unparent()
 
 
 class HistoryData:
@@ -335,8 +484,6 @@ class OwnProfileView:
         self.data = None
         self.genres = {}            # local path: genre, read from the files' tags in a thread
         self._genre_thread = None
-        self.folder_artists = {}    # shared folder (real path): artist from the tags, or None
-        self._artist_thread = None
         self.history_filter = ""
         self.about_label = None
         self._history_rows = []
@@ -770,69 +917,12 @@ class OwnProfileView:
         return content
 
     def _get_own_top_artists(self):
-        """Files per artist in your shares: the artist from the tags of one file per folder (read in a thread,
-        then the page is drawn again), or «Artist - Album» in the folder name. Folders without either don't
-        count, so compilations and genre folders don't show up as artists."""
+        return get_own_top_artists(6, self._on_folder_artists_read)
 
-        file_paths = getattr(core.shares, "file_path_index", None) if core.shares is not None else None
-
-        if not file_paths:
-            return []
-
-        folders = {}
-
-        for file_path in file_paths:
-            folder_path = os.path.dirname(file_path)
-            folder = folders.get(folder_path)
-
-            if folder is None:
-                folder = folders[folder_path] = [0, None]
-
-            folder[0] += 1
-
-            if folder[1] is None and file_path.rpartition(".")[2].lower() in AUDIO_EXTENSIONS:
-                folder[1] = file_path
-
-        missing = {folder_path: audio_file for folder_path, (_count, audio_file) in folders.items()
-                   if audio_file is not None and folder_path not in self.folder_artists}
-
-        if missing:
-            self._read_folder_artists(missing)
-
-        counts = Counter()
-
-        for folder_path, (count, _audio_file) in folders.items():
-            artist = self.folder_artists.get(folder_path) or _artist_from_folder_name(os.path.basename(folder_path))
-
-            if artist:
-                counts[artist] += count
-
-        return counts.most_common(6)
-
-    def _read_folder_artists(self, missing):
-
-        if self._artist_thread is not None and self._artist_thread.is_alive():
-            return
-
-        def read():
-            found = {}
-
-            for index, (folder_path, audio_file) in enumerate(missing.items()):
-                found[folder_path] = read_folder_artist(audio_file) if index < 5000 else None
-
-            GLib.idle_add(self._folder_artists_read, found)
-
-        self._artist_thread = threading.Thread(target=read, name="SouldiggerArtists", daemon=True)
-        self._artist_thread.start()
-
-    def _folder_artists_read(self, found):
-
-        self.folder_artists.update(found)
+    def _on_folder_artists_read(self):
 
         if self.page_id == "profile" and self.widget.get_mapped():
             self.refresh()
-
-        return False
 
     def on_edit_about(self, *_args):
 
@@ -1262,30 +1352,14 @@ class OwnProfileView:
         legend = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=12, row_spacing=4,
                              max_children_per_line=4)
         fractions = [count / total for _name, count in top]
-        strip = Gtk.DrawingArea(content_height=8, hexpand=True)
+        strip = ProportionalStrip(fractions)
         add_css_class(strip, "sd-format-strip")
-        strip.set_overflow(Gtk.Overflow.HIDDEN)
-        swatches = []
-
-        def draw(_area, context, width, height):
-            position = 0.0
-
-            for index, fraction in enumerate(fractions):
-                colour = swatches[index].get_color()
-                context.set_source_rgba(colour.red, colour.green, colour.blue, colour.alpha)
-                part_width = width * fraction
-                context.rectangle(position, 0, max(1.0, part_width - 2), height)
-                context.fill()
-                position += part_width
-
-        strip.set_draw_func(draw)
 
         for index, (name, count) in enumerate(top):
             item = Gtk.Box(spacing=6)
             swatch = Gtk.Box(valign=Gtk.Align.CENTER)
             add_css_class(swatch, "sd-format-swatch")
             add_css_class(swatch, f"sd-format-{index}")
-            swatches.append(swatch)
             item.append(swatch)
             item.append(_label(name, ellipsize=False))
             item.append(_label(f"{round(100 * count / total)} %", css_classes=("sd-t2",), ellipsize=False))

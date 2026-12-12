@@ -1036,30 +1036,8 @@ class MyShares:
 
     @staticmethod
     def _get_folder_sizes(folder_path):
-        """Size of each folder inside, from the scanned shares (PC review of 2f251d1, R5: it said «—»).
-        Only shared files count; a folder with nothing scanned has no size."""
-
-        sizes = {}
-
-        if core.shares is None:
-            return sizes
-
-        prefix = folder_path.rstrip("\\/") + os.sep
-        prefix_length = len(prefix)
-
-        for destination in ("public_files", "buddy_files", "trusted_files"):
-            files = core.shares.share_dbs.get(destination) or {}
-
-            for file_path, file_data in files.items():
-                if not file_path.startswith(prefix):
-                    continue
-
-                name, separator, _rest = file_path[prefix_length:].partition(os.sep)
-
-                if separator:
-                    sizes[name] = sizes.get(name, 0) + (file_data[1] or 0)
-
-        return sizes
+        from pynicotine.sdsend import get_folder_sizes  # pylint: disable=import-outside-toplevel
+        return get_folder_sizes(folder_path)
 
     def _get_origins(self, database):
         """Who each downloaded file came from (the Origen column): {local path: (user, when)}."""
