@@ -660,6 +660,10 @@ class SouldiggerSettings:
             Row("button", _("How it works"), _("We explain it in the help, with what the server and others see"),
                 button=_("Read It"), callback=self.on_privacy_help, link="page"),
             group(_("Your Profile")),
+            # What others read about you, and who sees your rules and sections (D-341), is edited there
+            Row("button", _("About Me, My Rules and who sees them"),
+                _("In My Profile, where you also see your history and statistics"),
+                callback=self.on_show_my_profile, link="page"),
             Row("switch", _("Show my picture"), _("Soulseek shows it to everyone, in any program"), "userinfo",
                 "picture_visible")
         ]
@@ -1723,6 +1727,10 @@ class SouldiggerSettings:
 
         self.on_show_my_shares()
         self.application.window.myshares.show_requests("rules")
+
+    def on_show_my_profile(self):
+        self.close()
+        self.application.on_sd_my_profile()
 
     def on_privacy_help(self):
         self.application.show_help("privacy")
