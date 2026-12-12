@@ -44,7 +44,6 @@ from pynicotine.gtkgui.widgets.theme import get_flag_icon_name
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.columnview import ColumnTreeView
 from pynicotine.gtkgui.widgets.columnview import format_quality
-from pynicotine.gtkgui.widgets.theme import get_souldigger_accent_text_color
 from pynicotine.sdowned import BETTER
 from pynicotine.sdowned import OWNED
 from pynicotine.gtkgui.widgets.columnview import get_list_view_class
@@ -278,6 +277,11 @@ class Searches(IconNotebook):
             "How to search: \"exact phrase\" for words together, -word to leave a word out, *ord for part of a "
             "word. More in Help (F1)")
         entry.props.secondary_icon_activatable = False
+
+        # «Everyone» and the field 12 px from the edge, like the tabs and the list (PC test M5)
+        search_bar = window.search_toolbar.get_first_child()
+        search_bar.set_margin_start(12)
+        search_bar.set_margin_end(12)
 
         history_button = next(iter(self.search_combobox.dropdown), None)
 
@@ -988,7 +992,12 @@ class Search:
             chips_box.append(chip)
             self.sd_chips[chip_id] = chip
 
-        self.add_wish_button.get_parent().prepend(chips_box)
+        chips_row = self.add_wish_button.get_parent()
+        chips_row.prepend(chips_box)
+
+        # Same 12 px from the edge as the list below (PC test M5)
+        chips_row.set_margin_start(12)
+        chips_row.set_margin_end(12)
         self.update_quick_filter_chips()
 
         # In the filters panel: keep these filters as a chip
@@ -1180,7 +1189,8 @@ class Search:
         return {
             # Locked files are not greyed out: they have their "Request Access" button
             "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0,
-                         "text_callback": self.get_album_title_text, "sensitive_column": None},
+                         "text_callback": self.get_album_title_text, "sensitive_column": None,
+                         "tag_callback": self._get_owned_tag, "tag_classes": ("sd-cell-tag-accent",)},
             "size": {"position": 1, "width": 90, "sensitive_column": None},
             "quality": {"column_type": "text", "position": 2, "width": 170, "use_markup": True,
                         "text_callback": self.get_quality_text, "sensitive_column": None},
@@ -1210,17 +1220,6 @@ class Search:
 
         if filename:
             text = escape_markup(filename, quote=False)
-            owned_state = Search.get_owned_state(
-                tree_view.get_row_value(row, "file_data"), tree_view.get_row_value(row, "size_data"))
-
-            # «you already have it» / «↑ better quality» next to the name (D-061)
-            if owned_state == OWNED:
-                text += "   <span size='small' alpha='60%'>" + escape_markup(_("you have it"), quote=False) + "</span>"
-
-            elif owned_state == BETTER:
-                text += (f"   <span size='small' foreground='{get_souldigger_accent_text_color()}'>"
-                         + escape_markup(_("↑ better quality"), quote=False) + "</span>")
-
             return f"<span alpha='45%'>{text}</span>" if is_banned else text
 
         file_data = tree_view.get_row_value(row, "file_data")
@@ -2037,6 +2036,24 @@ class Search:
             return file_data.attributes is not None and (file_data.attributes.bit_depth or 0) >= 24
 
         return self.get_owned_state(file_data, size) != OWNED
+
+    @staticmethod
+    def _get_owned_tag(tree_view, row):
+        """«you have it» / «↑ better quality» next to a file's name, as a pill (D-061)."""
+
+        if not tree_view.get_row_value(row, "filename"):
+            return "", None
+
+        owned_state = Search.get_owned_state(
+            tree_view.get_row_value(row, "file_data"), tree_view.get_row_value(row, "size_data"))
+
+        if owned_state == OWNED:
+            return _("you have it"), None
+
+        if owned_state == BETTER:
+            return _("↑ better quality"), "sd-cell-tag-accent"
+
+        return "", None
 
     @staticmethod
     def get_owned_state(file_data, size):

@@ -53,7 +53,8 @@ class Row(GObject.Object):
 class _Cell:
     """The widgets of one cell while it's bound to a row."""
 
-    __slots__ = ("view", "column_id", "column_data", "widget", "label", "expander", "row", "list_item", "end_image")
+    __slots__ = ("view", "column_id", "column_data", "widget", "label", "expander", "row", "list_item", "end_image",
+                 "tag_label", "button_image", "button_label")
 
     def __init__(self, view, column_id, column_data):
 
@@ -66,6 +67,9 @@ class _Cell:
         self.row = None
         self.list_item = None
         self.end_image = None
+        self.tag_label = None
+        self.button_image = None
+        self.button_label = None
 
     def update(self):
 
@@ -81,11 +85,16 @@ class _Cell:
 
         if column_type == "button":
             # Virtual column: the callback says what the button of this row is ("" = none)
-            label, css_class = column_data["label_callback"](view, row)
+            label, css_class, *icon_name = column_data["label_callback"](view, row)
             target.set_visible(bool(label))
 
-            if label and target.get_label() != label:
-                target.set_label(label)
+            if label and self.button_label.get_label() != label:
+                self.button_label.set_label(label)
+
+            # Optional icon before the text, e.g. the headphones of «To Listen»
+            icon_name = icon_name[0] if icon_name else None
+            self.button_image.set_visible(bool(icon_name))
+            self.button_image.set_from_icon_name(icon_name)
 
             for other_class in column_data.get("css_classes", ()):
                 if other_class != css_class:
@@ -139,6 +148,21 @@ class _Cell:
                 end_icon_name = row.values[view.column_index[column_data["end_icon_column"]]]
                 self.end_image.set_visible(bool(end_icon_name))
                 self.end_image.set_from_icon_name(end_icon_name or None)
+
+            if self.tag_label is not None:
+                # Bordered pill after the text, e.g. «you have it» in search results
+                tag_text, tag_class = column_data["tag_callback"](view, row)
+                self.tag_label.set_visible(bool(tag_text))
+
+                if tag_text and self.tag_label.get_label() != tag_text:
+                    self.tag_label.set_label(tag_text)
+
+                for other_class in column_data.get("tag_classes", ()):
+                    if other_class != tag_class:
+                        self.tag_label.remove_css_class(other_class)
+
+                if tag_class:
+                    self.tag_label.add_css_class(tag_class)
 
         elif column_type == "progress":
             fraction = max(min((value or 0) / 100, 1), 0)
@@ -480,7 +504,7 @@ class ColumnTreeView:
 
             cell.label = cell.widget = label
 
-            if column_data.get("start_icon") or column_data.get("end_icon_column"):
+            if column_data.get("start_icon") or column_data.get("end_icon_column") or column_data.get("tag_callback"):
                 # «🗀 Name 🔒», as in the folder trees of the mockups
                 box = Gtk.Box(spacing=8)
 
@@ -497,6 +521,11 @@ class ColumnTreeView:
                     add_css_class(cell.end_image, "sd-cell-end-icon")
                     box.append(cell.end_image)
 
+                if column_data.get("tag_callback"):
+                    cell.tag_label = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
+                    add_css_class(cell.tag_label, "sd-cell-tag")
+                    box.append(cell.tag_label)
+
                 cell.widget = box
 
         elif column_type == "progress":
@@ -512,6 +541,13 @@ class ColumnTreeView:
 
             for css_class in column_data.get("css_classes", ()):
                 add_css_class(button, css_class)
+
+            button_box = Gtk.Box(spacing=6)
+            cell.button_image = Gtk.Image(visible=False)
+            cell.button_label = Gtk.Label()
+            button_box.append(cell.button_image)
+            button_box.append(cell.button_label)
+            button.set_child(button_box)
 
             button.connect("clicked", self.on_cell_button_clicked, cell, column_data["click_callback"])
             cell.label = cell.widget = button

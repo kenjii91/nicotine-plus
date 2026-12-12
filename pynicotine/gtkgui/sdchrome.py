@@ -74,6 +74,10 @@ class SouldiggerChrome:
 
         window.notebook.widget.set_show_tabs(False)
 
+        # 12 px in the whole main window, as in the mockups. Without it, buttons, fields, drop-downs and
+        # trees took the 14 px of the dialogs (about 15 px on the PC at 125 %; PC test M1)
+        add_css_class(window.widget, "sd-main")
+
         for page_id in self.HIDDEN_PAGES:
             tab = window.tabs.get(page_id)
 

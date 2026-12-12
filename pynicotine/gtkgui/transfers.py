@@ -400,13 +400,13 @@ class Transfers:
             "filename": {"title": _("File"), "expander_column": True, "use_markup": True, "position": 0},
             "size": {"position": 1, "width": 90},
             "quality": {"position": 2, "use_markup": True, "text_callback": self.get_quality_markup},
-            "status": {"position": 3, "width": 220, "use_markup": True, "text_callback": self.get_status_markup},
+            "status": {"position": 3, "width": 170, "use_markup": True, "text_callback": self.get_status_markup},
             "percent": {"title": _("Progress"), "position": 4, "width": 110},
             "speed": {"position": 5, "width": 90},
             **({"to_listen": {"virtual": True, "column_type": "button", "title": "", "hide_header": True,
-                              "position": 6, "width": 120, "label_callback": self.get_to_listen_button,
+                              "position": 6, "width": 170, "label_callback": self.get_to_listen_button,
                               "click_callback": self.on_to_listen_clicked,
-                              "css_classes": ("sd-row-tag-on", "sd-row-tag-off", "sd-row-request")}}
+                              "css_classes": ("sd-row-tag-on", "sd-row-tag-off", "sd-row-neutral")}}
                if self.type == "download" else {}),
             "user": hidden,
             "path": hidden,
@@ -825,13 +825,14 @@ class Transfers:
             return "", None
 
         if self._get_album_local_path(transfers) in (self.sd_to_listen or ()):
-            return _("To Listen"), "sd-row-tag-on"
+            return _("To Listen"), "sd-row-tag-on", "sd-headphones-symbolic"
 
         if self._count_missing(transfers):
-            return _("Find Missing"), "sd-row-request"
+            # Neutral button with a magnifier, as in the mockup (PC review M9)
+            return _("Find Missing"), "sd-row-neutral", "sd-search-symbolic"
 
         if self._is_album_finished(transfers):
-            return _("To Listen"), "sd-row-tag-off"
+            return _("To Listen"), "sd-row-tag-off", "sd-headphones-symbolic"
 
         return "", None
 
@@ -1192,7 +1193,8 @@ class Transfers:
 
     @staticmethod
     def get_album_markup(username, folder_path, quality):
-        """Album row: "Artist — Album" in bold, then the user and the quality in grey."""
+        """Album row: "Artist — Album" (normal weight, as in the mockup; PC test M8), then the user
+        and the quality in grey."""
 
         parts = [part for part in folder_path.split("\\") if part]
         title = parts[-1] if parts else folder_path
@@ -1201,7 +1203,7 @@ class Transfers:
             title = f"{parts[-2]} — {title}"
 
         details = "   ·   ".join(part for part in (username, quality) if part)
-        return (f"<span weight='600'>{escape_markup(title, quote=False)}</span>"
+        return (f"{escape_markup(title, quote=False)}"
                 f"    <span alpha='60%'>{escape_markup(details, quote=False)}</span>")
 
     def get_album_status(self, child_transfers, speed, total_size, current_byte_offset):

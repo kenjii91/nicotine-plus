@@ -193,6 +193,7 @@ class MyShares:
         # As in the mockup: two text tabs on the left, and «Peticions d'accés» with
         # its counter on the right
         self.top_bar = top_bar = Gtk.Box(spacing=12)
+        top_bar.add_css_class("sd-compact-bar")  # 26 px buttons, as in the mockup (PC test M3)
         self.previous_view = "files"
         self.view_buttons = {}
         group_button = None
@@ -242,6 +243,14 @@ class MyShares:
         requests_button.connect("toggled", self.on_view_toggled, "requests")
         top_bar.append(requests_button)
         self.view_buttons["requests"] = requests_button
+
+        child = top_bar.get_first_child()
+
+        while child is not None:
+            if not isinstance(child, Gtk.Separator):
+                child.set_valign(Gtk.Align.CENTER)
+
+            child = child.get_next_sibling()
 
         self.container.append(top_bar)
         self.container.append(self.stack)
@@ -438,7 +447,7 @@ class MyShares:
         for button in (self.revoke_all_button, self.note_button):
             button.add_css_class("flat")
 
-        self.action_bar = Gtk.Box(spacing=8)
+        self.action_bar = Gtk.Box(spacing=6)
         self.action_bar.add_css_class("toolbar")
         self.action_bar.add_css_class("sd-lock-bar")
         spacer = Gtk.Box(hexpand=True)
@@ -1210,17 +1219,18 @@ class MyShares:
 
         row_box = Gtk.Box(spacing=12, margin_start=12, margin_end=12,
                           margin_top=4 if header else 6, margin_bottom=4 if header else 6)
-        person.set_size_request(200, -1)
+        # Narrow enough for the window at 1100 px (the columns made it 1216 px wide)
+        person.set_size_request(160, -1)
         items.set_hexpand(True)
-        items.set_size_request(240, -1)
-        how.set_size_request(260, -1)
-        expiry.set_size_request(260, -1)
+        items.set_size_request(200, -1)
+        how.set_size_request(180, -1)
+        expiry.set_size_request(160, -1)
 
         for widget in (person, items, how, expiry):
             row_box.append(widget)
 
         end = Gtk.Box(halign=Gtk.Align.END)
-        end.set_size_request(160, -1)
+        end.set_size_request(120, -1)
 
         if button is not None:
             button.set_hexpand(True)

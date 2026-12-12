@@ -98,21 +98,31 @@ class WishesPage:
 
     def _create_toolbar(self):
 
-        toolbar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_top=8, margin_bottom=8)
+        # As in the mockup: the new wish on its own row, and the chips and search field below it
+        # (in one row, they made the window 1182 px wide)
+        rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=12, margin_end=12,
+                       margin_top=8, margin_bottom=8)
+        add_row = Gtk.Box(spacing=8)
+        toolbar = Gtk.Box(spacing=8)
         add_css_class(toolbar, "sd-show-bar")
+        rows.append(add_row)
+        rows.append(toolbar)
 
         self.add_entry = Gtk.Entry(
-            placeholder_text=_("New wish: artist, album or song"), width_chars=32, valign=Gtk.Align.CENTER)
+            placeholder_text=_("New wish: artist, album or song"), hexpand=True, valign=Gtk.Align.CENTER)
         self.add_entry.connect("activate", self.on_add)
-        toolbar.append(self.add_entry)
+        add_row.append(self.add_entry)
 
-        add_button = Gtk.Button(label=_("Add"), valign=Gtk.Align.CENTER)
+        add_content = Gtk.Box(spacing=8)
+        add_content.append(Gtk.Image(icon_name="sd-add-symbolic"))
+        add_content.append(Gtk.Label(label=_("Add")))
+        add_button = Gtk.Button(child=add_content, valign=Gtk.Align.CENTER)
         add_css_class(add_button, "suggested-action")
         add_button.connect("clicked", self.on_add)
-        toolbar.append(add_button)
+        add_row.append(add_button)
 
         # «···» with Import and Export
-        menu_button = Gtk.MenuButton(icon_name="view-more-symbolic", valign=Gtk.Align.CENTER,
+        menu_button = Gtk.MenuButton(icon_name="sd-more-symbolic", valign=Gtk.Align.CENTER,
                                      tooltip_text=_("More"))
         menu = PopupMenu(self.application)
         menu.add_items(
@@ -121,10 +131,7 @@ class WishesPage:
         )
         menu.update_model()
         menu.set_menu_button(menu_button)
-        toolbar.append(menu_button)
-
-        separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_start=4, margin_end=4)
-        toolbar.append(separator)
+        add_row.append(menu_button)
 
         group = None
 
@@ -147,7 +154,7 @@ class WishesPage:
         self.search_entry.connect("search-changed", lambda *_args: self.update_list())
         toolbar.append(self.search_entry)
 
-        self.content.append(toolbar)
+        self.content.append(rows)
 
     def _create_body(self):
 

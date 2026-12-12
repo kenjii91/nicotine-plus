@@ -425,6 +425,16 @@ class MessageDialog(Window):
                 add_css_class(button, "suggested-action")
                 add_css_class(button, "sd-primary")
 
+                if response_type != self.destructive_response_id:
+                    # Windows 11: Enter does the main answer («Quit»), not «No» (PC review)
+                    if GTK_API_VERSION >= 4:
+                        widget.set_default_widget(button)  # pylint: disable=no-member
+                    else:
+                        button.set_can_default(True)       # pylint: disable=no-member
+                        widget.set_default(button)         # pylint: disable=no-member
+
+                    self.default_focus_widget = button
+
             # Set mnemonic widget before button label in order for screen reader to
             # read both labels
             button.set_label(button_label)
