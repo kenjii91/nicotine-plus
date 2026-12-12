@@ -448,7 +448,7 @@ msgstr "_Estadístiques de transferència"
 
 #: pynicotine/gtkgui/application.py:414
 msgid "Report a _Bug"
-msgstr "Informar d'un _error"
+msgstr "Informa d'un _error"
 
 #: pynicotine/gtkgui/application.py:415
 msgid "Improve T_ranslations"
@@ -687,7 +687,7 @@ msgstr "De confiança"
 
 #: pynicotine/gtkgui/buddies.py:94
 msgid "Notify"
-msgstr "Notificar"
+msgstr "Avisa"
 
 #: pynicotine/gtkgui/buddies.py:100 pynicotine/sdimport.py:54
 msgid "Prioritized"
@@ -824,7 +824,7 @@ msgstr "Cerca al registre del xat…"
 #: pynicotine/gtkgui/chatrooms.py:671 pynicotine/gtkgui/chatrooms.py:681
 #: pynicotine/gtkgui/privatechat.py:398
 msgid "Find…"
-msgstr "Trobar…"
+msgstr "Cerca…"
 
 #: pynicotine/gtkgui/chatrooms.py:673 pynicotine/gtkgui/chatrooms.py:683
 #: pynicotine/gtkgui/chatrooms.py:886 pynicotine/gtkgui/chatrooms.py:889
@@ -837,7 +837,7 @@ msgstr "Copia"
 #: pynicotine/gtkgui/chatrooms.py:674 pynicotine/gtkgui/chatrooms.py:685
 #: pynicotine/gtkgui/privatechat.py:402
 msgid "Copy All"
-msgstr "Copiar-ho tot"
+msgstr "Copia-ho tot"
 
 #: pynicotine/gtkgui/chatrooms.py:676
 msgid "Clear Activity View"
@@ -851,15 +851,15 @@ msgstr "Copia l'enllaç"
 
 #: pynicotine/gtkgui/chatrooms.py:690
 msgid "View Room Log"
-msgstr "Veure el registre de la sala"
+msgstr "Mostra el registre de la sala"
 
 #: pynicotine/gtkgui/chatrooms.py:693
 msgid "Delete Room Log…"
-msgstr "Suprimir el registre de la sala…"
+msgstr "Suprimeix el registre de la sala…"
 
 #: pynicotine/gtkgui/chatrooms.py:695 pynicotine/gtkgui/privatechat.py:412
 msgid "Clear Message View"
-msgstr "Neteja la visualització de missatges"
+msgstr "Buida els missatges"
 
 #: pynicotine/gtkgui/chatrooms.py:700 pynicotine/gtkgui/dialogs/roomlist.py:83
 #: pynicotine/gtkgui/dialogs/roomlist.py:297
@@ -1174,7 +1174,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/ban.py:121 pynicotine/gtkgui/sdhelp.py:340
 #: pynicotine/gtkgui/sdusers.py:927
 msgid "Ban"
-msgstr "Vetar"
+msgstr "Veta"
 
 #: pynicotine/gtkgui/dialogs/ban.py:124 pynicotine/gtkgui/sddata.py:82
 #: pynicotine/gtkgui/sddata.py:167 pynicotine/gtkgui/sdimportdialog.py:89
@@ -1196,7 +1196,7 @@ msgstr "_Obre el xat"
 #: pynicotine/gtkgui/dialogs/chathistory.py:79
 #: pynicotine/gtkgui/privatechat.py:410
 msgid "Delete Chat Log…"
-msgstr "Suprimir el registre de xat…"
+msgstr "Suprimeix el registre del xat…"
 
 #: pynicotine/gtkgui/dialogs/chathistory.py:283
 #: pynicotine/gtkgui/ui/dialogs/chathistory.ui:36
@@ -1923,7 +1923,7 @@ msgstr "Substitució automàtica"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1871
 msgid "Censor"
-msgstr "Censurar"
+msgstr "Censura"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2006
 msgid "Add Keyword"
@@ -1976,7 +1976,7 @@ msgstr "Introdueix un patró de text i allò pel que ha de ser reemplaçat:"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2169
 msgid "Edit Replacement"
-msgstr "Modificar reemplaçament"
+msgstr "Modifica el reemplaçament"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2287
 msgid "System default"
@@ -2098,7 +2098,7 @@ msgstr "Introduïu el protocol i l'ordre per al gestor d'URL:"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3218
 msgid "Edit Command"
-msgstr "Modificar ordre"
+msgstr "Modifica l'ordre"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3219
 #, python-format
@@ -2447,11 +2447,11 @@ msgstr "General"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:35
 msgid "Connect"
-msgstr "Connectar"
+msgstr "Connecta"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:36
 msgid "Disconnect"
-msgstr "Desconnectar"
+msgstr "Desconnecta"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:38
 msgid "Rescan Shares"
@@ -2540,13 +2540,13 @@ msgstr "Copia la cel·la"
 #: pynicotine/gtkgui/dialogs/shortcuts.py:71
 #: pynicotine/gtkgui/ui/dialogs/download.ui:176
 msgid "Select All"
-msgstr "Seleccionar-ho tot"
+msgstr "Selecciona-ho tot"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:63
 #: pynicotine/gtkgui/dialogs/shortcuts.py:72
 #: pynicotine/gtkgui/dialogs/shortcuts.py:81
 msgid "Find"
-msgstr "Trobar"
+msgstr "Cerca"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:64
 msgid "Remove Row"
@@ -2559,15 +2559,15 @@ msgstr "Edició"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:67
 msgid "Cut"
-msgstr "Tallar"
+msgstr "Retalla"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:69
 msgid "Paste"
-msgstr "Enganxar"
+msgstr "Enganxa"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:70
 msgid "Insert Emoji"
-msgstr "Insertar emoji"
+msgstr "Insereix un emoji"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:73
 #: pynicotine/gtkgui/dialogs/shortcuts.py:82
@@ -2589,7 +2589,7 @@ msgstr "Desa la llista al disc"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:80
 msgid "Refresh"
-msgstr "Actualitzar"
+msgstr "Actualitza"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:86
 #: pynicotine/gtkgui/dialogs/shortcuts.py:106
@@ -2650,12 +2650,12 @@ msgstr "Restableix-ho tot"
 #: pynicotine/gtkgui/dialogs/wishlist.py:28
 #: pynicotine/gtkgui/ui/settings/search.ui:212
 msgid "Include:"
-msgstr "Incloure:"
+msgstr "Inclou:"
 
 #: pynicotine/gtkgui/dialogs/wishlist.py:29
 #: pynicotine/gtkgui/ui/settings/search.ui:237
 msgid "Exclude:"
-msgstr "Excloure:"
+msgstr "Exclou:"
 
 #: pynicotine/gtkgui/dialogs/wishlist.py:30
 #: pynicotine/gtkgui/ui/settings/search.ui:262
@@ -3186,11 +3186,11 @@ msgstr "Copia _Tot"
 
 #: pynicotine/gtkgui/mainwindow.py:1241
 msgid "View _Debug Logs"
-msgstr "Veure _Registres de Depuració"
+msgstr "Mostra els _registres de depuració"
 
 #: pynicotine/gtkgui/mainwindow.py:1242
 msgid "View _Transfer Logs"
-msgstr "Veure _Registres de Transferències"
+msgstr "Mostra els registres de _transferències"
 
 #: pynicotine/gtkgui/mainwindow.py:1246
 msgid "_Log Categories"
@@ -3848,14 +3848,14 @@ msgstr "_Tanca la pestanya"
 
 #: pynicotine/gtkgui/privatechat.py:407
 msgid "View Chat Log"
-msgstr "Veure el registre de xat"
+msgstr "Mostra el registre del xat"
 
 #: pynicotine/gtkgui/privatechat.py:414 pynicotine/gtkgui/search.py:1076
 #: pynicotine/gtkgui/transfers.py:401 pynicotine/gtkgui/transfers.py:1956
 #: pynicotine/gtkgui/userbrowse.py:598 pynicotine/gtkgui/userbrowse.py:610
 #: pynicotine/gtkgui/userbrowse.py:685 pynicotine/gtkgui/userbrowse.py:697
 msgid "User Actions"
-msgstr "Accions d'Usuari"
+msgstr "Accions de l'usuari"
 
 #: pynicotine/gtkgui/privatechat.py:457 pynicotine/gtkgui/sdusers.py:661
 msgid "Online now"
@@ -8236,7 +8236,7 @@ msgstr "Missatge privat"
 #: pynicotine/gtkgui/search.py:1072 pynicotine/gtkgui/transfers.py:396
 #: pynicotine/gtkgui/widgets/popupmenu.py:498
 msgid "View User _Profile"
-msgstr "Veure Perfil d'Usuari"
+msgstr "Mostra el _perfil de l'usuari"
 
 #: pynicotine/gtkgui/search.py:1073 pynicotine/gtkgui/transfers.py:397
 msgid "_Browse Folder"
@@ -8335,7 +8335,7 @@ msgstr "Neteja els Filtres"
 
 #: pynicotine/gtkgui/search.py:1508
 msgid "Restore Filters"
-msgstr "Restaurar filtres"
+msgstr "Restaura els filtres"
 
 #: pynicotine/gtkgui/search.py:1597
 msgid "Cannot search for files shared by other users, since you are offline"
@@ -8874,7 +8874,7 @@ msgstr "Puja les carpetes (amb subcarpetes) a l'usuari"
 
 #: pynicotine/gtkgui/userbrowse.py:1535
 msgid "Upload Folder To User"
-msgstr "Pujar la carpeta a l'usuari"
+msgstr "Puja la carpeta a l'usuari"
 
 #: pynicotine/gtkgui/userbrowse.py:1535
 msgid "Upload Folders To User"
@@ -8964,7 +8964,7 @@ msgstr "Bloqueja Usuari"
 
 #: pynicotine/gtkgui/userinfo.py:624
 msgid "Unignore User"
-msgstr "Deixar d'ignorar l'usuari"
+msgstr "Deixa d'ignorar l'usuari"
 
 #: pynicotine/gtkgui/userinfo.py:624 pynicotine/gtkgui/widgets/popupmenu.py:518
 #: pynicotine/gtkgui/widgets/popupmenu.py:554
@@ -9011,7 +9011,7 @@ msgstr "Queden %(days)s dies"
 
 #: pynicotine/gtkgui/userinfo.py:858
 msgid "Gift Privileges"
-msgstr "Regalar privilegis"
+msgstr "Regala privilegis"
 
 #: pynicotine/gtkgui/widgets/columnview.py:1278
 #, python-format
@@ -9275,11 +9275,11 @@ msgstr "Escriu a %s…"
 
 #: pynicotine/gtkgui/widgets/textentry.py:487
 msgid "Find Previous Match"
-msgstr "Trobar la coincidència anterior"
+msgstr "Coincidència anterior"
 
 #: pynicotine/gtkgui/widgets/textentry.py:488
 msgid "Find Next Match"
-msgstr "Trobar la coincidència següent"
+msgstr "Coincidència següent"
 
 #: pynicotine/gtkgui/widgets/textview.py:533
 msgid "--- old messages above ---"
@@ -9380,11 +9380,11 @@ msgstr "Desagrupat"
 
 #: pynicotine/gtkgui/widgets/treeview.py:1131
 msgid "Group by Folder"
-msgstr "Agrupar per carpeta"
+msgstr "Agrupa per carpeta"
 
 #: pynicotine/gtkgui/widgets/treeview.py:1134
 msgid "Group by User"
-msgstr "Agrupar per usuari"
+msgstr "Agrupa per usuari"
 
 #: pynicotine/gtkgui/wishes.py:36
 msgid "Any"
@@ -10881,7 +10881,7 @@ msgstr "Digues el missatge a la sala de xat especificada"
 
 #: pynicotine/plugins/core_commands/__init__.py:100
 msgid "Open private chat"
-msgstr "Obre xat privat"
+msgstr "Obre un xat privat"
 
 #: pynicotine/plugins/core_commands/__init__.py:108
 msgid "Close private chat"
@@ -11931,7 +11931,7 @@ msgstr "Baixa fitxers a la carpeta"
 
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:429
 msgid "Share Folders"
-msgstr "Compartir carpetes"
+msgstr "Comparteix carpetes"
 
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:441
 #: pynicotine/gtkgui/ui/settings/shares.ui:366
@@ -12010,7 +12010,7 @@ msgstr "Cerca sales…"
 
 #: pynicotine/gtkgui/ui/dialogs/roomlist.ui:54
 msgid "Refresh Rooms"
-msgstr "Actualitzar sales"
+msgstr "Actualitza les sales"
 
 #: pynicotine/gtkgui/ui/dialogs/roomlist.ui:112
 msgid "No Chat Rooms"
@@ -12111,7 +12111,7 @@ msgstr "Aversions personals"
 
 #: pynicotine/gtkgui/ui/interests.ui:154
 msgid "Refresh Recommendations"
-msgstr "Actualitzar les recomanacions"
+msgstr "Actualitza les recomanacions"
 
 #: pynicotine/gtkgui/ui/mainwindow.ui:49
 msgid "Room…"
@@ -12264,7 +12264,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/ui/popovers/roomwall.ui:54
 msgid "Set wall message…"
-msgstr "Establir el missatge de paret…"
+msgstr "Escriu el missatge del mur…"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:23
 #: pynicotine/gtkgui/ui/settings/search.ui:143
@@ -12308,7 +12308,7 @@ msgstr "Ús del filtre de resultats"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:73
 msgid "Include Text"
-msgstr "Incloure text"
+msgstr "Inclou text"
 
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:89
 msgid "Files, folders and usernames containing this text will be shown."
@@ -12531,7 +12531,7 @@ msgstr "Ajuda de les ordres de xat privat"
 
 #: pynicotine/gtkgui/ui/search.ui:18
 msgid "Include text…"
-msgstr "Incloure text…"
+msgstr "Inclou text…"
 
 #: pynicotine/gtkgui/ui/search.ui:20
 #: pynicotine/gtkgui/ui/settings/search.ui:222
@@ -12546,7 +12546,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/ui/search.ui:29
 msgid "Exclude text…"
-msgstr "Excloure el text…"
+msgstr "Exclou text…"
 
 #: pynicotine/gtkgui/ui/search.ui:31
 #: pynicotine/gtkgui/ui/settings/search.ui:247
@@ -13369,7 +13369,7 @@ msgstr "Desa la llista de fitxers compartits al disc"
 
 #: pynicotine/gtkgui/ui/userbrowse.ui:206
 msgid "Refresh Files"
-msgstr "Actualitzar fitxers"
+msgstr "Actualitza els fitxers"
 
 #: pynicotine/gtkgui/ui/userinfo.ui:127
 msgid "Edit Profile"

@@ -1950,10 +1950,33 @@ class Transfers:
         self.populate_popup_menu_users()
 
         if SOULDIGGER_THEME_ENABLED:
+            self._sd_update_popup_sensitivity(menu)
+
             # The user's submenu has their name, as in the mockup
             menu.update_item_label(
                 "user_actions", next(iter(self.selected_users)).replace("_", "__") if len(self.selected_users) == 1
                 else _("User Actions"))
+
+    def _sd_update_popup_sensitivity(self, menu):
+        """Windows 11 menus (D-297): what would do nothing is greyed out (PC test F4)."""
+
+        is_downloads = (type(self).__name__ == "Downloads")
+        statuses = {transfer.status for transfer in self.selected_transfers}
+        finished = {TransferStatus.FINISHED, TransferStatus.FILTERED}
+        running = {TransferStatus.QUEUED, TransferStatus.QUEUED_PRIORITIZED, TransferStatus.QUEUED_PRIVILEGED,
+                   TransferStatus.GETTING_STATUS, TransferStatus.TRANSFERRING}
+
+        for label, enabled in (
+            (_("Pause") if is_downloads else _("Abort"), bool(statuses & running)),
+            (_("Try Again") if is_downloads else _("Retry"), bool(statuses - running - finished)),
+            (_("Find Another Source"), bool(statuses - finished)),
+            # Only finished downloads can be opened; an album header opens its folder instead
+            ("open_file", not is_downloads or bool(statuses & finished))
+        ):
+            action = menu.actions.get(label)
+
+            if action is not None:
+                action.set_enabled(enabled)
 
     def on_username_tooltip(self, treeview, iterator):
 

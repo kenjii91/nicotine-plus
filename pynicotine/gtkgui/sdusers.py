@@ -309,9 +309,9 @@ class UsersView:
         self._refresh_timer_id = None
         self.refresh_list()
 
-        if self.selected_username:
-            self.show_person(self.selected_username)
-
+        # With nobody selected, the empty card also changes: «You don't follow anyone yet» was left
+        # after the list had loaded (PC test F2)
+        self.show_person(self.selected_username)
         return False
 
     def get_following(self):
