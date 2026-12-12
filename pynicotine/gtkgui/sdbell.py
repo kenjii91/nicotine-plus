@@ -307,11 +307,17 @@ class ActivityBell:
             return (
                 _("%(user)s shares %(num)s files: uploads denied") % {
                     "user": bold(data.get("user", "")), "num": humanize(data.get("files", 0))},
-                _("%s · open Uploads") % when,
-                lambda: window.change_main_page(window.uploads_page)
+                # A denied upload isn't in Uploads: their card, where you can let them through or ban them
+                _("%s · open their card") % when,
+                lambda: self.show_person(data.get("user", ""))
             )
 
         return None
+
+    def show_person(self, username):
+
+        if username and self.window.sd_users is not None:
+            self.window.sd_users.show_user(username)
 
     def show_access_requests(self):
         self.window.change_main_page(self.window.myshares.page)

@@ -93,7 +93,9 @@ class SnapLayouts:
             user32.CallWindowProcW.argtypes = (
                 ctypes.c_void_p, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
             user32.ScreenToClient.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.POINT))
+            user32.GetClientRect.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.RECT))
             self.point_type = wintypes.POINT
+            self.rect_type = wintypes.RECT
 
             self.new_proc = self.wndproc_type(self._window_proc)
             self.old_proc = user32.SetWindowLongPtrW(
@@ -129,9 +131,26 @@ class SnapLayouts:
         if not success:
             return False
 
-        scale = self.window.get_surface().get_scale()
-        x_pos = point.x / scale
-        y_pos = point.y / scale
+        # From physical pixels of the client area to GTK's surface units, whatever scale each side uses
+        # (PC review of 2f251d1, R1: the zone fell on the theme button at 125 %)
+        surface = self.window.get_surface()
+        rect = self.rect_type()
+        self.user32.GetClientRect(self.hwnd, rect)
+        client_width = rect.right - rect.left
+        client_height = rect.bottom - rect.top
+        surface_width = surface.get_width()
+        surface_height = surface.get_height()
+
+        if client_width <= 0 or surface_width <= 0 or surface_height <= 0:
+            return False
+
+        x_pos = point.x * surface_width / client_width
+        y_pos = point.y * surface_height / max(client_height, 1)
+
+        # The surface includes the window shadow: the window's own coordinates start inside it
+        surface_x, surface_y = self.window.get_surface_transform()
+        x_pos -= surface_x
+        y_pos -= surface_y
 
         return (bounds.get_x() <= x_pos < bounds.get_x() + bounds.get_width()
                 and bounds.get_y() <= y_pos < bounds.get_y() + bounds.get_height())

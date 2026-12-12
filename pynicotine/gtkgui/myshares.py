@@ -75,6 +75,14 @@ def _label(text="", css_classes=(), xalign=0, ellipsize=True, wrap=False):
 
 def _clear(box):
 
+    if isinstance(box, Gtk.ListBox):
+        # Only the rows: removing every child (or remove_all()) also takes away the placeholder,
+        # and empty lists were blank (R3)
+        while (row := box.get_row_at_index(0)) is not None:
+            box.remove(row)
+
+        return
+
     child = box.get_first_child()
 
     while child is not None:

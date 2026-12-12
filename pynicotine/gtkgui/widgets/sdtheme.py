@@ -113,6 +113,30 @@ def get_windows_accent():
     return _to_hex((red, green, blue))
 
 
+def get_windows_dark_mode():
+    """True if Windows apps are in dark mode, False if light, None if unknown or not Windows.
+
+    Windows keeps it in the registry (Personalize › AppsUseLightTheme). PC review of 2f251d1, R2:
+    libadwaita alone didn't follow it, so «System» stayed light."""
+
+    import sys
+
+    if sys.platform != "win32":
+        return None
+
+    try:
+        import winreg  # pylint: disable=import-error
+
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as key:
+            value, _value_type = winreg.QueryValueEx(key, "AppsUseLightTheme")
+
+    except OSError:
+        return None
+
+    return not value
+
+
 def resolve_accent(accent):
     """Nom d'accent, «windows» o #rrggbb → color #rrggbb."""
 

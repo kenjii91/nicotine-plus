@@ -291,6 +291,12 @@ class SouldiggerChrome:
         self.window.content.prepend(self.tab_row)
         self.update_theme_button()
 
+        from pynicotine.gtkgui.application import LIBADWAITA_API_VERSION
+
+        if LIBADWAITA_API_VERSION:
+            from gi.repository import Adw  # pylint: disable=no-name-in-module
+            Adw.StyleManager.get_default().connect("notify::dark", self.update_theme_button)
+
     def on_group_toggled(self, button, group_id):
 
         if self._updating:
@@ -360,9 +366,17 @@ class SouldiggerChrome:
     def _set_content(self, widget):
         self.window.widget.set_child(widget)
 
-    def update_theme_button(self):
+    def update_theme_button(self, *_args):
+
+        from pynicotine.gtkgui.application import LIBADWAITA_API_VERSION
 
         is_dark = config.sections["ui"]["dark_mode"]
+
+        if LIBADWAITA_API_VERSION:
+            # «System» can be dark too
+            from gi.repository import Adw  # pylint: disable=no-name-in-module
+            is_dark = Adw.StyleManager.get_default().get_dark()
+
         self.theme_button.set_visible(config.sections["ui"].get("sd_theme_button", True))
         self.theme_button.set_icon_name("sd-theme-dark-symbolic" if is_dark else "sd-theme-light-symbolic")
         self.theme_button.set_tooltip_text(_("Light Mode") if is_dark else _("Dark Mode"))

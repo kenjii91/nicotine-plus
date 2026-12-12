@@ -66,12 +66,9 @@ class GroupsList:
 
     def refresh(self):
 
-        child = self.list_box.get_first_child()
-
-        while child is not None:
-            next_child = child.get_next_sibling()
-            self.list_box.remove(child)
-            child = next_child
+        # Only the rows, so the placeholder stays (R3)
+        while (row := self.list_box.get_row_at_index(0)) is not None:
+            self.list_box.remove(row)
 
         database = _get_database()
 

@@ -359,10 +359,41 @@ if LIBADWAITA_API_VERSION:
         Adw.StyleManager.get_default().connect("notify::dark", on_dark_mode_media_query)
 
 
+_windows_dark_state = {"dark": None, "timer_id": None}
+
+
+def _check_windows_dark_mode():
+
+    from pynicotine.gtkgui.widgets import sdtheme
+
+    if config.sections["ui"]["dark_mode"] or config.sections["ui"].get("sd_theme") == "light":
+        _windows_dark_state["timer_id"] = None
+        return False
+
+    if sdtheme.get_windows_dark_mode() != _windows_dark_state["dark"]:
+        set_dark_mode(False)
+
+    return True
+
+
 def set_dark_mode(enabled):
 
     # Souldigger: «Light» stays light even if Windows is dark
     force_light = not enabled and config.sections["ui"].get("sd_theme") == "light"
+
+    if not enabled and not force_light:
+        # «System»: what Windows says, read by us (R2) and checked again every few seconds
+        from pynicotine.gtkgui.widgets import sdtheme
+
+        windows_dark = sdtheme.get_windows_dark_mode()
+        _windows_dark_state["dark"] = windows_dark
+
+        if windows_dark is not None:
+            enabled = windows_dark
+            force_light = not windows_dark
+
+            if _windows_dark_state["timer_id"] is None:
+                _windows_dark_state["timer_id"] = GLib.timeout_add_seconds(3, _check_windows_dark_mode)
 
     if LIBADWAITA_API_VERSION:
         color_scheme = Adw.ColorScheme.FORCE_DARK if enabled else Adw.ColorScheme.DEFAULT

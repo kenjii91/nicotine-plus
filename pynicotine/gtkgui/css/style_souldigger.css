@@ -29,7 +29,7 @@
     --sd-win: #f3f3f3;
     --sd-card: #fbfbfb;
     --sd-card-stroke: #ececec;             /* vora de les targetes (maqueta: --hov) */
-    --sd-fly: rgba(249, 249, 249, 0.96);   /* l'acrílic no es pot fer a GTK: gairebé opac (D-212) */
+    --sd-fly: rgb(249, 249, 249);   /* l'acrílic no es pot fer a GTK: opac, perquè no es llegeixi el de sota (D-212, R del 2f251d1) */
     --sd-row2: #fdfdfd;                    /* capçaleres d'àlbum (maqueta: --btn) */
     --sd-status: #ebebeb;                  /* ratlla de dalt de la barra d'estat (maqueta: --sel2) */
 
@@ -94,7 +94,7 @@
         --sd-win: #202020;
         --sd-card: #2b2b2b;
         --sd-card-stroke: #363636;
-        --sd-fly: rgba(44, 44, 44, 0.96);
+        --sd-fly: rgb(44, 44, 44);
         --sd-row2: #323232;
         --sd-status: #2e2e2e;
 
