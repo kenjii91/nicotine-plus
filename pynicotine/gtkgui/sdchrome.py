@@ -36,10 +36,10 @@ class SouldiggerChrome:
          (_("Downloads"), _("Uploads"))),
         ("chat", _("Chat"), "sd-chat-symbolic", ("private", "chatrooms"), (_("Private Messages"), _("Rooms"))),
         ("browse", _("Browse"), "sd-browse-symbolic", ("userbrowse",), ()),
-        ("users", _("Users"), "sd-users-symbolic", ("userlist", "userinfo"), (_("Following"), _("Profiles"))),
+        ("users", _("Users"), "sd-users-symbolic", ("userlist",), ()),
         ("myshares", _("My Shares"), "sd-myshares-symbolic", ("myshares",), ())
     )
-    HIDDEN_PAGES = ("interests",)  # Discover: v2 (D-218)
+    HIDDEN_PAGES = ("interests", "userinfo")  # Discover: v2 (D-218). Profiles: in Users (W-Usuaris, D-303)
 
     def __init__(self, window):
 
@@ -66,6 +66,11 @@ class SouldiggerChrome:
 
         from pynicotine.gtkgui.sdchat import ChatSidebar
         self.chat_sidebar = ChatSidebar(window)
+
+        # Users: following list and the person's card, instead of Nicotine+'s buddy list and profiles
+        from pynicotine.gtkgui.sdusers import UsersView
+        window.sd_users = UsersView(window)
+        window.sd_users.install(window.userlist_page)
 
         window.notebook.widget.set_show_tabs(False)
 

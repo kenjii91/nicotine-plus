@@ -1306,3 +1306,39 @@ image.sd-cell-start-icon { color: var(--sd-t0); }
 image.sd-cell-end-icon { color: var(--sd-accent); -gtk-icon-size: 12px; }
 .sd-browse-files columnview, .sd-browse-files columnview > listview { background: transparent; }
 columnview.sd-browse-tree expander { -gtk-icon-size: 12px; color: var(--sd-t2); min-width: 16px; }
+
+/* Usuaris (W-Usuaris, D-303) */
+.sd-users-tabs button.sd-view-tab { min-height: 32px; padding: 0 6px; }
+list.sd-users-list > row { min-height: 30px; }
+image.sd-users-mark { color: var(--sd-accent); }
+image.sd-users-bell { color: var(--sd-t2); -gtk-icon-size: 12px; }
+list.sd-users-list > row.sd-users-group-header { min-height: 28px; margin-top: 8px; color: var(--sd-t2); }
+list.sd-users-list > row.sd-users-group-header:hover { background: none; }
+button.sd-users-follow { min-height: 32px; }
+.sd-avatar.sd-avatar-card {
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 4px;
+    font-size: 24px;
+    color: var(--sd-accent);
+    background-color: var(--sd-row2);
+}
+label.sd-user-card-name { font-size: 20px; font-weight: 600; color: var(--sd-t00); }
+.sd-user-card-buttons button, .sd-user-card-buttons menubutton > button { min-height: 32px; padding: 0 8px; }
+.sd-user-card-buttons button.sd-user-bell:checked { color: var(--sd-accent); }
+.sd-stat-tile {
+    padding: 10px 12px;
+    border-radius: 4px;
+    background-color: var(--sd-row2);
+    box-shadow: inset 0 0 0 1px var(--sd-l1);
+}
+label.sd-stat-value { font-size: 16px; font-weight: 600; color: var(--sd-t00); }
+label.sd-section-title { color: var(--sd-t2); }
+button.sd-artist-chip { min-height: 24px; padding: 0 8px; font-weight: normal; }
+button.sd-rating-star { min-height: 24px; min-width: 24px; padding: 0; color: var(--sd-t3); }
+button.sd-rating-star.sd-on { color: var(--sd-accent); }
+entry.sd-note-entry { background: transparent; box-shadow: none; padding: 0; min-height: 24px; }
+.sd-relationship { padding: 0; }
+label.sd-relationship-title { padding: 10px 12px; }
+.sd-relationship-row { padding: 10px 12px; box-shadow: inset 0 1px var(--sd-l1); }
+button.sd-ban-button { color: var(--sd-red); }

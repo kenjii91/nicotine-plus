@@ -235,8 +235,8 @@ class UserBrowses(IconNotebook):
         if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
             database = core.souldigger.db
 
-        is_following = username in core.buddies.users
-        self.sd_follow_button.set_visible(not is_following)
+        from pynicotine.gtkgui.sdusers import is_following
+        self.sd_follow_button.set_visible(not is_following(username))
 
         num_albums = 0
 
@@ -342,11 +342,8 @@ class UserBrowses(IconNotebook):
         if username is None:
             return
 
-        core.buddies.add_buddy(username)
-
-        if core.souldigger is not None and core.souldigger.db is not None and core.souldigger.db.is_open:
-            core.souldigger.db.follow(username)
-
+        from pynicotine.gtkgui.sdusers import follow
+        follow(username)
         self.update_sd_header(username)
 
     def on_sd_message(self, *_args):

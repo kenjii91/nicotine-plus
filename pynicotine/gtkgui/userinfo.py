@@ -122,6 +122,14 @@ class UserInfos(IconNotebook):
 
     def show_user(self, username, refresh=False, switch_page=True):
 
+        sd_users = getattr(self.window, "sd_users", None)
+
+        if sd_users is not None:
+            # Souldigger: profiles are the card in Users (W-Usuaris, D-303)
+            if switch_page:
+                sd_users.show_user(username)
+            return
+
         page = self.pages.get(username)
 
         if page is None:

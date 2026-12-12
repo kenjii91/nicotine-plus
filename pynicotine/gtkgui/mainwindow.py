@@ -73,6 +73,7 @@ class MainWindow(Window):
 
         self.myshares_ui = SimpleNamespace()
         self.sd_chrome = None
+        self.sd_users = None
         (
             self.add_buddy_entry,
             self.buddy_list_container,
