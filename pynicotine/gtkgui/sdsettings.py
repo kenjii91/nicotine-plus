@@ -167,8 +167,7 @@ def _apply_css():
 
 def _get_version():
 
-    from pynicotine.sdprivacy import SOULDIGGER_VERSION
-    return f"{SOULDIGGER_VERSION} · Nicotine+ {pynicotine.__version__}"
+    return f"{pynicotine.__version__} · Nicotine+ {pynicotine.__nicotine_version__}"
 
 
 def _get_privilege_days():

@@ -95,4 +95,4 @@ class StartupTest(TestCase):
         self.assertIn(b" 0 ", output)
 
         output = subprocess.check_output([sys.executable, "-m", "pynicotine", "--version"], timeout=3)
-        self.assertIn(b"Nicotine+", output)
+        self.assertIn(b"Souldigger", output)

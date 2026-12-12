@@ -23,11 +23,13 @@ import time
 
 from threading import Thread
 
+import pynicotine
+
 from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.events import events
 
-SOULDIGGER_VERSION = "0.1.0b1"
+SOULDIGGER_VERSION = pynicotine.__version__
 REPOSITORY = "kenjii91/nicotine-plus"
 ISSUES_URL = f"https://github.com/{REPOSITORY}/issues/new"
 DISCUSSIONS_URL = f"https://github.com/{REPOSITORY}/discussions"

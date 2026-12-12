@@ -3,17 +3,21 @@
 
 from __future__ import annotations
 
-__application_name__ = "Nicotine+"
-__application_id__ = "org.nicotine_plus.Nicotine"
-__version__ = "3.4.0.dev2"
-__author__ = "Nicotine+ Team"
-__copyright__ = """© 2004–2026 Nicotine+ Contributors
+# Souldigger: its own name, identity and data folder, so that it can live next to
+# Nicotine+ on the same computer (D-241, D-272)
+__application_name__ = "Souldigger"
+__application_id__ = "org.souldigger.Souldigger"
+__version__ = "0.1.0b1"
+__nicotine_version__ = "3.4.0.dev2"  # The Nicotine+ version Souldigger comes from
+__author__ = "Souldigger Contributors"
+__copyright__ = """© 2026 Souldigger Contributors
+© 2004–2026 Nicotine+ Contributors
 © 2003–2004 Nicotine Contributors
 © 2001–2003 PySoulSeek Contributors"""
-__website_url__ = "https://nicotine-plus.org"
+__website_url__ = "https://github.com/kenjii91/nicotine-plus"
 __privileges_url__ = "https://www.slsknet.org/qtlogin.php?username=%s"
 __port_checker_url__ = "https://www.slsknet.org/porttest.php?port=%s"
-__issue_tracker_url__ = "https://github.com/nicotine-plus/nicotine-plus/issues"
+__issue_tracker_url__ = "https://github.com/kenjii91/nicotine-plus/issues"
 __translations_url__ = "https://nicotine-plus.org/doc/TRANSLATIONS"
 
 import sys

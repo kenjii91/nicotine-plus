@@ -110,8 +110,15 @@ class SouldiggerWizard(Dialog):
 
     def destroy(self):
 
-        events.disconnect("server-login", self._server_login)
-        events.disconnect("check-port-status", self._check_port_status)
+        for event_name, callback in (("server-login", self._server_login),
+                                     ("check-port-status", self._check_port_status)):
+            try:
+                events.disconnect(event_name, callback)
+
+            except ValueError:
+                # Already gone: on shutdown the events are cleared first
+                pass
+
         super().destroy()
 
     # Sidebar: the 4 steps #

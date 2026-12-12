@@ -1107,7 +1107,7 @@ class Application:
         # Show critical error dialog
         loop = GLib.MainLoop()
         gtk_version = f"{Gtk.get_major_version()}.{Gtk.get_minor_version()}.{Gtk.get_micro_version()}"
-        error = (f"Nicotine+ Version: {pynicotine.__version__}\nGTK Version: {gtk_version}\n"
+        error = (f"{pynicotine.__application_name__} Version: {pynicotine.__version__}\nGTK Version: {gtk_version}\n"
                  f"Python Version: {sys.version.split()[0]} ({sys.platform})\n\n"
                  f"Type: {exc_type}\nValue: {exc_value}\nTraceback: {''.join(format_tb(exc_traceback))}")
 
