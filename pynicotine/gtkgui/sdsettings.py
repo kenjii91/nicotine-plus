@@ -15,7 +15,6 @@ from gi.repository import Gdk
 from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Graphene
-from gi.repository import Gsk
 from gi.repository import Gtk
 
 import pynicotine
@@ -27,6 +26,7 @@ from pynicotine.gtkgui.widgets.accelerator import Accelerator
 from pynicotine.gtkgui.widgets.dialogs import EntryDialog
 from pynicotine.gtkgui.widgets.filechooser import FolderChooser
 from pynicotine.gtkgui.widgets import sdtheme
+from pynicotine.gtkgui.widgets.sdclamp import Clamp
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.slskmessages import UserStatus
@@ -293,54 +293,6 @@ def _set_notification_kind(kind, value):
     notifications["sd_kinds"] = kinds
 
 
-class _Clamp(Gtk.Widget):
-    """The content of a section no wider than a readable column, centred, as in Windows 11 Settings (D-338).
-    Without it, on a big screen the controls ended up far away from their text."""
-
-    __gtype_name__ = "SouldiggerSettingsClamp"
-
-    def __init__(self, child, maximum):
-
-        super().__init__(hexpand=True)
-        self.child = child
-        self.maximum = maximum
-        child.set_parent(self)
-
-    def _get_maximum(self):
-
-        from pynicotine.gtkgui.widgets.theme import get_ui_scale
-        return int(self.maximum * get_ui_scale())
-
-    def do_measure(self, orientation, for_size):
-
-        if orientation == Gtk.Orientation.HORIZONTAL:
-            minimum, natural, _min_baseline, _nat_baseline = self.child.measure(orientation, for_size)
-            return minimum, max(minimum, min(natural, self._get_maximum())), -1, -1
-
-        if for_size >= 0:
-            child_minimum, _natural, _min_baseline, _nat_baseline = self.child.measure(
-                Gtk.Orientation.HORIZONTAL, -1)
-            for_size = max(child_minimum, min(for_size, self._get_maximum()))
-
-        minimum, natural, _min_baseline, _nat_baseline = self.child.measure(orientation, for_size)
-        return minimum, natural, -1, -1
-
-    def do_size_allocate(self, width, height, baseline):
-
-        child_minimum, _natural, _min_baseline, _nat_baseline = self.child.measure(Gtk.Orientation.HORIZONTAL, -1)
-        child_width = max(child_minimum, min(width, self._get_maximum()))
-        position = Graphene.Point()
-        position.x = (width - child_width) // 2
-        position.y = 0
-        self.child.allocate(child_width, height, baseline, Gsk.Transform().translate(position))
-
-    def do_dispose(self):
-
-        if self.child is not None:
-            self.child.unparent()
-            self.child = None
-
-
 class SouldiggerSettings:
     """Settings inside the main window, as in B-Config (Víctor, 12-12: «in the big window, integrated»)."""
 
@@ -392,7 +344,7 @@ class SouldiggerSettings:
         # Results of the search: every option that matches, from all sections
         self.results_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_start=24,
                                    margin_end=24, margin_top=20, margin_bottom=24)
-        results_scrolled = Gtk.ScrolledWindow(child=_Clamp(self.results_box, self.CONTENT_WIDTH),
+        results_scrolled = Gtk.ScrolledWindow(child=Clamp(self.results_box, self.CONTENT_WIDTH, start=True),
                                               hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.stack.add_named(results_scrolled, "search-results")
 
@@ -902,7 +854,8 @@ class SouldiggerSettings:
             restore.connect("clicked", self.on_restore_section, rows, title)
             box.append(restore)
 
-        scrolled = Gtk.ScrolledWindow(child=_Clamp(box, self.CONTENT_WIDTH), hscrollbar_policy=Gtk.PolicyType.NEVER)
+        scrolled = Gtk.ScrolledWindow(child=Clamp(box, self.CONTENT_WIDTH, start=True),
+                                      hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.section_boxes[section_id] = scrolled
         return scrolled
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 11:41+0000\n"
+"POT-Creation-Date: 2026-12-12 11:45+0000\n"
 "PO-Revision-Date: 2026-11-23 21:25+0000\n"
 "Last-Translator: Aniol <aniol@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/ca/>\n"
@@ -68,8 +68,8 @@ msgstr "Cerca fitxers"
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:50
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
 #: pynicotine/gtkgui/mainwindow.py:839 pynicotine/gtkgui/mainwindow.py:1220
-#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:336
-#: pynicotine/gtkgui/sdsettings.py:815 pynicotine/gtkgui/sdwizard.py:315
+#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:396
+#: pynicotine/gtkgui/sdsettings.py:767 pynicotine/gtkgui/sdwizard.py:315
 #: pynicotine/gtkgui/sdwizard.py:460 pynicotine/gtkgui/widgets/trayicon.py:74
 #: pynicotine/gtkgui/ui/mainwindow.ui:430
 #: pynicotine/gtkgui/ui/settings/downloads.ui:73
@@ -536,7 +536,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
 #: pynicotine/gtkgui/myshares.py:828 pynicotine/gtkgui/privatechat.py:529
-#: pynicotine/gtkgui/sdgroups.py:234 pynicotine/gtkgui/sdsettings.py:1696
+#: pynicotine/gtkgui/sdgroups.py:234 pynicotine/gtkgui/sdsettings.py:1649
 #: pynicotine/gtkgui/uploads.py:153 pynicotine/gtkgui/uploads.py:170
 #: pynicotine/gtkgui/widgets/dialogs.py:138
 #: pynicotine/gtkgui/widgets/dialogs.py:589
@@ -662,7 +662,7 @@ msgstr "País"
 #: pynicotine/gtkgui/dialogs/chathistory.py:58
 #: pynicotine/gtkgui/dialogs/preferences.py:1358
 #: pynicotine/gtkgui/dialogs/preferences.py:1566
-#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/sdprofile.py:842
+#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/sdprofile.py:981
 #: pynicotine/gtkgui/search.py:903 pynicotine/gtkgui/transfers.py:160
 #: pynicotine/gtkgui/wishes.py:225
 msgid "User"
@@ -1043,7 +1043,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
 #: pynicotine/gtkgui/dialogs/roomlist.py:340
 #: pynicotine/gtkgui/privatechat.py:530 pynicotine/gtkgui/sdgroups.py:102
-#: pynicotine/gtkgui/sdgroups.py:234 pynicotine/gtkgui/sdsettings.py:621
+#: pynicotine/gtkgui/sdgroups.py:234 pynicotine/gtkgui/sdsettings.py:573
 msgid "Delete"
 msgstr "Esborra"
 
@@ -1071,7 +1071,7 @@ msgstr[1] "%(num)s missatges no llegits"
 msgid "R_oom Wall"
 msgstr "Pa_ret de la sala"
 
-#: pynicotine/gtkgui/dialogs/about.py:410 pynicotine/gtkgui/sdsettings.py:823
+#: pynicotine/gtkgui/dialogs/about.py:410 pynicotine/gtkgui/sdsettings.py:775
 msgid "About"
 msgstr "Quan a"
 
@@ -1106,12 +1106,12 @@ msgid "1 day"
 msgstr "1 dia"
 
 #: pynicotine/gtkgui/dialogs/ban.py:18 pynicotine/gtkgui/myshares.py:49
-#: pynicotine/gtkgui/sdprofile.py:344
+#: pynicotine/gtkgui/sdprofile.py:404
 msgid "7 days"
 msgstr "7 dies"
 
 #: pynicotine/gtkgui/dialogs/ban.py:19 pynicotine/gtkgui/myshares.py:50
-#: pynicotine/gtkgui/sdprofile.py:344
+#: pynicotine/gtkgui/sdprofile.py:404
 msgid "30 days"
 msgstr "30 dies"
 
@@ -1235,7 +1235,7 @@ msgid "Incomplete"
 msgstr "Incomplet"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:439
-#: pynicotine/gtkgui/sdprofile.py:844 pynicotine/gtkgui/search.py:967
+#: pynicotine/gtkgui/sdprofile.py:983 pynicotine/gtkgui/search.py:967
 #: pynicotine/gtkgui/transfers.py:215 pynicotine/gtkgui/userbrowse.py:593
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
@@ -1578,7 +1578,7 @@ msgid "Enter a new password for your account %s:"
 msgstr "Escriu una contrasenya nova per al compte %s:"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:300
-#: pynicotine/gtkgui/sdsettings.py:1769
+#: pynicotine/gtkgui/sdsettings.py:1722
 #: pynicotine/gtkgui/ui/settings/network.ui:148
 msgid "Change Password"
 msgstr "Canvia la contrasenya"
@@ -1616,7 +1616,7 @@ msgstr "Obre al gestor de fitxers"
 #: pynicotine/gtkgui/dialogs/preferences.py:359
 #: pynicotine/gtkgui/dialogs/preferences.py:1169
 #: pynicotine/gtkgui/mainwindow.py:1222 pynicotine/gtkgui/sdchrome.py:36
-#: pynicotine/gtkgui/sdsettings.py:817 pynicotine/gtkgui/sdtour.py:30
+#: pynicotine/gtkgui/sdsettings.py:769 pynicotine/gtkgui/sdtour.py:30
 #: pynicotine/gtkgui/search.py:132
 msgid "Search"
 msgstr "Cerca"
@@ -1716,7 +1716,7 @@ msgstr "S'aplica a les carpetes"
 #: pynicotine/gtkgui/dialogs/preferences.py:843
 #: pynicotine/gtkgui/dialogs/preferences.py:1038
 #: pynicotine/gtkgui/dialogs/preferences.py:1127
-#: pynicotine/gtkgui/sdsettings.py:526
+#: pynicotine/gtkgui/sdsettings.py:478
 #: pynicotine/gtkgui/ui/settings/downloads.ui:250
 #: pynicotine/gtkgui/ui/userbrowse.ui:50
 msgid "Folders"
@@ -1752,7 +1752,7 @@ msgid "Applies To"
 msgstr "S'aplica a"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:784
-#: pynicotine/gtkgui/sdsettings.py:814 pynicotine/gtkgui/ui/userinfo.ui:205
+#: pynicotine/gtkgui/sdsettings.py:766 pynicotine/gtkgui/ui/userinfo.ui:205
 msgid "Shared Folders"
 msgstr "Carpetes compartides"
 
@@ -1813,7 +1813,7 @@ msgstr ""
 "d'accés al teu perfil."
 
 #: pynicotine/gtkgui/dialogs/preferences.py:927
-#: pynicotine/gtkgui/sdsettings.py:1772
+#: pynicotine/gtkgui/sdsettings.py:1725
 msgid "_Change"
 msgstr "_Canvia"
 
@@ -1858,7 +1858,7 @@ msgstr "Primer a entrar, primer a sortir"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1333
 #: pynicotine/gtkgui/dialogs/preferences.py:1541
-#: pynicotine/gtkgui/sdsettings.py:713 pynicotine/gtkgui/sdwizard.py:225
+#: pynicotine/gtkgui/sdsettings.py:665 pynicotine/gtkgui/sdwizard.py:225
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:252
 msgid "Username"
 msgstr "Nom d'usuari"
@@ -2047,7 +2047,7 @@ msgstr "Dreta"
 #: pynicotine/gtkgui/dialogs/preferences.py:2473
 #: pynicotine/gtkgui/dialogs/shortcuts.py:37
 #: pynicotine/gtkgui/mainwindow.py:1081 pynicotine/gtkgui/privatechat.py:459
-#: pynicotine/gtkgui/sdprofile.py:466 pynicotine/gtkgui/sdsettings.py:629
+#: pynicotine/gtkgui/sdprofile.py:527 pynicotine/gtkgui/sdsettings.py:581
 #: pynicotine/gtkgui/sdusers.py:728
 #: pynicotine/gtkgui/widgets/iconnotebook.py:627
 #: pynicotine/gtkgui/widgets/theme.py:579
@@ -2056,7 +2056,7 @@ msgid "Away"
 msgstr "Absent"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:2474
-#: pynicotine/gtkgui/mainwindow.py:1088 pynicotine/gtkgui/sdprofile.py:466
+#: pynicotine/gtkgui/mainwindow.py:1088 pynicotine/gtkgui/sdprofile.py:527
 #: pynicotine/gtkgui/sdusers.py:729
 #: pynicotine/gtkgui/widgets/iconnotebook.py:633
 #: pynicotine/gtkgui/widgets/theme.py:580
@@ -2293,7 +2293,7 @@ msgid "Preferences"
 msgstr "Preferències"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3813
-#: pynicotine/gtkgui/sdsettings.py:719
+#: pynicotine/gtkgui/sdsettings.py:671
 #: pynicotine/gtkgui/ui/settings/network.ui:32
 msgid "Network"
 msgstr "Xarxa"
@@ -2312,8 +2312,8 @@ msgstr "Compartits"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3817
 #: pynicotine/gtkgui/mainwindow.py:840 pynicotine/gtkgui/mainwindow.py:1221
-#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:336
-#: pynicotine/gtkgui/sdsettings.py:816 pynicotine/gtkgui/widgets/trayicon.py:75
+#: pynicotine/gtkgui/sdchrome.py:38 pynicotine/gtkgui/sdprofile.py:396
+#: pynicotine/gtkgui/sdsettings.py:768 pynicotine/gtkgui/widgets/trayicon.py:75
 #: pynicotine/gtkgui/ui/mainwindow.ui:655
 #: pynicotine/gtkgui/ui/settings/uploads.ui:52
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:658
@@ -2362,7 +2362,7 @@ msgid "URL Handlers"
 msgstr "Gestors d'URL"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3826
-#: pynicotine/gtkgui/sdsettings.py:765
+#: pynicotine/gtkgui/sdsettings.py:717
 #: pynicotine/plugins/core_commands/__init__.py:14
 #: pynicotine/gtkgui/ui/settings/plugin.ui:33
 msgid "Plugins"
@@ -2454,7 +2454,7 @@ msgstr "Dreceres de teclat"
 
 #: pynicotine/gtkgui/dialogs/shortcuts.py:34
 #: pynicotine/gtkgui/dialogs/shortcuts.py:98
-#: pynicotine/gtkgui/sdsettings.py:812
+#: pynicotine/gtkgui/sdsettings.py:764
 msgid "General"
 msgstr "General"
 
@@ -3162,7 +3162,7 @@ msgid "Clear"
 msgstr "Neteja"
 
 #: pynicotine/gtkgui/mainwindow.py:1223 pynicotine/gtkgui/sdchrome.py:39
-#: pynicotine/gtkgui/sdsettings.py:818
+#: pynicotine/gtkgui/sdsettings.py:770
 #: pynicotine/plugins/core_commands/__init__.py:12
 msgid "Chat"
 msgstr "Xat"
@@ -3473,8 +3473,8 @@ msgid "Stop Sharing"
 msgstr "Deixa de compartir"
 
 #: pynicotine/gtkgui/myshares.py:875 pynicotine/gtkgui/myshares.py:880
-#: pynicotine/gtkgui/sdprofile.py:595 pynicotine/gtkgui/sdsettings.py:536
-#: pynicotine/gtkgui/sdsettings.py:642
+#: pynicotine/gtkgui/sdprofile.py:651 pynicotine/gtkgui/sdsettings.py:488
+#: pynicotine/gtkgui/sdsettings.py:594
 msgid "Everyone"
 msgstr "Tothom"
 
@@ -3718,7 +3718,7 @@ msgstr "%(item)s i %(num)s més"
 msgid "Access given"
 msgstr "Accés donat"
 
-#: pynicotine/gtkgui/myshares.py:1745 pynicotine/gtkgui/sdprofile.py:176
+#: pynicotine/gtkgui/myshares.py:1745 pynicotine/gtkgui/sdprofile.py:231
 msgid "Denied"
 msgstr "Denegat"
 
@@ -3734,8 +3734,8 @@ msgstr "No el segueixes"
 msgid "uses Souldigger"
 msgstr "Fa servir Souldigger"
 
-#: pynicotine/gtkgui/myshares.py:1809 pynicotine/gtkgui/sdprofile.py:321
-#: pynicotine/gtkgui/sdprofile.py:776 pynicotine/gtkgui/sdusers.py:736
+#: pynicotine/gtkgui/myshares.py:1809 pynicotine/gtkgui/sdprofile.py:381
+#: pynicotine/gtkgui/sdprofile.py:915 pynicotine/gtkgui/sdusers.py:736
 #: pynicotine/gtkgui/userbrowse.py:142
 #: pynicotine/gtkgui/widgets/popupmenu.py:556
 msgid "Profile"
@@ -3818,8 +3818,8 @@ msgid "Not rated"
 msgstr "sense valorar"
 
 #: pynicotine/gtkgui/myshares.py:1977 pynicotine/gtkgui/myshares.py:1999
-#: pynicotine/gtkgui/sdprofile.py:491 pynicotine/gtkgui/sdprofile.py:495
-#: pynicotine/gtkgui/sdprofile.py:794 pynicotine/gtkgui/sdprofile.py:963
+#: pynicotine/gtkgui/sdprofile.py:552 pynicotine/gtkgui/sdprofile.py:556
+#: pynicotine/gtkgui/sdprofile.py:933 pynicotine/gtkgui/sdprofile.py:1102
 #: pynicotine/gtkgui/sdusers.py:839 pynicotine/gtkgui/userbrowse.py:223
 #, python-format
 msgid "%(num)s file"
@@ -3899,7 +3899,7 @@ msgstr "_Tanca la pestanya"
 msgid "View Chat Log"
 msgstr "Mostra el registre del xat"
 
-#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdprofile.py:466
+#: pynicotine/gtkgui/privatechat.py:458 pynicotine/gtkgui/sdprofile.py:527
 #: pynicotine/gtkgui/sdusers.py:727
 msgid "Online now"
 msgstr "Connectat ara"
@@ -4082,7 +4082,7 @@ msgstr "Nova sala privada"
 msgid "Conversations"
 msgstr "Converses"
 
-#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:321
+#: pynicotine/gtkgui/sdchat.py:135 pynicotine/gtkgui/sdprofile.py:381
 msgid "History"
 msgstr "Historial"
 
@@ -4160,7 +4160,7 @@ msgstr "Enrere"
 msgid "Minimize"
 msgstr "Minimitza"
 
-#: pynicotine/gtkgui/sdchrome.py:184 pynicotine/gtkgui/sdsettings.py:1696
+#: pynicotine/gtkgui/sdchrome.py:184 pynicotine/gtkgui/sdsettings.py:1649
 msgid "Restore"
 msgstr "Restaura"
 
@@ -4599,7 +4599,7 @@ msgstr ""
 msgid "Other connections, few and in sight"
 msgstr "Altres connexions, poques i a la vista"
 
-#: pynicotine/gtkgui/sdhelp.py:67 pynicotine/gtkgui/sdsettings.py:694
+#: pynicotine/gtkgui/sdhelp.py:67 pynicotine/gtkgui/sdsettings.py:646
 msgid "New versions"
 msgstr "Versions noves"
 
@@ -5304,7 +5304,7 @@ msgid "Paid. It analyzes whole folders and marks the suspicious files."
 msgstr ""
 "De pagament. Analitza carpetes senceres i marca els fitxers sospitosos."
 
-#: pynicotine/gtkgui/sdhelp.py:246 pynicotine/gtkgui/sdsettings.py:772
+#: pynicotine/gtkgui/sdhelp.py:246 pynicotine/gtkgui/sdsettings.py:724
 msgid "Souldigger"
 msgstr "Souldigger"
 
@@ -5719,7 +5719,7 @@ msgstr "Fes la visita guiada"
 msgid "Help"
 msgstr "Ajuda"
 
-#: pynicotine/gtkgui/sdhelp.py:456 pynicotine/gtkgui/sdsettings.py:789
+#: pynicotine/gtkgui/sdhelp.py:456 pynicotine/gtkgui/sdsettings.py:741
 msgid "Support Soulseek"
 msgstr "Dona suport a Soulseek"
 
@@ -5733,11 +5733,11 @@ msgstr ""
 "durant un temps: passes davant a les cues de tothom. Es fa a la web oficial i"
 " Souldigger no se n'emporta res."
 
-#: pynicotine/gtkgui/sdhelp.py:460 pynicotine/gtkgui/sdsettings.py:795
+#: pynicotine/gtkgui/sdhelp.py:460 pynicotine/gtkgui/sdsettings.py:747
 msgid "Open slsknet.org"
 msgstr "Obre slsknet.org"
 
-#: pynicotine/gtkgui/sdhelp.py:466 pynicotine/gtkgui/sdsettings.py:798
+#: pynicotine/gtkgui/sdhelp.py:466 pynicotine/gtkgui/sdsettings.py:750
 msgid "Support Souldigger"
 msgstr "Dona suport a Souldigger"
 
@@ -5751,7 +5751,7 @@ msgstr ""
 "donació. No et fa passar davant a cap cua: és només una manera de dir "
 "gràcies."
 
-#: pynicotine/gtkgui/sdhelp.py:469 pynicotine/gtkgui/sdsettings.py:801
+#: pynicotine/gtkgui/sdhelp.py:469 pynicotine/gtkgui/sdsettings.py:753
 msgid "Open GitHub Sponsors"
 msgstr "Obre GitHub Sponsors"
 
@@ -6176,7 +6176,7 @@ msgstr "D'on"
 msgid "What you bring"
 msgstr "Què et portes"
 
-#: pynicotine/gtkgui/sdimportdialog.py:474 pynicotine/gtkgui/sdprofile.py:164
+#: pynicotine/gtkgui/sdimportdialog.py:474 pynicotine/gtkgui/sdprofile.py:219
 #: pynicotine/gtkgui/sdtour.py:170 pynicotine/gtkgui/sdwizard.py:809
 msgid "Done"
 msgstr "Fet"
@@ -6190,160 +6190,152 @@ msgstr "Ahir"
 msgid "%s days ago"
 msgstr "fa %s dies"
 
-#: pynicotine/gtkgui/sdprofile.py:142
+#: pynicotine/gtkgui/sdprofile.py:197
 #, python-format
 msgid "today %s"
 msgstr "avui %s"
 
-#: pynicotine/gtkgui/sdprofile.py:145
+#: pynicotine/gtkgui/sdprofile.py:200
 #, python-format
 msgid "yesterday %s"
 msgstr "ahir %s"
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Mon"
 msgstr "dl."
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Tue"
 msgstr "dt."
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Wed"
 msgstr "dc."
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Thu"
 msgstr "dj."
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Fri"
 msgstr "dv."
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Sat"
 msgstr "ds."
 
-#: pynicotine/gtkgui/sdprofile.py:148
+#: pynicotine/gtkgui/sdprofile.py:203
 msgid "Sun"
 msgstr "dg."
 
-#: pynicotine/gtkgui/sdprofile.py:162
+#: pynicotine/gtkgui/sdprofile.py:217
 msgid "Lock · with access"
 msgstr "Candau · amb accés"
 
-#: pynicotine/gtkgui/sdprofile.py:167 pynicotine/gtkgui/sdusers.py:998
+#: pynicotine/gtkgui/sdprofile.py:222 pynicotine/gtkgui/sdusers.py:998
 #: pynicotine/gtkgui/transfers.py:81
 msgid "Banned"
 msgstr "Bloquejat"
 
-#: pynicotine/gtkgui/sdprofile.py:171
+#: pynicotine/gtkgui/sdprofile.py:226
 msgid "Denied · doesn't share"
 msgstr "Denegada · no comparteix"
 
-#: pynicotine/gtkgui/sdprofile.py:174
+#: pynicotine/gtkgui/sdprofile.py:229
 msgid "Lock · denied"
 msgstr "Candau · denegada"
 
-#: pynicotine/gtkgui/sdprofile.py:179
+#: pynicotine/gtkgui/sdprofile.py:234
 msgid "Cancelled by the user"
 msgstr "Cancel·lada per l'usuari"
 
-#: pynicotine/gtkgui/sdprofile.py:181 pynicotine/gtkgui/uploads.py:64
+#: pynicotine/gtkgui/sdprofile.py:236 pynicotine/gtkgui/uploads.py:64
 msgid "Failed"
 msgstr "Ha fallat"
 
-#: pynicotine/gtkgui/sdprofile.py:266
+#: pynicotine/gtkgui/sdprofile.py:321
 #: pynicotine/gtkgui/ui/settings/nowplaying.ui:73
 msgid "Other"
 msgstr "Altres"
 
-#: pynicotine/gtkgui/sdprofile.py:309
+#: pynicotine/gtkgui/sdprofile.py:369
 msgid "Back to Users"
 msgstr "Torna a Usuaris"
 
-#: pynicotine/gtkgui/sdprofile.py:321
+#: pynicotine/gtkgui/sdprofile.py:381
 msgid "Statistics"
 msgstr "Estadístiques"
 
-#: pynicotine/gtkgui/sdprofile.py:339
+#: pynicotine/gtkgui/sdprofile.py:399
 msgid "Period:"
 msgstr "Període:"
 
-#: pynicotine/gtkgui/sdprofile.py:344
+#: pynicotine/gtkgui/sdprofile.py:404
 msgid "1 year"
 msgstr "1 any"
 
-#: pynicotine/gtkgui/sdprofile.py:344
+#: pynicotine/gtkgui/sdprofile.py:404
 msgid "Always"
 msgstr "Sempre"
 
-#: pynicotine/gtkgui/sdprofile.py:374
+#: pynicotine/gtkgui/sdprofile.py:434
 #, python-format
 msgid "%(num)s file uploaded"
 msgid_plural "%(num)s files uploaded"
 msgstr[0] "%(num)s fitxer pujat"
 msgstr[1] "%(num)s fitxers pujats"
 
-#: pynicotine/gtkgui/sdprofile.py:376
+#: pynicotine/gtkgui/sdprofile.py:436
 #, python-format
 msgid "%(num)s file downloaded"
 msgid_plural "%(num)s files downloaded"
 msgstr[0] "%(num)s fitxer baixat"
 msgstr[1] "%(num)s fitxers baixats"
 
-#: pynicotine/gtkgui/sdprofile.py:476
+#: pynicotine/gtkgui/sdprofile.py:537
 #, python-format
 msgid "Souldigger user since %s"
 msgstr "Usuari de Souldigger des de %s"
 
-#: pynicotine/gtkgui/sdprofile.py:491
+#: pynicotine/gtkgui/sdprofile.py:552
 msgid "You share"
 msgstr "Comparteixes"
 
-#: pynicotine/gtkgui/sdprofile.py:492
+#: pynicotine/gtkgui/sdprofile.py:553
 msgid "Upload speed"
 msgstr "Velocitat de pujada"
 
-#: pynicotine/gtkgui/sdprofile.py:493
+#: pynicotine/gtkgui/sdprofile.py:554
 msgid "Upload slots"
 msgstr "Places de pujada"
 
-#: pynicotine/gtkgui/sdprofile.py:493
+#: pynicotine/gtkgui/sdprofile.py:554
 #, python-format
 msgid "%(free)s free of %(total)s"
 msgstr "%(free)s lliures de %(total)s"
 
-#: pynicotine/gtkgui/sdprofile.py:494
+#: pynicotine/gtkgui/sdprofile.py:555
 msgid "Uploaded (total)"
 msgstr "Has pujat (total)"
 
-#: pynicotine/gtkgui/sdprofile.py:509 pynicotine/gtkgui/sdprofile.py:706
+#: pynicotine/gtkgui/sdprofile.py:569 pynicotine/gtkgui/sdprofile.py:845
 msgid "About Me"
 msgstr "Sobre mi"
 
-#: pynicotine/gtkgui/sdprofile.py:510 pynicotine/gtkgui/sdprofile.py:605
-msgid "Edit"
-msgstr "Edita"
+#: pynicotine/gtkgui/sdprofile.py:570
+msgid "Others see this text in your profile, in any program."
+msgstr "Els altres veuen aquest text al teu perfil, amb qualsevol programa."
 
-#: pynicotine/gtkgui/sdprofile.py:517
-msgid ""
-"You haven't written anything yet. Others see this text in your profile, in "
-"any program."
-msgstr ""
-"Encara no hi has escrit res. Els altres veuen aquest text al teu perfil, amb "
-"qualsevol programa."
-
-#: pynicotine/gtkgui/sdprofile.py:526
+#: pynicotine/gtkgui/sdprofile.py:582
 msgid "The Artists I Share Most"
 msgstr "Els artistes que més comparteixo"
 
-#: pynicotine/gtkgui/sdprofile.py:545
+#: pynicotine/gtkgui/sdprofile.py:603
 msgid "When you share folders, the artists with most files show up here."
 msgstr ""
 "Quan comparteixis carpetes, aquí sortiran els artistes amb més fitxers."
 
-#: pynicotine/gtkgui/sdprofile.py:557 pynicotine/gtkgui/sdprofile.py:635
+#: pynicotine/gtkgui/sdprofile.py:616 pynicotine/gtkgui/sdprofile.py:731
 #: pynicotine/sdprofiletext.py:69 pynicotine/sdprofiletext.py:84
 #: pynicotine/tests/unit/sddb/test_profiletext.py:45
 #: pynicotine/tests/unit/sddb/test_profiletext.py:51
@@ -6351,15 +6343,15 @@ msgstr ""
 msgid "My Rules"
 msgstr "Les meves normes"
 
-#: pynicotine/gtkgui/sdprofile.py:564
+#: pynicotine/gtkgui/sdprofile.py:617
 msgid "For example: «Ask before downloading a whole discography.»"
 msgstr "Per exemple: «Pregunta abans de baixar-te una discografia sencera.»"
 
-#: pynicotine/gtkgui/sdprofile.py:570 pynicotine/gtkgui/sdprofile.py:650
+#: pynicotine/gtkgui/sdprofile.py:627 pynicotine/gtkgui/sdprofile.py:746
 msgid "More About Me"
 msgstr "Més sobre mi"
 
-#: pynicotine/gtkgui/sdprofile.py:583
+#: pynicotine/gtkgui/sdprofile.py:628
 msgid ""
 "Short lines such as «Looking for: Japanese jazz from the 70s» or «Favourite "
 "labels: Warp, Ninja Tune»."
@@ -6367,170 +6359,192 @@ msgstr ""
 "Línies curtes com «Busco: jazz japonès dels 70» o «Segells preferits: Warp, "
 "Ninja Tune»."
 
-#: pynicotine/gtkgui/sdprofile.py:595
+#: pynicotine/gtkgui/sdprofile.py:651
 msgid "People I Follow"
 msgstr "Gent que segueixo"
 
-#: pynicotine/gtkgui/sdprofile.py:595
+#: pynicotine/gtkgui/sdprofile.py:651
 msgid "Only Me"
 msgstr "Només jo"
 
-#: pynicotine/gtkgui/sdprofile.py:597 pynicotine/gtkgui/sdprofile.py:602
-msgid "Who sees it"
-msgstr "Qui ho veu"
+#: pynicotine/gtkgui/sdprofile.py:665
+#: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:476
+#: pynicotine/gtkgui/ui/dialogs/wishlist.ui:64
+#: pynicotine/gtkgui/ui/settings/ban.ui:168
+#: pynicotine/gtkgui/ui/settings/ban.ui:289
+#: pynicotine/gtkgui/ui/settings/chats.ui:85
+#: pynicotine/gtkgui/ui/settings/chats.ui:242
+#: pynicotine/gtkgui/ui/settings/chats.ui:398
+#: pynicotine/gtkgui/ui/settings/downloads.ui:451
+#: pynicotine/gtkgui/ui/settings/ignore.ui:102
+#: pynicotine/gtkgui/ui/settings/ignore.ui:222
+#: pynicotine/gtkgui/ui/settings/shares.ui:37
+#: pynicotine/gtkgui/ui/settings/urlhandlers.ui:81
+#: pynicotine/gtkgui/ui/userinfo.ui:411
+msgid "Add…"
+msgstr "Afegeix…"
 
-#: pynicotine/gtkgui/sdprofile.py:628 pynicotine/gtkgui/sdprofile.py:710
+#: pynicotine/gtkgui/sdprofile.py:667
+msgid "Edit"
+msgstr "Edita"
+
+#: pynicotine/gtkgui/sdprofile.py:690
+#, python-format
+msgid "Who sees it: %s"
+msgstr "Qui ho veu: %s"
+
+#: pynicotine/gtkgui/sdprofile.py:724 pynicotine/gtkgui/sdprofile.py:849
 msgid "_Save"
 msgstr "_Desar"
 
-#: pynicotine/gtkgui/sdprofile.py:635
+#: pynicotine/gtkgui/sdprofile.py:731
 msgid "One rule per line. Others read them in your profile."
 msgstr "Una norma per línia. Els altres les llegeixen al teu perfil."
 
-#: pynicotine/gtkgui/sdprofile.py:650
+#: pynicotine/gtkgui/sdprofile.py:746
 msgid "One line each, as «Title: text»."
 msgstr "Una línia per cosa, com «Títol: text»."
 
-#: pynicotine/gtkgui/sdprofile.py:707
+#: pynicotine/gtkgui/sdprofile.py:846
 msgid "Others see this text in your profile, in any Soulseek program."
 msgstr ""
 "Els altres veuen aquest text al teu perfil, amb qualsevol programa de "
 "Soulseek."
 
-#: pynicotine/gtkgui/sdprofile.py:730
+#: pynicotine/gtkgui/sdprofile.py:869
 msgid "Denied Requests"
 msgstr "Peticions denegades"
 
-#: pynicotine/gtkgui/sdprofile.py:730
+#: pynicotine/gtkgui/sdprofile.py:869
 msgid "Albums"
 msgstr "Àlbums"
 
-#: pynicotine/gtkgui/sdprofile.py:734
+#: pynicotine/gtkgui/sdprofile.py:873
 msgid "Files Uploaded"
 msgstr "Fitxers pujats"
 
-#: pynicotine/gtkgui/sdprofile.py:734
+#: pynicotine/gtkgui/sdprofile.py:873
 msgid "Files Downloaded"
 msgstr "Fitxers baixats"
 
-#: pynicotine/gtkgui/sdprofile.py:735
+#: pynicotine/gtkgui/sdprofile.py:874
 msgid "Data Sent"
 msgstr "Dades enviades"
 
-#: pynicotine/gtkgui/sdprofile.py:735
+#: pynicotine/gtkgui/sdprofile.py:874
 msgid "Data Received"
 msgstr "Dades rebudes"
 
-#: pynicotine/gtkgui/sdprofile.py:736
+#: pynicotine/gtkgui/sdprofile.py:875
 msgid "Different People"
-msgstr "Persones diferents"
+msgstr "Usuaris diferents"
 
-#: pynicotine/gtkgui/sdprofile.py:760
+#: pynicotine/gtkgui/sdprofile.py:899
 msgid "Who Downloads Most From You"
 msgstr "Qui més et baixa"
 
-#: pynicotine/gtkgui/sdprofile.py:760
+#: pynicotine/gtkgui/sdprofile.py:899
 msgid "Who You Download Most From"
 msgstr "A qui més baixes"
 
-#: pynicotine/gtkgui/sdprofile.py:765 pynicotine/gtkgui/sdprofile.py:863
-#: pynicotine/gtkgui/sdprofile.py:966 pynicotine/gtkgui/sdprofile.py:1030
-#: pynicotine/gtkgui/sdprofile.py:1108
+#: pynicotine/gtkgui/sdprofile.py:904 pynicotine/gtkgui/sdprofile.py:1002
+#: pynicotine/gtkgui/sdprofile.py:1105 pynicotine/gtkgui/sdprofile.py:1169
+#: pynicotine/gtkgui/sdprofile.py:1247
 msgid "Nothing in this period."
 msgstr "Res en aquest període."
 
-#: pynicotine/gtkgui/sdprofile.py:792
+#: pynicotine/gtkgui/sdprofile.py:931
 #, python-format
 msgid "%(num)s denied"
 msgid_plural "%(num)s denied"
 msgstr[0] "%(num)s denegada"
 msgstr[1] "%(num)s denegades"
 
-#: pynicotine/gtkgui/sdprofile.py:801
+#: pynicotine/gtkgui/sdprofile.py:940
 msgid "In red, people who don't share: they count as denied requests."
 msgstr "En vermell, gent que no comparteix: compten com a peticions denegades."
 
-#: pynicotine/gtkgui/sdprofile.py:816
+#: pynicotine/gtkgui/sdprofile.py:955
 msgid "All Uploads"
 msgstr "Totes les pujades"
 
-#: pynicotine/gtkgui/sdprofile.py:816
+#: pynicotine/gtkgui/sdprofile.py:955
 msgid "All Downloads"
 msgstr "Totes les baixades"
 
-#: pynicotine/gtkgui/sdprofile.py:818
+#: pynicotine/gtkgui/sdprofile.py:957
 msgid "Filter by user or file"
 msgstr "Filtra per usuari o fitxer"
 
-#: pynicotine/gtkgui/sdprofile.py:841
+#: pynicotine/gtkgui/sdprofile.py:980
 msgid "When"
 msgstr "Quan"
 
-#: pynicotine/gtkgui/sdprofile.py:843 pynicotine/gtkgui/search.py:1377
+#: pynicotine/gtkgui/sdprofile.py:982 pynicotine/gtkgui/search.py:1377
 #: pynicotine/gtkgui/transfers.py:422 pynicotine/gtkgui/userbrowse.py:1603
 msgid "File"
 msgstr "Fitxer"
 
-#: pynicotine/gtkgui/sdprofile.py:845
+#: pynicotine/gtkgui/sdprofile.py:984
 msgid "Result"
 msgstr "Resultat"
 
-#: pynicotine/gtkgui/sdprofile.py:956
+#: pynicotine/gtkgui/sdprofile.py:1095
 msgid "Most Downloaded Artists"
 msgstr "Artistes més baixats"
 
-#: pynicotine/gtkgui/sdprofile.py:956
+#: pynicotine/gtkgui/sdprofile.py:1095
 msgid "Artists You Download Most"
 msgstr "Artistes que més baixes"
 
-#: pynicotine/gtkgui/sdprofile.py:969
+#: pynicotine/gtkgui/sdprofile.py:1108
 msgid "Star Albums"
 msgstr "Àlbums estrella"
 
-#: pynicotine/gtkgui/sdprofile.py:976
+#: pynicotine/gtkgui/sdprofile.py:1115
 #, python-format
 msgid "%(num)s time"
 msgid_plural "%(num)s times"
 msgstr[0] "%(num)s cop"
 msgstr[1] "%(num)s cops"
 
-#: pynicotine/gtkgui/sdprofile.py:982
+#: pynicotine/gtkgui/sdprofile.py:1121
 msgid "Formats"
 msgstr "Formats"
 
-#: pynicotine/gtkgui/sdprofile.py:985
+#: pynicotine/gtkgui/sdprofile.py:1124
 msgid "What Time They Download From You"
 msgstr "A quina hora et baixen"
 
-#: pynicotine/gtkgui/sdprofile.py:985
+#: pynicotine/gtkgui/sdprofile.py:1124
 msgid "What Time You Download"
 msgstr "A quina hora baixes"
 
-#: pynicotine/gtkgui/sdprofile.py:992
+#: pynicotine/gtkgui/sdprofile.py:1131
 msgid "Where They Download From"
 msgstr "Des d'on et baixen"
 
-#: pynicotine/gtkgui/sdprofile.py:992
+#: pynicotine/gtkgui/sdprofile.py:1131
 msgid "Where You Download From"
 msgstr "D'on baixes"
 
-#: pynicotine/gtkgui/sdprofile.py:1026
+#: pynicotine/gtkgui/sdprofile.py:1165
 msgid "Genres They Download Most"
 msgstr "Gèneres que més et baixen"
 
-#: pynicotine/gtkgui/sdprofile.py:1026
+#: pynicotine/gtkgui/sdprofile.py:1165
 msgid "Genres You Download Most"
 msgstr "Gèneres que més baixes"
 
-#: pynicotine/gtkgui/sdprofile.py:1037
+#: pynicotine/gtkgui/sdprofile.py:1176
 msgid "Reading the genre tags of the files…"
 msgstr "S'estan llegint les etiquetes de gènere dels fitxers…"
 
-#: pynicotine/gtkgui/sdprofile.py:1048 pynicotine/gtkgui/sdprofile.py:1115
+#: pynicotine/gtkgui/sdprofile.py:1187 pynicotine/gtkgui/sdprofile.py:1254
 msgid "Others"
 msgstr "Altres"
 
-#: pynicotine/gtkgui/sdprofile.py:1055
+#: pynicotine/gtkgui/sdprofile.py:1194
 #, python-format
 msgid "From the genre tag of the files. %s %% without a tag."
 msgstr "Segons l'etiqueta de gènere dels fitxers. %s %% sense etiqueta."
@@ -6663,31 +6677,31 @@ msgstr "Pissarra"
 msgid "We'll know when you connect"
 msgstr "Ho sabrem quan et connectis"
 
-#: pynicotine/gtkgui/sdsettings.py:367
+#: pynicotine/gtkgui/sdsettings.py:319
 msgid "Search settings"
 msgstr "Cerca una opció"
 
-#: pynicotine/gtkgui/sdsettings.py:416
+#: pynicotine/gtkgui/sdsettings.py:368
 msgid "No limit"
 msgstr "Sense límit"
 
-#: pynicotine/gtkgui/sdsettings.py:420
+#: pynicotine/gtkgui/sdsettings.py:372
 msgid "Start and Window"
 msgstr "Inici i finestra"
 
-#: pynicotine/gtkgui/sdsettings.py:421
+#: pynicotine/gtkgui/sdsettings.py:373
 msgid "When you close the window, stay in the tray"
 msgstr "Quan tanquis la finestra, queda't a la safata"
 
-#: pynicotine/gtkgui/sdsettings.py:422
+#: pynicotine/gtkgui/sdsettings.py:374
 msgid "Keeps sharing and downloading with the window closed"
 msgstr "Segueix compartint i baixant amb la finestra tancada"
 
-#: pynicotine/gtkgui/sdsettings.py:424
+#: pynicotine/gtkgui/sdsettings.py:376
 msgid "Open hidden in the tray"
 msgstr "Obre amagat a la safata"
 
-#: pynicotine/gtkgui/sdsettings.py:425
+#: pynicotine/gtkgui/sdsettings.py:377
 msgid ""
 "Connects and shares without opening the window. If you open it yourself, it "
 "shows as usual"
@@ -6695,25 +6709,25 @@ msgstr ""
 "Es connecta i comparteix sense obrir la finestra. Si l'obres tu, surt com "
 "sempre"
 
-#: pynicotine/gtkgui/sdsettings.py:427 pynicotine/gtkgui/sdsettings.py:428
+#: pynicotine/gtkgui/sdsettings.py:379 pynicotine/gtkgui/sdsettings.py:380
 #: pynicotine/gtkgui/sdwizard.py:206
 msgid "Language"
 msgstr "Idioma"
 
-#: pynicotine/gtkgui/sdsettings.py:428
+#: pynicotine/gtkgui/sdsettings.py:380
 msgid "You need to restart the program"
 msgstr "Cal reiniciar el programa"
 
-#: pynicotine/gtkgui/sdsettings.py:430 pynicotine/gtkgui/sdsettings.py:774
-#: pynicotine/gtkgui/sdsettings.py:1815
+#: pynicotine/gtkgui/sdsettings.py:382 pynicotine/gtkgui/sdsettings.py:726
+#: pynicotine/gtkgui/sdsettings.py:1768
 msgid "Updates"
 msgstr "Actualitzacions"
 
-#: pynicotine/gtkgui/sdsettings.py:431
+#: pynicotine/gtkgui/sdsettings.py:383
 msgid "Check for new versions"
 msgstr "Busca versions noves"
 
-#: pynicotine/gtkgui/sdsettings.py:432
+#: pynicotine/gtkgui/sdsettings.py:384
 msgid ""
 "Once a day, on GitHub. It only tells you: it doesn't download or install "
 "anything unless you say so"
@@ -6721,31 +6735,31 @@ msgstr ""
 "Un cop al dia, a GitHub. Només t'ho diu: no baixa ni instal·la res si no ho "
 "dius tu"
 
-#: pynicotine/gtkgui/sdsettings.py:435
+#: pynicotine/gtkgui/sdsettings.py:387
 msgid "If you close while someone is downloading from you"
 msgstr "Si tanques mentre algú t'està baixant"
 
-#: pynicotine/gtkgui/sdsettings.py:436
+#: pynicotine/gtkgui/sdsettings.py:388
 msgid "So as not to cut their upload halfway"
 msgstr "Per no tallar-los la pujada a mitges"
 
-#: pynicotine/gtkgui/sdsettings.py:437
+#: pynicotine/gtkgui/sdsettings.py:389
 msgid "Ask me"
 msgstr "Pregunta'm"
 
-#: pynicotine/gtkgui/sdsettings.py:437
+#: pynicotine/gtkgui/sdsettings.py:389
 msgid "Stay in the tray"
 msgstr "Queda't a la safata"
 
-#: pynicotine/gtkgui/sdsettings.py:437
+#: pynicotine/gtkgui/sdsettings.py:389
 msgid "Close anyway"
 msgstr "Tanca igualment"
 
-#: pynicotine/gtkgui/sdsettings.py:438
+#: pynicotine/gtkgui/sdsettings.py:390
 msgid "Tell me about beta versions too"
 msgstr "Avisa'm també de les versions de prova"
 
-#: pynicotine/gtkgui/sdsettings.py:439
+#: pynicotine/gtkgui/sdsettings.py:391
 msgid ""
 "Test versions with the news before anyone else. They can have bugs. As "
 "always, it only tells you: it doesn't install anything by itself."
@@ -6753,31 +6767,31 @@ msgstr ""
 "Versions de prova amb les novetats abans que ningú. Poden tenir errors. Com "
 "sempre, només t'ho diu: no instal·la res tot sol."
 
-#: pynicotine/gtkgui/sdsettings.py:444 pynicotine/gtkgui/sdwizard.py:543
+#: pynicotine/gtkgui/sdsettings.py:396 pynicotine/gtkgui/sdwizard.py:543
 msgid "Theme"
 msgstr "Tema"
 
-#: pynicotine/gtkgui/sdsettings.py:444
+#: pynicotine/gtkgui/sdsettings.py:396
 msgid "Light, dark or the same as Windows"
 msgstr "Clar, fosc o el mateix que Windows"
 
-#: pynicotine/gtkgui/sdsettings.py:446 pynicotine/gtkgui/sdwizard.py:531
+#: pynicotine/gtkgui/sdsettings.py:398 pynicotine/gtkgui/sdwizard.py:531
 msgid "Light"
 msgstr "Clar"
 
-#: pynicotine/gtkgui/sdsettings.py:446 pynicotine/gtkgui/sdwizard.py:531
+#: pynicotine/gtkgui/sdsettings.py:398 pynicotine/gtkgui/sdwizard.py:531
 msgid "Dark"
 msgstr "Fosc"
 
-#: pynicotine/gtkgui/sdsettings.py:446
+#: pynicotine/gtkgui/sdsettings.py:398
 msgid "System"
 msgstr "Sistema"
 
-#: pynicotine/gtkgui/sdsettings.py:447 pynicotine/gtkgui/sdwizard.py:569
+#: pynicotine/gtkgui/sdsettings.py:399 pynicotine/gtkgui/sdwizard.py:569
 msgid "Accent color"
 msgstr "Color d'èmfasi"
 
-#: pynicotine/gtkgui/sdsettings.py:448
+#: pynicotine/gtkgui/sdsettings.py:400
 msgid ""
 "Used on the active tab, the progress bars and the lock. We make it lighter or"
 " darker by ourselves, so that text can always be read"
@@ -6785,39 +6799,39 @@ msgstr ""
 "Es fa servir a la pestanya activa, a les barres de progrés i al candau. El "
 "fem més clar o més fosc nosaltres, perquè el text sempre es pugui llegir"
 
-#: pynicotine/gtkgui/sdsettings.py:451
+#: pynicotine/gtkgui/sdsettings.py:403
 msgid "Font size"
 msgstr "Mida de la lletra"
 
-#: pynicotine/gtkgui/sdsettings.py:451
+#: pynicotine/gtkgui/sdsettings.py:403
 msgid "Makes all the texts of the program bigger or smaller"
 msgstr "Fa més grans o més petits tots els textos del programa"
 
-#: pynicotine/gtkgui/sdsettings.py:452
+#: pynicotine/gtkgui/sdsettings.py:404
 msgid "Small"
 msgstr "Petita"
 
-#: pynicotine/gtkgui/sdsettings.py:452
+#: pynicotine/gtkgui/sdsettings.py:404
 msgid "Normal"
 msgstr "Normal"
 
-#: pynicotine/gtkgui/sdsettings.py:452
+#: pynicotine/gtkgui/sdsettings.py:404
 msgid "Large"
 msgstr "Gran"
 
-#: pynicotine/gtkgui/sdsettings.py:455
+#: pynicotine/gtkgui/sdsettings.py:407
 msgid "Order of the tabs"
 msgstr "Ordre de les pestanyes"
 
-#: pynicotine/gtkgui/sdsettings.py:455
+#: pynicotine/gtkgui/sdsettings.py:407
 msgid "The first one is on the left"
 msgstr "La primera és la de l'esquerra"
 
-#: pynicotine/gtkgui/sdsettings.py:457
+#: pynicotine/gtkgui/sdsettings.py:409
 msgid "Theme button in the top bar"
 msgstr "Botó de tema a la barra de dalt"
 
-#: pynicotine/gtkgui/sdsettings.py:458
+#: pynicotine/gtkgui/sdsettings.py:410
 msgid ""
 "Shows the sun and moon icon next to the gear to switch between light and dark"
 " with one click"
@@ -6825,31 +6839,31 @@ msgstr ""
 "Mostra la icona del sol i la lluna al costat de l'engranatge per canviar "
 "entre clar i fosc amb un clic"
 
-#: pynicotine/gtkgui/sdsettings.py:463
+#: pynicotine/gtkgui/sdsettings.py:415
 msgid "What You Share"
 msgstr "Què comparteixes"
 
-#: pynicotine/gtkgui/sdsettings.py:464
+#: pynicotine/gtkgui/sdsettings.py:416
 msgid "Shared folders"
 msgstr "Carpetes compartides"
 
-#: pynicotine/gtkgui/sdsettings.py:465
+#: pynicotine/gtkgui/sdsettings.py:417
 msgid "You can add more and put locks on them in My Shares"
 msgstr "En pots afegir més i posar-hi candaus a Carpetes compartides"
 
-#: pynicotine/gtkgui/sdsettings.py:465
+#: pynicotine/gtkgui/sdsettings.py:417
 msgid "Go There"
 msgstr "Ves-hi"
 
-#: pynicotine/gtkgui/sdsettings.py:467
+#: pynicotine/gtkgui/sdsettings.py:419
 msgid "Rules"
 msgstr "Normes"
 
-#: pynicotine/gtkgui/sdsettings.py:468
+#: pynicotine/gtkgui/sdsettings.py:420
 msgid "Minimum files to download from you"
 msgstr "Mínim de fitxers per baixar-te coses"
 
-#: pynicotine/gtkgui/sdsettings.py:469
+#: pynicotine/gtkgui/sdsettings.py:421
 msgid ""
 "Whoever shares fewer can't download anything from you, and you also have to "
 "meet it to download (after the grace period). With 0 there's no minimum, as "
@@ -6858,11 +6872,11 @@ msgstr ""
 "Qui en comparteixi menys no et pot baixar res, i tu també l'has de complir "
 "per baixar (després del marge). Amb 0 no hi ha mínim, com a Soulseek"
 
-#: pynicotine/gtkgui/sdsettings.py:472
+#: pynicotine/gtkgui/sdsettings.py:424
 msgid "Grace period to get started"
 msgstr "Marge per començar"
 
-#: pynicotine/gtkgui/sdsettings.py:473
+#: pynicotine/gtkgui/sdsettings.py:425
 msgid ""
 "The first days after installing Souldigger you can download even if you share"
 " less than the minimum. It only affects you"
@@ -6870,175 +6884,175 @@ msgstr ""
 "Els primers dies després d'instal·lar Souldigger pots baixar encara que "
 "comparteixis menys del mínim. Només t'afecta a tu"
 
-#: pynicotine/gtkgui/sdsettings.py:475
+#: pynicotine/gtkgui/sdsettings.py:427
 msgid "None"
 msgstr "Cap"
 
-#: pynicotine/gtkgui/sdsettings.py:475
+#: pynicotine/gtkgui/sdsettings.py:427
 #, python-format
 msgid "%s days"
 msgstr "%s dies"
 
-#: pynicotine/gtkgui/sdsettings.py:476
+#: pynicotine/gtkgui/sdsettings.py:428
 msgid "Access Requests"
 msgstr "Peticions d'accés"
 
-#: pynicotine/gtkgui/sdsettings.py:478
+#: pynicotine/gtkgui/sdsettings.py:430
 msgid "Automatic rules"
 msgstr "Regles automàtiques"
 
-#: pynicotine/gtkgui/sdsettings.py:479
+#: pynicotine/gtkgui/sdsettings.py:431
 msgid ""
 "Who is accepted without asking you and which repeated requests are ignored"
 msgstr ""
 "Qui s'accepta sense preguntar-te i quines peticions repetides s'ignoren"
 
-#: pynicotine/gtkgui/sdsettings.py:482
+#: pynicotine/gtkgui/sdsettings.py:434
 msgid "Rescan shares every day"
 msgstr "Torna a escanejar les comparticions cada dia"
 
-#: pynicotine/gtkgui/sdsettings.py:483
+#: pynicotine/gtkgui/sdsettings.py:435
 msgid "Changes are also detected while the program is open"
 msgstr "Els canvis també es detecten mentre el programa està obert"
 
-#: pynicotine/gtkgui/sdsettings.py:485
+#: pynicotine/gtkgui/sdsettings.py:437
 msgid "Folder tree when opening"
 msgstr "Arbre de carpetes en obrir"
 
-#: pynicotine/gtkgui/sdsettings.py:485
+#: pynicotine/gtkgui/sdsettings.py:437
 msgid "In Shared Folders"
 msgstr "A Carpetes compartides"
 
-#: pynicotine/gtkgui/sdsettings.py:486
+#: pynicotine/gtkgui/sdsettings.py:438
 msgid "Folded"
 msgstr "Plegat"
 
-#: pynicotine/gtkgui/sdsettings.py:486
+#: pynicotine/gtkgui/sdsettings.py:438
 msgid "As I left it"
 msgstr "Com el vaig deixar"
 
-#: pynicotine/gtkgui/sdsettings.py:487
+#: pynicotine/gtkgui/sdsettings.py:439
 msgid "Those Who Don't Share"
 msgstr "Qui no comparteix"
 
-#: pynicotine/gtkgui/sdsettings.py:488
+#: pynicotine/gtkgui/sdsettings.py:440
 msgid "Slow down whoever downloads a lot without sharing anything"
 msgstr "Frena qui baixa molt sense compartir res"
 
-#: pynicotine/gtkgui/sdsettings.py:489
+#: pynicotine/gtkgui/sdsettings.py:441
 msgid "An optional rule, on top of the minimum"
 msgstr "Una norma opcional, a més del mínim"
 
-#: pynicotine/gtkgui/sdsettings.py:490
+#: pynicotine/gtkgui/sdsettings.py:442
 msgid "If someone has downloaded more than"
 msgstr "Si algú m'ha baixat més de"
 
-#: pynicotine/gtkgui/sdsettings.py:490
+#: pynicotine/gtkgui/sdsettings.py:442
 msgid "files from me and shares nothing"
 msgstr "fitxers meus i no comparteix res"
 
-#: pynicotine/gtkgui/sdsettings.py:494
+#: pynicotine/gtkgui/sdsettings.py:446
 msgid "Then"
 msgstr "Llavors"
 
-#: pynicotine/gtkgui/sdsettings.py:495
+#: pynicotine/gtkgui/sdsettings.py:447
 msgid "Slow them down"
 msgstr "Alenteix-lo"
 
-#: pynicotine/gtkgui/sdsettings.py:495
+#: pynicotine/gtkgui/sdsettings.py:447
 msgid "Don't let them download"
 msgstr "No el deixis baixar"
 
-#: pynicotine/gtkgui/sdsettings.py:497
+#: pynicotine/gtkgui/sdsettings.py:449
 msgid "Message for those who don't share"
 msgstr "Missatge per a qui no comparteix"
 
-#: pynicotine/gtkgui/sdsettings.py:499
+#: pynicotine/gtkgui/sdsettings.py:451
 #, no-python-format
 msgid "In English, so that everyone understands it. %files% is the minimum"
 msgstr "En anglès, perquè l'entengui tothom. %files% és el mínim"
 
-#: pynicotine/gtkgui/sdsettings.py:502
+#: pynicotine/gtkgui/sdsettings.py:454
 msgid "Automatic Messages of the Lock"
 msgstr "Missatges automàtics del candau"
 
-#: pynicotine/gtkgui/sdsettings.py:503
+#: pynicotine/gtkgui/sdsettings.py:455
 msgid "Message when someone tries to download something locked"
 msgstr "Missatge quan algú intenta baixar una cosa amb candau"
 
-#: pynicotine/gtkgui/sdsettings.py:504
+#: pynicotine/gtkgui/sdsettings.py:456
 msgid ""
 "In English, so that everyone understands it. It's sent once a day at most"
 msgstr "En anglès, perquè l'entengui tothom. S'envia un cop al dia com a màxim"
 
-#: pynicotine/gtkgui/sdsettings.py:506
+#: pynicotine/gtkgui/sdsettings.py:458
 msgid "Message when you give access"
 msgstr "Missatge quan dones accés"
 
-#: pynicotine/gtkgui/sdsettings.py:508
+#: pynicotine/gtkgui/sdsettings.py:460
 #, no-python-format
 msgid ""
 "In English, so that everyone understands it. %item% is what you unlocked"
 msgstr "En anglès, perquè l'entengui tothom. %item% és el que has desbloquejat"
 
-#: pynicotine/gtkgui/sdsettings.py:510
+#: pynicotine/gtkgui/sdsettings.py:462
 msgid "Souldigger Users"
 msgstr "Usuaris de Souldigger"
 
-#: pynicotine/gtkgui/sdsettings.py:511
+#: pynicotine/gtkgui/sdsettings.py:463
 msgid "Let other Souldigger users find me"
 msgstr "Deixa que altres usuaris de Souldigger em trobin"
 
-#: pynicotine/gtkgui/sdsettings.py:512
+#: pynicotine/gtkgui/sdsettings.py:464
 msgid "Adds the public interest «souldigger». Without it, only the hidden mark"
 msgstr ""
 "Afegeix l'interès públic «souldigger». Sense això, només la marca amagada"
 
-#: pynicotine/gtkgui/sdsettings.py:517
+#: pynicotine/gtkgui/sdsettings.py:469
 msgid "Where and How"
 msgstr "On i com"
 
-#: pynicotine/gtkgui/sdsettings.py:518
+#: pynicotine/gtkgui/sdsettings.py:470
 msgid "Download folder"
 msgstr "Carpeta de baixades"
 
-#: pynicotine/gtkgui/sdsettings.py:519
+#: pynicotine/gtkgui/sdsettings.py:471
 msgid "Also share what you download"
 msgstr "Comparteix també el que baixis"
 
-#: pynicotine/gtkgui/sdsettings.py:520
+#: pynicotine/gtkgui/sdsettings.py:472
 msgid "Recommended: this way the network works better for everyone"
 msgstr "Recomanat: així la xarxa funciona millor per a tothom"
 
-#: pynicotine/gtkgui/sdsettings.py:522
+#: pynicotine/gtkgui/sdsettings.py:474
 msgid "Number on the Transfers tab"
 msgstr "Comptador a la pestanya Transferències"
 
-#: pynicotine/gtkgui/sdsettings.py:523
+#: pynicotine/gtkgui/sdsettings.py:475
 msgid "How many files are downloading right now"
 msgstr "Quants fitxers s'estan baixant ara mateix"
 
-#: pynicotine/gtkgui/sdsettings.py:527
+#: pynicotine/gtkgui/sdsettings.py:479
 msgid "Folder for files being downloaded"
 msgstr "Carpeta dels fitxers que s'estan baixant"
 
-#: pynicotine/gtkgui/sdsettings.py:528
+#: pynicotine/gtkgui/sdsettings.py:480
 msgid "When they finish, they move to the download folder by themselves"
 msgstr "Quan s'acaben, passen tots sols a la carpeta de baixades"
 
-#: pynicotine/gtkgui/sdsettings.py:530
+#: pynicotine/gtkgui/sdsettings.py:482
 msgid "Folder for what you're sent"
 msgstr "Carpeta del que t'envien"
 
-#: pynicotine/gtkgui/sdsettings.py:531
+#: pynicotine/gtkgui/sdsettings.py:483
 msgid "Where the folders that others send you are saved"
 msgstr "On es desen les carpetes que t'envien"
 
-#: pynicotine/gtkgui/sdsettings.py:532
+#: pynicotine/gtkgui/sdsettings.py:484
 msgid "Who can send you folders"
 msgstr "Qui et pot enviar carpetes"
 
-#: pynicotine/gtkgui/sdsettings.py:533
+#: pynicotine/gtkgui/sdsettings.py:485
 msgid ""
 "When someone sends you something without you asking for it. Never those "
 "you've banned"
@@ -7046,27 +7060,27 @@ msgstr ""
 "Quan algú t'envia alguna cosa sense que l'hagis demanat. Mai els que has "
 "vetat"
 
-#: pynicotine/gtkgui/sdsettings.py:535 pynicotine/gtkgui/sdsettings.py:642
+#: pynicotine/gtkgui/sdsettings.py:487 pynicotine/gtkgui/sdsettings.py:594
 msgid "Nobody"
 msgstr "Ningú"
 
-#: pynicotine/gtkgui/sdsettings.py:535
+#: pynicotine/gtkgui/sdsettings.py:487
 msgid "People I follow"
 msgstr "Gent que segueixo"
 
-#: pynicotine/gtkgui/sdsettings.py:536
+#: pynicotine/gtkgui/sdsettings.py:488
 msgid "People in my groups"
 msgstr "La gent dels meus grups"
 
-#: pynicotine/gtkgui/sdsettings.py:537
+#: pynicotine/gtkgui/sdsettings.py:489
 msgid "While Downloading"
 msgstr "Mentre baixa"
 
-#: pynicotine/gtkgui/sdsettings.py:538
+#: pynicotine/gtkgui/sdsettings.py:490
 msgid "Download limit"
 msgstr "Límit de baixada"
 
-#: pynicotine/gtkgui/sdsettings.py:539
+#: pynicotine/gtkgui/sdsettings.py:491
 msgid ""
 "To leave part of the connection free. Without a limit, they download as fast "
 "as they can"
@@ -7074,11 +7088,11 @@ msgstr ""
 "Per deixar lliure una part de la connexió. Sense límit, baixen tan de pressa "
 "com poden"
 
-#: pynicotine/gtkgui/sdsettings.py:542
+#: pynicotine/gtkgui/sdsettings.py:494
 msgid "Ask before downloading a big folder"
 msgstr "Pregunta abans de baixar una carpeta gran"
 
-#: pynicotine/gtkgui/sdsettings.py:543
+#: pynicotine/gtkgui/sdsettings.py:495
 msgid ""
 "If a folder has more files than this, we ask you before starting and tell you"
 " its size"
@@ -7086,21 +7100,21 @@ msgstr ""
 "Si una carpeta té més fitxers que això, et preguntem abans de començar i et "
 "diem quant ocupa"
 
-#: pynicotine/gtkgui/sdsettings.py:545 pynicotine/gtkgui/sdsettings.py:549
-#: pynicotine/gtkgui/sdsettings.py:632 pynicotine/gtkgui/sdsettings.py:684
+#: pynicotine/gtkgui/sdsettings.py:497 pynicotine/gtkgui/sdsettings.py:501
+#: pynicotine/gtkgui/sdsettings.py:584 pynicotine/gtkgui/sdsettings.py:636
 msgid "Never"
 msgstr "Mai"
 
-#: pynicotine/gtkgui/sdsettings.py:545
+#: pynicotine/gtkgui/sdsettings.py:497
 #, python-format
 msgid "%s files"
 msgstr "%s fitxers"
 
-#: pynicotine/gtkgui/sdsettings.py:546
+#: pynicotine/gtkgui/sdsettings.py:498
 msgid "Tell me if I wait too long in a queue"
 msgstr "Avisa'm si espero massa a una cua"
 
-#: pynicotine/gtkgui/sdsettings.py:547
+#: pynicotine/gtkgui/sdsettings.py:499
 msgid ""
 "We suggest looking for another source. We never change the source on our own:"
 " you decide"
@@ -7108,16 +7122,16 @@ msgstr ""
 "Et proposem buscar una altra font. Mai canviem la font pel nostre compte: tu "
 "decideixes"
 
-#: pynicotine/gtkgui/sdsettings.py:549
+#: pynicotine/gtkgui/sdsettings.py:501
 #, python-format
 msgid "After %s h"
 msgstr "Al cap de %s h"
 
-#: pynicotine/gtkgui/sdsettings.py:550
+#: pynicotine/gtkgui/sdsettings.py:502
 msgid "Skip junk files when you download a folder"
 msgstr "Salta els fitxers brossa quan baixis una carpeta"
 
-#: pynicotine/gtkgui/sdsettings.py:551
+#: pynicotine/gtkgui/sdsettings.py:503
 msgid ""
 "Links and files made by Windows or the Mac that are no use. Covers, .cue and "
 ".log files are downloaded"
@@ -7125,24 +7139,24 @@ msgstr ""
 "Enllaços i fitxers que fan Windows o el Mac i que no serveixen de res. Les "
 "portades i els fitxers .cue i .log es baixen"
 
-#: pynicotine/gtkgui/sdsettings.py:554
+#: pynicotine/gtkgui/sdsettings.py:506
 msgid "When a Download Finishes"
 msgstr "Quan s'acaba una baixada"
 
-#: pynicotine/gtkgui/sdsettings.py:555
+#: pynicotine/gtkgui/sdsettings.py:507
 msgid "Remove finished ones automatically"
 msgstr "Treu les acabades automàticament"
 
-#: pynicotine/gtkgui/sdsettings.py:556
+#: pynicotine/gtkgui/sdsettings.py:508
 msgid "Finished downloads disappear from the list. The files are never touched"
 msgstr ""
 "Les baixades acabades desapareixen de la llista. Els fitxers no es toquen mai"
 
-#: pynicotine/gtkgui/sdsettings.py:558
+#: pynicotine/gtkgui/sdsettings.py:510
 msgid "Check the files when they finish"
 msgstr "Comprova els fitxers quan s'acaben"
 
-#: pynicotine/gtkgui/sdsettings.py:559
+#: pynicotine/gtkgui/sdsettings.py:511
 msgid ""
 "Tells you if a FLAC looks like a converted MP3 or if a file is cut or can't "
 "be opened. It never deletes anything by itself"
@@ -7150,15 +7164,15 @@ msgstr ""
 "T'avisa si un FLAC sembla un MP3 convertit o si un fitxer està tallat o no es"
 " pot obrir. Mai esborra res tot sol"
 
-#: pynicotine/gtkgui/sdsettings.py:565
+#: pynicotine/gtkgui/sdsettings.py:517
 msgid "Speed and Queue"
 msgstr "Velocitat i cua"
 
-#: pynicotine/gtkgui/sdsettings.py:566
+#: pynicotine/gtkgui/sdsettings.py:518
 msgid "Upload limit"
 msgstr "Límit de pujada"
 
-#: pynicotine/gtkgui/sdsettings.py:567
+#: pynicotine/gtkgui/sdsettings.py:519
 msgid ""
 "The maximum speed. To slow them down at certain hours, in full screen or on "
 "battery, see «Slow Down Uploads» below"
@@ -7166,11 +7180,11 @@ msgstr ""
 "La velocitat màxima. Per frenar-les a certes hores, a pantalla completa o amb"
 " bateria, mira «Frena les pujades» a sota"
 
-#: pynicotine/gtkgui/sdsettings.py:570
+#: pynicotine/gtkgui/sdsettings.py:522
 msgid "Queue order"
 msgstr "Ordre de la cua"
 
-#: pynicotine/gtkgui/sdsettings.py:571
+#: pynicotine/gtkgui/sdsettings.py:523
 msgid ""
 "Who goes first when people are waiting. Soulseek's privileged users always go"
 " first"
@@ -7178,19 +7192,19 @@ msgstr ""
 "Qui va primer quan hi ha gent esperant. Els usuaris privilegiats de Soulseek "
 "sempre van primer"
 
-#: pynicotine/gtkgui/sdsettings.py:573
+#: pynicotine/gtkgui/sdsettings.py:525
 msgid "Privileged, then your groups, then the rest"
 msgstr "Privilegiats, després els teus grups, després la resta"
 
-#: pynicotine/gtkgui/sdsettings.py:574
+#: pynicotine/gtkgui/sdsettings.py:526
 msgid "Privileged, then everyone else"
 msgstr "Privilegiats, després tota la resta"
 
-#: pynicotine/gtkgui/sdsettings.py:576
+#: pynicotine/gtkgui/sdsettings.py:528
 msgid "Within each level"
 msgstr "Dins de cada nivell"
 
-#: pynicotine/gtkgui/sdsettings.py:577
+#: pynicotine/gtkgui/sdsettings.py:529
 msgid ""
 "Taking turns: each person gets a file and then the next one, so that someone "
 "who asks for 300 doesn't make everyone wait"
@@ -7198,23 +7212,23 @@ msgstr ""
 "Per torns: cada persona rep un fitxer i després la següent, perquè qui en "
 "demana 300 no faci esperar tothom"
 
-#: pynicotine/gtkgui/sdsettings.py:579
+#: pynicotine/gtkgui/sdsettings.py:531
 msgid "Taking turns"
 msgstr "Per torns"
 
-#: pynicotine/gtkgui/sdsettings.py:579
+#: pynicotine/gtkgui/sdsettings.py:531
 msgid "In order of arrival"
 msgstr "Per ordre d'arribada"
 
-#: pynicotine/gtkgui/sdsettings.py:580
+#: pynicotine/gtkgui/sdsettings.py:532
 msgid "Slow Down Uploads"
 msgstr "Frena les pujades"
 
-#: pynicotine/gtkgui/sdsettings.py:581
+#: pynicotine/gtkgui/sdsettings.py:533
 msgid "On a schedule"
 msgstr "Amb horari"
 
-#: pynicotine/gtkgui/sdsettings.py:582
+#: pynicotine/gtkgui/sdsettings.py:534
 msgid ""
 "Every day, during these hours, uploads slow down to the limit you choose. "
 "Downloads are not touched"
@@ -7222,36 +7236,36 @@ msgstr ""
 "Cada dia, durant aquestes hores, les pujades es frenen fins al límit que "
 "triïs. Les baixades no es toquen"
 
-#: pynicotine/gtkgui/sdsettings.py:584
+#: pynicotine/gtkgui/sdsettings.py:536
 msgid "From"
 msgstr "Des de"
 
-#: pynicotine/gtkgui/sdsettings.py:584
+#: pynicotine/gtkgui/sdsettings.py:536
 msgid "For example, 09:00"
 msgstr "Per exemple, 09:00"
 
-#: pynicotine/gtkgui/sdsettings.py:586
+#: pynicotine/gtkgui/sdsettings.py:538
 msgid "To"
 msgstr "Fins a"
 
-#: pynicotine/gtkgui/sdsettings.py:586
+#: pynicotine/gtkgui/sdsettings.py:538
 msgid "For example, 18:00"
 msgstr "Per exemple, 18:00"
 
-#: pynicotine/gtkgui/sdsettings.py:588
+#: pynicotine/gtkgui/sdsettings.py:540
 msgid "Limit during those hours"
 msgstr "Límit durant aquestes hores"
 
-#: pynicotine/gtkgui/sdsettings.py:588 pynicotine/gtkgui/sdsettings.py:594
-#: pynicotine/gtkgui/sdsettings.py:600
+#: pynicotine/gtkgui/sdsettings.py:540 pynicotine/gtkgui/sdsettings.py:546
+#: pynicotine/gtkgui/sdsettings.py:552
 msgid "Downloads are not touched"
 msgstr "Les baixades no es toquen"
 
-#: pynicotine/gtkgui/sdsettings.py:591
+#: pynicotine/gtkgui/sdsettings.py:543
 msgid "In full screen"
 msgstr "Amb pantalla completa"
 
-#: pynicotine/gtkgui/sdsettings.py:592
+#: pynicotine/gtkgui/sdsettings.py:544
 msgid ""
 "If you play or watch a video in full screen. When you leave it, everything "
 "goes back to normal"
@@ -7259,15 +7273,15 @@ msgstr ""
 "Si jugues o mires un vídeo a pantalla completa. Quan en surts, tot torna a la"
 " normalitat"
 
-#: pynicotine/gtkgui/sdsettings.py:594
+#: pynicotine/gtkgui/sdsettings.py:546
 msgid "Limit in full screen"
 msgstr "Límit a pantalla completa"
 
-#: pynicotine/gtkgui/sdsettings.py:597
+#: pynicotine/gtkgui/sdsettings.py:549
 msgid "On battery"
 msgstr "Amb bateria"
 
-#: pynicotine/gtkgui/sdsettings.py:598
+#: pynicotine/gtkgui/sdsettings.py:550
 msgid ""
 "On a laptop that isn't plugged in. When you plug it in, everything goes back "
 "to normal"
@@ -7275,27 +7289,27 @@ msgstr ""
 "En un portàtil que no està endollat. Quan l'endolles, tot torna a la "
 "normalitat"
 
-#: pynicotine/gtkgui/sdsettings.py:600
+#: pynicotine/gtkgui/sdsettings.py:552
 msgid "Limit on battery"
 msgstr "Límit amb bateria"
 
-#: pynicotine/gtkgui/sdsettings.py:603
+#: pynicotine/gtkgui/sdsettings.py:555
 msgid "Slots and Queue"
 msgstr "Places i cua"
 
-#: pynicotine/gtkgui/sdsettings.py:604
+#: pynicotine/gtkgui/sdsettings.py:556
 msgid "Upload slots per user"
 msgstr "Places de pujada per usuari"
 
-#: pynicotine/gtkgui/sdsettings.py:604
+#: pynicotine/gtkgui/sdsettings.py:556
 msgid "How many files the same person can download at once"
 msgstr "Quants fitxers pot baixar alhora la mateixa persona"
 
-#: pynicotine/gtkgui/sdsettings.py:606
+#: pynicotine/gtkgui/sdsettings.py:558
 msgid "Maximum in queue per user"
 msgstr "Màxim a la cua per usuari"
 
-#: pynicotine/gtkgui/sdsettings.py:607
+#: pynicotine/gtkgui/sdsettings.py:559
 msgid ""
 "How much the same person can have waiting, adding up the size of all their "
 "files"
@@ -7303,19 +7317,19 @@ msgstr ""
 "Quant pot tenir esperant una mateixa persona, sumant la mida de tots els seus"
 " fitxers"
 
-#: pynicotine/gtkgui/sdsettings.py:610
+#: pynicotine/gtkgui/sdsettings.py:562
 msgid "Small files go without waiting"
 msgstr "Els fitxers petits passen sense esperar"
 
-#: pynicotine/gtkgui/sdsettings.py:611
+#: pynicotine/gtkgui/sdsettings.py:563
 msgid "Those under 100 kB (covers, .cue, .log) don't queue"
 msgstr "Els de menys de 100 kB (portades, .cue, .log) no fan cua"
 
-#: pynicotine/gtkgui/sdsettings.py:612
+#: pynicotine/gtkgui/sdsettings.py:564
 msgid "Your groups have no queue limit"
 msgstr "Els teus grups no tenen límit a la cua"
 
-#: pynicotine/gtkgui/sdsettings.py:613
+#: pynicotine/gtkgui/sdsettings.py:565
 msgid ""
 "People in your groups can queue as much as they want, without the maximum per"
 " user"
@@ -7323,56 +7337,56 @@ msgstr ""
 "La gent dels teus grups pot fer tanta cua com vulgui, sense el màxim per "
 "usuari"
 
-#: pynicotine/gtkgui/sdsettings.py:618
+#: pynicotine/gtkgui/sdsettings.py:570
 msgid "Save the search history"
 msgstr "Desa l'historial de cerques"
 
-#: pynicotine/gtkgui/sdsettings.py:619
+#: pynicotine/gtkgui/sdsettings.py:571
 msgid "The last searches appear when you type in the search bar"
 msgstr "Les últimes cerques surten quan escrius a la barra de cerca"
 
-#: pynicotine/gtkgui/sdsettings.py:621
+#: pynicotine/gtkgui/sdsettings.py:573
 msgid "Clear the search history"
 msgstr "Esborra l'historial de cerques"
 
-#: pynicotine/gtkgui/sdsettings.py:623
+#: pynicotine/gtkgui/sdsettings.py:575
 msgid "Maximum results per search"
 msgstr "Màxim de resultats per cerca"
 
-#: pynicotine/gtkgui/sdsettings.py:624
+#: pynicotine/gtkgui/sdsettings.py:576
 msgid "More results take longer to arrive and use more memory"
 msgstr "Més resultats triguen més a arribar i ocupen més memòria"
 
-#: pynicotine/gtkgui/sdsettings.py:630
+#: pynicotine/gtkgui/sdsettings.py:582
 msgid "Set me as away automatically"
 msgstr "Posa'm absent automàticament"
 
-#: pynicotine/gtkgui/sdsettings.py:631
+#: pynicotine/gtkgui/sdsettings.py:583
 msgid "If you don't touch the computer during this time"
 msgstr "Si no toques l'ordinador durant aquest temps"
 
-#: pynicotine/gtkgui/sdsettings.py:632
+#: pynicotine/gtkgui/sdsettings.py:584
 #, python-format
 msgid "After %s min"
 msgstr "Al cap de %s min"
 
-#: pynicotine/gtkgui/sdsettings.py:633
+#: pynicotine/gtkgui/sdsettings.py:585
 msgid "Automatic reply when you're away"
 msgstr "Resposta automàtica quan estàs absent"
 
-#: pynicotine/gtkgui/sdsettings.py:633
+#: pynicotine/gtkgui/sdsettings.py:585
 msgid "Empty: no reply"
 msgstr "Buit: sense resposta"
 
-#: pynicotine/gtkgui/sdsettings.py:634
+#: pynicotine/gtkgui/sdsettings.py:586
 msgid "Messages and Rooms"
 msgstr "Missatges i sales"
 
-#: pynicotine/gtkgui/sdsettings.py:636
+#: pynicotine/gtkgui/sdsettings.py:588
 msgid "Separate messages from strangers"
 msgstr "Separa els missatges de desconeguts"
 
-#: pynicotine/gtkgui/sdsettings.py:637
+#: pynicotine/gtkgui/sdsettings.py:589
 msgid ""
 "Messages from people you don't follow and who aren't in your groups wait in "
 "«Message Requests», without notifications, until you reply"
@@ -7380,43 +7394,43 @@ msgstr ""
 "Els missatges de gent que no segueixes i que no és als teus grups esperen a "
 "«Peticions de missatge», sense avisos, fins que hi responguis"
 
-#: pynicotine/gtkgui/sdsettings.py:640
+#: pynicotine/gtkgui/sdsettings.py:592
 msgid "Show who joins and leaves rooms"
 msgstr "Mostra qui entra i surt de les sales"
 
-#: pynicotine/gtkgui/sdsettings.py:641
+#: pynicotine/gtkgui/sdsettings.py:593
 msgid "The list on the right always says who's in the room"
 msgstr "La llista de la dreta sempre diu qui hi ha a la sala"
 
-#: pynicotine/gtkgui/sdsettings.py:642
+#: pynicotine/gtkgui/sdsettings.py:594
 msgid "Only people I follow"
 msgstr "Només la gent que segueixo"
 
-#: pynicotine/gtkgui/sdsettings.py:644
+#: pynicotine/gtkgui/sdsettings.py:596
 msgid "Hide messages with filtered words"
 msgstr "Amaga els missatges amb paraules filtrades"
 
-#: pynicotine/gtkgui/sdsettings.py:645
+#: pynicotine/gtkgui/sdsettings.py:597
 msgid "They're only hidden on your screen; nobody else knows"
 msgstr "Només s'amaguen a la teva pantalla; ningú més no ho sap"
 
-#: pynicotine/gtkgui/sdsettings.py:646
+#: pynicotine/gtkgui/sdsettings.py:598
 msgid "Filtered words"
 msgstr "Paraules filtrades"
 
-#: pynicotine/gtkgui/sdsettings.py:646
+#: pynicotine/gtkgui/sdsettings.py:598
 msgid "Separated by commas"
 msgstr "Separades per comes"
 
-#: pynicotine/gtkgui/sdsettings.py:648
+#: pynicotine/gtkgui/sdsettings.py:600
 msgid "Accept invitations to private rooms"
 msgstr "Accepta invitacions a sales privades"
 
-#: pynicotine/gtkgui/sdsettings.py:652
+#: pynicotine/gtkgui/sdsettings.py:604
 msgid "Read all public rooms at once"
 msgstr "Llegeix totes les sales públiques alhora"
 
-#: pynicotine/gtkgui/sdsettings.py:653
+#: pynicotine/gtkgui/sdsettings.py:605
 msgid ""
 "Adds «All Public Rooms» to your rooms: the messages of every room, as they're"
 " written. You can only read them"
@@ -7424,11 +7438,11 @@ msgstr ""
 "Afegeix «Totes les sales públiques» a les teves sales: els missatges de totes"
 " les sales, a mesura que s'escriuen. Només es poden llegir"
 
-#: pynicotine/gtkgui/sdsettings.py:658
+#: pynicotine/gtkgui/sdsettings.py:610
 msgid "What Souldigger Sends"
 msgstr "Què envia Souldigger"
 
-#: pynicotine/gtkgui/sdsettings.py:659
+#: pynicotine/gtkgui/sdsettings.py:611
 msgid ""
 "We don't collect anything about you. No usage statistics, no ads. What leaves"
 " the computer is what Soulseek needs, or what you ask for. Soulseek is not "
@@ -7440,63 +7454,63 @@ msgstr ""
 " xifrat: el servidor i els altres usuaris poden veure el teu nom d'usuari, la"
 " teva adreça IP i el que comparteixes."
 
-#: pynicotine/gtkgui/sdsettings.py:662
+#: pynicotine/gtkgui/sdsettings.py:614
 msgid "How it works"
 msgstr "Com funciona"
 
-#: pynicotine/gtkgui/sdsettings.py:662
+#: pynicotine/gtkgui/sdsettings.py:614
 msgid "We explain it in the help, with what the server and others see"
 msgstr "Ho expliquem a l'ajuda, amb el que veuen el servidor i els altres"
 
-#: pynicotine/gtkgui/sdsettings.py:663
+#: pynicotine/gtkgui/sdsettings.py:615
 msgid "Read It"
 msgstr "Llegeix-ho"
 
-#: pynicotine/gtkgui/sdsettings.py:664
+#: pynicotine/gtkgui/sdsettings.py:616
 msgid "Your Profile"
 msgstr "El teu perfil"
 
-#: pynicotine/gtkgui/sdsettings.py:666
+#: pynicotine/gtkgui/sdsettings.py:618
 msgid "About Me, My Rules and who sees them"
 msgstr "Sobre mi, les meves normes i qui les veu"
 
-#: pynicotine/gtkgui/sdsettings.py:667
+#: pynicotine/gtkgui/sdsettings.py:619
 msgid "In My Profile, where you also see your history and statistics"
 msgstr "Al meu perfil, on també hi ha l'historial i les estadístiques"
 
-#: pynicotine/gtkgui/sdsettings.py:669
+#: pynicotine/gtkgui/sdsettings.py:621
 msgid "Show my picture"
 msgstr "Mostra la meva imatge"
 
-#: pynicotine/gtkgui/sdsettings.py:669
+#: pynicotine/gtkgui/sdsettings.py:621
 msgid "Soulseek shows it to everyone, in any program"
 msgstr "Soulseek la mostra a tothom, en qualsevol programa"
 
-#: pynicotine/gtkgui/sdsettings.py:674
+#: pynicotine/gtkgui/sdsettings.py:626
 msgid "In General"
 msgstr "En general"
 
-#: pynicotine/gtkgui/sdsettings.py:675
+#: pynicotine/gtkgui/sdsettings.py:627
 msgid "Do not disturb"
 msgstr "No molestis"
 
-#: pynicotine/gtkgui/sdsettings.py:676
+#: pynicotine/gtkgui/sdsettings.py:628
 msgid "Silences all notifications until you turn it off. They wait in the bell"
 msgstr "Silencia tots els avisos fins que ho apaguis. T'esperen a la campana"
 
-#: pynicotine/gtkgui/sdsettings.py:678
+#: pynicotine/gtkgui/sdsettings.py:630
 msgid "Sounds"
 msgstr "Sons"
 
-#: pynicotine/gtkgui/sdsettings.py:678
+#: pynicotine/gtkgui/sdsettings.py:630
 msgid "For notifications and messages"
 msgstr "Per a les notificacions i els missatges"
 
-#: pynicotine/gtkgui/sdsettings.py:680
+#: pynicotine/gtkgui/sdsettings.py:632
 msgid "Flash the icon on the taskbar"
 msgstr "Fes parpellejar la icona de la barra de tasques"
 
-#: pynicotine/gtkgui/sdsettings.py:681
+#: pynicotine/gtkgui/sdsettings.py:633
 msgid ""
 "When the window isn't in front. In a busy room, «Everything» flashes very "
 "often"
@@ -7504,70 +7518,70 @@ msgstr ""
 "Quan la finestra no és al davant. En una sala amb molta gent, «Tot» "
 "parpelleja molt sovint"
 
-#: pynicotine/gtkgui/sdsettings.py:683
+#: pynicotine/gtkgui/sdsettings.py:635
 msgid "Private messages and when they write your name"
 msgstr "Missatges privats i quan escriuen el teu nom"
 
-#: pynicotine/gtkgui/sdsettings.py:684
+#: pynicotine/gtkgui/sdsettings.py:636
 msgid "Only private messages"
 msgstr "Només missatges privats"
 
-#: pynicotine/gtkgui/sdsettings.py:685
+#: pynicotine/gtkgui/sdsettings.py:637
 msgid "Everything: also people you follow and keywords"
 msgstr "Tot: també la gent que segueixes i les paraules clau"
 
-#: pynicotine/gtkgui/sdsettings.py:686
+#: pynicotine/gtkgui/sdsettings.py:638
 msgid "Tell Me When…"
 msgstr "Avisa'm quan…"
 
-#: pynicotine/gtkgui/sdsettings.py:690
+#: pynicotine/gtkgui/sdsettings.py:642
 msgid "Access requests"
 msgstr "Peticions d'accés"
 
-#: pynicotine/gtkgui/sdsettings.py:690
+#: pynicotine/gtkgui/sdsettings.py:642
 msgid "When someone asks you for access to locked files"
 msgstr "Quan algú et demana accés a fitxers amb candau"
 
-#: pynicotine/gtkgui/sdsettings.py:691
+#: pynicotine/gtkgui/sdsettings.py:643
 msgid "Wishes found"
 msgstr "Desitjos trobats"
 
-#: pynicotine/gtkgui/sdsettings.py:691
+#: pynicotine/gtkgui/sdsettings.py:643
 msgid "When something from your wishlist shows up"
 msgstr "Quan surt alguna cosa dels teus desitjos"
 
-#: pynicotine/gtkgui/sdsettings.py:692
+#: pynicotine/gtkgui/sdsettings.py:644
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:333
 msgid "Private messages"
 msgstr "Missatges privats"
 
-#: pynicotine/gtkgui/sdsettings.py:692
+#: pynicotine/gtkgui/sdsettings.py:644
 msgid "When someone writes to you"
 msgstr "Quan algú t'escriu"
 
-#: pynicotine/gtkgui/sdsettings.py:693
+#: pynicotine/gtkgui/sdsettings.py:645
 msgid "Finished albums"
 msgstr "Àlbums acabats"
 
-#: pynicotine/gtkgui/sdsettings.py:693
+#: pynicotine/gtkgui/sdsettings.py:645
 msgid "When an album download is whole"
 msgstr "Quan la baixada d'un àlbum és sencera"
 
-#: pynicotine/gtkgui/sdsettings.py:695
+#: pynicotine/gtkgui/sdsettings.py:647
 msgid "When there's a new version of Souldigger. It never installs by itself"
 msgstr "Quan hi ha una versió nova de Souldigger. Mai s'instal·la tota sola"
 
-#: pynicotine/gtkgui/sdsettings.py:696
+#: pynicotine/gtkgui/sdsettings.py:648
 msgid "Blocked leechers"
 msgstr "Leechers bloquejats"
 
-#: pynicotine/gtkgui/sdsettings.py:697
+#: pynicotine/gtkgui/sdsettings.py:649
 msgid ""
 "When Souldigger blocks someone who shares less than the minimum you chose"
 msgstr ""
 "Quan Souldigger bloqueja algú que comparteix menys del mínim que has triat"
 
-#: pynicotine/gtkgui/sdsettings.py:708
+#: pynicotine/gtkgui/sdsettings.py:660
 msgid ""
 "Everything also goes to the bell, for 30 days. When someone takes something "
 "with a lock, there's only a discreet note in the bell, without a sound or a "
@@ -7577,11 +7591,11 @@ msgstr ""
 "candau, només hi ha una nota discreta a la campana, sense so ni notificació "
 "de Windows."
 
-#: pynicotine/gtkgui/sdsettings.py:712 pynicotine/gtkgui/sdwizard.py:142
+#: pynicotine/gtkgui/sdsettings.py:664 pynicotine/gtkgui/sdwizard.py:142
 msgid "Your Account"
 msgstr "El teu compte"
 
-#: pynicotine/gtkgui/sdsettings.py:713
+#: pynicotine/gtkgui/sdsettings.py:665
 msgid ""
 "Your Soulseek username. It can't be changed: if you want another one, you "
 "have to create a new account"
@@ -7589,53 +7603,53 @@ msgstr ""
 "El teu nom d'usuari de Soulseek. No es pot canviar: si en vols un altre, has "
 "de fer un compte nou"
 
-#: pynicotine/gtkgui/sdsettings.py:716 pynicotine/gtkgui/sdwizard.py:226
+#: pynicotine/gtkgui/sdsettings.py:668 pynicotine/gtkgui/sdwizard.py:226
 msgid "Password"
 msgstr "Contrasenya"
 
-#: pynicotine/gtkgui/sdsettings.py:716
+#: pynicotine/gtkgui/sdsettings.py:668
 msgid "Change Password…"
 msgstr "Canvia la contrasenya…"
 
-#: pynicotine/gtkgui/sdsettings.py:717
+#: pynicotine/gtkgui/sdsettings.py:669
 msgid "Session"
 msgstr "Sessió"
 
-#: pynicotine/gtkgui/sdsettings.py:717
+#: pynicotine/gtkgui/sdsettings.py:669
 msgid "Disconnects from Soulseek. You'll need your password to log in again"
 msgstr ""
 "Es desconnecta de Soulseek. Necessitaràs la contrasenya per tornar a entrar"
 
-#: pynicotine/gtkgui/sdsettings.py:718
+#: pynicotine/gtkgui/sdsettings.py:670
 msgid "Log Out"
 msgstr "Tanca la sessió"
 
-#: pynicotine/gtkgui/sdsettings.py:720
+#: pynicotine/gtkgui/sdsettings.py:672
 msgid "Can others connect to you?"
 msgstr "Els altres es poden connectar amb tu?"
 
-#: pynicotine/gtkgui/sdsettings.py:720
+#: pynicotine/gtkgui/sdsettings.py:672
 msgid "We check that your port is open"
 msgstr "Comprovem que el teu port està obert"
 
-#: pynicotine/gtkgui/sdsettings.py:721
+#: pynicotine/gtkgui/sdsettings.py:673
 msgid "Check the Connection"
 msgstr "Comprova la connexió"
 
-#: pynicotine/gtkgui/sdsettings.py:722
+#: pynicotine/gtkgui/sdsettings.py:674
 msgid "Open the port automatically (UPnP)"
 msgstr "Obre el port automàticament (UPnP)"
 
-#: pynicotine/gtkgui/sdsettings.py:723
+#: pynicotine/gtkgui/sdsettings.py:675
 msgid "Souldigger asks the router to open the port. It works in most homes"
 msgstr ""
 "Souldigger demana al router que obri el port. Funciona a la majoria de cases"
 
-#: pynicotine/gtkgui/sdsettings.py:726
+#: pynicotine/gtkgui/sdsettings.py:678
 msgid "Connect only through"
 msgstr "Connecta't només a través de"
 
-#: pynicotine/gtkgui/sdsettings.py:727
+#: pynicotine/gtkgui/sdsettings.py:679
 msgid ""
 "A network interface or a VPN, by name. If it goes down, Souldigger "
 "disconnects instead of carrying on without it. Empty: any"
@@ -7643,23 +7657,23 @@ msgstr ""
 "Una interfície de xarxa o una VPN, pel nom. Si cau, Souldigger es desconnecta"
 " en lloc de continuar sense. Buit: qualsevol"
 
-#: pynicotine/gtkgui/sdsettings.py:729
+#: pynicotine/gtkgui/sdsettings.py:681
 msgid "Port"
 msgstr "Port"
 
-#: pynicotine/gtkgui/sdsettings.py:729
+#: pynicotine/gtkgui/sdsettings.py:681
 msgid "Change it only if your router or your provider blocks it"
 msgstr "Canvia'l només si el teu router o el teu proveïdor el bloqueja"
 
-#: pynicotine/gtkgui/sdsettings.py:734 pynicotine/gtkgui/sdsettings.py:744
+#: pynicotine/gtkgui/sdsettings.py:686 pynicotine/gtkgui/sdsettings.py:696
 msgid "Backup"
 msgstr "Còpia de seguretat"
 
-#: pynicotine/gtkgui/sdsettings.py:735
+#: pynicotine/gtkgui/sdsettings.py:687
 msgid "Make a backup every week"
 msgstr "Fes una còpia cada setmana"
 
-#: pynicotine/gtkgui/sdsettings.py:736
+#: pynicotine/gtkgui/sdsettings.py:688
 msgid ""
 "Saves your groups, the permissions you've given, wishes, bans and notes about"
 " users. Files and shares are not included"
@@ -7667,11 +7681,11 @@ msgstr ""
 "Desa els teus grups, els permisos que has donat, els desitjos, els vets i les"
 " notes sobre usuaris. Els fitxers i les comparticions no hi són"
 
-#: pynicotine/gtkgui/sdsettings.py:738
+#: pynicotine/gtkgui/sdsettings.py:690
 msgid "Backup folder"
 msgstr "Carpeta de les còpies"
 
-#: pynicotine/gtkgui/sdsettings.py:739
+#: pynicotine/gtkgui/sdsettings.py:691
 msgid ""
 "Tip: if you choose your Google Drive, OneDrive or Dropbox folder, the backup "
 "goes up to the cloud by itself"
@@ -7679,55 +7693,55 @@ msgstr ""
 "Truc: si tries la carpeta de Google Drive, OneDrive o Dropbox, la còpia puja "
 "tota sola al núvol"
 
-#: pynicotine/gtkgui/sdsettings.py:742
+#: pynicotine/gtkgui/sdsettings.py:694
 msgid "How many backups we keep"
 msgstr "Quantes còpies guardem"
 
-#: pynicotine/gtkgui/sdsettings.py:742
+#: pynicotine/gtkgui/sdsettings.py:694
 msgid "When there are more, we delete the oldest one"
 msgstr "Quan n'hi ha més, esborrem la més antiga"
 
-#: pynicotine/gtkgui/sdsettings.py:744
+#: pynicotine/gtkgui/sdsettings.py:696
 msgid "Make a Backup Now"
 msgstr "Fes una còpia ara"
 
-#: pynicotine/gtkgui/sdsettings.py:745
+#: pynicotine/gtkgui/sdsettings.py:697
 msgid "Logs"
 msgstr "Registres"
 
-#: pynicotine/gtkgui/sdsettings.py:746
+#: pynicotine/gtkgui/sdsettings.py:698
 msgid "Save private chats"
 msgstr "Desa els xats privats"
 
-#: pynicotine/gtkgui/sdsettings.py:746
+#: pynicotine/gtkgui/sdsettings.py:698
 msgid "To be able to read them again"
 msgstr "Per poder-los tornar a llegir"
 
-#: pynicotine/gtkgui/sdsettings.py:747
+#: pynicotine/gtkgui/sdsettings.py:699
 msgid "Save chat rooms"
 msgstr "Desa les sales de xat"
 
-#: pynicotine/gtkgui/sdsettings.py:748
+#: pynicotine/gtkgui/sdsettings.py:700
 msgid "Save the transfer history"
 msgstr "Desa l'historial de transferències"
 
-#: pynicotine/gtkgui/sdsettings.py:748
+#: pynicotine/gtkgui/sdsettings.py:700
 msgid "All downloads and uploads, with date and user"
 msgstr "Totes les baixades i pujades, amb data i usuari"
 
-#: pynicotine/gtkgui/sdsettings.py:750
+#: pynicotine/gtkgui/sdsettings.py:702
 msgid "Logs folder"
 msgstr "Carpeta dels registres"
 
-#: pynicotine/gtkgui/sdsettings.py:750 pynicotine/gtkgui/sdsettings.py:788
+#: pynicotine/gtkgui/sdsettings.py:702 pynicotine/gtkgui/sdsettings.py:740
 msgid "Open"
 msgstr "Obre"
 
-#: pynicotine/gtkgui/sdsettings.py:752
+#: pynicotine/gtkgui/sdsettings.py:704
 msgid "Save a log for errors"
 msgstr "Desa un registre per als errors"
 
-#: pynicotine/gtkgui/sdsettings.py:753
+#: pynicotine/gtkgui/sdsettings.py:705
 msgid ""
 "Only what the program does, never chats. 7 days, and only on this computer. "
 "If something fails, «Report an Error» can add it"
@@ -7735,15 +7749,15 @@ msgstr ""
 "Només el que fa el programa, mai xats. 7 dies, i només en aquest ordinador. "
 "Si alguna cosa falla, «Informa d'un error» el pot afegir"
 
-#: pynicotine/gtkgui/sdsettings.py:755
+#: pynicotine/gtkgui/sdsettings.py:707
 msgid "Your Data"
 msgstr "Les teves dades"
 
-#: pynicotine/gtkgui/sdsettings.py:756
+#: pynicotine/gtkgui/sdsettings.py:708
 msgid "Bring data from another program"
 msgstr "Porta dades d'un altre programa"
 
-#: pynicotine/gtkgui/sdsettings.py:758
+#: pynicotine/gtkgui/sdsettings.py:710
 msgid ""
 "From Nicotine+ or SoulseekQt: the people you follow, bans, folders and "
 "wishes. Only what's missing is added"
@@ -7751,15 +7765,15 @@ msgstr ""
 "De Nicotine+ o SoulseekQt: la gent que segueixes, els vets, les carpetes i "
 "els desitjos. Només s'afegeix el que falta"
 
-#: pynicotine/gtkgui/sdsettings.py:760 pynicotine/gtkgui/sdwizard.py:236
+#: pynicotine/gtkgui/sdsettings.py:712 pynicotine/gtkgui/sdwizard.py:236
 msgid "Bring It…"
 msgstr "Porta-les…"
 
-#: pynicotine/gtkgui/sdsettings.py:761
+#: pynicotine/gtkgui/sdsettings.py:713
 msgid "Delete my data"
 msgstr "Esborra les meves dades"
 
-#: pynicotine/gtkgui/sdsettings.py:762
+#: pynicotine/gtkgui/sdsettings.py:714
 msgid ""
 "Settings, database, backups and logs of this computer. Your music is never "
 "touched"
@@ -7767,36 +7781,36 @@ msgstr ""
 "Configuració, base de dades, còpies i registres d'aquest ordinador. La teva "
 "música no es toca mai"
 
-#: pynicotine/gtkgui/sdsettings.py:763
+#: pynicotine/gtkgui/sdsettings.py:715
 msgid "Delete My Data…"
 msgstr "Esborra les meves dades…"
 
-#: pynicotine/gtkgui/sdsettings.py:766
+#: pynicotine/gtkgui/sdsettings.py:718
 #: pynicotine/gtkgui/ui/settings/plugin.ui:52
 msgid "Enable plugins"
 msgstr "Activa els connectors"
 
-#: pynicotine/gtkgui/sdsettings.py:767
+#: pynicotine/gtkgui/sdsettings.py:719
 msgid "Extensions made by other people. Turn them on only if you trust them"
 msgstr "Extensions fetes per altres persones. Activa-les només si te'n fies"
 
-#: pynicotine/gtkgui/sdsettings.py:771
+#: pynicotine/gtkgui/sdsettings.py:723
 msgid "Version"
 msgstr "Versió"
 
-#: pynicotine/gtkgui/sdsettings.py:772
+#: pynicotine/gtkgui/sdsettings.py:724
 msgid "A Soulseek client to discover music"
 msgstr "Un client de Soulseek per descobrir música"
 
-#: pynicotine/gtkgui/sdsettings.py:774
+#: pynicotine/gtkgui/sdsettings.py:726
 msgid "Check for New Versions"
 msgstr "Busca versions noves"
 
-#: pynicotine/gtkgui/sdsettings.py:775
+#: pynicotine/gtkgui/sdsettings.py:727
 msgid "Credits"
 msgstr "Crèdits"
 
-#: pynicotine/gtkgui/sdsettings.py:776
+#: pynicotine/gtkgui/sdsettings.py:728
 msgid ""
 "Souldigger wouldn't exist without the work of the people who made Nicotine+, "
 "and before it Nicotine and PySoulSeek, since 2002. The network was created by"
@@ -7809,15 +7823,15 @@ msgstr ""
 "2001. Souldigger és una derivació independent de Nicotine+, sense relació amb"
 " l'equip de Nicotine+ ni amb Soulseek, i cap dels dos no l'avala."
 
-#: pynicotine/gtkgui/sdsettings.py:780
+#: pynicotine/gtkgui/sdsettings.py:732
 msgid "License and Source Code"
 msgstr "Llicència i codi font"
 
-#: pynicotine/gtkgui/sdsettings.py:781
+#: pynicotine/gtkgui/sdsettings.py:733
 msgid "Free software · GPL 3.0 or later"
 msgstr "Programari lliure · GPL 3.0 o posterior"
 
-#: pynicotine/gtkgui/sdsettings.py:782
+#: pynicotine/gtkgui/sdsettings.py:734
 msgid ""
 "You can use it, study it, change it and share it under this license. It comes"
 " as it is, without any warranty"
@@ -7825,35 +7839,35 @@ msgstr ""
 "El pots fer servir, estudiar, canviar i compartir amb aquesta llicència. Es "
 "dona tal com és, sense cap garantia"
 
-#: pynicotine/gtkgui/sdsettings.py:783
+#: pynicotine/gtkgui/sdsettings.py:735
 msgid "Read the License"
 msgstr "Llegeix la llicència"
 
-#: pynicotine/gtkgui/sdsettings.py:785
+#: pynicotine/gtkgui/sdsettings.py:737
 msgid "Source code"
 msgstr "Codi font"
 
-#: pynicotine/gtkgui/sdsettings.py:785
+#: pynicotine/gtkgui/sdsettings.py:737
 msgid "Open on GitHub"
 msgstr "Obre a GitHub"
 
-#: pynicotine/gtkgui/sdsettings.py:787
+#: pynicotine/gtkgui/sdsettings.py:739
 msgid "Original project: Nicotine+"
 msgstr "Projecte original: Nicotine+"
 
-#: pynicotine/gtkgui/sdsettings.py:790
+#: pynicotine/gtkgui/sdsettings.py:742
 msgid "Privilege days you have left"
 msgstr "Dies de privilegi que et queden"
 
-#: pynicotine/gtkgui/sdsettings.py:791
+#: pynicotine/gtkgui/sdsettings.py:743
 msgid "You can gift some to someone from their menu: Gift Privilege Days"
 msgstr "En pots regalar a algú des del seu menú: Regala-li dies de privilegi"
 
-#: pynicotine/gtkgui/sdsettings.py:792
+#: pynicotine/gtkgui/sdsettings.py:744
 msgid "Become privileged"
 msgstr "Fes-te privilegiat"
 
-#: pynicotine/gtkgui/sdsettings.py:793
+#: pynicotine/gtkgui/sdsettings.py:745
 msgid ""
 "The Soulseek network lives on donations. If you make one, you get "
 "«privileges» for a while: you go first in everyone's queues. It's done on the"
@@ -7863,11 +7877,11 @@ msgstr ""
 "durant un temps: passes primer a les cues de tothom. Es fa al web oficial de "
 "Soulseek i Souldigger no en rep res"
 
-#: pynicotine/gtkgui/sdsettings.py:799
+#: pynicotine/gtkgui/sdsettings.py:751
 msgid "Make a donation"
 msgstr "Fes una donació"
 
-#: pynicotine/gtkgui/sdsettings.py:800
+#: pynicotine/gtkgui/sdsettings.py:752
 msgid ""
 "Souldigger is free and open source. A donation doesn't put you ahead in any "
 "queue: it's just a way of saying thank you"
@@ -7875,150 +7889,150 @@ msgstr ""
 "Souldigger és lliure i de codi obert. Una donació no et fa passar davant a "
 "cap cua: només és una manera de donar les gràcies"
 
-#: pynicotine/gtkgui/sdsettings.py:803
+#: pynicotine/gtkgui/sdsettings.py:755
 msgid "Help and Suggestions"
 msgstr "Ajuda i suggeriments"
 
-#: pynicotine/gtkgui/sdsettings.py:804
+#: pynicotine/gtkgui/sdsettings.py:756
 msgid "Help and keyboard shortcuts"
 msgstr "Ajuda i dreceres de teclat"
 
-#: pynicotine/gtkgui/sdsettings.py:804
+#: pynicotine/gtkgui/sdsettings.py:756
 msgid "A short guide to Soulseek and all the shortcuts (F1)"
 msgstr "Guia breu de Soulseek i totes les dreceres (F1)"
 
-#: pynicotine/gtkgui/sdsettings.py:805
+#: pynicotine/gtkgui/sdsettings.py:757
 msgid "Open the Help"
 msgstr "Obre l'Ajuda"
 
-#: pynicotine/gtkgui/sdsettings.py:806
+#: pynicotine/gtkgui/sdsettings.py:758
 msgid "Something doesn't work?"
 msgstr "Alguna cosa no funciona?"
 
-#: pynicotine/gtkgui/sdsettings.py:807
+#: pynicotine/gtkgui/sdsettings.py:759
 msgid ""
 "We prepare a report you can read before sending it. Nothing is sent by itself"
 msgstr ""
 "Preparem un informe que pots llegir abans d'enviar-lo. No s'envia res sol"
 
-#: pynicotine/gtkgui/sdsettings.py:808
+#: pynicotine/gtkgui/sdsettings.py:760
 msgid "Report an Error…"
 msgstr "Informa d'un error…"
 
-#: pynicotine/gtkgui/sdsettings.py:813 pynicotine/gtkgui/sdwizard.py:142
+#: pynicotine/gtkgui/sdsettings.py:765 pynicotine/gtkgui/sdwizard.py:142
 msgid "Appearance"
 msgstr "Aspecte"
 
-#: pynicotine/gtkgui/sdsettings.py:819
+#: pynicotine/gtkgui/sdsettings.py:771
 msgid "Privacy"
 msgstr "Privacitat"
 
-#: pynicotine/gtkgui/sdsettings.py:820
+#: pynicotine/gtkgui/sdsettings.py:772
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:184
 msgid "Notifications"
 msgstr "Notificacions"
 
-#: pynicotine/gtkgui/sdsettings.py:821
+#: pynicotine/gtkgui/sdsettings.py:773
 msgid "Connection"
 msgstr "Connexió"
 
-#: pynicotine/gtkgui/sdsettings.py:822
+#: pynicotine/gtkgui/sdsettings.py:774
 msgid "Tools"
 msgstr "Eines"
 
-#: pynicotine/gtkgui/sdsettings.py:843
+#: pynicotine/gtkgui/sdsettings.py:795
 #, python-format
 msgid "%s advanced option below ↓"
 msgid_plural "%s advanced options below ↓"
 msgstr[0] "%s opció avançada més avall ↓"
 msgstr[1] "%s opcions avançades més avall ↓"
 
-#: pynicotine/gtkgui/sdsettings.py:859
+#: pynicotine/gtkgui/sdsettings.py:811
 msgid "Advanced Options"
 msgstr "Opcions avançades"
 
-#: pynicotine/gtkgui/sdsettings.py:863
+#: pynicotine/gtkgui/sdsettings.py:815
 msgid ""
 "For those who want to control everything. If you don't touch anything, it "
 "already works well."
 msgstr "Per a qui ho vulgui controlar tot. Si no toques res, ja funciona bé."
 
-#: pynicotine/gtkgui/sdsettings.py:901 pynicotine/gtkgui/sdsettings.py:1693
+#: pynicotine/gtkgui/sdsettings.py:853 pynicotine/gtkgui/sdsettings.py:1646
 msgid "Restore This Section"
 msgstr "Restaura aquesta secció"
 
-#: pynicotine/gtkgui/sdsettings.py:1037
+#: pynicotine/gtkgui/sdsettings.py:990
 msgid "Restore Text"
 msgstr "Restaura el text"
 
-#: pynicotine/gtkgui/sdsettings.py:1048 pynicotine/gtkgui/sdusers.py:974
+#: pynicotine/gtkgui/sdsettings.py:1001 pynicotine/gtkgui/sdusers.py:974
 msgid "Change…"
 msgstr "Canvia…"
 
-#: pynicotine/gtkgui/sdsettings.py:1069
+#: pynicotine/gtkgui/sdsettings.py:1022
 msgid "On"
 msgstr "Activat"
 
-#: pynicotine/gtkgui/sdsettings.py:1069
+#: pynicotine/gtkgui/sdsettings.py:1022
 msgid "Off"
 msgstr "Desactivat"
 
-#: pynicotine/gtkgui/sdsettings.py:1090
+#: pynicotine/gtkgui/sdsettings.py:1043
 msgid "Restore Classic Order"
 msgstr "Restaura l'ordre clàssic"
 
-#: pynicotine/gtkgui/sdsettings.py:1144
+#: pynicotine/gtkgui/sdsettings.py:1097
 msgid "Drag to move"
 msgstr "Arrossega per moure"
 
-#: pynicotine/gtkgui/sdsettings.py:1154
+#: pynicotine/gtkgui/sdsettings.py:1107
 msgid "Move"
 msgstr "Mou"
 
-#: pynicotine/gtkgui/sdsettings.py:1198
+#: pynicotine/gtkgui/sdsettings.py:1151
 msgid "Move Up"
 msgstr "Mou amunt"
 
-#: pynicotine/gtkgui/sdsettings.py:1199
+#: pynicotine/gtkgui/sdsettings.py:1152
 msgid "Move Down"
 msgstr "Mou avall"
 
-#: pynicotine/gtkgui/sdsettings.py:1200
+#: pynicotine/gtkgui/sdsettings.py:1153
 msgid "Move to the Start"
 msgstr "Mou al principi"
 
-#: pynicotine/gtkgui/sdsettings.py:1201
+#: pynicotine/gtkgui/sdsettings.py:1154
 msgid "Move to the End"
 msgstr "Mou al final"
 
-#: pynicotine/gtkgui/sdsettings.py:1291 pynicotine/gtkgui/sdsettings.py:1303
+#: pynicotine/gtkgui/sdsettings.py:1244 pynicotine/gtkgui/sdsettings.py:1256
 msgid "Click to write"
 msgstr "Fes clic per escriure"
 
-#: pynicotine/gtkgui/sdsettings.py:1383
+#: pynicotine/gtkgui/sdsettings.py:1336
 msgid "Custom Color…"
 msgstr "Color personalitzat…"
 
-#: pynicotine/gtkgui/sdsettings.py:1423 pynicotine/gtkgui/sdsettings.py:1427
+#: pynicotine/gtkgui/sdsettings.py:1376 pynicotine/gtkgui/sdsettings.py:1380
 msgid "Custom Color"
 msgstr "Color personalitzat"
 
-#: pynicotine/gtkgui/sdsettings.py:1485
+#: pynicotine/gtkgui/sdsettings.py:1438
 #, python-format
 msgid "Custom (%s)"
 msgstr "Personalitzat (%s)"
 
-#: pynicotine/gtkgui/sdsettings.py:1486
+#: pynicotine/gtkgui/sdsettings.py:1439
 #, python-format
 msgid "Now: %(name)s. %(text)s"
 msgstr "Ara: %(name)s. %(text)s"
 
-#: pynicotine/gtkgui/sdsettings.py:1606
+#: pynicotine/gtkgui/sdsettings.py:1559
 #, python-format
 msgid "No option matches «%s»"
 msgstr "Cap opció coincideix amb «%s»"
 
-#: pynicotine/gtkgui/sdsettings.py:1694
+#: pynicotine/gtkgui/sdsettings.py:1647
 #, python-format
 msgid ""
 "We'll put the factory values back in «%s». Your data (groups, permissions, "
@@ -8027,17 +8041,17 @@ msgstr ""
 "Tornarem a posar els valors de fàbrica a «%s». Les teves dades (grups, "
 "permisos, desitjos i notes) no es toquen."
 
-#: pynicotine/gtkgui/sdsettings.py:1770
+#: pynicotine/gtkgui/sdsettings.py:1723
 msgid "Enter a new password for your Soulseek account:"
 msgstr "Escriu una contrasenya nova per al teu compte de Soulseek:"
 
-#: pynicotine/gtkgui/sdsettings.py:1808
+#: pynicotine/gtkgui/sdsettings.py:1761
 msgid "We couldn't ask GitHub. Check your connection and try again later."
 msgstr ""
 "No hem pogut preguntar a GitHub. Comprova la connexió i torna-ho a provar més"
 " tard."
 
-#: pynicotine/gtkgui/sdsettings.py:1810
+#: pynicotine/gtkgui/sdsettings.py:1763
 #, python-format
 msgid ""
 "Souldigger %s is out. It doesn't install by itself: the download page is in "
@@ -8046,7 +8060,7 @@ msgstr ""
 "Ha sortit Souldigger %s. No s'instal·la sol: la pàgina de baixada és a la "
 "campaneta."
 
-#: pynicotine/gtkgui/sdsettings.py:1813
+#: pynicotine/gtkgui/sdsettings.py:1766
 msgid "You have the latest version."
 msgstr "Tens l'última versió."
 
@@ -12530,22 +12544,6 @@ msgstr ""
 "Contribueix a la xarxa de Soulseek compartint els teus propis arxius i "
 "recompartint el que has descarregat d'altres usuaris."
 
-#: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:476
-#: pynicotine/gtkgui/ui/dialogs/wishlist.ui:64
-#: pynicotine/gtkgui/ui/settings/ban.ui:168
-#: pynicotine/gtkgui/ui/settings/ban.ui:289
-#: pynicotine/gtkgui/ui/settings/chats.ui:85
-#: pynicotine/gtkgui/ui/settings/chats.ui:242
-#: pynicotine/gtkgui/ui/settings/chats.ui:398
-#: pynicotine/gtkgui/ui/settings/downloads.ui:451
-#: pynicotine/gtkgui/ui/settings/ignore.ui:102
-#: pynicotine/gtkgui/ui/settings/ignore.ui:222
-#: pynicotine/gtkgui/ui/settings/shares.ui:37
-#: pynicotine/gtkgui/ui/settings/urlhandlers.ui:81
-#: pynicotine/gtkgui/ui/userinfo.ui:411
-msgid "Add…"
-msgstr "Afegeix…"
-
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:605
 msgid "You are ready to use Nicotine+!"
 msgstr "Estàs preparat per a utilitzar Nicotine+!"
@@ -13980,6 +13978,16 @@ msgstr "_Regalar privilegis…"
 #: pynicotine/gtkgui/ui/userinfo.ui:737
 msgid "_Refresh Profile"
 msgstr "_Actualitza el Perfil"
+
+#~ msgid ""
+#~ "You haven't written anything yet. Others see this text in your profile, in "
+#~ "any program."
+#~ msgstr ""
+#~ "Encara no hi has escrit res. Els altres veuen aquest text al teu perfil, amb "
+#~ "qualsevol programa."
+
+#~ msgid "Who sees it"
+#~ msgstr "Qui ho veu"
 
 #~ msgid "Accept people in my groups automatically"
 #~ msgstr "Accepta automàticament la gent dels meus grups"

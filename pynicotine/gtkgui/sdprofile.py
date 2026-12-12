@@ -5,6 +5,7 @@
 mockups «El meu perfil», W-Historial and W-Estadístiques)."""
 
 import os
+import re
 import threading
 import time
 
@@ -17,6 +18,7 @@ from gi.repository import Pango
 
 from pynicotine.config import config
 from pynicotine.core import core
+from pynicotine.gtkgui.widgets.sdclamp import Clamp
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.slskmessages import UserStatus
@@ -29,6 +31,14 @@ DAY = 24 * 60 * 60
 PERIODS = (("7", 7 * DAY), ("30", 30 * DAY), ("365", 365 * DAY), ("all", None))
 DONE_RESULTS = {"done"}
 REFUSED_RESULTS = {"denied", "banned"}
+AUDIO_EXTENSIONS = {"mp3", "flac", "ogg", "oga", "opus", "m4a", "aac", "wav", "aif", "aiff", "wma", "ape", "wv", "mpc"}
+
+# Not an artist: compilations («V.A», «Various Artists»…) and numbered folders such as «2. TROPICAL BASS»
+# (PC review of 2f251d1: they topped «The Artists I Share Most»)
+NOT_ARTIST_PATTERN = re.compile(
+    r"^(v\W*a\W*|vv\W*aa\W*|various(\s+artists?)?|varios(\s+artistas)?|diversos(\s+artistes)?|"
+    r"compilations?|soundtracks?|ost|unknown(\s+artist)?|desconegut)$", re.IGNORECASE)
+NUMBERED_FOLDER_PATTERN = re.compile(r"^\s*\d+\s*[.)\-_]\s*")
 
 
 def _get_database():
@@ -103,8 +113,16 @@ def _folder_of(virtual_path):
     return "\\".join(parts[:-1]) if len(parts) > 1 else ""
 
 
+def is_artist_name(name):
+    """False for compilations, numbered folders and empty names."""
+
+    name = (name or "").strip()
+    return bool(name) and not NOT_ARTIST_PATTERN.match(name) and not NUMBERED_FOLDER_PATTERN.match(name)
+
+
 def _artist_and_album_from_path(virtual_path):
-    """Without tags: «Artist - Album» in the folder name, or the folder above the album."""
+    """Without tags: «Artist - Album» in the folder name, or the folder above the album if it can be an
+    artist (never «V.A» or «2. TROPICAL BASS»)."""
 
     parts = _split_path(virtual_path)
 
@@ -115,12 +133,49 @@ def _artist_and_album_from_path(virtual_path):
 
     if " - " in album_folder:
         artist, _separator, album = album_folder.partition(" - ")
-        return artist.strip(), album.strip()
 
-    if len(parts) >= 3:
+        if is_artist_name(artist):
+            return artist.strip(), album.strip()
+
+    if len(parts) >= 3 and is_artist_name(parts[-3]):
         return parts[-3], album_folder
 
     return None, album_folder
+
+
+def _artist_from_folder_name(folder_name):
+    """«Artist - Album» → Artist, or None: a folder name alone isn't taken as an artist."""
+
+    if " - " not in folder_name:
+        return None
+
+    artist = folder_name.partition(" - ")[0].strip()
+    return artist if is_artist_name(artist) else None
+
+
+def read_folder_artist(file_path):
+    """The album artist (or the artist) in the tags of a file, or None for compilations and untagged files."""
+
+    from pynicotine.external.tinytag import TinyTag  # pylint: disable=import-outside-toplevel
+    from pynicotine.utils import encode_path  # pylint: disable=import-outside-toplevel
+
+    try:
+        tag = TinyTag.get(encode_path(file_path), tags=True, duration=False, image=False)
+
+    except Exception:  # pylint: disable=broad-except
+        return None
+
+    for value in (tag.albumartist, tag.artist):
+        value = (value or "").strip()
+
+        if is_artist_name(value):
+            return value
+
+        if value:
+            # «Various Artists» as album artist: the track artist would only give one of many
+            return None
+
+    return None
 
 
 def format_when(timestamp, now=None):
@@ -267,7 +322,9 @@ class HistoryData:
 
 
 class OwnProfileView:
-    """Perfil · Historial · Estadístiques, the whole page wide, with ← back to the list of people."""
+    """Perfil · Historial · Estadístiques, with ← back to the list of people."""
+
+    CONTENT_WIDTH = 1000  # as Windows 11 Settings (D-345)
 
     def __init__(self, users_view):
 
@@ -278,6 +335,8 @@ class OwnProfileView:
         self.data = None
         self.genres = {}            # local path: genre, read from the files' tags in a thread
         self._genre_thread = None
+        self.folder_artists = {}    # shared folder (real path): artist from the tags, or None
+        self._artist_thread = None
         self.history_filter = ""
         self.about_label = None
         self._history_rows = []
@@ -286,17 +345,18 @@ class OwnProfileView:
                               margin_bottom=12, hexpand=True, vexpand=True)
         add_css_class(self.widget, "sd-own-profile")
 
-        self.widget.append(self._build_toolbar())
+        # Reading pages: no wider than a readable column, centred (D-345), the tabs above lined up with it
+        self.widget.append(Clamp(self._build_toolbar(), self.CONTENT_WIDTH))
 
         self.stack = Gtk.Stack(hexpand=True, vexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
         self.profile_box = Gtk.Box(spacing=12, hexpand=True, vexpand=True)
         self.history_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, hexpand=True, vexpand=True)
         self.stats_box = Gtk.Box(spacing=12, hexpand=True, vexpand=True, homogeneous=True)
-        self.stack.add_named(Gtk.ScrolledWindow(child=self.profile_box, hscrollbar_policy=Gtk.PolicyType.NEVER),
-                             "profile")
-        self.stack.add_named(self.history_box, "history")
-        self.stack.add_named(Gtk.ScrolledWindow(child=self.stats_box, hscrollbar_policy=Gtk.PolicyType.NEVER),
-                             "stats")
+        self.stack.add_named(Gtk.ScrolledWindow(child=Clamp(self.profile_box, self.CONTENT_WIDTH),
+                                                hscrollbar_policy=Gtk.PolicyType.NEVER), "profile")
+        self.stack.add_named(Clamp(self.history_box, self.CONTENT_WIDTH), "history")
+        self.stack.add_named(Gtk.ScrolledWindow(child=Clamp(self.stats_box, self.CONTENT_WIDTH),
+                                                hscrollbar_policy=Gtk.PolicyType.NEVER), "stats")
         self.widget.append(self.stack)
 
     # Toolbar #
@@ -442,6 +502,7 @@ class OwnProfileView:
         left = _card(spacing=12)
         left.set_size_request(320, -1)
         left.set_hexpand(False)
+        left.set_valign(Gtk.Align.START)  # only as tall as what it holds (D-346)
 
         picture_path = config.sections["userinfo"]["pic"]
 
@@ -504,20 +565,15 @@ class OwnProfileView:
         # Right: what others read
         right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, hexpand=True)
 
-        about = _card(spacing=8)
-        about_header = Gtk.Box(spacing=8)
-        about_header.append(_label(_("About Me"), css_classes=("sd-profile-card-title",), hexpand=True))
-        edit_button = Gtk.Button(child=self._icon_and_label("sd-edit-symbolic", _("Edit")))
-        add_css_class(edit_button, "flat")
-        edit_button.connect("clicked", self.on_edit_about)
-        about_header.append(edit_button)
-        about.append(about_header)
-
         description = unescape(config.sections["userinfo"]["descr"] or "").strip()
-        self.about_label = _label(description or _("You haven't written anything yet. Others see this text in "
-                                                   "your profile, in any program."),
-                                  css_classes=() if description else ("sd-t2",), wrap=True)
-        about.append(self.about_label)
+        about = self._text_block_card(_("About Me"), None, self.on_edit_about, is_empty=not description,
+                                      example=_("Others see this text in your profile, in any program."))
+        self.about_label = None
+
+        if description:
+            self.about_label = _label(description, wrap=True)
+            about.append(self.about_label)
+
         right.append(about)
 
         self._build_text_blocks(right)
@@ -533,8 +589,10 @@ class OwnProfileView:
                 position = _label(str(index), css_classes=("sd-t2",))
                 position.set_width_chars(2)
                 line.append(position)
-                name = _label(artist, hexpand=True)
+                # The bar starts right after the name, as in the mockup (it was halfway along the row)
+                name = _label(artist)
                 name.set_width_chars(18)
+                name.set_max_width_chars(18)
                 line.append(name)
                 line.append(_bar(count / maximum))
                 value = _label(humanize(count), xalign=1, css_classes=("sd-t2",))
@@ -554,66 +612,103 @@ class OwnProfileView:
         from pynicotine.sdprofiletext import get_rules, get_sections
 
         rules = get_rules()
-        rules_card = self._text_block_card(_("My Rules"), "profile_rules_visible", self.on_edit_rules)
+        rules_card = self._text_block_card(
+            _("My Rules"), "profile_rules_visible", self.on_edit_rules, is_empty=not rules,
+            example=_("For example: «Ask before downloading a whole discography.»"))
 
-        if rules:
-            for rule in rules:
-                # A line of accent colour before each rule, as in W-Perfils
-                rules_card.append(_label(rule, css_classes=("sd-profile-rule",), wrap=True))
-        else:
-            rules_card.append(_label(_("For example: «Ask before downloading a whole discography.»"),
-                                     css_classes=("sd-t2",), wrap=True))
+        for rule in rules:
+            # A line of accent colour before each rule, as in W-Perfils
+            rules_card.append(_label(rule, css_classes=("sd-profile-rule",), wrap=True))
 
         right.append(rules_card)
 
         sections = get_sections()
-        sections_card = self._text_block_card(_("More About Me"), "profile_sections_visible", self.on_edit_sections)
+        sections_card = self._text_block_card(
+            _("More About Me"), "profile_sections_visible", self.on_edit_sections, is_empty=not sections,
+            example=_("Short lines such as «Looking for: Japanese jazz from the 70s» or "
+                      "«Favourite labels: Warp, Ninja Tune»."))
 
-        if sections:
-            for title, text in sections:
-                line = Gtk.Box(spacing=12)
-                if title:
-                    title_label = _label(title, css_classes=("sd-t2",), ellipsize=False)
-                    title_label.set_width_chars(14)
-                    title_label.set_valign(Gtk.Align.START)
-                    line.append(title_label)
-                line.append(_label(text, wrap=True, hexpand=True))
-                sections_card.append(line)
-        else:
-            sections_card.append(_label(_("Short lines such as «Looking for: Japanese jazz from the 70s» or "
-                                          "«Favourite labels: Warp, Ninja Tune»."),
-                                        css_classes=("sd-t2",), wrap=True))
+        for title, text in sections:
+            line = Gtk.Box(spacing=12)
+            if title:
+                title_label = _label(title, css_classes=("sd-t2",), ellipsize=False)
+                title_label.set_width_chars(14)
+                title_label.set_valign(Gtk.Align.START)
+                line.append(title_label)
+            line.append(_label(text, wrap=True, hexpand=True))
+            sections_card.append(line)
 
         right.append(sections_card)
 
-    def _text_block_card(self, title, visibility_key, edit_callback):
+    VISIBILITY_CHOICES = (
+        ("everyone", "sd-globe-symbolic"),
+        ("following", "sd-person-symbolic"),
+        ("nobody", "sd-eye-off-symbolic")
+    )
+
+    @staticmethod
+    def _visibility_text(value):
+        return {"everyone": _("Everyone"), "following": _("People I Follow"), "nobody": _("Only Me")}[value]
+
+    def _text_block_card(self, title, visibility_key, edit_callback, is_empty=False, example=None):
+        """A block of the profile text. Empty, it's a single line with «Add…» (D-346); who sees it is a small
+        icon that only says it in words when it isn't «Everyone»."""
 
         card = _card(spacing=8)
         header = Gtk.Box(spacing=8)
         header.append(_label(title, css_classes=("sd-profile-card-title",), hexpand=True))
 
-        choices = (("everyone", _("Everyone")), ("following", _("People I Follow")), ("nobody", _("Only Me")))
-        dropdown = Gtk.DropDown(model=Gtk.StringList(strings=[label for _value, label in choices]),
-                                valign=Gtk.Align.CENTER, tooltip_text=_("Who sees it"))
-        current = config.sections["souldigger"].get(visibility_key, "everyone")
-        values = [value for value, _label_text in choices]
-        dropdown.set_selected(values.index(current) if current in values else 0)
-        dropdown.connect("notify::selected", self.on_visibility_changed, visibility_key, values)
-        header.append(_label(_("Who sees it"), css_classes=("sd-t2",)))
-        header.append(dropdown)
+        if visibility_key is not None:
+            header.append(self._visibility_button(visibility_key))
 
-        edit_button = Gtk.Button(child=self._icon_and_label("sd-edit-symbolic", _("Edit")))
-        add_css_class(edit_button, "flat")
-        edit_button.connect("clicked", edit_callback)
-        header.append(edit_button)
+        if is_empty:
+            button = Gtk.Button(child=self._icon_and_label("sd-add-symbolic", _("Add…")), tooltip_text=example)
+        else:
+            button = Gtk.Button(child=self._icon_and_label("sd-edit-symbolic", _("Edit")))
+
+        add_css_class(button, "flat")
+        button.connect("clicked", edit_callback)
+        header.append(button)
         card.append(header)
         return card
 
-    @staticmethod
-    def on_visibility_changed(dropdown, _param, visibility_key, values):
+    def _visibility_button(self, visibility_key):
 
-        config.sections["souldigger"][visibility_key] = values[dropdown.get_selected()]
+        current = config.sections["souldigger"].get(visibility_key, "everyone")
+        icons = dict(self.VISIBILITY_CHOICES)
+
+        if current not in icons:
+            current = "everyone"
+
+        content = Gtk.Box(spacing=6)
+        content.append(Gtk.Image(icon_name=icons[current]))
+
+        if current != "everyone":
+            content.append(Gtk.Label(label=self._visibility_text(current)))
+
+        button = Gtk.MenuButton(child=content, valign=Gtk.Align.CENTER, has_frame=False,
+                                tooltip_text=_("Who sees it: %s") % self._visibility_text(current))
+
+        menu = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        popover = Gtk.Popover(child=menu, has_arrow=False)
+        add_css_class(popover, "menu")
+
+        for value, icon_name in self.VISIBILITY_CHOICES:
+            item = Gtk.Button(child=self._icon_and_label(icon_name, self._visibility_text(value)))
+            add_css_class(item, "sd-menuitem")
+            add_css_class(item, "flat")
+            item.connect("clicked", self.on_visibility_chosen, popover, visibility_key, value)
+            menu.append(item)
+
+        button.set_popover(popover)
+        return button
+
+    def on_visibility_chosen(self, _button, popover, visibility_key, value):
+
+        popover.popdown()
+        config.sections["souldigger"][visibility_key] = value
         config.write_configuration()
+        GLib.idle_add(self.refresh)
 
     def _edit_lines(self, title, message, current, callback):
 
@@ -674,27 +769,70 @@ class OwnProfileView:
         content.append(Gtk.Label(label=text))
         return content
 
-    @staticmethod
-    def _get_own_top_artists():
+    def _get_own_top_artists(self):
+        """Files per artist in your shares: the artist from the tags of one file per folder (read in a thread,
+        then the page is drawn again), or «Artist - Album» in the folder name. Folders without either don't
+        count, so compilations and genre folders don't show up as artists."""
 
-        shares = core.shares
-        if shares is None:
+        file_paths = getattr(core.shares, "file_path_index", None) if core.shares is not None else None
+
+        if not file_paths:
             return []
 
+        folders = {}
+
+        for file_path in file_paths:
+            folder_path = os.path.dirname(file_path)
+            folder = folders.get(folder_path)
+
+            if folder is None:
+                folder = folders[folder_path] = [0, None]
+
+            folder[0] += 1
+
+            if folder[1] is None and file_path.rpartition(".")[2].lower() in AUDIO_EXTENSIONS:
+                folder[1] = file_path
+
+        missing = {folder_path: audio_file for folder_path, (_count, audio_file) in folders.items()
+                   if audio_file is not None and folder_path not in self.folder_artists}
+
+        if missing:
+            self._read_folder_artists(missing)
+
         counts = Counter()
-        for destination in ("public_streams", "buddy_streams"):
-            streams = shares.share_dbs.get(destination)
 
-            if not streams:
-                continue
+        for folder_path, (count, _audio_file) in folders.items():
+            artist = self.folder_artists.get(folder_path) or _artist_from_folder_name(os.path.basename(folder_path))
 
-            for folder_path in streams:
-                parts = _split_path(folder_path)
-
-                if len(parts) >= 2:
-                    counts[parts[-2]] += len(streams[folder_path])
+            if artist:
+                counts[artist] += count
 
         return counts.most_common(6)
+
+    def _read_folder_artists(self, missing):
+
+        if self._artist_thread is not None and self._artist_thread.is_alive():
+            return
+
+        def read():
+            found = {}
+
+            for index, (folder_path, audio_file) in enumerate(missing.items()):
+                found[folder_path] = read_folder_artist(audio_file) if index < 5000 else None
+
+            GLib.idle_add(self._folder_artists_read, found)
+
+        self._artist_thread = threading.Thread(target=read, name="SouldiggerArtists", daemon=True)
+        self._artist_thread.start()
+
+    def _folder_artists_read(self, found):
+
+        self.folder_artists.update(found)
+
+        if self.page_id == "profile" and self.widget.get_mapped():
+            self.refresh()
+
+        return False
 
     def on_edit_about(self, *_args):
 
@@ -1006,6 +1144,13 @@ class OwnProfileView:
             right.append(flow)
 
         self.stats_box.append(right)
+
+        # Each card only as tall as what it holds, as the profile (D-346)
+        child = self.stats_box.get_first_child()
+
+        while child is not None:
+            child.set_valign(Gtk.Align.START)
+            child = child.get_next_sibling()
 
     @staticmethod
     def _stat_line(name, fraction, value_text):
