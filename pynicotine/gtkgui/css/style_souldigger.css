@@ -1580,7 +1580,9 @@ button.sd-profile-name-button label { color: var(--sd-t00); }
 .sd-format-1 { background-color: #c8a07a; color: #c8a07a; }
 .sd-format-2 { background-color: var(--sd-t3); color: var(--sd-t3); }
 .sd-format-3 { background-color: var(--sd-l3); color: var(--sd-l3); }
-.sd-hour-bar { background-color: var(--sd-t3); border-radius: 2px 2px 0 0; }
+/* Grey bars: soft in light mode (the dark grey weighed too much), as in the mockup in dark mode */
+.sd-hour-bar { background-color: var(--sd-l4); border-radius: 2px 2px 0 0; }
+@media (prefers-color-scheme: dark) { .sd-hour-bar { background-color: var(--sd-t3); } }
 .sd-hour-bar.sd-hour-bar-top { background-color: var(--sd-accent); }
 button.sd-users-me { padding: 6px 8px; border-radius: 4px; }
 button.sd-users-me:hover { background-color: var(--sd-hover); }
