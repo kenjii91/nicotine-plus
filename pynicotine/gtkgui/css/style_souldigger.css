@@ -1265,3 +1265,23 @@ button.sd-chat-new-room {
 /* Mida de les icones: 16 px com la maqueta, també a l'escala de Windows (D-295). Les grosses, 32 */
 image { -gtk-icon-size: 16px; }
 image.large-icons, .large-icons image { -gtk-icon-size: 32px; }
+
+/* Les meves comparticions (W-Comparticions, D-301) */
+.sd-status-dot { min-width: 8px; min-height: 8px; border-radius: 4px; background-color: var(--sd-ok); }
+.sd-myshares-paned > separator { background: transparent; min-width: 12px; }
+listview.sd-folder-tree { background: transparent; padding: 4px; }
+listview.sd-folder-tree > row { min-height: 28px; padding: 0 8px; border-radius: 4px; margin: 0; }
+listview.sd-folder-tree > row:selected {
+    background-color: var(--sd-sel);
+    background-image: linear-gradient(var(--sd-accent), var(--sd-accent));
+    background-size: 3px 16px;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+image.sd-tree-expander { color: var(--sd-t2); -gtk-icon-size: 12px; min-width: 16px; }
+image.sd-tree-lock { color: var(--sd-accent); -gtk-icon-size: 12px; }
+button.sd-link-button { color: var(--sd-t2); padding: 0 4px; min-height: 24px; }
+menubutton.sd-link-button > button { color: var(--sd-t2); padding: 0 4px; min-height: 24px; background: transparent; box-shadow: none; }
+label.sd-folder-name { font-weight: 600; }
+.sd-breadcrumb-bar { padding: 8px 12px; box-shadow: inset 0 -1px var(--sd-l2); }
+.sd-lock-bar { padding: 8px 12px; box-shadow: inset 0 1px var(--sd-l2); }
