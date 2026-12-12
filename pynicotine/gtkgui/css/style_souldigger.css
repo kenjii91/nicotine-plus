@@ -731,6 +731,7 @@ label.sd-dialog-title { font-size: var(--sd-fs-subtitle); font-weight: 600; colo
 window.sd-content-dialog .dialog-action-box.sd-dialog-footer { margin-top: 24px; }
 window.sd-content-dialog .sd-dialog-footer > box { border-spacing: 8px; }
 window.sd-content-dialog .sd-dialog-footer button { min-height: 32px; min-width: 120px; }
+window.sd-content-dialog .sd-dialog-footer .dialog-action-area { margin: 0; padding: 0; }
 .sd-dialog-footer {
     padding: 24px;
     background-color: var(--sd-win);

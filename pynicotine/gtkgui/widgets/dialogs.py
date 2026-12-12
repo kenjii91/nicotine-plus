@@ -449,6 +449,14 @@ class MessageDialog(Window):
         add_css_class(widget, "sd-content-dialog")
         add_css_class(action_box, "sd-dialog-footer")
 
+        # Buttons on the right, each as wide as the widest, as in the mockup «Diàlegs que faltaven»
+        # (they filled the whole footer, 50/50) (D-343)
+        action_area = action_box.get_first_child() if GTK_API_VERSION >= 4 else None
+
+        if action_area is not None:
+            action_area.set_hexpand(True)
+            action_area.set_halign(Gtk.Align.END)
+
         for label in (title_label, self.message_label):
             label.set_halign(Gtk.Align.START)
             label.set_xalign(0)
