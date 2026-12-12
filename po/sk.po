@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:38+0000\n"
+"POT-Creation-Date: 2026-12-12 06:44+0000\n"
 "PO-Revision-Date: 2023-07-25 18:31+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -283,7 +283,7 @@ msgstr "Konfigurácia zálohovaná na: %s"
 msgid "Starting %(program)s %(version)s"
 msgstr "Načítavam %(program)s %(version)s"
 
-#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1231
+#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1239
 #, fuzzy, python-format
 msgid "Loaded %(program)s %(version)s"
 msgstr "Načítavam %(program)s %(version)s"
@@ -580,7 +580,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/preferences.py:3696
 #: pynicotine/gtkgui/dialogs/preferences.py:3715
 #: pynicotine/gtkgui/dialogs/preferences.py:3740
-#: pynicotine/gtkgui/dialogs/roomlist.py:332
+#: pynicotine/gtkgui/dialogs/roomlist.py:339
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
@@ -622,75 +622,75 @@ msgstr ""
 msgid "Open _Private Chat"
 msgstr "Súkromný chat"
 
-#: pynicotine/gtkgui/application.py:959
+#: pynicotine/gtkgui/application.py:967
 #, fuzzy
 msgid "Message Downloading Users"
 msgstr "Používatelia sťahovania správ"
 
-#: pynicotine/gtkgui/application.py:960
+#: pynicotine/gtkgui/application.py:968
 #, fuzzy
 msgid "Send private message to all users who are downloading from you:"
 msgstr "Odoslať súkromnú správu všetkým používateľom, ktorí od vás sťahujú:"
 
-#: pynicotine/gtkgui/application.py:961 pynicotine/gtkgui/application.py:975
+#: pynicotine/gtkgui/application.py:969 pynicotine/gtkgui/application.py:983
 #: pynicotine/gtkgui/userinfo.py:860
 msgid "_Send"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:973
+#: pynicotine/gtkgui/application.py:981
 #, fuzzy
 msgid "Message Buddies"
 msgstr "Správy"
 
-#: pynicotine/gtkgui/application.py:974
+#: pynicotine/gtkgui/application.py:982
 #, fuzzy
 msgid "Send private message to all online buddies:"
 msgstr "Pošlite súkromnú správu všetkým priateľom online:"
 
-#: pynicotine/gtkgui/application.py:1006
+#: pynicotine/gtkgui/application.py:1014
 #, fuzzy
 msgid "Select a Saved Shares List File"
 msgstr "Výber súboru zoznamu uložených zdieľaní"
 
-#: pynicotine/gtkgui/application.py:1085
+#: pynicotine/gtkgui/application.py:1093
 msgid "Souldigger Has to Close"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1086
+#: pynicotine/gtkgui/application.py:1094
 msgid ""
 "Something went wrong and Souldigger needs to close. If you tell us, we can "
 "fix it: «Report the Error» shows you exactly what would be sent."
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1090
+#: pynicotine/gtkgui/application.py:1098
 msgid "_Close Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1091
+#: pynicotine/gtkgui/application.py:1099
 msgid "_Report the Error…"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1100
+#: pynicotine/gtkgui/application.py:1108
 #, fuzzy
 msgid "Critical Error"
 msgstr "Kritická chyba"
 
-#: pynicotine/gtkgui/application.py:1101
+#: pynicotine/gtkgui/application.py:1109
 msgid ""
 "Souldigger has encountered a critical error and needs to exit. Please copy "
 "the following message and include it in a bug report:"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1105
+#: pynicotine/gtkgui/application.py:1113
 msgid "_Quit Souldigger"
 msgstr ""
 
-#: pynicotine/gtkgui/application.py:1106
+#: pynicotine/gtkgui/application.py:1114
 #, fuzzy
 msgid "_Copy & Report Bug"
 msgstr "Kopírovať &nahlásiť chybu"
 
-#: pynicotine/gtkgui/application.py:1274
+#: pynicotine/gtkgui/application.py:1282
 #, fuzzy
 msgid "Saving configuration…"
 msgstr "Konfigurácia testu"
@@ -865,12 +865,12 @@ msgstr "Vytvoriť súkromnú miestnosť"
 msgid "Do you really want to create a new room \"%s\"?"
 msgstr "Naozaj chcete vytvoriť novú miestnosť \"%s\"?"
 
-#: pynicotine/gtkgui/chatrooms.py:231 pynicotine/gtkgui/dialogs/roomlist.py:388
+#: pynicotine/gtkgui/chatrooms.py:231 pynicotine/gtkgui/dialogs/roomlist.py:395
 #, fuzzy
 msgid "Make room private"
 msgstr "Urobte si izbu súkromnou"
 
-#: pynicotine/gtkgui/chatrooms.py:234 pynicotine/gtkgui/dialogs/roomlist.py:387
+#: pynicotine/gtkgui/chatrooms.py:234 pynicotine/gtkgui/dialogs/roomlist.py:394
 msgid "Cre_ate"
 msgstr ""
 
@@ -996,7 +996,7 @@ msgstr "%s vstúpil do miestnosti"
 msgid "%s left the room"
 msgstr "%s opustil miestnosť"
 
-#: pynicotine/gtkgui/chatrooms.py:1156 pynicotine/gtkgui/sdchat.py:401
+#: pynicotine/gtkgui/chatrooms.py:1156 pynicotine/gtkgui/sdchat.py:486
 msgid "All Public Rooms"
 msgstr ""
 
@@ -1112,7 +1112,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/chatrooms.py:1545
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
-#: pynicotine/gtkgui/dialogs/roomlist.py:333
+#: pynicotine/gtkgui/dialogs/roomlist.py:340
 #: pynicotine/gtkgui/privatechat.py:530 pynicotine/gtkgui/sdgroups.py:105
 #: pynicotine/gtkgui/sdgroups.py:237 pynicotine/gtkgui/sdsettings.py:565
 #, fuzzy
@@ -1261,7 +1261,7 @@ msgstr ""
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:129
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:132
 #, fuzzy
 msgid "Chat History"
 msgstr "História chatu"
@@ -2554,8 +2554,9 @@ msgstr "Pluginy"
 msgid "Pick a File Name for Config Backup"
 msgstr "Výber názvu súboru pre zálohovanie konfigurácie"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:95
-#: pynicotine/gtkgui/sdchat.py:98 pynicotine/gtkgui/sdchrome.py:625
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:98
+#: pynicotine/gtkgui/sdchat.py:101 pynicotine/gtkgui/sdchat.py:257
+#: pynicotine/gtkgui/sdchrome.py:625
 #, fuzzy
 msgid "All Rooms"
 msgstr "Miestnosti"
@@ -2602,34 +2603,34 @@ msgstr ""
 msgid "Room Member"
 msgstr "Zrušiť členstvo v miestnosti"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:329
+#: pynicotine/gtkgui/dialogs/roomlist.py:336
 #, fuzzy
 msgid "Delete Private Room?"
 msgstr "Súkromné miestnosti"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:330
+#: pynicotine/gtkgui/dialogs/roomlist.py:337
 #, fuzzy, python-format
 msgid "Do you really want to permanently delete your private room %s?"
 msgstr ""
 "Naozaj chcete natrvalo odstrániť všetky prihlásené správy pre túto miestnosť?"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:357
+#: pynicotine/gtkgui/dialogs/roomlist.py:364
 msgid ""
 "Room names can only contain letters (A-Z), numbers, and a single space "
 "between characters."
 msgstr ""
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:365
+#: pynicotine/gtkgui/dialogs/roomlist.py:372
 #, python-format
 msgid "Room %s is already registered as public."
 msgstr ""
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:379
+#: pynicotine/gtkgui/dialogs/roomlist.py:386
 #, fuzzy
 msgid "Enter the name of the chat room you want to create:"
 msgstr "Zadajte používateľa, ku ktorému chcete uploadovať:"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:383
+#: pynicotine/gtkgui/dialogs/roomlist.py:390
 #: pynicotine/gtkgui/ui/dialogs/roomlist.ui:37
 #, fuzzy
 msgid "Create New Room"
@@ -4324,80 +4325,84 @@ msgstr ""
 msgid "%(user)s shares %(num)s files: uploads denied"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:59 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Messages"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:59 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:94
+#: pynicotine/gtkgui/sdchat.py:97
 msgid "Rooms You're In"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:117 pynicotine/gtkgui/sdchat.py:571
+#: pynicotine/gtkgui/sdchat.py:120 pynicotine/gtkgui/sdchat.py:657
 msgid "New Private Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:128
+#: pynicotine/gtkgui/sdchat.py:131
 msgid "Conversations"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:132
+#: pynicotine/gtkgui/sdchat.py:135
 msgid "History"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:197
+#: pynicotine/gtkgui/sdchat.py:205
 msgid "Search people"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:197
+#: pynicotine/gtkgui/sdchat.py:205
 msgid "Search rooms"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:384
+#: pynicotine/gtkgui/sdchat.py:260
+msgid "Double-click a room to enter it"
+msgstr ""
+
+#: pynicotine/gtkgui/sdchat.py:469
 msgid "Message Requests"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:407
+#: pynicotine/gtkgui/sdchat.py:492
 msgid "Muted Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:410
+#: pynicotine/gtkgui/sdchat.py:495
 msgid "Someone wrote your name"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:434 pynicotine/gtkgui/sdchat.py:648
+#: pynicotine/gtkgui/sdchat.py:519 pynicotine/gtkgui/sdchat.py:734
 #, fuzzy
 msgid "Leave Room"
 msgstr "Opustiť miestnosť"
 
-#: pynicotine/gtkgui/sdchat.py:437 pynicotine/gtkgui/sdchat.py:487
+#: pynicotine/gtkgui/sdchat.py:522 pynicotine/gtkgui/sdchat.py:572
 msgid "Close Conversation"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:572
+#: pynicotine/gtkgui/sdchat.py:658
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:573 pynicotine/gtkgui/sdgroups.py:182
+#: pynicotine/gtkgui/sdchat.py:659 pynicotine/gtkgui/sdgroups.py:182
 msgid "_Create"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:598
+#: pynicotine/gtkgui/sdchat.py:684
 msgid "View Profile"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:636
+#: pynicotine/gtkgui/sdchat.py:722
 msgid "Unmute Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:636
+#: pynicotine/gtkgui/sdchat.py:722
 msgid "Mute Room"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:646
+#: pynicotine/gtkgui/sdchat.py:732
 msgid "Join Again When Opening"
 msgstr ""
 

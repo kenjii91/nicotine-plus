@@ -300,6 +300,13 @@ class RoomList(Dialog):
         menu.actions[_("Cancel Room Membership")].set_enabled(is_member and not is_owner)
 
     def on_popup_join(self, *_args):
+
+        if getattr(self, "sd_embedded", False):
+            # In the Chat: the room takes the place of the list
+            self.application.window.sd_chrome.chat_sidebar.hide_directory()
+            core.chatrooms.show_room(self.popup_room_name)
+            return
+
         core.chatrooms.show_room(self.popup_room_name)
         self.close()
 

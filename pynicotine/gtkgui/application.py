@@ -851,6 +851,14 @@ class Application:
         self.chat_history.present()
 
     def on_room_list(self, *_args):
+
+        sd_chrome = getattr(self.window, "sd_chrome", None)
+
+        if sd_chrome is not None:
+            # All Rooms on the right of the Chat, not in a dialog (D-335)
+            sd_chrome.chat_sidebar.show_directory()
+            return
+
         self.room_list.present()
 
     def on_transfer_statistics(self, *_args):

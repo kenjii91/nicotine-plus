@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:38+0000\n"
+"POT-Creation-Date: 2026-12-12 06:44+0000\n"
 "PO-Revision-Date: 2026-09-13 16:12+0000\n"
 "Last-Translator: John Doe <thraex@numericable.fr>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/nicotine-plus/nicotine-plus/fr/>\n"
@@ -267,7 +267,7 @@ msgstr "Configuration sauvegardée dans %s"
 msgid "Starting %(program)s %(version)s"
 msgstr "Démarrage de %(program)s %(version)s"
 
-#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1231
+#: pynicotine/core.py:301 pynicotine/gtkgui/application.py:1239
 #, python-format
 msgid "Loaded %(program)s %(version)s"
 msgstr "Chargement de %(program)s %(version)s terminé"
@@ -539,7 +539,7 @@ msgstr ""
 #: pynicotine/gtkgui/dialogs/preferences.py:3696
 #: pynicotine/gtkgui/dialogs/preferences.py:3715
 #: pynicotine/gtkgui/dialogs/preferences.py:3740
-#: pynicotine/gtkgui/dialogs/roomlist.py:332
+#: pynicotine/gtkgui/dialogs/roomlist.py:339
 #: pynicotine/gtkgui/dialogs/statistics.py:112
 #: pynicotine/gtkgui/dialogs/wishlist.py:376 pynicotine/gtkgui/downloads.py:416
 #: pynicotine/gtkgui/downloads.py:433 pynicotine/gtkgui/downloads.py:463
@@ -581,38 +581,38 @@ msgstr ""
 msgid "Open _Private Chat"
 msgstr "Ouvrir une discussion _privée"
 
-#: pynicotine/gtkgui/application.py:959
+#: pynicotine/gtkgui/application.py:967
 msgid "Message Downloading Users"
 msgstr "Envoyer un message aux utilisateurs qui téléchargent"
 
-#: pynicotine/gtkgui/application.py:960
+#: pynicotine/gtkgui/application.py:968
 msgid "Send private message to all users who are downloading from you:"
 msgstr ""
 "Envoyer un message privé à tous les utilisateurs qui téléchargent "
 "actuellement à partir de vous :"
 
-#: pynicotine/gtkgui/application.py:961 pynicotine/gtkgui/application.py:975
+#: pynicotine/gtkgui/application.py:969 pynicotine/gtkgui/application.py:983
 #: pynicotine/gtkgui/userinfo.py:860
 msgid "_Send"
 msgstr "_Envoyer"
 
-#: pynicotine/gtkgui/application.py:973
+#: pynicotine/gtkgui/application.py:981
 msgid "Message Buddies"
 msgstr "Message pour les amis"
 
-#: pynicotine/gtkgui/application.py:974
+#: pynicotine/gtkgui/application.py:982
 msgid "Send private message to all online buddies:"
 msgstr "Envoyer un message privé à tous les amis en ligne :"
 
-#: pynicotine/gtkgui/application.py:1006
+#: pynicotine/gtkgui/application.py:1014
 msgid "Select a Saved Shares List File"
 msgstr "Sélectionner un fichier de liste des partages sauvegardées"
 
-#: pynicotine/gtkgui/application.py:1085
+#: pynicotine/gtkgui/application.py:1093
 msgid "Souldigger Has to Close"
 msgstr "Souldigger doit se fermer"
 
-#: pynicotine/gtkgui/application.py:1086
+#: pynicotine/gtkgui/application.py:1094
 msgid ""
 "Something went wrong and Souldigger needs to close. If you tell us, we can "
 "fix it: «Report the Error» shows you exactly what would be sent."
@@ -621,19 +621,19 @@ msgstr ""
 "signalez, nous pourrons le corriger : « Signaler l'erreur » vous montre "
 "exactement ce qui serait envoyé."
 
-#: pynicotine/gtkgui/application.py:1090
+#: pynicotine/gtkgui/application.py:1098
 msgid "_Close Souldigger"
 msgstr "_Fermer Souldigger"
 
-#: pynicotine/gtkgui/application.py:1091
+#: pynicotine/gtkgui/application.py:1099
 msgid "_Report the Error…"
 msgstr "_Signaler l'erreur…"
 
-#: pynicotine/gtkgui/application.py:1100
+#: pynicotine/gtkgui/application.py:1108
 msgid "Critical Error"
 msgstr "Erreur critique"
 
-#: pynicotine/gtkgui/application.py:1101
+#: pynicotine/gtkgui/application.py:1109
 msgid ""
 "Souldigger has encountered a critical error and needs to exit. Please copy "
 "the following message and include it in a bug report:"
@@ -641,15 +641,15 @@ msgstr ""
 "Souldigger a rencontré une erreur critique et doit se terminer. Veuillez "
 "copier le message suivant et l'inclure dans un rapport de bogue :"
 
-#: pynicotine/gtkgui/application.py:1105
+#: pynicotine/gtkgui/application.py:1113
 msgid "_Quit Souldigger"
 msgstr "_Quitter Souldigger"
 
-#: pynicotine/gtkgui/application.py:1106
+#: pynicotine/gtkgui/application.py:1114
 msgid "_Copy & Report Bug"
 msgstr "_Copier et rapporter le bogue"
 
-#: pynicotine/gtkgui/application.py:1274
+#: pynicotine/gtkgui/application.py:1282
 msgid "Saving configuration…"
 msgstr "Enregistrement de la configuration…"
 
@@ -816,11 +816,11 @@ msgstr "Créer un nouveau Salon  ?"
 msgid "Do you really want to create a new room \"%s\"?"
 msgstr "Voulez-vous vraiment créer le nouveau salon \"%s\" ?"
 
-#: pynicotine/gtkgui/chatrooms.py:231 pynicotine/gtkgui/dialogs/roomlist.py:388
+#: pynicotine/gtkgui/chatrooms.py:231 pynicotine/gtkgui/dialogs/roomlist.py:395
 msgid "Make room private"
 msgstr "Rendre le Salon privée"
 
-#: pynicotine/gtkgui/chatrooms.py:234 pynicotine/gtkgui/dialogs/roomlist.py:387
+#: pynicotine/gtkgui/chatrooms.py:234 pynicotine/gtkgui/dialogs/roomlist.py:394
 msgid "Cre_ate"
 msgstr "Cr_éer"
 
@@ -938,7 +938,7 @@ msgstr "%s a rejoint le salon"
 msgid "%s left the room"
 msgstr "%s a quitté le salon"
 
-#: pynicotine/gtkgui/chatrooms.py:1156 pynicotine/gtkgui/sdchat.py:401
+#: pynicotine/gtkgui/chatrooms.py:1156 pynicotine/gtkgui/sdchat.py:486
 msgid "All Public Rooms"
 msgstr "Tous les salons publics"
 
@@ -1052,7 +1052,7 @@ msgstr ""
 
 #: pynicotine/gtkgui/chatrooms.py:1545
 #: pynicotine/gtkgui/dialogs/chathistory.py:305
-#: pynicotine/gtkgui/dialogs/roomlist.py:333
+#: pynicotine/gtkgui/dialogs/roomlist.py:340
 #: pynicotine/gtkgui/privatechat.py:530 pynicotine/gtkgui/sdgroups.py:105
 #: pynicotine/gtkgui/sdgroups.py:237 pynicotine/gtkgui/sdsettings.py:565
 msgid "Delete"
@@ -1204,7 +1204,7 @@ msgstr "Bannir"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:129
+#: pynicotine/gtkgui/dialogs/chathistory.py:41 pynicotine/gtkgui/sdchat.py:132
 msgid "Chat History"
 msgstr "Historique de discussions"
 
@@ -2406,8 +2406,9 @@ msgstr "Extensions"
 msgid "Pick a File Name for Config Backup"
 msgstr "Sélectionnez un nom de fichier pour la sauvegarde de la configuration"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:95
-#: pynicotine/gtkgui/sdchat.py:98 pynicotine/gtkgui/sdchrome.py:625
+#: pynicotine/gtkgui/dialogs/roomlist.py:41 pynicotine/gtkgui/sdchat.py:98
+#: pynicotine/gtkgui/sdchat.py:101 pynicotine/gtkgui/sdchat.py:257
+#: pynicotine/gtkgui/sdchrome.py:625
 msgid "All Rooms"
 msgstr "Tous les salons"
 
@@ -2449,17 +2450,17 @@ msgstr "%(room)s (%(role)s)"
 msgid "Room Member"
 msgstr "Membre du salon"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:329
+#: pynicotine/gtkgui/dialogs/roomlist.py:336
 msgid "Delete Private Room?"
 msgstr "Supprimer le salons privé ?"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:330
+#: pynicotine/gtkgui/dialogs/roomlist.py:337
 #, python-format
 msgid "Do you really want to permanently delete your private room %s?"
 msgstr ""
 "Souhaitez-vous vraiment supprimer définitivement votre salon privé %s ?"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:357
+#: pynicotine/gtkgui/dialogs/roomlist.py:364
 msgid ""
 "Room names can only contain letters (A-Z), numbers, and a single space "
 "between characters."
@@ -2467,16 +2468,16 @@ msgstr ""
 "Les noms des salons ne peuvent contenir que des lettres (A-Z), des chiffres "
 "et un seul espace entre les caractères."
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:365
+#: pynicotine/gtkgui/dialogs/roomlist.py:372
 #, python-format
 msgid "Room %s is already registered as public."
 msgstr "Le salon %s est déjà enregistré comme salon public."
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:379
+#: pynicotine/gtkgui/dialogs/roomlist.py:386
 msgid "Enter the name of the chat room you want to create:"
 msgstr "Saisir le nom du salon de discussion que vous souhaitez créer :"
 
-#: pynicotine/gtkgui/dialogs/roomlist.py:383
+#: pynicotine/gtkgui/dialogs/roomlist.py:390
 #: pynicotine/gtkgui/ui/dialogs/roomlist.ui:37
 msgid "Create New Room"
 msgstr "Créer un nouveau salon"
@@ -4100,79 +4101,83 @@ msgstr "%s · ouvrir la page de téléchargement"
 msgid "%(user)s shares %(num)s files: uploads denied"
 msgstr "%(user)s partage %(num)s fichiers : envois refusés"
 
-#: pynicotine/gtkgui/sdchat.py:59 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Messages"
 msgstr "Messages"
 
-#: pynicotine/gtkgui/sdchat.py:59 pynicotine/gtkgui/sdchrome.py:39
+#: pynicotine/gtkgui/sdchat.py:62 pynicotine/gtkgui/sdchrome.py:39
 msgid "Rooms"
 msgstr "Salons"
 
-#: pynicotine/gtkgui/sdchat.py:94
+#: pynicotine/gtkgui/sdchat.py:97
 msgid "Rooms You're In"
 msgstr "Salons où tu es"
 
-#: pynicotine/gtkgui/sdchat.py:117 pynicotine/gtkgui/sdchat.py:571
+#: pynicotine/gtkgui/sdchat.py:120 pynicotine/gtkgui/sdchat.py:657
 msgid "New Private Room"
 msgstr "Nouveau salon privé"
 
-#: pynicotine/gtkgui/sdchat.py:128
+#: pynicotine/gtkgui/sdchat.py:131
 msgid "Conversations"
 msgstr "Conversations"
 
-#: pynicotine/gtkgui/sdchat.py:132
+#: pynicotine/gtkgui/sdchat.py:135
 msgid "History"
 msgstr "Historique"
 
-#: pynicotine/gtkgui/sdchat.py:197
+#: pynicotine/gtkgui/sdchat.py:205
 msgid "Search people"
 msgstr "Chercher des personnes"
 
-#: pynicotine/gtkgui/sdchat.py:197
+#: pynicotine/gtkgui/sdchat.py:205
 msgid "Search rooms"
 msgstr "Chercher des salons"
 
-#: pynicotine/gtkgui/sdchat.py:384
+#: pynicotine/gtkgui/sdchat.py:260
+msgid "Double-click a room to enter it"
+msgstr "Double-clique sur un salon pour y entrer"
+
+#: pynicotine/gtkgui/sdchat.py:469
 msgid "Message Requests"
 msgstr "Demandes de message"
 
-#: pynicotine/gtkgui/sdchat.py:407
+#: pynicotine/gtkgui/sdchat.py:492
 msgid "Muted Room"
 msgstr "Salon en sourdine"
 
-#: pynicotine/gtkgui/sdchat.py:410
+#: pynicotine/gtkgui/sdchat.py:495
 msgid "Someone wrote your name"
 msgstr "Quelqu'un a écrit ton nom"
 
-#: pynicotine/gtkgui/sdchat.py:434 pynicotine/gtkgui/sdchat.py:648
+#: pynicotine/gtkgui/sdchat.py:519 pynicotine/gtkgui/sdchat.py:734
 msgid "Leave Room"
 msgstr "Quitter le salon"
 
-#: pynicotine/gtkgui/sdchat.py:437 pynicotine/gtkgui/sdchat.py:487
+#: pynicotine/gtkgui/sdchat.py:522 pynicotine/gtkgui/sdchat.py:572
 msgid "Close Conversation"
 msgstr "Fermer la conversation"
 
-#: pynicotine/gtkgui/sdchat.py:572
+#: pynicotine/gtkgui/sdchat.py:658
 msgid "Only the people you add can enter a private room. Give it a name:"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:573 pynicotine/gtkgui/sdgroups.py:182
+#: pynicotine/gtkgui/sdchat.py:659 pynicotine/gtkgui/sdgroups.py:182
 msgid "_Create"
 msgstr ""
 
-#: pynicotine/gtkgui/sdchat.py:598
+#: pynicotine/gtkgui/sdchat.py:684
 msgid "View Profile"
 msgstr "Voir le profil"
 
-#: pynicotine/gtkgui/sdchat.py:636
+#: pynicotine/gtkgui/sdchat.py:722
 msgid "Unmute Room"
 msgstr "Réactiver le son"
 
-#: pynicotine/gtkgui/sdchat.py:636
+#: pynicotine/gtkgui/sdchat.py:722
 msgid "Mute Room"
 msgstr "Mettre le salon en sourdine"
 
-#: pynicotine/gtkgui/sdchat.py:646
+#: pynicotine/gtkgui/sdchat.py:732
 msgid "Join Again When Opening"
 msgstr "Revenir à l'ouverture"
 

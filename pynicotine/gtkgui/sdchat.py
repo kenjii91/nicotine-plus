@@ -16,6 +16,7 @@ from gi.repository import Gtk
 
 from pynicotine.config import config
 from pynicotine.core import core
+from pynicotine.events import events
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.slskmessages import UserStatus
@@ -32,6 +33,8 @@ class ChatSidebar:
         self._rows = {}             # (kind, name): (row, count label)
         self._refresh_timer_id = None
         self.person_menu = None
+        self.directory = None          # «All Rooms», on the right instead of a dialog (D-335)
+        self.directory_mode = False
         self._filter_text = ""
         self._requests_expanded = False
         self._request_names = set()
@@ -168,6 +171,7 @@ class ChatSidebar:
                 tab.widget.connect(signal_name, self.on_pages_changed)
 
         self.widget.connect("map", self.on_map)
+        events.connect("show-room", lambda *_args: self.hide_directory() if self.directory_mode else None)
         self.widget.connect("unmap", self.on_unmap)
 
     # Placement #
@@ -187,8 +191,12 @@ class ChatSidebar:
 
             page.prepend(self.widget)
 
-        toolbar_content = next(iter(self.window.tabs[page_id].toolbar))
-        toolbar_content.set_visible(False)
+        # The whole toolbar goes: an empty one still took 12 px and pushed the right card below the
+        # left one (Víctor, 12-12)
+        self.window.tabs[page_id].toolbar.set_visible(False)
+
+        if page_id == "chatrooms":
+            self.update_directory()
 
         if self.side_stack.get_visible_child_name() != page_id:
             self.side_stack.set_visible_child_name(page_id)
@@ -213,6 +221,83 @@ class ChatSidebar:
 
     def on_pages_changed(self, *_args):
         GLib.idle_add(self._refresh_idle)
+        GLib.idle_add(self.update_directory)
+
+    # All Rooms, on the right (D-335) #
+
+    def _ensure_directory(self):
+        """The room list of Nicotine+'s «All Rooms» dialog moves into the Chat: big, on the right,
+        where the room would be."""
+
+        if self.directory is not None:
+            return True
+
+        room_list = getattr(self.window.application, "room_list", None)
+
+        if room_list is None:
+            return False
+
+        container = room_list.container
+        parent = container.get_parent()
+
+        if parent is not None:
+            parent.remove(container)
+
+        container.set_vexpand(True)
+        room_list.sd_embedded = True
+        room_list.create_room_button.set_visible(False)       # «New Private Room» is on the left
+        room_list.room_invitations_toggle.get_parent().set_visible(False)  # In Settings › Chat
+
+        self.directory = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, vexpand=True, visible=False,
+                                 margin_start=12, margin_end=12, margin_bottom=12)
+        add_css_class(self.directory, "sd-card")
+        add_css_class(self.directory, "sd-room-directory")
+
+        header = Gtk.Box(spacing=8, margin_start=16, margin_end=16, margin_top=12, visible=True)
+        title = Gtk.Label(label=_("All Rooms"), xalign=0, visible=True)
+        add_css_class(title, "sd-subtitle")
+        header.append(title)
+        hint = Gtk.Label(label=_("Double-click a room to enter it"), xalign=0, hexpand=True, visible=True)
+        add_css_class(hint, "sd-t2")
+        add_css_class(hint, "sd-small")
+        header.append(hint)
+        self.directory.append(header)
+        self.directory.append(container)
+
+        self._rows_boxes["chatrooms"].append(self.directory)
+        return True
+
+    def show_directory(self):
+
+        self.directory_mode = True
+        self.window.change_main_page(self.window.chatrooms_page)
+        self.update_directory()
+
+        if self.directory is not None:
+            self.window.application.room_list.search_entry.grab_focus()
+
+    def hide_directory(self):
+        self.directory_mode = False
+        self.update_directory()
+
+    def update_directory(self):
+
+        no_rooms = self.window.chatrooms.get_n_pages() <= 0
+        show = self.directory_mode or no_rooms
+
+        if not show and self.directory is None:
+            return False
+
+        if not self._ensure_directory():
+            return False
+
+        if show and not self.directory.get_visible():
+            core.chatrooms.request_room_list()
+
+        self.directory.set_visible(show)
+        self.window.chatrooms_paned.set_visible(not show)
+
+        return False
 
     def _refresh_idle(self):
         self.refresh()
@@ -536,6 +621,7 @@ class ChatSidebar:
             self.refresh()
 
         elif kind == "room":
+            self.hide_directory()
             core.chatrooms.show_room(name)
         else:
             core.privatechat.show_user(name)
