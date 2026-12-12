@@ -36,7 +36,7 @@ class SouldiggerChrome:
         ("search", _("Search"), "sd-search-symbolic", ("search",), ()),
         ("transfers", _("Transfers"), "sd-transfers-symbolic", ("downloads", "uploads"),
          (_("Downloads"), _("Uploads"))),
-        ("chat", _("Chat"), "sd-chat-symbolic", ("private", "chatrooms"), (_("Private Messages"), _("Rooms"))),
+        ("chat", _("Chat"), "sd-chat-symbolic", ("private", "chatrooms"), (_("Messages"), _("Rooms"))),
         ("browse", _("Browse"), "sd-browse-symbolic", ("userbrowse",), ()),
         ("users", _("Users"), "sd-users-symbolic", ("userlist",), ()),
         ("myshares", _("My Shares"), "sd-myshares-symbolic", ("myshares",), ())
@@ -57,6 +57,10 @@ class SouldiggerChrome:
 
         for group_id, _label, _icon, page_ids, _sub_labels in self.GROUPS:
             self.last_page_of_group[group_id] = page_ids[0]
+
+        # The Chat opens on the side you looked at last (D-317)
+        if config.sections["souldigger"].get("chat_side") in {"private", "chatrooms"}:
+            self.last_page_of_group["chat"] = config.sections["souldigger"]["chat_side"]
 
             for page_id in page_ids:
                 self.group_of_page[page_id] = group_id

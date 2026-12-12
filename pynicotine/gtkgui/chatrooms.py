@@ -601,7 +601,7 @@ class ChatRoom:
 
         self.sd_header_count = None
 
-        if SOULDIGGER_THEME_ENABLED and not is_global:
+        if SOULDIGGER_THEME_ENABLED:
             self._sd_arrange()
 
         self.users_list_view = TreeView(
@@ -673,9 +673,7 @@ class ChatRoom:
             ("#" + _("Copy"), self.activity_view.on_copy_text),
             ("#" + _("Copy All"), self.activity_view.on_copy_all_text),
             ("", None),
-            ("#" + _("Clear Activity View"), self.activity_view.on_clear_all_text),
-            ("", None),
-            ("#" + _("_Leave Room"), self.on_leave_room)
+            ("#" + _("Clear Activity View"), self.activity_view.on_clear_all_text)
         )
 
         self.popup_menu_chat_view = PopupMenu(self.window.application, self.chat_view.widget, self.on_popup_menu_chat)
@@ -694,8 +692,7 @@ class ChatRoom:
         self.popup_menu_chat_view.add_items(
             ("#" + _("Delete Room Log…"), self.on_delete_room_log),
             ("", None),
-            ("#" + _("Clear Message View"), self.chat_view.on_clear_all_text),
-            ("#" + _("_Leave Room"), self.on_leave_room)
+            ("#" + _("Clear Message View"), self.chat_view.on_clear_all_text)
         )
 
         self.tab_menu = PopupMenu(self.window.application)
@@ -904,6 +901,10 @@ class ChatRoom:
         self.user_list_button.set_active(config.sections["chatrooms"]["user_list_visible"])
 
     def _show_notification(self, room_name, username, text, mention_type, mention_keyword):
+
+        if room_name in config.sections["souldigger"]["muted_rooms"] and mention_type != MentionType.SELF:
+            # D-316: a muted room only tells you when someone writes your name
+            return
 
         self.chatrooms.request_tab_changed(
             self.container, is_important=mention_type != MentionType.NONE, is_quiet=self.is_global)
@@ -1147,8 +1148,30 @@ class ChatRoom:
 
         from pynicotine.gtkgui.sdchat import create_chat_header
 
-        header, self.sd_header_count = create_chat_header(self.room_name)
+        from pynicotine.gtkgui.sdchat import create_room_menu
+
+        is_global = (self.room_name == core.chatrooms.GLOBAL_ROOM_NAME)
+        header, self.sd_header_count = create_chat_header(_("All Public Rooms") if is_global else self.room_name)
         self.chat_container.prepend(header)
+
+        # D-315: ··· with the same as the right click on the room in the left column
+        more_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("More"), valign=Gtk.Align.CENTER,
+                                     has_frame=False)
+        add_css_class(more_button, "sd-chat-more")
+        more_button.set_create_popup_func(
+            lambda button: button.set_menu_model(create_room_menu(self.room_name)))
+        header.append(more_button)
+
+        if not is_global and not config.sections["souldigger"]["room_hint_seen"]:
+            # D-315: the first time, a line that explains that you keep getting the room's messages
+            self._sd_add_room_hint(header)
+
+        if is_global:
+            # D-315: what this is, and that you can't write in it
+            hint = Gtk.Label(label=_("Messages from all public rooms. You can only read them."), xalign=0,
+                             wrap=True, visible=True)
+            add_css_class(hint, "sd-chat-hint")
+            self.chat_container.insert_child_after(hint, header)
 
         for widget in (self.activity_container, self.help_button, self.user_list_button):
             widget.set_visible(False)
@@ -1162,6 +1185,40 @@ class ChatRoom:
             widget.set_overflow(Gtk.Overflow.HIDDEN)
 
         self.users_description_label.set_label(_("In the Room"))
+
+        if is_global:
+            # Nobody is «in» the feed of all public rooms: the conversation takes the whole width
+            self.users_container.set_visible(False)
+            add_css_class(self.chat_container, "sd-chat-private")
+
+    def _sd_add_room_hint(self, header):
+
+        hint = Gtk.Box(spacing=12, visible=True)
+        add_css_class(hint, "sd-chat-notice")
+        hint.append(Gtk.Image(icon_name="sd-info-symbolic", valign=Gtk.Align.START, visible=True))
+        hint.append(Gtk.Label(
+            label=_("While you're in this room you'll get all its messages, even if you're looking at something "
+                    "else. When you leave it, you'll stop getting them."),
+            xalign=0, wrap=True, hexpand=True, visible=True))
+        ok_button = Gtk.Button(label=_("OK"), valign=Gtk.Align.CENTER, visible=True)
+        ok_button.connect("clicked", self.on_sd_room_hint_ok)
+        hint.append(ok_button)
+        self.chat_container.insert_child_after(hint, header)
+
+        hints = getattr(self.chatrooms, "sd_room_hints", None)
+
+        if hints is None:
+            hints = self.chatrooms.sd_room_hints = []
+
+        hints.append(hint)
+
+    def on_sd_room_hint_ok(self, *_args):
+
+        config.sections["souldigger"]["room_hint_seen"] = True
+        config.write_configuration()
+
+        for hint in self.chatrooms.sd_room_hints:
+            hint.set_visible(False)
 
     def _sd_arrange_people(self):
         """W-Xat: «In the Room · 214» and «Files» on top, no column headers and no flags: just the
@@ -1194,7 +1251,7 @@ class ChatRoom:
         if self.sd_header_count is not None:
             self.users_description_label.set_label(_("In the Room · %s") % humanize(user_count))
 
-        if self.sd_header_count is not None:
+        if self.sd_header_count is not None and not self.is_global:
             self.sd_header_count.set_text(
                 ngettext("%(num)s person", "%(num)s people", user_count) % {"num": humanize(user_count)})
 

@@ -118,6 +118,22 @@ ADVANCED = Row("advanced", "")
 
 # Values that are more than one key #
 
+def _get_public_feed():
+    return core.chatrooms.GLOBAL_ROOM_NAME in core.chatrooms.joined_rooms
+
+
+def _set_public_feed(value):
+
+    room_name = core.chatrooms.GLOBAL_ROOM_NAME
+
+    if value:
+        if room_name not in core.chatrooms.joined_rooms:
+            core.chatrooms.show_room(room_name, switch_page=False)
+        return
+
+    core.chatrooms.remove_room(room_name)
+
+
 def _get_limit(direction):
 
     section = config.sections["transfers"]
@@ -526,7 +542,11 @@ class SouldiggerSettings:
                 _("They're only hidden on your screen; nobody else knows"), "words", "censorwords"),
             Row("switch", _("Accept invitations to private rooms"), "", "server", "private_chatrooms",
                 apply=lambda: self.application.room_list.toggle_room_invitations(
-                    config.sections["server"]["private_chatrooms"]))
+                    config.sections["server"]["private_chatrooms"])),
+            # D-219, D-315: only here, off by default
+            Row("switch", _("Read all public rooms at once"),
+                _("Adds «All Public Rooms» to your rooms: the messages of every room, as they're written. You "
+                  "can only read them"), get=_get_public_feed, set=_set_public_feed)
         ]
 
         privacy = [

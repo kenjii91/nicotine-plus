@@ -44,6 +44,9 @@ class RoomList(Dialog):
             resizable=False
         )
 
+        # D-315: the feed of all public rooms is only in Settings › Chat › Advanced options
+        self.public_feed_toggle.get_parent().set_visible(False)
+
         self.list_view = TreeView(
             application.window, parent=self.list_container,
             activate_row_callback=self.on_row_activated, search_entry=self.search_entry,

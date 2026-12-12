@@ -14,6 +14,7 @@ from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import Gtk
 
+from pynicotine.config import config
 from pynicotine.core import core
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
@@ -38,28 +39,55 @@ class ChatSidebar:
         # Leave a room or close a conversation from its row (right click or ✕), like Windows 11 tabs
         actions = Gio.SimpleActionGroup()
         for action_name, callback in (("leave-room", self.on_leave_room_action),
-                                      ("close-chat", self.on_close_chat_action)):
+                                      ("close-chat", self.on_close_chat_action),
+                                      ("toggle-mute", self.on_toggle_mute_action)):
             action = Gio.SimpleAction(name=action_name, parameter_type=GLib.VariantType("s"))
             action.connect("activate", callback)
             actions.add_action(action)
-        self.widget.insert_action_group("sdchat", actions)
+        window.widget.insert_action_group("sdchat", actions)
 
-        self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search rooms and people"), visible=True)
+        # D-317: «Messages | Rooms» at the top of the column, like «Downloads | Uploads»
+        switcher = Gtk.Box(visible=True, halign=Gtk.Align.START)
+        add_css_class(switcher, "sd-subtabs")
+        add_css_class(switcher, "sd-chat-switcher")
+        self.side_buttons = {}
+
+        for page_id, label in (("private", _("Messages")), ("chatrooms", _("Rooms"))):
+            content = Gtk.Box(spacing=6, visible=True)
+            content.append(Gtk.Label(label=label, visible=True))
+
+            if page_id == "private":
+                marker = Gtk.Label(visible=False, valign=Gtk.Align.CENTER)
+                add_css_class(marker, "sd-badge")
+            else:
+                marker = Gtk.Box(visible=False, valign=Gtk.Align.CENTER)
+                add_css_class(marker, "sd-dot")
+                add_css_class(marker, "sd-new")
+
+            content.append(marker)
+            button = Gtk.ToggleButton(child=content, visible=True)
+            add_css_class(button, "sd-view-tab")
+            button.connect("clicked", self.on_side_clicked, page_id)
+            switcher.append(button)
+            self.side_buttons[page_id] = (button, marker)
+
+        self.widget.append(switcher)
+
+        self.search_entry = Gtk.SearchEntry(visible=True)
         self.search_entry.add_css_class("sd-panel-search")
         add_css_class(self.search_entry, "sd-chat-search")
         self.search_entry.connect("activate", self.on_search_activate)
         self.search_entry.connect("search-changed", self.on_search_changed)
         self.widget.append(self.search_entry)
 
-        scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, visible=True)
-        lists = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=True)
-        scrolled.set_child(lists)
-        self.widget.append(scrolled)
+        self.side_stack = Gtk.Stack(vexpand=True, visible=True)
+        self.widget.append(self.side_stack)
 
-        # Rooms
+        # Rooms you're in (D-315)
+        lists = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=True)
         header = Gtk.Box(visible=True)
         add_css_class(header, "sd-chat-section")
-        header.append(Gtk.Label(label=_("Rooms"), xalign=0, hexpand=True, visible=True))
+        header.append(Gtk.Label(label=_("Rooms You're In"), xalign=0, hexpand=True, visible=True))
         all_rooms = Gtk.Button(visible=True, action_name="app.room-list", tooltip_text=_("All Rooms"))
         all_rooms_content = Gtk.Box(spacing=4, visible=True)
         all_rooms_content.append(Gtk.Image(icon_name="sd-globe-symbolic", visible=True))
@@ -75,14 +103,32 @@ class ChatSidebar:
         self.rooms_list.connect("row-activated", self.on_row_activated)
         lists.append(self.rooms_list)
 
+        rooms_side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=True)
+        rooms_side.append(Gtk.ScrolledWindow(child=lists, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
+                                             visible=True))
+
+        new_room = Gtk.Button(visible=True)
+        new_room_content = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER, visible=True)
+        new_room_content.append(Gtk.Image(icon_name="sd-add-symbolic", visible=True))
+        new_room_content.append(Gtk.Label(label=_("New Private Room"), visible=True))
+        new_room.set_child(new_room_content)
+        add_css_class(new_room, "sd-chat-new-room")
+        new_room.connect("clicked", self.on_new_private_room)
+        rooms_side.append(new_room)
+        self.side_stack.add_named(rooms_side, "chatrooms")
+
         # Private messages
+        lists = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, visible=True)
         header = Gtk.Box(visible=True)
         add_css_class(header, "sd-chat-section")
-        header.append(Gtk.Label(label=_("Private Messages"), xalign=0, hexpand=True, visible=True))
-        history = Gtk.Button(icon_name="sd-history-symbolic", visible=True,
-                             action_name="app.chat-history", tooltip_text=_("Chat History"))
+        header.append(Gtk.Label(label=_("Conversations"), xalign=0, hexpand=True, visible=True))
+        history = Gtk.Button(visible=True, action_name="app.chat-history", tooltip_text=_("Chat History"))
+        history_content = Gtk.Box(spacing=4, visible=True)
+        history_content.append(Gtk.Image(icon_name="sd-history-symbolic", visible=True))
+        history_content.append(Gtk.Label(label=_("History"), visible=True))
+        history.set_child(history_content)
         add_css_class(history, "flat")
-        add_css_class(history, "sd-icon-button")
+        add_css_class(history, "sd-link-button")
         header.append(history)
         lists.append(header)
 
@@ -91,15 +137,9 @@ class ChatSidebar:
         self.private_list.connect("row-activated", self.on_row_activated)
         lists.append(self.private_list)
 
-        # New private room
-        new_room = Gtk.Button(visible=True)
-        new_room_content = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER, visible=True)
-        new_room_content.append(Gtk.Image(icon_name="sd-add-symbolic", visible=True))
-        new_room_content.append(Gtk.Label(label=_("New Private Room"), visible=True))
-        new_room.set_child(new_room_content)
-        add_css_class(new_room, "sd-chat-new-room")
-        new_room.connect("clicked", self.on_new_private_room)
-        self.widget.append(new_room)
+        self.side_stack.add_named(
+            Gtk.ScrolledWindow(child=lists, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, visible=True),
+            "private")
 
         self.widget.set_hexpand(False)
         self._rows_boxes = {}
@@ -145,9 +185,27 @@ class ChatSidebar:
 
         toolbar_content = next(iter(self.window.tabs[page_id].toolbar))
         toolbar_content.set_visible(False)
+
+        if self.side_stack.get_visible_child_name() != page_id:
+            self.side_stack.set_visible_child_name(page_id)
+            self.search_entry.set_text("")
+
+        self.search_entry.set_placeholder_text(_("Search people") if page_id == "private" else _("Search rooms"))
+
+        for side_page_id, (button, _marker) in self.side_buttons.items():
+            button.set_active(side_page_id == page_id)
+
+        # The Chat opens on the side you looked at last (D-317)
+        config.sections["souldigger"]["chat_side"] = page_id
         self.refresh()
 
-    # Lists #
+    def on_side_clicked(self, button, page_id):
+
+        window = self.window
+        button.set_active(window.current_page_id == page_id)
+
+        if window.current_page_id != page_id:
+            window.change_main_page(window.tabs[page_id].page)
 
     def on_pages_changed(self, *_args):
         GLib.idle_add(self._refresh_idle)
@@ -194,26 +252,42 @@ class ChatSidebar:
         window = self.window
         current = self._current()
         filter_text = self._filter_text
+        muted_rooms = config.sections["souldigger"]["muted_rooms"]
+        unread_rooms = window.chatrooms.unread_pages
+        has_mention = False
 
         rooms = []
         for room_name, page in window.chatrooms.pages.items():
+            # D-315: bold with new messages you haven't seen; the accent dot if someone wrote your name
+            state = (room_name in muted_rooms, page.container in unread_rooms,
+                     bool(unread_rooms.get(page.container)))
+            has_mention = has_mention or state[2]
+
             if filter_text and filter_text not in room_name.lower():
                 continue
 
             joined_room = core.chatrooms.joined_rooms.get(room_name)
             num_users = len(joined_room.users) if joined_room is not None else 0
-            rooms.append(("room", room_name, num_users, page))
+            rooms.append(("room", room_name, (num_users, state), page))
 
+        num_unread_users = 0
         users = []
         for username, page in window.privatechat.pages.items():
+            unread = page.container in window.privatechat.unread_pages
+            num_unread_users += unread
+
             if filter_text and filter_text not in username.lower():
                 continue
 
-            unread = page.container in window.privatechat.unread_pages
             users.append(("user", username, unread, page))
 
         self._fill(self.rooms_list, "room", rooms, current)
         self._fill(self.private_list, "user", users, current)
+
+        _button, badge = self.side_buttons["private"]
+        badge.set_text(str(num_unread_users))
+        badge.set_visible(bool(num_unread_users))
+        self.side_buttons["chatrooms"][1].set_visible(has_mention)
 
     def _fill(self, list_box, list_kind, items, current):
 
@@ -232,10 +306,19 @@ class ChatSidebar:
             row, (count_label, dot) = self._rows[(kind, name)]
 
             if kind == "room":
-                text = humanize(value) if value else ""
+                num_users, (is_muted, is_unread, is_mentioned) = value
+                text = humanize(num_users) if num_users else ""
                 if count_label.get_text() != text:
                     count_label.set_text(text)
-                count_label.sd_shown = True
+                count_label.sd_shown = not is_mentioned
+                dot.set_visible(is_mentioned)
+                row.sd_mute_icon.set_visible(is_muted)
+
+                for css_class, enabled in (("sd-unread", is_unread and not is_muted), ("sd-muted", is_muted)):
+                    if enabled:
+                        add_css_class(row, css_class)
+                    else:
+                        remove_css_class(row, css_class)
             else:
                 count_label.sd_shown = bool(value)
 
@@ -267,11 +350,25 @@ class ChatSidebar:
             is_private = getattr(page, "is_private", False)
             icon = Gtk.Image(icon_name="sd-myshares-symbolic" if is_private else "sd-chat-symbolic", visible=True)
             box.append(icon)
-            box.append(Gtk.Label(label=name, xalign=0, hexpand=True, ellipsize=3, visible=True))
+            if name == core.chatrooms.GLOBAL_ROOM_NAME:
+                # D-315: the feed of all public rooms says what it is
+                icon.set_from_icon_name("sd-globe-symbolic")
+                label = _("All Public Rooms")
+            else:
+                label = name
+
+            box.append(Gtk.Label(label=label, xalign=0, hexpand=True, ellipsize=3, visible=True))
+            row.sd_mute_icon = Gtk.Image(icon_name="sd-alert-off-symbolic", visible=False,
+                                         tooltip_text=_("Muted Room"))
+            add_css_class(row.sd_mute_icon, "sd-mute-icon")
+            box.append(row.sd_mute_icon)
+            dot = Gtk.Box(valign=Gtk.Align.CENTER, visible=False, tooltip_text=_("Someone wrote your name"))
+            add_css_class(dot, "sd-dot")
+            add_css_class(dot, "sd-new")
+            box.append(dot)
             count_label = Gtk.Label(visible=True)
             add_css_class(count_label, "sd-chat-count")
             box.append(count_label)
-            dot = None
         else:
             dot = Gtk.Box(valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER, visible=True)
             add_css_class(dot, "sd-dot")
@@ -327,17 +424,13 @@ class ChatSidebar:
 
         gesture.set_state(Gtk.EventSequenceState.CLAIMED)
         kind, name = row.sd_key
-        menu = Gio.Menu()
-        target = GLib.Variant("s", name)
-
         if kind == "room":
-            item = Gio.MenuItem.new(_("Leave Room"), None)
-            item.set_action_and_target_value("sdchat.leave-room", target)
+            menu = create_room_menu(name)
         else:
+            menu = Gio.Menu()
             item = Gio.MenuItem.new(_("Close Conversation"), None)
-            item.set_action_and_target_value("sdchat.close-chat", target)
-
-        menu.append_item(item)
+            item.set_action_and_target_value("sdchat.close-chat", GLib.Variant("s", name))
+            menu.append_item(item)
 
         popover = Gtk.PopoverMenu(menu_model=menu, has_arrow=False, halign=Gtk.Align.START)
         popover.set_parent(row)
@@ -359,6 +452,24 @@ class ChatSidebar:
     def on_close_chat_action(_action, parameter):
         core.privatechat.remove_user(parameter.get_string())
 
+    def on_toggle_mute_action(self, _action, parameter):
+        """D-316: you stay in a muted room, but it only tells you when someone writes your name."""
+
+        room_name = parameter.get_string()
+        muted_rooms = config.sections["souldigger"]["muted_rooms"]
+
+        if room_name in muted_rooms:
+            muted_rooms.remove(room_name)
+        else:
+            muted_rooms.append(room_name)
+            page = self.window.chatrooms.pages.get(room_name)
+
+            if page is not None and not self.window.chatrooms.unread_pages.get(page.container):
+                self.window.chatrooms.remove_tab_changed(page.container)
+
+        config.write_configuration()
+        self.refresh()
+
     def on_row_activated(self, _list_box, row):
 
         kind, name = row.sd_key
@@ -375,16 +486,15 @@ class ChatSidebar:
         self.refresh()
 
     def on_search_activate(self, entry):
-        """A room you're in or one of the server's rooms opens it; anything else opens a conversation."""
+        """Opens a conversation, or enters a room, with the name in the field."""
 
         text = entry.get_text().strip()
 
         if not text:
             return
 
-        known_rooms = set(core.chatrooms.joined_rooms) | set(getattr(core.chatrooms, "server_rooms", ()))
-
-        if text in known_rooms:
+        # D-317: Return opens a conversation on the Messages side, and enters the room on the Rooms side
+        if self.side_stack.get_visible_child_name() == "chatrooms":
             core.chatrooms.show_room(text)
         else:
             core.privatechat.show_user(text)
@@ -426,3 +536,21 @@ def create_chat_header(name):
     header.append(count_label)
 
     return header, count_label
+
+
+def create_room_menu(room_name):
+    """«Mute Room» and «Leave Room», for the right click on a room and the ··· of its header."""
+
+    menu = Gio.Menu()
+    target = GLib.Variant("s", room_name)
+
+    if room_name != core.chatrooms.GLOBAL_ROOM_NAME:
+        is_muted = room_name in config.sections["souldigger"]["muted_rooms"]
+        item = Gio.MenuItem.new(_("Unmute Room") if is_muted else _("Mute Room"), None)
+        item.set_action_and_target_value("sdchat.toggle-mute", target)
+        menu.append_item(item)
+
+    item = Gio.MenuItem.new(_("Leave Room"), None)
+    item.set_action_and_target_value("sdchat.leave-room", target)
+    menu.append_item(item)
+    return menu

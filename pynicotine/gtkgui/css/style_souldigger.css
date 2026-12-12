@@ -1487,3 +1487,15 @@ label.sd-advanced-group { font-size: var(--sd-fs-small); font-weight: 600; color
 list.sd-chat-list button.sd-row-close { min-height: 20px; min-width: 20px; padding: 0; margin: 0 -6px 0 0; border-radius: 4px; }
 list.sd-chat-list button.sd-row-close image { -gtk-icon-size: 12px; color: var(--sd-t2); }
 list.sd-chat-list button.sd-row-close:hover { background-color: var(--sd-hover); }
+/* D-317: «Missatges | Sales» at the top of the chat column */
+.sd-chat-sidebar .sd-chat-switcher { margin: 0 12px 8px 12px; }
+/* D-315: rooms with new messages in semibold; D-316: muted rooms in grey with the bell crossed out */
+list.sd-chat-list > row.sd-unread label { font-weight: 600; }
+list.sd-chat-list > row.sd-muted label, list.sd-chat-list > row.sd-muted image { color: var(--sd-t3); }
+list.sd-chat-list image.sd-mute-icon { -gtk-icon-size: 12px; }
+label.sd-chat-hint { margin: 0 16px 8px 16px; color: var(--sd-t2); font-size: var(--sd-fs-list); }
+box.sd-chat-notice { margin: 0 16px 8px 16px; padding: 8px 12px; border-radius: 4px; background-color: var(--sd-hover); }
+box.sd-chat-notice label { font-size: var(--sd-fs-list); color: var(--sd-t0); }
+box.sd-chat-notice image { color: var(--sd-accent); margin-top: 2px; }
+box.sd-chat-notice button { min-height: 24px; padding: 0 12px; }
+menubutton.sd-chat-more > button { min-height: 24px; min-width: 24px; padding: 0; }

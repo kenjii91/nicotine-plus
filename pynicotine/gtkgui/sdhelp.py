@@ -98,7 +98,12 @@ def get_topics():
                "without saying anything.")),
             (_("Locks and trades"),
              _("What has a lock can be seen but not downloaded. Ask for access with a message and, if you "
-               "want, offer a trade."))
+               "want, offer a trade.")),
+            (_("Chat rooms"),
+             _("While you're in a room you'll get all its messages, even if you're looking at something else. "
+               "When you leave it, you'll stop getting them. To leave, right-click the room in the list on the "
+               "left, or use the ✕ that appears when you point at it. If a room is too busy, you can mute it: "
+               "you stay in it, but it only tells you when someone writes your name."))
         ])]),
         ("manners", _("Good Manners on Soulseek"),
          _("Soulseek has worked since 2001 thanks to some unwritten rules. These are the most common:"), [(None, [
