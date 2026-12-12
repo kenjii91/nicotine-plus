@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:15+0000\n"
+"POT-Creation-Date: 2026-12-12 02:18+0000\n"
 "PO-Revision-Date: 2025-02-25 02:41+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/nicotine-plus/"
@@ -65,7 +65,7 @@ msgstr "கோப்புகளைத் தேடுங்கள்"
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:34
 #: data/org.nicotine_plus.Nicotine.metainfo.xml.in:50
 #: pynicotine/gtkgui/dialogs/preferences.py:3816
-#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1209
+#: pynicotine/gtkgui/mainwindow.py:834 pynicotine/gtkgui/mainwindow.py:1214
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:678
 #: pynicotine/gtkgui/sdwizard.py:307 pynicotine/gtkgui/sdwizard.py:452
 #: pynicotine/gtkgui/widgets/trayicon.py:74
@@ -649,7 +649,7 @@ msgid "Status"
 msgstr "நிலை"
 
 #: pynicotine/gtkgui/buddies.py:62 pynicotine/gtkgui/chatrooms.py:620
-#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:700
+#: pynicotine/gtkgui/interests.py:122 pynicotine/gtkgui/search.py:726
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:347
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:391
 msgid "Country"
@@ -659,13 +659,13 @@ msgstr "நாடு"
 #: pynicotine/gtkgui/dialogs/chathistory.py:58
 #: pynicotine/gtkgui/dialogs/preferences.py:1358
 #: pynicotine/gtkgui/dialogs/preferences.py:1566
-#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/search.py:694
+#: pynicotine/gtkgui/interests.py:128 pynicotine/gtkgui/search.py:720
 #: pynicotine/gtkgui/transfers.py:161
 msgid "User"
 msgstr "பயனர்"
 
 #: pynicotine/gtkgui/buddies.py:75 pynicotine/gtkgui/interests.py:135
-#: pynicotine/gtkgui/search.py:706 pynicotine/gtkgui/transfers.py:223
+#: pynicotine/gtkgui/search.py:732 pynicotine/gtkgui/transfers.py:223
 msgid "Speed"
 msgstr "வேகம்"
 
@@ -849,7 +849,7 @@ msgstr "_ லீவ் அறை"
 
 #: pynicotine/gtkgui/chatrooms.py:683 pynicotine/gtkgui/chatrooms.py:890
 #: pynicotine/gtkgui/privatechat.py:387 pynicotine/gtkgui/privatechat.py:458
-#: pynicotine/gtkgui/search.py:847 pynicotine/gtkgui/transfers.py:351
+#: pynicotine/gtkgui/search.py:873 pynicotine/gtkgui/transfers.py:351
 msgid "Copy Link"
 msgstr "இணைப்பை நகலெடுக்கவும்"
 
@@ -1200,7 +1200,7 @@ msgid "Incomplete"
 msgstr "முழுமையற்ற பதிவிறக்கங்கள்:"
 
 #: pynicotine/gtkgui/dialogs/download.py:107 pynicotine/gtkgui/myshares.py:330
-#: pynicotine/gtkgui/search.py:758 pynicotine/gtkgui/transfers.py:216
+#: pynicotine/gtkgui/search.py:784 pynicotine/gtkgui/transfers.py:216
 #: pynicotine/gtkgui/userbrowse.py:353
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:96
 msgid "Size"
@@ -1230,7 +1230,7 @@ msgstr "_ தேர்ந்தெடுக்கவும்"
 msgid "_Rename…"
 msgstr "பயனர்பெயர்…"
 
-#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:857
+#: pynicotine/gtkgui/dialogs/download.py:139 pynicotine/gtkgui/search.py:883
 #: pynicotine/gtkgui/transfers.py:370 pynicotine/gtkgui/userbrowse.py:311
 #: pynicotine/gtkgui/userbrowse.py:323 pynicotine/gtkgui/userbrowse.py:397
 #: pynicotine/gtkgui/userbrowse.py:409
@@ -1281,15 +1281,15 @@ msgstr "'%(dir)s' க்கு புதிய மெய்நிகர் ப�
 msgid "_Rename"
 msgstr "கோப்புப்பெயர்"
 
-#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2636
+#: pynicotine/gtkgui/dialogs/download.py:720 pynicotine/gtkgui/search.py:2674
 #: pynicotine/gtkgui/transfers.py:1785 pynicotine/gtkgui/userbrowse.py:1565
 #, fuzzy
 msgid "Collapse All"
 msgstr "அனைத்தையும் விரிவாக்கு / சரிவு"
 
 #: pynicotine/gtkgui/dialogs/download.py:724
-#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2643
-#: pynicotine/gtkgui/search.py:2651 pynicotine/gtkgui/transfers.py:1792
+#: pynicotine/gtkgui/dialogs/shortcuts.py:84 pynicotine/gtkgui/search.py:2681
+#: pynicotine/gtkgui/search.py:2689 pynicotine/gtkgui/transfers.py:1792
 #: pynicotine/gtkgui/transfers.py:1800 pynicotine/gtkgui/userbrowse.py:1569
 #: pynicotine/gtkgui/ui/dialogs/download.ui:269
 #: pynicotine/gtkgui/ui/mainwindow.ui:357
@@ -1309,7 +1309,7 @@ msgid "Virtual Folder"
 msgstr "மெய்நிகர் கோப்புறை"
 
 #: pynicotine/gtkgui/dialogs/fastconfigure.py:97
-#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:728
+#: pynicotine/gtkgui/dialogs/preferences.py:724 pynicotine/gtkgui/search.py:754
 #: pynicotine/gtkgui/transfers.py:169 pynicotine/gtkgui/userbrowse.py:273
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:128
 msgid "Folder"
@@ -1438,7 +1438,7 @@ msgid "_Add…"
 msgstr "சேர்க்கவும்…"
 
 #: pynicotine/gtkgui/dialogs/pluginsettings.py:260
-#: pynicotine/gtkgui/search.py:868
+#: pynicotine/gtkgui/search.py:894
 #: pynicotine/gtkgui/ui/dialogs/fastconfigure.ui:507
 #: pynicotine/gtkgui/ui/dialogs/wishlist.ui:95
 #: pynicotine/gtkgui/ui/settings/chats.ui:116
@@ -1586,7 +1586,7 @@ msgstr "கோப்பு மேலாளரில் திற"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:359
 #: pynicotine/gtkgui/dialogs/preferences.py:1169
-#: pynicotine/gtkgui/mainwindow.py:1211 pynicotine/gtkgui/sdchrome.py:34
+#: pynicotine/gtkgui/mainwindow.py:1216 pynicotine/gtkgui/sdchrome.py:34
 #: pynicotine/gtkgui/sdsettings.py:680 pynicotine/gtkgui/sdtour.py:30
 #: pynicotine/gtkgui/search.py:133
 msgid "Search"
@@ -1659,13 +1659,13 @@ msgstr "பின்வரும் பதிவிறக்க வடிப்�
 #: pynicotine/gtkgui/dialogs/preferences.py:830
 #: pynicotine/gtkgui/dialogs/preferences.py:944
 #: pynicotine/gtkgui/dialogs/preferences.py:970
-#: pynicotine/gtkgui/search.py:1080
+#: pynicotine/gtkgui/search.py:1106
 msgid "Public"
 msgstr "பொது"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:655
 #: pynicotine/gtkgui/dialogs/preferences.py:835
-#: pynicotine/gtkgui/mainwindow.py:839 pynicotine/gtkgui/search.py:421
+#: pynicotine/gtkgui/mainwindow.py:839 pynicotine/gtkgui/search.py:447
 #: pynicotine/gtkgui/ui/buddies.ui:22 pynicotine/gtkgui/ui/mainwindow.ui:1248
 #: pynicotine/gtkgui/ui/settings/userinterface.ui:706
 msgid "Buddies"
@@ -1810,7 +1810,7 @@ msgid "Abort"
 msgstr "கருக்கலைப்பு"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:1172
-#: pynicotine/gtkgui/mainwindow.py:1363
+#: pynicotine/gtkgui/mainwindow.py:1368
 #: pynicotine/gtkgui/ui/dialogs/download.ui:55
 #: pynicotine/gtkgui/ui/search.ui:10 pynicotine/gtkgui/ui/userbrowse.ui:10
 #: pynicotine/gtkgui/ui/userinfo.ui:10
@@ -2128,7 +2128,7 @@ msgid "Artist"
 msgstr "கலைஞர்"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3402
-#: pynicotine/gtkgui/search.py:773 pynicotine/gtkgui/userbrowse.py:366
+#: pynicotine/gtkgui/search.py:799 pynicotine/gtkgui/userbrowse.py:366
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:186
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:327
 msgid "Duration"
@@ -2285,7 +2285,7 @@ msgid "Shares"
 msgstr "பங்குகள்"
 
 #: pynicotine/gtkgui/dialogs/preferences.py:3817
-#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1210
+#: pynicotine/gtkgui/mainwindow.py:835 pynicotine/gtkgui/mainwindow.py:1215
 #: pynicotine/gtkgui/sdchrome.py:36 pynicotine/gtkgui/sdsettings.py:679
 #: pynicotine/gtkgui/widgets/trayicon.py:75
 #: pynicotine/gtkgui/ui/mainwindow.ui:655
@@ -3119,7 +3119,7 @@ msgstr ""
 msgid "Private Message from %(user)s"
 msgstr "%(user)s இருந்து தனிப்பட்ட செய்தி"
 
-#: pynicotine/gtkgui/mainwindow.py:494 pynicotine/gtkgui/search.py:1526
+#: pynicotine/gtkgui/mainwindow.py:494 pynicotine/gtkgui/search.py:1552
 msgid "Wishlist Results Found"
 msgstr "விருப்பப்பட்டியல் முடிவுகள் காணப்பட்டன"
 
@@ -3157,82 +3157,82 @@ msgstr ""
 msgid "Disconnected"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:1126 pynicotine/gtkgui/sdsettings.py:508
+#: pynicotine/gtkgui/mainwindow.py:1130 pynicotine/gtkgui/sdsettings.py:508
 msgid "Clear"
 msgstr "தெளிவான"
 
-#: pynicotine/gtkgui/mainwindow.py:1212 pynicotine/gtkgui/sdchrome.py:37
+#: pynicotine/gtkgui/mainwindow.py:1217 pynicotine/gtkgui/sdchrome.py:37
 #: pynicotine/gtkgui/sdsettings.py:681
 #: pynicotine/plugins/core_commands/__init__.py:12
 msgid "Chat"
 msgstr "அரட்டை"
 
-#: pynicotine/gtkgui/mainwindow.py:1214
+#: pynicotine/gtkgui/mainwindow.py:1219
 #, fuzzy
 msgid "[Debug] [SLOW] Connections"
 msgstr "[பிழைத்திருத்த] இணைப்புகள்"
 
-#: pynicotine/gtkgui/mainwindow.py:1215
+#: pynicotine/gtkgui/mainwindow.py:1220
 #, fuzzy
 msgid "[Debug] [SLOW] Messages"
 msgstr "[பிழைத்திருத்த] செய்திகள்"
 
-#: pynicotine/gtkgui/mainwindow.py:1216
+#: pynicotine/gtkgui/mainwindow.py:1221
 #, fuzzy
 msgid "[Debug] [SLOW] Transfers"
 msgstr "[பிழைத்திருத்த] இடமாற்றங்கள்"
 
-#: pynicotine/gtkgui/mainwindow.py:1217
+#: pynicotine/gtkgui/mainwindow.py:1222
 msgid "[Debug] Miscellaneous"
 msgstr "[பிழைத்திருத்தம்] இதர"
 
-#: pynicotine/gtkgui/mainwindow.py:1222
+#: pynicotine/gtkgui/mainwindow.py:1227
 msgid "_Find…"
 msgstr "_ ஃபைண்ட்…"
 
-#: pynicotine/gtkgui/mainwindow.py:1224 pynicotine/gtkgui/mainwindow.py:1258
-#: pynicotine/gtkgui/search.py:862
+#: pynicotine/gtkgui/mainwindow.py:1229 pynicotine/gtkgui/mainwindow.py:1263
+#: pynicotine/gtkgui/search.py:888
 msgid "_Copy"
 msgstr "_ கோபி"
 
-#: pynicotine/gtkgui/mainwindow.py:1225
+#: pynicotine/gtkgui/mainwindow.py:1230
 msgid "Copy _All"
 msgstr "நகல் அனைத்தும் (_A)l"
 
-#: pynicotine/gtkgui/mainwindow.py:1230
+#: pynicotine/gtkgui/mainwindow.py:1235
 msgid "View _Debug Logs"
 msgstr "பிழைத்திருத்த பதிவுகளைக் காண்க"
 
-#: pynicotine/gtkgui/mainwindow.py:1231
+#: pynicotine/gtkgui/mainwindow.py:1236
 msgid "View _Transfer Logs"
 msgstr "_ டிரான்ச்ஃபர் பதிவுகளைக் காண்க"
 
-#: pynicotine/gtkgui/mainwindow.py:1235
+#: pynicotine/gtkgui/mainwindow.py:1240
 msgid "_Log Categories"
 msgstr "_Log வகைகள்"
 
-#: pynicotine/gtkgui/mainwindow.py:1237
+#: pynicotine/gtkgui/mainwindow.py:1242
 msgid "Clear Log View"
 msgstr "பதிவு பார்வை அழி"
 
-#: pynicotine/gtkgui/mainwindow.py:1309
+#: pynicotine/gtkgui/mainwindow.py:1314
 msgid "Scanning Shares"
 msgstr "பங்குகளை ச்கேன் செய்தல்"
 
-#: pynicotine/gtkgui/mainwindow.py:1315
+#: pynicotine/gtkgui/mainwindow.py:1320
 #, fuzzy, python-format
 msgid "Scanned Folders: %s"
 msgstr "பகிரப்பட்ட கோப்புறைகள்"
 
-#: pynicotine/gtkgui/mainwindow.py:1318
+#: pynicotine/gtkgui/mainwindow.py:1323
 msgid "Preparing Shares"
 msgstr "பங்குகளைத் தயாரித்தல்"
 
-#: pynicotine/gtkgui/mainwindow.py:1335
+#: pynicotine/gtkgui/mainwindow.py:1340
 msgid "Stop Scanning"
 msgstr ""
 
-#: pynicotine/gtkgui/mainwindow.py:1347
+#: pynicotine/gtkgui/mainwindow.py:1352
 #, fuzzy
 msgid "Rescan Failed"
 msgstr "ரெச்கான் பங்குகள்"
@@ -3733,13 +3733,13 @@ msgstr ""
 msgid "Remove Message"
 msgstr "பங்கை அகற்று"
 
-#: pynicotine/gtkgui/privatechat.py:378 pynicotine/gtkgui/search.py:872
+#: pynicotine/gtkgui/privatechat.py:378 pynicotine/gtkgui/search.py:898
 #: pynicotine/gtkgui/userbrowse.py:290 pynicotine/gtkgui/userinfo.py:340
 #: pynicotine/gtkgui/widgets/iconnotebook.py:767
 msgid "Close All Tabs…"
 msgstr "எல்லா தாவல்களையும் மூடு…"
 
-#: pynicotine/gtkgui/privatechat.py:379 pynicotine/gtkgui/search.py:873
+#: pynicotine/gtkgui/privatechat.py:379 pynicotine/gtkgui/search.py:899
 #: pynicotine/gtkgui/userbrowse.py:291 pynicotine/gtkgui/userinfo.py:341
 msgid "_Close Tab"
 msgstr "_ க்ளோச் தாவல்"
@@ -3748,7 +3748,7 @@ msgstr "_ க்ளோச் தாவல்"
 msgid "View Chat Log"
 msgstr "அரட்டை பதிவைக் காண்க"
 
-#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:863
+#: pynicotine/gtkgui/privatechat.py:400 pynicotine/gtkgui/search.py:889
 #: pynicotine/gtkgui/transfers.py:381 pynicotine/gtkgui/transfers.py:1883
 #: pynicotine/gtkgui/userbrowse.py:316 pynicotine/gtkgui/userbrowse.py:328
 #: pynicotine/gtkgui/userbrowse.py:402 pynicotine/gtkgui/userbrowse.py:414
@@ -5010,7 +5010,7 @@ msgid "Search inside the list you have open"
 msgstr ""
 
 #: pynicotine/gtkgui/sdhelp.py:309 pynicotine/gtkgui/sdhelp.py:323
-#: pynicotine/gtkgui/sdimportdialog.py:280 pynicotine/gtkgui/search.py:146
+#: pynicotine/gtkgui/sdimportdialog.py:280 pynicotine/gtkgui/search.py:147
 #: pynicotine/gtkgui/wishes.py:472
 msgid "Wishes"
 msgstr ""
@@ -7130,285 +7130,299 @@ msgstr ""
 msgid "A _User"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:221 pynicotine/gtkgui/search.py:243
+#: pynicotine/gtkgui/search.py:222 pynicotine/gtkgui/search.py:244
 msgid "New Search"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:239 pynicotine/gtkgui/ui/mainwindow.ui:216
+#: pynicotine/gtkgui/search.py:240 pynicotine/gtkgui/ui/mainwindow.ui:216
 #, fuzzy
 msgid "Enter a search term to search for files shared by other online users"
 msgstr ""
 "ஆன்மாதேடு பிணைப்பில் பிற பயனர்களால் பகிரப்பட்ட கோப்புகளைத் தேட ஒரு தேடல் காலத்தை "
 "உள்ளிடவும்"
 
-#: pynicotine/gtkgui/search.py:514 pynicotine/gtkgui/wishes.py:162
+#: pynicotine/gtkgui/search.py:278
+msgid ""
+"How to search: \"exact phrase\" for words together, -word to leave a word "
+"out, *ord for part of a word. More in Help (F1)"
+msgstr ""
+
+#: pynicotine/gtkgui/search.py:540 pynicotine/gtkgui/wishes.py:162
 msgid "Wish"
 msgstr "ஆசை"
 
-#: pynicotine/gtkgui/search.py:713
+#: pynicotine/gtkgui/search.py:739
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:283
 msgid "In Queue"
 msgstr "வரிசையுள்"
 
-#: pynicotine/gtkgui/search.py:720 pynicotine/gtkgui/widgets/theme.py:441
+#: pynicotine/gtkgui/search.py:746 pynicotine/gtkgui/widgets/theme.py:441
 #, fuzzy
 msgid "Private"
 msgstr "தனிப்பட்ட அரட்டை"
 
-#: pynicotine/gtkgui/search.py:736 pynicotine/gtkgui/transfers.py:177
+#: pynicotine/gtkgui/search.py:762 pynicotine/gtkgui/transfers.py:177
 #: pynicotine/gtkgui/userbrowse.py:339
 #: pynicotine/gtkgui/ui/popovers/searchfilterhelp.ui:143
 msgid "File Type"
 msgstr "கோப்பு வகை"
 
-#: pynicotine/gtkgui/search.py:743 pynicotine/gtkgui/transfers.py:184
+#: pynicotine/gtkgui/search.py:769 pynicotine/gtkgui/transfers.py:184
 msgid "Filename"
 msgstr "கோப்புப்பெயர்"
 
-#: pynicotine/gtkgui/search.py:751 pynicotine/gtkgui/widgets/theme.py:442
+#: pynicotine/gtkgui/search.py:777 pynicotine/gtkgui/widgets/theme.py:442
 #: pynicotine/gtkgui/wishes.py:307
 #, fuzzy
 msgid "Downloading"
 msgstr "பதிவிறக்கங்கள்"
 
-#: pynicotine/gtkgui/search.py:765 pynicotine/gtkgui/transfers.py:192
+#: pynicotine/gtkgui/search.py:791 pynicotine/gtkgui/transfers.py:192
 #: pynicotine/gtkgui/userbrowse.py:359
 #: pynicotine/gtkgui/ui/dialogs/fileproperties.ui:220
 msgid "Quality"
 msgstr "தகுதி"
 
-#: pynicotine/gtkgui/search.py:828 pynicotine/gtkgui/transfers.py:308
+#: pynicotine/gtkgui/search.py:854 pynicotine/gtkgui/transfers.py:308
 #, fuzzy
 msgid "Copy File Path"
 msgstr "கோப்பு பாதையை நகலெடுக்கவும்"
 
-#: pynicotine/gtkgui/search.py:829 pynicotine/gtkgui/transfers.py:309
+#: pynicotine/gtkgui/search.py:855 pynicotine/gtkgui/transfers.py:309
 #, fuzzy
 msgid "Copy File URL"
 msgstr "கோப்புறை U_RL ஐ நகலெடுக்கவும்"
 
-#: pynicotine/gtkgui/search.py:830 pynicotine/gtkgui/transfers.py:310
+#: pynicotine/gtkgui/search.py:856 pynicotine/gtkgui/transfers.py:310
 #, fuzzy
 msgid "Copy Folder URL"
 msgstr "கோப்புறை U_RL ஐ நகலெடுக்கவும்"
 
-#: pynicotine/gtkgui/search.py:844
+#: pynicotine/gtkgui/search.py:870
 msgid "Browse Their Folders"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:845
+#: pynicotine/gtkgui/search.py:871
 msgid "Private Message"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:859 pynicotine/gtkgui/transfers.py:376
+#: pynicotine/gtkgui/search.py:885 pynicotine/gtkgui/transfers.py:376
 #: pynicotine/gtkgui/widgets/popupmenu.py:498
 msgid "View User _Profile"
 msgstr "பயனர் சுயவிவரத்தைக் காண்க"
 
-#: pynicotine/gtkgui/search.py:860 pynicotine/gtkgui/transfers.py:377
+#: pynicotine/gtkgui/search.py:886 pynicotine/gtkgui/transfers.py:377
 msgid "_Browse Folder"
 msgstr "_ ப்ரோவ்ச் கோப்புறை"
 
-#: pynicotine/gtkgui/search.py:869
+#: pynicotine/gtkgui/search.py:895
 #, fuzzy
 msgid "Search _Again"
 msgstr "கோப்புகளைத் தேடுங்கள்"
 
-#: pynicotine/gtkgui/search.py:870
+#: pynicotine/gtkgui/search.py:896
 msgid "Copy Search Term"
 msgstr "தேடல் காலத்தை நகலெடுக்கவும்"
 
-#: pynicotine/gtkgui/search.py:953 pynicotine/gtkgui/wishes.py:38
+#: pynicotine/gtkgui/search.py:979 pynicotine/gtkgui/wishes.py:38
 msgid "FLAC"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:954 pynicotine/gtkgui/search.py:1056
+#: pynicotine/gtkgui/search.py:980 pynicotine/gtkgui/search.py:1082
 msgid "MP3 320"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:955 pynicotine/gtkgui/search.py:1079
+#: pynicotine/gtkgui/search.py:981 pynicotine/gtkgui/search.py:1105
 msgid "Free Slot"
 msgstr "இலவச ச்லாட்"
 
-#: pynicotine/gtkgui/search.py:956
+#: pynicotine/gtkgui/search.py:982
 msgid "Hide What I Have"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:957
+#: pynicotine/gtkgui/search.py:983
 msgid "FLAC 24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:970
+#: pynicotine/gtkgui/search.py:996
 msgid "Save as Quick Filter"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:970
+#: pynicotine/gtkgui/search.py:996
 msgid "Add a chip with these filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1063
+#: pynicotine/gtkgui/search.py:1089
 msgid "24 bits"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1066
+#: pynicotine/gtkgui/search.py:1092
 #, python-format
 msgid "%s kbps"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1081
+#: pynicotine/gtkgui/search.py:1107
 msgid "Not Mine"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1099
+#: pynicotine/gtkgui/search.py:1125
 msgid "Right-click to remove"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1156 pynicotine/gtkgui/transfers.py:400
+#: pynicotine/gtkgui/search.py:1182 pynicotine/gtkgui/transfers.py:400
 msgid "File"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1161
+#: pynicotine/gtkgui/search.py:1187
 msgid "Queue · Speed"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1192
+#: pynicotine/gtkgui/search.py:1218
 msgid "you have it"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1196
+#: pynicotine/gtkgui/search.py:1222
 msgid "↑ better quality"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1228 pynicotine/gtkgui/wishes.py:577
+#: pynicotine/gtkgui/search.py:1254 pynicotine/gtkgui/wishes.py:577
 msgid "Request Access"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1230 pynicotine/gtkgui/wishes.py:577
+#: pynicotine/gtkgui/search.py:1256 pynicotine/gtkgui/wishes.py:577
 msgid "Download"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1259
+#: pynicotine/gtkgui/search.py:1285
 msgid "Free"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1259
+#: pynicotine/gtkgui/search.py:1285
 #, python-format
 msgid "%s queued"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1289
+#: pynicotine/gtkgui/search.py:1315
 msgid "Clear Filters"
 msgstr "தெளிவான வடிப்பான்கள்"
 
-#: pynicotine/gtkgui/search.py:1292
+#: pynicotine/gtkgui/search.py:1318
 msgid "Restore Filters"
 msgstr "வடிப்பான்களை மீட்டமை"
 
-#: pynicotine/gtkgui/search.py:1381
+#: pynicotine/gtkgui/search.py:1407
 #, fuzzy
 msgid "Cannot search for files shared by other users, since you are offline"
 msgstr "இந்த பயனர் ஆஃப்லைனில் இருப்பதால், பயனர் %s இன் ஐபியை மீட்டெடுக்க முடியாது"
 
-#: pynicotine/gtkgui/search.py:1641
+#: pynicotine/gtkgui/search.py:1667
 msgid "Show 1 new result"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:1642
+#: pynicotine/gtkgui/search.py:1668
 #, python-format
 msgid "Show %(num)s new results"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2028
+#: pynicotine/gtkgui/search.py:2054
 msgid "_Filters"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2034
+#: pynicotine/gtkgui/search.py:2060
 #, python-format
 msgid "_Result Filters [%d]"
 msgstr "_ நீர்த்த வடிப்பான்கள் [%d]"
 
-#: pynicotine/gtkgui/search.py:2036 pynicotine/gtkgui/ui/search.ui:206
+#: pynicotine/gtkgui/search.py:2062 pynicotine/gtkgui/ui/search.ui:206
 msgid "_Result Filters"
 msgstr "_ நீர்த்த வடிப்பான்கள்"
 
-#: pynicotine/gtkgui/search.py:2040
+#: pynicotine/gtkgui/search.py:2066
 #, fuzzy, python-format
 msgid "%(num)s Filter Enabled"
 msgid_plural "%(num)s Filters Enabled"
 msgstr[0] "தேர்ந்தெடுக்கப்பட்ட %s கோப்பு (கள்)"
 msgstr[1] "தேர்ந்தெடுக்கப்பட்ட %s கோப்பு (கள்)"
 
-#: pynicotine/gtkgui/search.py:2097
+#: pynicotine/gtkgui/search.py:2123
 msgid "Add Wi_sh"
 msgstr "Wi_sh ஐச் சேர்க்கவும்"
 
-#: pynicotine/gtkgui/search.py:2103
+#: pynicotine/gtkgui/search.py:2129
 msgid "Remove Wi_sh"
 msgstr "Wi_sh ஐ அகற்று"
 
-#: pynicotine/gtkgui/search.py:2141
+#: pynicotine/gtkgui/search.py:2137
+msgid "In Wishes"
+msgstr ""
+
+#: pynicotine/gtkgui/search.py:2137
+msgid "Save as Wish"
+msgstr ""
+
+#: pynicotine/gtkgui/search.py:2179
 msgid "Select User's Results"
 msgstr "பயனரின் முடிவுகளைத் தேர்ந்தெடுக்கவும்"
 
-#: pynicotine/gtkgui/search.py:2268
+#: pynicotine/gtkgui/search.py:2306
 #, python-format
 msgid "Total: %s"
 msgstr "மொத்தம்: %s"
 
-#: pynicotine/gtkgui/search.py:2271 pynicotine/gtkgui/ui/search.ui:126
+#: pynicotine/gtkgui/search.py:2309 pynicotine/gtkgui/ui/search.ui:126
 msgid "Results"
 msgstr "முடிவுகள்"
 
-#: pynicotine/gtkgui/search.py:2284
+#: pynicotine/gtkgui/search.py:2322
 #, python-format
 msgid "%(num)s result"
 msgid_plural "%(num)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2287
+#: pynicotine/gtkgui/search.py:2325
 #, python-format
 msgid "%(num)s user"
 msgid_plural "%(num)s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pynicotine/gtkgui/search.py:2352
+#: pynicotine/gtkgui/search.py:2390
 #, fuzzy
 msgid "Download _File"
 msgstr "வடிப்பான்களைப் பதிவிறக்கவும்"
 
-#: pynicotine/gtkgui/search.py:2352
+#: pynicotine/gtkgui/search.py:2390
 #, fuzzy
 msgid "Download _Files"
 msgstr "வடிப்பான்களைப் பதிவிறக்கவும்"
 
-#: pynicotine/gtkgui/search.py:2356 pynicotine/gtkgui/userbrowse.py:1219
+#: pynicotine/gtkgui/search.py:2394 pynicotine/gtkgui/userbrowse.py:1219
 #, fuzzy
 msgid "Download File _To…"
 msgstr "கோப்பு (களை) பதிவிறக்கவும் _to…"
 
-#: pynicotine/gtkgui/search.py:2356 pynicotine/gtkgui/userbrowse.py:1219
+#: pynicotine/gtkgui/search.py:2394 pynicotine/gtkgui/userbrowse.py:1219
 #, fuzzy
 msgid "Download Files _To…"
 msgstr "கோப்பு (களை) பதிவிறக்கவும் _to…"
 
-#: pynicotine/gtkgui/search.py:2368
+#: pynicotine/gtkgui/search.py:2406
 #, fuzzy
 msgid "_Download Folder…"
 msgstr "கோப்புறையைப் பதிவிறக்குங்கள் (என்பது)…"
 
-#: pynicotine/gtkgui/search.py:2368
+#: pynicotine/gtkgui/search.py:2406
 #, fuzzy
 msgid "_Download Folders…"
 msgstr "கோப்புறையைப் பதிவிறக்குங்கள் (என்பது)…"
 
-#: pynicotine/gtkgui/search.py:2374
+#: pynicotine/gtkgui/search.py:2412
 #, python-format
 msgid "Profile of %s"
 msgstr ""
 
-#: pynicotine/gtkgui/search.py:2473 pynicotine/gtkgui/userbrowse.py:1258
+#: pynicotine/gtkgui/search.py:2511 pynicotine/gtkgui/userbrowse.py:1258
 msgid "Select Destination Folder for Files"
 msgstr "கோப்புகளுக்கான இலக்கு கோப்புறையைத் தேர்ந்தெடுக்கவும்"
 

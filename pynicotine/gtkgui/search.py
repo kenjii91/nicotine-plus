@@ -135,6 +135,7 @@ class Searches(IconNotebook):
             add_css_class(search_button, "sd-search-button")
             search_button.connect("clicked", lambda *_args: self.on_search())
             self.window.search_title.append(search_button)
+            self._sd_arrange_search_field()
 
         self.wishes_page = None
 
@@ -259,6 +260,31 @@ class Searches(IconNotebook):
 
         if self.window.search_toolbar.get_parent() is self._sd_bar_target(page):
             self._sd_move_bar(None)
+
+    def _sd_arrange_search_field(self):
+        """W-Cerca (D-300): globe on the scope button, ⓘ with the search tips inside the field,
+        and no ▾ history button next to it (the history still opens with the Down key)."""
+
+        window = self.window
+        scope_box = window.search_mode_label.get_parent()
+        globe = Gtk.Image(icon_name="sd-globe-symbolic")
+        add_css_class(globe, "sd-scope-icon")
+        scope_box.prepend(globe)
+
+        entry = window.search_entry
+        entry.set_tooltip_text(None)
+        entry.props.secondary_icon_name = "sd-info-symbolic"
+        entry.props.secondary_icon_tooltip_text = _(
+            "How to search: \"exact phrase\" for words together, -word to leave a word out, *ord for part of a "
+            "word. More in Help (F1)")
+        entry.props.secondary_icon_activatable = False
+
+        history_button = next(iter(self.search_combobox.dropdown), None)
+
+        if history_button is not None:
+            history_button.set_visible(False)
+            self.search_combobox.dropdown.set_size_request(width=1, height=-1)
+            self.search_combobox.widget.remove_css_class("linked")
 
     def _sd_bar_target(self, page):
 
@@ -2023,7 +2049,7 @@ class Search:
 
     def update_result_filters_label(self):
 
-        if self.sd_albums:
+        if self.sd_albums or SOULDIGGER_THEME_ENABLED:
             # As in the mockup: "Filters 2"
             label = _("_Filters")
 
@@ -2036,6 +2062,13 @@ class Search:
             label = _("_Result Filters")
 
         self.filters_label.set_label(label)
+
+        if SOULDIGGER_THEME_ENABLED:
+            filters_icon = self.filters_label.get_prev_sibling()
+
+            if isinstance(filters_icon, Gtk.Image) and filters_icon.get_icon_name() != "sd-filter-symbolic":
+                filters_icon.set_from_icon_name("sd-filter-symbolic")
+                add_css_class(self.filters_button, "sd-wish-button")
         self.filters_button.set_tooltip_text(
             ngettext("%(num)s Filter Enabled", "%(num)s Filters Enabled", self.num_enabled_filters) % {
                 "num": self.num_enabled_filters
@@ -2104,6 +2137,18 @@ class Search:
 
             remove_css_class(self.filters_button, "flat")
             remove_css_class(self.store_filters_button, "flat")
+
+        if SOULDIGGER_THEME_ENABLED:
+            # W-Cerca: a bordered button with a star, «Save as Wish» / «In Wishes» (accent)
+            icon_name = "sd-star-symbolic"
+            label = _("In Wishes") if is_wish else _("Save as Wish")
+            remove_css_class(self.add_wish_button, "flat")
+            add_css_class(self.add_wish_button, "sd-wish-button")
+
+            if is_wish:
+                add_css_class(self.add_wish_button, "sd-on")
+            else:
+                remove_css_class(self.add_wish_button, "sd-on")
 
         icon_args = (Gtk.IconSize.BUTTON,) if GTK_API_VERSION == 3 else ()  # pylint: disable=no-member
         self.add_wish_icon.set_from_icon_name(icon_name, *icon_args)

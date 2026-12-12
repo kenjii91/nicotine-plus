@@ -1192,6 +1192,12 @@ textview.sd-report-text { border: 1px solid var(--sd-l1); border-radius: 4px; }
 
 /* Fila de pestanyes de Cerca a dalt de tot (D-295): l'estrella de Desitjos amb l'accent, «+» al final */
 notebook.sd-search-tabs > header > tabs > tab image { color: var(--sd-accent); -gtk-icon-size: 12px; }
+notebook.sd-search-tabs > header > tabs > tab button image { color: var(--sd-t2); }
+/* Cerca (W-Cerca, D-300): globus de l'abast, botó de desig amb vora i estrella */
+image.sd-scope-icon { color: var(--sd-t2); }
+button.sd-wish-button { min-height: 32px; padding: 0 12px; background-color: var(--sd-card); border: 1px solid var(--sd-l3); box-shadow: none; }
+button.sd-wish-button:hover { background-color: var(--sd-hover); }
+button.sd-wish-button.sd-on { color: var(--sd-accent); border-color: var(--sd-accent); }
 notebook.sd-search-tabs > header button.sd-search-add { min-height: 28px; min-width: 28px; padding: 0; margin: 0 4px; }
 /* Pantalles buides (W-Buides, D-299) */
 .sd-empty-state { margin: 24px; }
