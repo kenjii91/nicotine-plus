@@ -1467,3 +1467,6 @@ label.sd-settings-title { font-size: var(--sd-fs-subtitle); font-weight: 600; co
 list.sd-settings-sidebar > row { min-height: 34px; padding: 0; }
 .sd-settings-card > box { min-height: 43px; }
 image.sd-scope-icon.sd-scope-narrow { color: var(--sd-accent); }
+/* PC review E8: a long message shown cut with «…», looking like the other fields */
+button.sd-text-preview { min-height: 32px; padding: 0 8px; background-color: var(--sd-card); border: 1px solid var(--sd-l3); box-shadow: none; font-weight: normal; }
+button.sd-text-preview:hover { background-color: var(--sd-hover); }

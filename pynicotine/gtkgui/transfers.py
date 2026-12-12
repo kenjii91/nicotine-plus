@@ -1463,7 +1463,8 @@ class Transfers:
         status = transfer.status or ""
         translated_status = self.get_status_text(transfer, status)
         size = transfer.size
-        speed = transfer.speed
+        # Only a file that is moving has a speed: a finished one keeps its last speed in core (PC review E4)
+        speed = transfer.speed if transfer.status == TransferStatus.TRANSFERRING else 0
         elapsed = transfer.time_elapsed
         left = transfer.time_left
         iterator = transfer.iterator

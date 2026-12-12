@@ -1177,6 +1177,26 @@ class MyShares:
 
     # Who has access #
 
+    @staticmethod
+    def _create_access_empty_state():
+        """As the other empty pages (W-Buides): icon, title and a short explanation (PC review E9)."""
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER,
+                      halign=Gtk.Align.CENTER, vexpand=True, margin_top=48, margin_bottom=48, margin_start=24,
+                      margin_end=24)
+        icon = Gtk.Image(icon_name="sd-lock-symbolic")
+        icon.add_css_class("sd-empty-icon")
+        title = _label(_("Nobody has access to your locked files"), css_classes=("sd-empty-title",), xalign=0.5)
+        text = _label(_("When you give someone access to something with a lock, or accept their request, "
+                        "they'll show up here."), css_classes=("sd-empty-text",), xalign=0.5, wrap=True)
+        text.set_justify(Gtk.Justification.CENTER)
+        text.set_max_width_chars(60)
+
+        for widget in (icon, title, text):
+            box.append(widget)
+
+        return box
+
     def _build_access_view(self):
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -1193,8 +1213,7 @@ class MyShares:
 
         self.access_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         self.access_list.add_css_class("sd-access-list")
-        self.access_list.set_placeholder(_label(_("Nobody has access to your locked files"), xalign=0.5,
-                                                css_classes=("dim-label",)))
+        self.access_list.set_placeholder(self._create_access_empty_state())
 
         note = _label(_("If you remove someone's access, they aren't told. What they already downloaded can't be "
                         "removed from their computer, but they won't be able to download anything else."),

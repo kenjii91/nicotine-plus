@@ -245,6 +245,9 @@ class Searches(IconNotebook):
         self.widget.connect("page-removed", self._sd_on_page_removed)
         self.on_new_search_tab()
 
+        # Ctrl+T opens a new search, as in a web browser (PC review E1)
+        Accelerator("<Primary>t", self.window.search_page, self.on_new_search_tab)
+
     def on_new_search_tab(self, *_args):
 
         if self.sd_new_search_page is None:
@@ -273,6 +276,7 @@ class Searches(IconNotebook):
         self.set_current_page(self.sd_new_search_page)
         self.window.search_entry.set_text("")
         self.window.search_entry.grab_focus()
+        return True
 
     def on_close_new_search_tab(self, *_args):
 

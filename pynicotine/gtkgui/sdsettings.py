@@ -256,6 +256,8 @@ def _set_notification_kind(kind, value):
 class SouldiggerSettings:
     """Settings inside the main window, as in B-Config (Víctor, 12-12: «in the big window, integrated»)."""
 
+    LONG_TEXT_KEYS = {"leecher_message", "autoreply"}
+
     def __init__(self, application):
 
         self.application = application
@@ -835,7 +837,11 @@ class SouldiggerSettings:
         if row.kind == "text":
             row.widget = Gtk.Entry(text=str(row.get_value() or ""), width_chars=28)
             row.widget.connect("changed", self.on_text_changed, row)
-            return row.widget
+
+            if row.key not in self.LONG_TEXT_KEYS:
+                return row.widget
+
+            return self._create_long_text(row)
 
         if row.kind == "folder":
             box = Gtk.Box(spacing=8)
@@ -858,6 +864,38 @@ class SouldiggerSettings:
             return row.widget
 
         return None
+
+    @staticmethod
+    def _create_long_text(row):
+        """A long message (PC review E8): the field shows it cut with «…», and you edit it in place
+        when you click it. Enter, Esc or clicking elsewhere shows it whole again."""
+
+        stack = Gtk.Stack(hhomogeneous=True, vhomogeneous=True)
+        preview_label = Gtk.Label(label=row.widget.get_text() or "—", ellipsize=3, xalign=0, max_width_chars=28)
+        preview_button = Gtk.Button(child=preview_label, tooltip_text=row.widget.get_text() or None)
+        add_css_class(preview_button, "sd-text-preview")
+        stack.add_child(preview_button)
+        stack.add_child(row.widget)
+
+        def show_preview(*_args):
+            text = row.widget.get_text()
+            preview_label.set_label(text or "—")
+            preview_button.set_tooltip_text(text or None)
+            stack.set_visible_child(preview_button)
+
+        def edit(*_args):
+            stack.set_visible_child(row.widget)
+            row.widget.grab_focus()
+
+        focus_controller = Gtk.EventControllerFocus()
+        focus_controller.connect("leave", show_preview)
+        row.widget.add_controller(focus_controller)
+        row.widget.connect("activate", show_preview)
+        row.widget.connect("notify::text", lambda *_args: (
+            None if stack.get_visible_child() is row.widget else show_preview()))
+        preview_button.connect("clicked", edit)
+        Accelerator("Escape", row.widget, lambda *_args: (show_preview(), True)[1])
+        return stack
 
     @staticmethod
     def _create_segmented(row, values, current):

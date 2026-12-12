@@ -262,18 +262,22 @@ class WishesPage:
 
     def _create_empty_state(self):
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, valign=Gtk.Align.CENTER,
+        # As the other empty pages (W-Buides, maqueta 13): thin 36 px icon, 16 px title, text and button
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, valign=Gtk.Align.CENTER,
                       halign=Gtk.Align.CENTER, margin_top=48, margin_bottom=48, margin_start=24, margin_end=24)
 
+        icon = Gtk.Image(icon_name="sd-star-symbolic")
+        add_css_class(icon, "sd-empty-icon")
         self.empty_title = Gtk.Label(wrap=True, justify=Gtk.Justification.CENTER)
-        add_css_class(self.empty_title, "sd-title")
+        add_css_class(self.empty_title, "sd-empty-title")
         self.empty_text = Gtk.Label(wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=60)
-        add_css_class(self.empty_text, "sd-t2")
-        self.empty_button = Gtk.Button(label=_("Add Your First Wish"), halign=Gtk.Align.CENTER)
+        add_css_class(self.empty_text, "sd-empty-text")
+        self.empty_button = Gtk.Button(label=_("Add Your First Wish"), halign=Gtk.Align.CENTER, margin_top=4)
         add_css_class(self.empty_button, "suggested-action")
+        add_css_class(self.empty_button, "sd-empty-button")
         self.empty_button.connect("clicked", lambda *_args: self.add_entry.grab_focus())
 
-        for widget in (self.empty_title, self.empty_text, self.empty_button):
+        for widget in (icon, self.empty_title, self.empty_text, self.empty_button):
             box.append(widget)
 
         return box

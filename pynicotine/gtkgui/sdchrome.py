@@ -26,6 +26,7 @@ from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import remove_css_class
 from pynicotine.gtkgui.widgets.theme import set_dark_mode
 from pynicotine.utils import humanize
+from pynicotine.utils import open_folder_path
 
 
 class SouldiggerChrome:
@@ -158,8 +159,39 @@ class SouldiggerChrome:
 
         if window.get_titlebar() is not self.header_bar:
             window.set_titlebar(self.header_bar)
+            # GTK names the window buttons in the language of Windows («Cerrar»): ours instead (PC review E10)
+            window.connect("notify::maximized", lambda *_args: GLib.idle_add(self._translate_window_buttons))
+            self.header_bar.connect("map", lambda *_args: GLib.idle_add(self._translate_window_buttons))
 
         window.set_show_menubar(False)
+
+    @staticmethod
+    def on_open_downloads_folder(*_args):
+        open_folder_path(core.downloads.get_default_download_folder(), create_folder=True)
+
+    def _translate_window_buttons(self):
+
+        tooltips = {
+            "minimize": _("Minimize"),
+            "maximize": _("Restore") if self.window.widget.is_maximized() else _("Maximize"),
+            "close": _("Close")
+        }
+
+        def walk(widget):
+            child = widget.get_first_child()
+
+            while child is not None:
+                if isinstance(child, Gtk.Button):
+                    for css_class, text in tooltips.items():
+                        if child.has_css_class(css_class):
+                            child.set_tooltip_text(text)
+                else:
+                    walk(child)
+
+                child = child.get_next_sibling()
+
+        walk(self.header_bar)
+        return False
 
     # Top tabs #
 
@@ -207,6 +239,13 @@ class SouldiggerChrome:
         menu.append(_("Quit Souldigger"), "app.quit")
         self.more_button = more_button = Gtk.MenuButton(icon_name="sd-more-symbolic", tooltip_text=_("More"),
                                                         menu_model=menu)
+
+        # The downloads folder in one click, as in SoulseekQt (D-311)
+        self.downloads_folder_button = Gtk.Button(icon_name="sd-folder-open-symbolic",
+                                                  tooltip_text=_("Open the downloads folder"))
+        self.downloads_folder_button.connect("clicked", self.on_open_downloads_folder)
+        add_css_class(self.downloads_folder_button, "sd-icon-button")
+        end_box.append(self.downloads_folder_button)
 
         # The bell (D-150)
         from pynicotine.gtkgui.sdbell import ActivityBell

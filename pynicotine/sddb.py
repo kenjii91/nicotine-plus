@@ -1304,7 +1304,8 @@ class Souldigger:
         """Documents/Souldigger/Backups, or next to the data in the portable version."""
 
         if os.path.basename(os.path.dirname(config.data_folder_path)) == "portable":
-            return os.path.join(config.data_folder_path, "backups")
+            # Relative to the data folder, as the other folders, so moving the portable folder keeps it working
+            return os.path.join("${NICOTINE_DATA_HOME}", "backups")
 
         home = os.path.expanduser("~")
         documents_path = os.path.join(home, "Documents")
@@ -1318,10 +1319,16 @@ class Souldigger:
         """The folder name is translated, so it's saved the first time: changing
         the language later must not hide the copies already made."""
 
-        if not config.sections["souldigger"]["backup_folder"]:
-            config.sections["souldigger"]["backup_folder"] = self.get_default_backup_folder()
+        folder_path = config.sections["souldigger"]["backup_folder"]
+        is_portable = os.path.basename(os.path.dirname(config.data_folder_path)) == "portable"
+        old_portable_end = os.path.join("portable", "data", "backups")
 
-        return config.sections["souldigger"]["backup_folder"]
+        if not folder_path or (is_portable and os.path.normpath(folder_path).endswith(old_portable_end)):
+            # Also a portable copy saved with the absolute path of an older folder (PC review E5)
+            folder_path = config.sections["souldigger"]["backup_folder"] = self.get_default_backup_folder()
+
+        folder_path = folder_path.replace("${NICOTINE_DATA_HOME}", config.data_folder_path)
+        return os.path.normpath(os.path.expandvars(folder_path))
 
     def _start(self) -> None:
 
