@@ -1260,6 +1260,10 @@ class ChatRoom:
             if column_id == "country":
                 column.set_visible(False)
 
+            elif column_id == "files":
+                # «0» in red: someone who shares nothing (W-Xat)
+                column.set_cell_data_func(column.get_cells()[0], self._sd_files_cell_data)
+
             elif column_id == "user":
                 # As wide as the longest name, so the country code comes right after it
                 column.set_expand(False)
@@ -1283,6 +1287,22 @@ class ChatRoom:
         add_css_class(files_label, "sd-t2")
         self.users_description_label.get_parent().insert_child_after(files_label, self.users_description_label)
         add_css_class(self.users_description_label, "sd-t2")
+
+    def _sd_files_cell_data(self, _column, renderer, model, iterator, _data=None):
+
+        column_ids = self.users_list_view._column_ids  # pylint: disable=protected-access
+        num_files = model.get_value(iterator, column_ids["files_data"])
+
+        if num_files:
+            renderer.set_property("foreground-set", False)
+            return
+
+        # The same reds as --sd-red in the dark and light themes
+        foreground = self.users_list_view.widget.get_color()
+        is_dark = (foreground.red + foreground.green + foreground.blue) / 3 > 0.5
+        red = Gdk.RGBA()
+        red.parse("#ff8a80" if is_dark else "#c42b1c")
+        renderer.set_property("foreground-rgba", red)
 
     def update_user_count(self):
         user_count = len(self.users_list_view.iterators)
