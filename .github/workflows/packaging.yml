@@ -265,8 +265,8 @@ jobs:
 
       - name: Make package portable
         run: |
-          mkdir build-aux/windows/build/package/Nicotine+/portable/
-          cp build-aux/windows/readme-portable.txt build-aux/windows/build/package/Nicotine+/portable/README.txt
+          mkdir build-aux/windows/build/package/Souldigger/portable/
+          cp build-aux/windows/readme-portable.txt build-aux/windows/build/package/Souldigger/portable/README.txt
 
       - name: Archive installer artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

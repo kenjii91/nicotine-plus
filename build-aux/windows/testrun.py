@@ -16,7 +16,7 @@ if sys.platform == "win32":
     )
 elif sys.platform == "darwin":
     EXECUTABLE_PATH = os.path.join(
-        CURRENT_PATH, "build", "dist", "Nicotine+.app", "Contents", "MacOS", "Nicotine+-debug"
+        CURRENT_PATH, "build", "dist", "Souldigger.app", "Contents", "MacOS", "Souldigger-debug"
     )
 else:
     EXECUTABLE_PATH = next(glob.iglob(os.path.join(CURRENT_PATH, "build", "*.AppImage")))
