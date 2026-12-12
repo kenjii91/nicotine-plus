@@ -273,6 +273,7 @@ class Transfers:
         self.sd_undo_start = 0
         self.sd_incomplete = frozenset()
         self.sd_num_albums = 0
+        self.sd_find_missing_visible = None
 
         if self.sd_albums:
             self.tree_view.group_row_class = "sd-group-row"
@@ -768,6 +769,19 @@ class Transfers:
 
         return True
 
+    def _update_find_missing_column(self, visible):
+        """The «Find Missing» column takes 170 px: only while some album has files missing, so the
+        album titles have room the rest of the time (D-342)"""
+
+        columns = self.tree_view.widget.get_columns()
+
+        for index in range(columns.get_n_items()):
+            column = columns.get_item(index)
+
+            if column.get_id() == "find_missing":
+                column.set_visible(visible)
+                return
+
     def update_show_chips(self):
 
         if not self.sd_show_chips:
@@ -783,6 +797,10 @@ class Transfers:
         if self.sd_show != "all" and len(albums) != self.sd_num_albums:
             # A new album: is it one to show?
             self.tree_view.refilter()
+
+        if bool(incomplete) != self.sd_find_missing_visible:
+            self.sd_find_missing_visible = bool(incomplete)
+            self._update_find_missing_column(bool(incomplete))
 
         self.sd_incomplete = incomplete
         self.sd_num_albums = len(albums)
