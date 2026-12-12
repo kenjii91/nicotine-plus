@@ -3,7 +3,9 @@
 
 import gi
 from gi.repository import Gtk
+from gi.repository import Pango
 
+from pynicotine.core import core
 from pynicotine.gtkgui.application import GTK_API_VERSION
 from pynicotine.gtkgui.popovers.commandhelp import CommandHelp
 from pynicotine.gtkgui.widgets.accelerator import Accelerator
@@ -42,6 +44,9 @@ class MessageEntry:
             enable_arrow_keys=False, enable_word_completion=True, visible=True
         )
 
+        if SOULDIGGER_THEME_ENABLED and send_message_callback is not None:
+            self.combobox.sd_prefix_only = True
+
         self.is_compact = is_compact
         self.send_message_callback = send_message_callback
         self.command_callback = command_callback
@@ -57,6 +62,9 @@ class MessageEntry:
         self.completion_index = 0
         self.midway_completion = False  # True if the user just used tab completion
         self.is_inserting_completion = False
+        self.sd_reply = None
+        self.sd_reply_bar = None
+        self.sd_reply_label = None
 
         self.set_tab_completion_enabled(enable_tab_completion)
         self.set_completion_popup_enabled(enable_completion_popup, min_completion_key_length)
@@ -112,6 +120,55 @@ class MessageEntry:
         self.container.prepend(emoji_button)
         self.container.prepend(attach_button)
         self.container.append(send_button)
+
+        # D-108: «Replying to laia_m: …  ✕» above the field. The row moves into a vertical box.
+        row = Gtk.Box(spacing=4)
+        child = self.container.get_first_child()
+
+        while child is not None:
+            next_child = child.get_next_sibling()
+            self.container.remove(child)
+            row.append(child)
+            child = next_child
+
+        self.sd_reply_label = Gtk.Label(xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END)
+        add_css_class(self.sd_reply_label, "sd-t2")
+        close_button = Gtk.Button(icon_name="sd-caption-close-symbolic", tooltip_text=_("Cancel Reply"),
+                                  valign=Gtk.Align.CENTER)
+        add_css_class(close_button, "flat")
+        close_button.connect("clicked", lambda *_args: self.clear_reply())
+
+        self.sd_reply_bar = Gtk.Box(spacing=8, visible=False, margin_start=8, margin_end=4)
+        add_css_class(self.sd_reply_bar, "sd-reply-bar")
+        self.sd_reply_bar.append(Gtk.Image(icon_name="sd-arrow-reply-symbolic"))
+        self.sd_reply_bar.append(self.sd_reply_label)
+        self.sd_reply_bar.append(close_button)
+
+        self.container.set_orientation(Gtk.Orientation.VERTICAL)
+        self.container.append(self.sd_reply_bar)
+        self.container.append(row)
+
+    def reply_to(self, username, message):
+        """D-108: answer one message. What's sent starts with «> name: the beginning of it»."""
+
+        if self.sd_reply_bar is None or not username:
+            return
+
+        first_line = message.partition("\n")[2] if message.startswith("> ") else message
+        first_line = " ".join(first_line.split())
+        short = first_line if len(first_line) <= 60 else first_line[:59] + "…"
+
+        self.sd_reply = f"> {username}: {short}"
+        self.sd_reply_label.set_text(_("Replying to %(user)s: %(message)s") % {"user": username, "message": short})
+        self.sd_reply_bar.set_visible(True)
+        self.widget.grab_focus()
+
+    def clear_reply(self):
+
+        self.sd_reply = None
+
+        if self.sd_reply_bar is not None:
+            self.sd_reply_bar.set_visible(False)
 
     def _on_sd_attach(self, *_args):
 
@@ -215,8 +272,16 @@ class MessageEntry:
         self.widget.set_position(-1)
 
         if SOULDIGGER_THEME_ENABLED and self.send_message_callback is not None and entity:
-            # «Write to indie…», as in the mockup
-            self.widget.set_placeholder_text(_("Write to %s…") % entity)
+            # «Write to indie… Type @ to mention someone», as in the mockup (only in rooms, D-107)
+            placeholder = _("Write to %s…") % entity
+
+            if entity in core.chatrooms.joined_rooms:
+                placeholder += " " + _("Type @ to mention someone")
+
+            self.widget.set_placeholder_text(placeholder)
+
+            if self.sd_reply is not None:
+                self.clear_reply()
 
     def set_completions(self, completions):
 
@@ -239,6 +304,8 @@ class MessageEntry:
 
     def set_completion_popup_enabled(self, enabled, min_length):
 
+        # Souldigger: always, but only for «@name» and «/command» (D-107, D-184)
+        enabled = enabled or self.combobox.sd_prefix_only
         self.enable_completion_popup = enabled
         self.min_completion_key_length = min_length
 
@@ -289,6 +356,11 @@ class MessageEntry:
             if is_double_slash_cmd:
                 # Remove first slash and send the rest of the command as plain text
                 text = text[1:]
+
+            if self.sd_reply is not None:
+                # D-108: the quote on a first line with «>», so other programs show it too
+                text = f"{self.sd_reply}\n{text}"
+                self.clear_reply()
 
             self.send_message_callback(self.entity, text)
             return
@@ -355,6 +427,11 @@ class MessageEntry:
 
         i = self.widget.get_position()
         last_word = text[:i].split(" ")[-1]
+
+        if last_word.startswith("@"):
+            # «@vin» + Tab → «@vinil_bcn» (D-107)
+            last_word = last_word[1:]
+
         last_word_len = len(last_word)
         preix = i - last_word_len
 

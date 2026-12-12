@@ -25,6 +25,7 @@ class ComboBox:
         self._has_entry_completion = has_entry_completion
         self._enable_arrow_keys = enable_arrow_keys
         self._enable_word_completion = enable_word_completion
+        self.sd_prefix_only = False
         self._item_selected_callback = item_selected_callback
 
         self._ids = {}
@@ -254,6 +255,11 @@ class ComboBox:
 
             item_text = item.get_string()
             current_text = self.entry.get_text()
+
+            current_word = current_text[:self.entry.get_position()].split(" ")[-1]
+
+            if self._enable_word_completion and current_word.startswith("@") and not item_text.startswith("@"):
+                item_text = "@" + item_text
 
             if self._enable_word_completion and " " in current_text:
                 position = self.entry.get_position()
@@ -572,14 +578,22 @@ class ComboBox:
                     else:
                         split_key = text
 
-                    if not split_key or len(split_key) < self._min_completion_key_length:
+                    # Souldigger (D-107, D-184): the list only opens for «@name» and «/command», not for
+                    # every word you type; «@vin» completes «vinil_bcn» too, keeping the @
+                    if self.sd_prefix_only and not split_key.startswith(("@", "/")):
+                        break
+
+                    split_key = split_key.lower().removeprefix("@")
+
+                    if not split_key or (not self.sd_prefix_only
+                                         and len(split_key) < self._min_completion_key_length):
                         break
 
                     if item_lower == split_key or not item_lower.startswith(split_key):
                         continue
 
                     search_query = split_key
-                    show_popover = self._is_completion_popup_enabled
+                    show_popover = self._is_completion_popup_enabled or self.sd_prefix_only
 
                 elif item_lower != text_lower and item_lower.startswith(text_lower):
                     if item.startswith(text):

@@ -396,6 +396,8 @@ class PrivateChat:
 
         self.popup_menu = PopupMenu(self.window.application, self.chat_view.widget, self.on_popup_menu_chat)
         self.popup_menu.add_items(
+            ("#" + _("Reply"), self.on_reply_message),
+            ("", None),
             ("#" + _("Find…"), self.on_find_chat_log),
             ("", None),
             ("#" + _("Copy"), self.chat_view.on_copy_text),
@@ -479,12 +481,20 @@ class PrivateChat:
     def set_label(self, label):
         self.popup_menu_user_tab.set_parent(label)
 
+    def on_reply_message(self, *_args):
+
+        username, message = self.chat_view.get_message_for_current_pos()
+
+        if username:
+            self.chats.message_entry.reply_to(username, message)
+
     def on_popup_menu_chat(self, menu, _widget):
 
         self.popup_menu_user_tab.toggle_user_items()
 
         menu.actions[_("Copy")].set_enabled(self.chat_view.get_has_selection())
         menu.actions[_("Copy Link")].set_enabled(bool(self.chat_view.get_url_for_current_pos()))
+        menu.actions[_("Reply")].set_enabled(bool(self.chat_view.get_message_for_current_pos()[0]))
 
     def on_popup_menu_user(self, _menu, _widget):
         self.popup_menu_user_tab.toggle_user_items()
@@ -602,12 +612,18 @@ class PrivateChat:
         if not is_outgoing_message:
             self._show_notification(message, mention_type, mention_keyword)
 
-        if not is_outgoing_message and not is_new_message:
+        # D-109: also what arrives while you're away, under a line «While you were away»
+        is_away = core.users.login_status == UserStatus.AWAY
+
+        if not is_outgoing_message and (not is_new_message or is_away):
             if not self.offline_message:
-                self.chat_view.add_line(
-                    _("* Messages sent while you were offline"), message_type=MessageType.HILITE,
-                    timestamp_format=timestamp_format
-                )
+                if self.chat_view.sd_columns:
+                    self.chat_view.add_divider(_("While you were away"))
+                else:
+                    self.chat_view.add_line(
+                        _("* Messages sent while you were offline"), message_type=MessageType.HILITE,
+                        timestamp_format=timestamp_format
+                    )
                 self.offline_message = True
 
         else:

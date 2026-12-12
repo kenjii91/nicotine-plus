@@ -438,10 +438,35 @@ class ChatView(TextView):
         # Wrapped lines start under the message (a negative indent only works on a tag)
         self.sd_paragraph_tag = self.textbuffer.create_tag(indent=-text_start)
 
+        # D-107: a line that mentions you, on a band of the accent colour; watched words in the accent
+        # colour; D-108: the quoted part of a reply («> name: text») in grey
+        self.sd_mention_tag = self.textbuffer.create_tag()
+        self.sd_keyword_tag = self.textbuffer.create_tag(weight=600)
+        self.sd_quote_tag = self.textbuffer.create_tag(style=Pango.Style.ITALIC)
+
         # Hovering or clicking text checks these on every tag (PC crash, AttributeError)
-        self.sd_paragraph_tag.primary_callback = self.sd_paragraph_tag.secondary_callback = None
-        self.sd_paragraph_tag.callback_arg = self.sd_paragraph_tag.url = None
+        for sd_tag in (self.sd_paragraph_tag, self.sd_mention_tag, self.sd_keyword_tag, self.sd_quote_tag):
+            sd_tag.primary_callback = sd_tag.secondary_callback = None
+            sd_tag.callback_arg = sd_tag.url = None
+
         self.sd_columns = True
+        self._update_sd_tag_colors()
+
+    def _update_sd_tag_colors(self):
+
+        from pynicotine.gtkgui.widgets.theme import get_souldigger_accent_text_color
+
+        accent = Gdk.RGBA()
+        accent.parse(get_souldigger_accent_text_color())
+        self.sd_keyword_tag.props.foreground_rgba = accent
+
+        band = accent.copy()
+        band.alpha = 0.14
+        self.sd_mention_tag.props.paragraph_background_rgba = band
+
+        grey = Gdk.RGBA()
+        grey.parse("#959595")
+        self.sd_quote_tag.props.foreground_rgba = grey
 
     def add_line(self, message, prepend=False, timestamp_format=None, message_type=None,
                  timestamp=None, timestamp_string=None, room_name=None, username=None):
@@ -457,6 +482,96 @@ class ChatView(TextView):
             username=username
         ))
         self._insert_line(line, prepend=prepend)
+
+        if self.sd_columns and message_type == MessageType.HILITE and self._sd_mentions_you(message):
+            line_number = 0 if prepend else self.textbuffer.get_line_count() - 1
+            start_iter = self.get_iter_at_line(line_number)
+            end_iter = start_iter.copy()
+
+            if not end_iter.ends_line():
+                end_iter.forward_to_line_end()
+
+            self.textbuffer.apply_tag(self.sd_mention_tag, start_iter, end_iter)
+
+    def add_divider(self, text):
+        """«── While you were away ──» in the message column, in the accent colour (D-109)."""
+
+        self._insert_line([("\t\t", None), (f"── {text} ──", self.sd_keyword_tag)])
+
+    def get_message_for_current_pos(self):
+        """(name, message) of the line under the pointer of the last right click, for «Reply» (D-108)."""
+
+        if not self.sd_columns:
+            return None, None
+
+        buf_x, buf_y = self.widget.window_to_buffer_coords(
+            Gtk.TextWindowType.WIDGET, self.pressed_x, self.pressed_y)
+        over_text, iterator, _trailing = self.widget.get_iter_at_position(buf_x, buf_y)
+
+        if not over_text:
+            return None, None
+
+        start_iter = iterator.copy()
+        start_iter.set_line_offset(0)
+        end_iter = start_iter.copy()
+
+        if not end_iter.ends_line():
+            end_iter.forward_to_line_end()
+
+        line = self.textbuffer.get_text(start_iter, end_iter, True)
+        parts = line.split("\t")
+
+        if len(parts) < 3 or not parts[1].strip():
+            # The answer under a quote: the name is on the line above
+            return None, None
+
+        username = parts[1].strip().removeprefix("* ")
+        return username, parts[2]
+
+    @staticmethod
+    def _sd_mentions_you(message):
+
+        login_username = core.users.login_username if core.users is not None else None
+        return bool(login_username) and find_whole_word(login_username.lower(), message.lower()) > -1
+
+    @staticmethod
+    def _sd_get_keywords():
+
+        from pynicotine.config import config
+
+        if not config.sections["words"]["watch_keywords"]:
+            return []
+
+        return [word.strip() for word in config.sections["words"]["keywords"] if word.strip()]
+
+    def _sd_generate_message(self, message, tag, message_type):
+        """The message, with the quote of a reply in grey (D-108) and watched words in the accent colour
+        (D-107)."""
+
+        if message.startswith("> ") and "\n" in message:
+            quote, _newline, message = message.partition("\n")
+            yield (quote, self.sd_quote_tag)
+
+            # The answer under the quote, in the message column
+            yield ("\n\t\t", tag)
+
+        keywords = self._sd_get_keywords() if message_type == MessageType.HILITE else []
+
+        if not keywords:
+            yield from self._generate_hypertext(message, tag=tag)
+            return
+
+        pattern = re.compile(
+            r"(?<!\w)(" + "|".join(re.escape(word) for word in sorted(keywords, key=len, reverse=True)) + r")(?!\w)",
+            re.IGNORECASE)
+        position = 0
+
+        for match in pattern.finditer(message):
+            yield from self._generate_hypertext(message[position:match.start()], tag=tag)
+            yield (match.group(), self.sd_keyword_tag)
+            position = match.end()
+
+        yield from self._generate_hypertext(message[position:], tag=tag)
 
     def _generate_chat_line(self, message, timestamp_format=None, message_type=None,
                             timestamp=None, timestamp_string=None, room_name=None, username=None):
@@ -498,6 +613,10 @@ class ChatView(TextView):
     def _generate_column_line(self, message, tag, message_type, timestamp_format, timestamp, timestamp_string,
                               room_name, username):
 
+        if message_type == MessageType.HILITE:
+            # The line is marked with a band and the words, not with blue text (W-Xat)
+            tag = self.type_tags["remote"]
+
         if timestamp_format or timestamp_string is None:
             yield (time.strftime("%H:%M", time.localtime(timestamp)), self.sd_time_tag)
 
@@ -523,7 +642,7 @@ class ChatView(TextView):
                    self.get_user_tag(username))
 
         yield ("\t", tag)
-        yield from self._generate_hypertext(message, tag=tag)
+        yield from self._sd_generate_message(message, tag, message_type)
 
     def prepend_log_lines(self, log_lines, login_username=None):
         """Insert batch of previously gathered log lines from file"""
@@ -638,3 +757,4 @@ class ChatView(TextView):
         if self.sd_columns:
             # The general refresh would bring back Nicotine+'s bold names
             self.update_user_tags()
+            self._update_sd_tag_colors()

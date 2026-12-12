@@ -687,6 +687,8 @@ class ChatRoom:
 
         self.popup_menu_chat_view = PopupMenu(self.window.application, self.chat_view.widget, self.on_popup_menu_chat)
         self.popup_menu_chat_view.add_items(
+            ("#" + _("Reply"), self.on_reply_message),
+            ("", None),
             ("#" + _("Find…"), self.on_find_room_log),
             ("", None),
             ("#" + _("Copy"), self.chat_view.on_copy_text),
@@ -895,9 +897,17 @@ class ChatRoom:
     def on_popup_menu_log(self, menu, _textview):
         menu.actions[_("Copy")].set_enabled(self.activity_view.get_has_selection())
 
+    def on_reply_message(self, *_args):
+
+        username, message = self.chat_view.get_message_for_current_pos()
+
+        if username:
+            self.chatrooms.message_entry.reply_to(username, message)
+
     def on_popup_menu_chat(self, menu, _textview):
         menu.actions[_("Copy")].set_enabled(self.chat_view.get_has_selection())
         menu.actions[_("Copy Link")].set_enabled(bool(self.chat_view.get_url_for_current_pos()))
+        menu.actions[_("Reply")].set_enabled(bool(self.chat_view.get_message_for_current_pos()[0]))
 
     def toggle_chat_buttons(self):
 

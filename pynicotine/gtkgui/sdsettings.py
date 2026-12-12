@@ -137,6 +137,18 @@ def _set_censored_words(value):
     config.sections["words"]["censored"] = [word.strip() for word in value.split(",") if word.strip()]
 
 
+def _get_watched_words():
+    return ", ".join(config.sections["words"]["keywords"]) if config.sections["words"]["watch_keywords"] else ""
+
+
+def _set_watched_words(value):
+    """D-107: a message with one of these words is marked and lets you know, as when someone mentions you."""
+
+    words = [word.strip() for word in value.split(",") if word.strip()]
+    config.sections["words"]["keywords"] = words
+    config.sections["words"]["watch_keywords"] = bool(words)
+
+
 def _get_logs_folder():
     return os.path.dirname(config.sections["logging"]["privatelogsdir"].replace(
         "${NICOTINE_DATA_HOME}", config.data_folder_path))
@@ -584,6 +596,10 @@ class SouldiggerSettings:
                 options=[(0, _("Never"))] + [(value, _("After %s min") % value) for value in (5, 10, 15, 30, 60)]),
             Row("text", _("Automatic reply when you're away"), _("Empty: no reply"), "server", "autoreply"),
             group(_("Messages and Rooms")),
+            # D-107: mentions with @ always; these words too
+            Row("text", _("Watched words"),
+                _("Separated by commas, e.g. Stereolab, Broadcast. A message with one of them is marked and lets "
+                  "you know, as when someone mentions you with @"), get=_get_watched_words, set=_set_watched_words),
             # D-319
             Row("switch", _("Separate messages from strangers"),
                 _("Messages from people you don't follow and who aren't in your groups wait in «Message "
