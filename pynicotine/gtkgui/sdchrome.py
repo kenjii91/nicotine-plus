@@ -60,12 +60,12 @@ class SouldiggerChrome:
         for group_id, _label, _icon, page_ids, _sub_labels in self.GROUPS:
             self.last_page_of_group[group_id] = page_ids[0]
 
+            for page_id in page_ids:
+                self.group_of_page[page_id] = group_id
+
         # The Chat opens on the side you looked at last (D-317)
         if config.sections["souldigger"].get("chat_side") in {"private", "chatrooms"}:
             self.last_page_of_group["chat"] = config.sections["souldigger"]["chat_side"]
-
-            for page_id in page_ids:
-                self.group_of_page[page_id] = group_id
 
         self._create_header_bar()
         self._create_tab_row()
