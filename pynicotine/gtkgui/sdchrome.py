@@ -63,6 +63,9 @@ class SouldiggerChrome:
         self._create_sub_switchers()
         self._arrange_status_bar()
 
+        from pynicotine.gtkgui.sdchat import ChatSidebar
+        self.chat_sidebar = ChatSidebar(window)
+
         window.notebook.widget.set_show_tabs(False)
 
         for page_id in self.HIDDEN_PAGES:
@@ -324,6 +327,7 @@ class SouldiggerChrome:
 
         window.tabs[page_id].toolbar.set_visible(True)
         self.current_page_id = page_id
+        self.chat_sidebar.set_active_page(page_id)
 
         group_id = self.group_of_page.get(page_id)
 

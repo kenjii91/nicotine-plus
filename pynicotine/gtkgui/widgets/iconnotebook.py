@@ -362,7 +362,7 @@ class IconNotebook:
     def unfreeze(self):
 
         self.widget.set_visible(True)
-        self.widget.set_show_tabs(True)
+        self.widget.set_show_tabs(not getattr(self, "sd_hide_tabs", False))
         self.widget.set_scrollable(True)
 
     def get_tab_label(self, page):

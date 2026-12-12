@@ -29,6 +29,7 @@ from pynicotine.gtkgui.widgets.textentry import MessageEntry
 from pynicotine.gtkgui.widgets.textentry import TextSearchBar
 from pynicotine.gtkgui.widgets.textview import ChatView
 from pynicotine.gtkgui.widgets.textview import TextView
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import USER_STATUS_ICON_NAMES
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.gtkgui.widgets.theme import get_flag_icon_name
@@ -598,6 +599,11 @@ class ChatRoom:
 
         room_wall_button.connect("toggled", self.on_show_room_wall)
 
+        self.sd_header_count = None
+
+        if SOULDIGGER_THEME_ENABLED and not is_global:
+            self._sd_arrange()
+
         self.users_list_view = TreeView(
             self.window, parent=self.users_list_container, name="chat_room", secondary_name=room_name,
             persistent_sort=True, persistent_widths=False, activate_row_callback=self.on_row_activated,
@@ -1132,9 +1138,31 @@ class ChatRoom:
         self.unread_room_wall_users.discard(msg.username)
         self.update_room_wall_label()
 
+    def _sd_arrange(self):
+        """As in the mockup W-Xat (D-295): a header with the room and its people, the conversation in a
+        card and the people of the room always on the right. The room log above the chat is hidden."""
+
+        from pynicotine.gtkgui.sdchat import create_chat_header
+
+        header, self.sd_header_count = create_chat_header(self.room_name)
+        self.chat_container.prepend(header)
+
+        for widget in (self.activity_container, self.help_button, self.user_list_button):
+            widget.set_visible(False)
+
+        self.users_container.set_visible(True)
+        add_css_class(self.chat_container, "sd-chat-card")
+        add_css_class(self.users_container, "sd-chat-card")
+        add_css_class(self.users_container, "sd-chat-people")
+        self.users_description_label.set_label(_("In the Room"))
+
     def update_user_count(self):
         user_count = len(self.users_list_view.iterators)
         self.users_label.set_text(humanize(user_count))
+
+        if self.sd_header_count is not None:
+            self.sd_header_count.set_text(
+                ngettext("%(num)s person", "%(num)s people", user_count) % {"num": humanize(user_count)})
 
     def ignore_user(self, username):
 
@@ -1280,7 +1308,9 @@ class ChatRoom:
         login_username = core.users.login_username
         private_room = core.chatrooms.private_rooms.get(self.room_name)
 
-        self.users_description_label.set_label(_("Members") if self.is_private else _("Online"))
+        self.users_description_label.set_label(
+            _("In the Room") if self.sd_header_count is not None
+            else _("Members") if self.is_private else _("Online"))
         self.add_room_member_button.set_visible(
             private_room is not None
             and (login_username == private_room.owner or login_username in private_room.operators)

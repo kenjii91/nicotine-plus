@@ -6,6 +6,7 @@ import time
 
 from gi.repository import Gdk
 from gi.repository import Gtk
+from gi.repository import Pango
 
 from pynicotine.core import core
 from pynicotine.gtkgui.application import GTK_API_VERSION
@@ -150,6 +151,13 @@ class TextView:
             text_line.insert(0, ("\n", None))
 
         self.textbuffer.insert(iterator, "".join(text for text, _tag in text_line))
+
+        paragraph_tag = getattr(self, "sd_paragraph_tag", None)
+
+        if paragraph_tag is not None:
+            start_iter = self.textbuffer.get_iter_at_offset(offset)
+            end_iter = self.textbuffer.get_iter_at_offset(offset + sum(len(text) for text, _tag in text_line))
+            self.textbuffer.apply_tag(paragraph_tag, start_iter, end_iter)
 
         for text, tag in text_line:
             if tag is None:
@@ -381,11 +389,20 @@ class ChatView(TextView):
         self.user_tags = self.status_users = {}
         self.room_name_event = room_name_event
         self.username_event = username_event
+        self.sd_columns = False
+
+        from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
+
+        if SOULDIGGER_THEME_ENABLED:
+            self._set_up_columns()
 
         if status_users is not None:
             # In chatrooms, we only want to set the online status for users that are
             # currently in the room, even though we might know their global status
             self.status_users = status_users
+
+        self.sd_time_tag = self.create_tag("chatremote")
+        self.sd_time_tag.props.foreground = "#959595"
 
         self.type_tags = {
             "remote": self.create_tag("chatremote"),
@@ -398,6 +415,26 @@ class ChatView(TextView):
         # Prevent long lines from adding a horizontal scroll bar. WORD_CHAR wrapping
         # is slower than WORD, but it's good enough for our chat views.
         self.widget.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+
+    def _set_up_columns(self):
+        """Hour, name and message in columns, as in the mockup W-Xat (D-295): the name ends at the
+        same place on every line, and long messages wrap under the message, not under the hour."""
+
+        from pynicotine.gtkgui.widgets.theme import get_ui_scale
+
+        scale = get_ui_scale()
+        name_end = round(160 * scale)
+        text_start = round(170 * scale)
+
+        tabs = Pango.TabArray.new(2, True)
+        tabs.set_tab(0, Pango.TabAlign.RIGHT, name_end)
+        tabs.set_tab(1, Pango.TabAlign.LEFT, text_start)
+
+        self.widget.set_tabs(tabs)
+
+        # Wrapped lines start under the message (a negative indent only works on a tag)
+        self.sd_paragraph_tag = self.textbuffer.create_tag(indent=-text_start)
+        self.sd_columns = True
 
     def add_line(self, message, prepend=False, timestamp_format=None, message_type=None,
                  timestamp=None, timestamp_string=None, room_name=None, username=None):
@@ -419,6 +456,11 @@ class ChatView(TextView):
         """Make a list of tuples [(text, tag),] for each element in line."""
 
         tag = self.type_tags.get(message_type)
+
+        if self.sd_columns:
+            yield from self._generate_column_line(
+                message, tag, message_type, timestamp_format, timestamp, timestamp_string, room_name, username)
+            return
 
         if timestamp_format:
             # Create timestamped string (use current localtime if timestamp is None)
@@ -444,6 +486,32 @@ class ChatView(TextView):
             yield (closer, tag)
 
         # Highlight urls, if found and tag them
+        yield from self._generate_hypertext(message, tag=tag)
+
+    def _generate_column_line(self, message, tag, message_type, timestamp_format, timestamp, timestamp_string,
+                              room_name, username):
+
+        if timestamp_format or timestamp_string is None:
+            yield (time.strftime("%H:%M", time.localtime(timestamp)), self.sd_time_tag)
+
+        else:
+            # «2026-12-11 22:56:09» from the log → «22:56»
+            match = re.search(r"(\d{1,2}:\d{2})(:\d{2})?\s*$", timestamp_string)
+            yield (match.group(1) if match else timestamp_string, self.sd_time_tag)
+
+        yield ("\t", tag)
+
+        if room_name:
+            yield (room_name, self.get_room_tag(room_name))
+            yield (" · ", tag)
+
+        if username:
+            if message_type == MessageType.ACTION:
+                yield ("* ", tag)
+
+            yield (username, self.get_user_tag(username))
+
+        yield ("\t", tag)
         yield from self._generate_hypertext(message, tag=tag)
 
     def prepend_log_lines(self, log_lines, login_username=None):
@@ -529,6 +597,11 @@ class ChatView(TextView):
             status = core.users.statuses.get(username, UserStatus.OFFLINE)
 
         color = USER_STATUS_COLORS.get(status)
+
+        if self.sd_columns:
+            # Names in the text colour, as in the mockup; offline people a bit dimmer
+            color = None if status != UserStatus.OFFLINE else color
+
         self.set_tag_color(self.user_tags[username], color)
 
     def update_user_tags(self):

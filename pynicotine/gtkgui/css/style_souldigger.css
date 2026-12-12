@@ -1169,3 +1169,53 @@ textview.sd-report-text { border: 1px solid var(--sd-l1); border-radius: 4px; }
 notebook.sd-search-tabs > header > tabs > tab image { color: var(--sd-accent); -gtk-icon-size: 12px; }
 notebook.sd-search-tabs > header button.sd-search-add { min-height: 28px; min-width: 28px; padding: 0; margin: 0 4px; }
 label.sd-empty-hint { color: var(--sd-t2); font-size: var(--sd-fs-body); margin: 24px; }
+
+/* Xat en tres columnes, com W-Xat (D-295): llista de sales i converses a l'esquerra */
+.sd-chat-sidebar {
+    min-width: 280px;
+    margin: 12px 0 12px 12px;
+    padding: 12px 0 12px 0;
+    border-radius: 8px;
+    background-color: var(--sd-card);
+    box-shadow: inset 0 0 0 1px var(--sd-l1);
+}
+.sd-chat-sidebar entry.sd-chat-search, .sd-chat-sidebar searchentry.sd-chat-search { margin: 0 12px 8px 12px; min-height: 28px; }
+.sd-chat-section { margin: 8px 12px 2px 16px; min-height: 24px; color: var(--sd-t2); font-size: var(--sd-fs-body); }
+.sd-chat-section button.sd-link-button { color: var(--sd-accent); min-height: 24px; padding: 0 4px; font-size: var(--sd-fs-list); }
+.sd-chat-section button.sd-icon-button { min-height: 24px; min-width: 24px; }
+list.sd-chat-list { background-color: transparent; }
+list.sd-chat-list > row {
+    min-height: 30px;
+    padding: 0 12px 0 16px;
+    margin: 0 4px;
+    border-radius: 4px;
+    font-size: var(--sd-fs-body);
+    color: var(--sd-t0);
+}
+list.sd-chat-list > row:hover { background-color: var(--sd-hover); }
+list.sd-chat-list > row.sd-current {
+    background-color: color-mix(in srgb, var(--sd-t0) 6%, transparent);
+    font-weight: 600;
+    box-shadow: inset 3px 0 var(--sd-accent);
+}
+list.sd-chat-list > row image { color: var(--sd-t2); }
+list.sd-chat-list .sd-chat-count { color: var(--sd-t0); font-weight: normal; }
+button.sd-chat-new-room {
+    margin: 8px 12px 0 12px;
+    min-height: 32px;
+    font-size: var(--sd-fs-body);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--sd-l3);
+}
+/* Al mig, la conversa en una targeta amb capçalera; a la dreta, la gent de la sala */
+.sd-chat-card {
+    margin: 12px 0 12px 12px;
+    border-radius: 8px;
+    background-color: var(--sd-card);
+    box-shadow: inset 0 0 0 1px var(--sd-l1);
+}
+.sd-chat-header { min-height: 40px; padding: 0 16px; box-shadow: inset 0 -1px var(--sd-l1); }
+.sd-chat-header-name { font-size: var(--sd-fs-body); font-weight: 600; color: var(--sd-t00); }
+.sd-chat-header-info { font-size: var(--sd-fs-body); color: var(--sd-t2); }
+.sd-chat-card textview, .sd-chat-card textview > text { background-color: transparent; font-size: var(--sd-fs-body); }
+.sd-chat-card.sd-chat-people { min-width: 290px; margin-right: 12px; }

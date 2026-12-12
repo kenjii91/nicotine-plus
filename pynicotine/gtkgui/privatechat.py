@@ -22,6 +22,7 @@ from pynicotine.gtkgui.widgets.dialogs import OptionDialog
 from pynicotine.gtkgui.widgets.textentry import MessageEntry
 from pynicotine.gtkgui.widgets.textentry import TextSearchBar
 from pynicotine.gtkgui.widgets.textview import ChatView
+from pynicotine.gtkgui.widgets.theme import SOULDIGGER_THEME_ENABLED
 from pynicotine.gtkgui.widgets.theme import add_css_class
 from pynicotine.logfacility import log
 from pynicotine.slskmessages import MentionType
@@ -351,6 +352,16 @@ class PrivateChat:
         if GTK_API_VERSION >= 4:
             inner_button = next(iter(self.help_button))
             add_css_class(widget=inner_button, css_class="image-button")
+
+        if SOULDIGGER_THEME_ENABLED:
+            # As in the mockup W-Xat (D-295): a header with the person, the conversation in a card
+            from pynicotine.gtkgui.sdchat import create_chat_header
+
+            header, _count = create_chat_header(username)
+            content = self.container.get_first_child()
+            content.prepend(header)
+            add_css_class(content, "sd-chat-card")
+            self.help_button.set_visible(False)
 
         self.popup_menu_user_chat = UserPopupMenu(
             self.window.application, parent=self.chat_view.widget, connect_events=False,
